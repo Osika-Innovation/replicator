@@ -67,11 +67,22 @@ Each study is a separate pre-registration committed before the first switch-on, 
 | **SC-SOFT-2** | The same rings with his pulsed drive (US 2003/0197093 Fig 11): kV step-up, saturable-reactor switch, spikes under 20 MHz; ladder 0.1–10 J per pulse | Non-conducting samples (wax, chocolate, sugar glass, loaded PMMA) with a thermocouple and an IR camera; logging Geiger counter | Softening or flow **at or below room temperature** above a threshold; absent above 20 MHz | Co-wound arm with matched spikes; insulators only, so induction heating and magnetic forming cannot act |
 | **SC-LIFT-1** | The same rig | Sample in a sealed evacuated glass cell, hung from a 0.1 mg balance ≥ 1 m away; the same sample on an Invar spring (oscillation period = inertia) | Lighter, and switching on at the **same threshold** as softening | Co-wound arm; dummy-load arm; the vacuum seal removes ion wind and acoustic pressure |
 | **SC-LIFT-2** | Rotating Magnetic Vortex Generator variant: discs of N52 magnets with alternating poles (single or counter-rotating) at 1–6k rpm | The same sealed-cell weight channel and cold-melt samples | Lighter and softer | The same disc carrying non-magnetic blocks of equal mass |
+| **SC-LIFT-3** | Graviflyer replica (Chekurkov): two counter-rotating discs (~1,470 / 1,680 rpm, lower with rim magnets) around a 60–70 µm central plate; flyback bias of tens of kV, ~1 MHz Tesla coil, ultrasonic piezo | The whole device on a load cell **in a bell jar**, run in air and then at ≤ 1 Pa; a sealed test mass beside it (the SC-LIFT-1 cell) | Lift persists in vacuum | The same device in air (ion wind, about 15 gf per mA over 3 cm, and acoustic pressure both present); a disc-only arm with HV off |
 
 **Decision rules (frozen in each pre-registration):**
 - A **positive** needs the effect in the bucking or magnet arm only, blinded, beyond the temperature and vibration regressors, on ≥ 2 independent runs. The joint prediction is the strongest consistency check: softening and weight change appear together above the same threshold.
 - A positive triggers an independent replication before any design change. It must not be quoted outside the project before that.
 - A **null** is published internally at its sensitivity, and the claim is graded CLOSED at that level for that drive range.
+
+### 3a. Cross-channel prediction from the OPH fixed-cell door (2026-11-24)
+
+The St. Clair framework paper (§18b) adds a door. It is our assumption, not an OPH theorem: the screen cell A_pix = P·ħG/c³ stays fixed while a device shifts ħ locally. Under it, softening and weight loss are one mechanism, with d ln G/d ln ħ = −0.9921. That gives:
+- **frozen ratio for SC-SOFT-1 and SC-LIFT-1: Δf/f (quartz) = 3.02 × ΔW/W**, both negative under St. Clair;
+- the quartz channel tests lift about 10⁴ times more sensitively than the balance;
+- a weight change at the balance's 10⁻⁵ level with no quartz shift ≤ 3 × 10⁻⁵ falsifies the door, not necessarily St. Clair;
+- the Kibble-balance / XRCD agreement on h (~10⁻⁸) bounds the effect in ordinary magnet geometries, so each study adds an **ordinary-solenoid arm** at matched field energy. A positive must depend on the geometry (bucking, B ≈ 0 on the axis).
+
+Receipt: `karma-is-all-you-need/runtime_receipts/stclair_oph_door_probe.json`.
 
 ## 4. Safety
 
