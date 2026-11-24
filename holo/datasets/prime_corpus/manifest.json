@@ -1,0 +1,427 @@
+{
+ "version": "prime-corpus/0.1",
+ "created": "2026-11-24T16:50:41+00:00",
+ "scale": "default",
+ "embedder": "hash-ngram-256",
+ "embedding_dim": 256,
+ "chunks": 734,
+ "sources": [
+  {
+   "id": "handbook/acoustics.md",
+   "sha256": "a8a59575d490e505e0aa9fa8e2fe1b98bc5dcd12e6e9c19e171305d8e750b7ec",
+   "chunks": 38,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/agents.md",
+   "sha256": "381267cd673430a18c5145091c68a82871e523a2df83a16d1e79ec56cc5cdd86",
+   "chunks": 10,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/architecture.md",
+   "sha256": "210c68c505642a6da0194bd8173770de7f227f9ba2a84203609ba736fa37f45a",
+   "chunks": 57,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/biology.md",
+   "sha256": "f733c58b2b697d7066ac426a5f256e2df547988a15158a3e9d820c10b3a82e41",
+   "chunks": 11,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/cad.md",
+   "sha256": "087ac382469fe2ddb41bd1d80cea6694631e0447ecad45303ad8a61fca29297c",
+   "chunks": 6,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/cadence-memory.md",
+   "sha256": "3e334c583961dcbcfcaffcfccf5ee87c657ddac2be861c584dec96dc38ced1f1",
+   "chunks": 27,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/compute-control.md",
+   "sha256": "c69c4455745a44e385645eaec5000455d7de7e32845ac84d88c1116f5fb8ccb2",
+   "chunks": 31,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/desktop-replicator.md",
+   "sha256": "cf85c86f8dbf3a3d18954bbe5a7d7931771e9a3a32483ff34209b1b60061c865",
+   "chunks": 25,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/digital-twin.md",
+   "sha256": "7d3c9d8adf934d71866541a58e25a13810f7586ea6b5d36f5900cd85b588300c",
+   "chunks": 21,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/electromagnetics.md",
+   "sha256": "d0575e763bfe498d5460c3658f2870cdc4cf79f45dbbfeaa69636e2ccbde47d0",
+   "chunks": 15,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/evidence.md",
+   "sha256": "7b96a77d111351e912195a940182d1ba6baffd58649d23c932312818ee26f67b",
+   "chunks": 30,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/glossary.md",
+   "sha256": "7dae1fb0e90cb770c28ddfbedeef4b305efdf768e20691f5301887fd1ceb2702",
+   "chunks": 16,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/index.md",
+   "sha256": "8a21ede07b3c70b24e0b472d897bb3e616d0724c751810b18773bfcb493b9796",
+   "chunks": 8,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/insights.md",
+   "sha256": "03051b4f69a46ced838329984722835ec341c0f3c9673dd7369fe5de5b6caecd",
+   "chunks": 6,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/light-matter.md",
+   "sha256": "9a79679822bf8e92d116d3ce4a331f5bfd98221b16d5029550e02e0a63a4f2fb",
+   "chunks": 4,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/manufacturing.md",
+   "sha256": "7c7c2bb8ad16e5536e788b7bab740d9b24b06091b80e52d6763c44a999b30722",
+   "chunks": 18,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/materials.md",
+   "sha256": "bc8a7d6b7ba11bf5875627b11b99fa82cdabdf9f9d6aae06ae8f7d868f7419b4",
+   "chunks": 7,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/matter-loop.md",
+   "sha256": "925a7c6e393f55fc6d259e0e100a7bb817bb1d672679f6ccb2368ac3d6314fc2",
+   "chunks": 33,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/oph.md",
+   "sha256": "b50f665db8c5417a14a1df1e9925e11d03dc905a006bcb9bdb9923b67f23ae6c",
+   "chunks": 14,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/optics.md",
+   "sha256": "7ce69e6a95a462e8d4a9d8e869d36a03f72f605faaa840a1a480dcd61207935b",
+   "chunks": 24,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/periodic-table.md",
+   "sha256": "7826aaf98ad368da6676142f7725cd8337ff00c028f64638179ab04575dfb706",
+   "chunks": 11,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/physics-to-hardware.md",
+   "sha256": "8152fe234a2a86f8762894b3eb9a28c2dc119fc9d78269fe3c731c469c85b932",
+   "chunks": 8,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/physics.md",
+   "sha256": "25998eea2a9a4ef2701e3c9ac714512e9494f84c5bfb0e394313a7428eff431f",
+   "chunks": 6,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/research.md",
+   "sha256": "b78c4b88c150528f9e4f774682704919e75f73270542eab72f85321bfe6998db",
+   "chunks": 5,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/start.md",
+   "sha256": "7da2b547a8d0c39614ac26261b87833486aa299cc9fbcaa2084d64c2956d949e",
+   "chunks": 8,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/status.md",
+   "sha256": "e61f79a5882566b85b6d2e605d81b76f36bf1f6779207668e68b0e1743672e44",
+   "chunks": 15,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/subsystems.md",
+   "sha256": "ad54fe89b41105ea699f2dc4f5dad01de2750c3a2a23e8f333d0cfb8b603497f",
+   "chunks": 36,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/ultimate-replicator.md",
+   "sha256": "a45ea08a54fa40e78e771a6069b699445d5f3c2f8d523b40436e6d3afaa0eec9",
+   "chunks": 11,
+   "redacted_lines": 0
+  },
+  {
+   "id": "handbook/upgrades.md",
+   "sha256": "a9778da5f27e79aded07cc69301c3e154c7e8559e835da240d4ee22053b6985a",
+   "chunks": 11,
+   "redacted_lines": 0
+  },
+  {
+   "id": "coordination/INSIGHT_GRAPH.md",
+   "sha256": "745f399ac11fc4c4796042e582da4c684672bd275443f9ac552cba5c26c8cdf0",
+   "chunks": 24,
+   "redacted_lines": 0
+  },
+  {
+   "id": "coordination/system_constants.json",
+   "sha256": "9ca0cea925040c1389975b42a26db25228234803b1c589139e33cf641d14b01f",
+   "chunks": 11,
+   "redacted_lines": 0
+  },
+  {
+   "id": "coordination/FOUNDER_INTENT.md",
+   "sha256": "b3c4995b5c331571f9f10187f248bac6220f6e269f8e2a374317f3a3a5c8c813",
+   "chunks": 15,
+   "redacted_lines": 1
+  },
+  {
+   "id": "coordination/PRIME_CORE_ARCHITECTURE.md",
+   "sha256": "f61f838ba0bd7b12e97935969e15e31d97b5b7bb6f4507b371ca201d0b52f092",
+   "chunks": 12,
+   "redacted_lines": 0
+  },
+  {
+   "id": "research/register.json",
+   "sha256": "91cbc976e9d15bbd94c9f13ca1b58bb60f6f26acf79b10727cae1de5170a8942",
+   "chunks": 160,
+   "redacted_lines": 0
+  }
+ ],
+ "grid": {
+  "n": 32,
+  "pitch_mm": 0.375,
+  "origin_mm": [
+   -5.8125,
+   -5.8125,
+   -5.8125
+  ],
+  "sdf_step_mm": 0.05
+ },
+ "physics_names": [
+  "focal_gain_up_db",
+  "focal_gain_down_db",
+  "log10_stiffness_xy",
+  "log10_stiffness_yx",
+  "volume_mm3",
+  "mass_mg",
+  "self_weight_stress_pa",
+  "lattice_iou_12",
+  "gorkov_f1_mean",
+  "gorkov_f2_mean"
+ ],
+ "families": [
+  "sphere_cluster",
+  "box_csg",
+  "torus_ring",
+  "peg_array",
+  "spur_gear",
+  "mirror_csg",
+  "cone_prism",
+  "helix_thread",
+  "compliant_flexure",
+  "acoustic_phase_shim",
+  "dovetail_interlock",
+  "icosahedral_sym"
+ ],
+ "seen_families": [
+  "sphere_cluster",
+  "box_csg",
+  "torus_ring",
+  "peg_array",
+  "spur_gear",
+  "mirror_csg",
+  "cone_prism",
+  "helix_thread"
+ ],
+ "held_out_families": [
+  "compliant_flexure",
+  "acoustic_phase_shim",
+  "dovetail_interlock",
+  "icosahedral_sym"
+ ],
+ "splits": {
+  "train": {
+   "n": 128,
+   "families": [
+    "box_csg",
+    "cone_prism",
+    "helix_thread",
+    "mirror_csg",
+    "peg_array",
+    "sphere_cluster",
+    "spur_gear",
+    "torus_ring"
+   ],
+   "delta_T_K": 0.0,
+   "skipped_programs": 0,
+   "mlx_parity_max_abs_db": 1.77968213321833e-06,
+   "drift_mean_abs_db": 0.0,
+   "max_program_bytes": 39,
+   "texts_truncated": 0
+  },
+  "val": {
+   "n": 32,
+   "families": [
+    "box_csg",
+    "cone_prism",
+    "helix_thread",
+    "mirror_csg",
+    "peg_array",
+    "sphere_cluster",
+    "spur_gear",
+    "torus_ring"
+   ],
+   "delta_T_K": 0.0,
+   "skipped_programs": 0,
+   "mlx_parity_max_abs_db": 2.036899457991126e-06,
+   "drift_mean_abs_db": 0.0,
+   "max_program_bytes": 36,
+   "texts_truncated": 0
+  },
+  "test_unseen_family": {
+   "n": 32,
+   "families": [
+    "acoustic_phase_shim",
+    "compliant_flexure",
+    "dovetail_interlock",
+    "icosahedral_sym"
+   ],
+   "delta_T_K": 0.0,
+   "skipped_programs": 0,
+   "mlx_parity_max_abs_db": 1.1940767841167599e-06,
+   "drift_mean_abs_db": 0.0,
+   "max_program_bytes": 22,
+   "texts_truncated": 0
+  },
+  "test_plus03k": {
+   "n": 32,
+   "families": [
+    "box_csg",
+    "cone_prism",
+    "helix_thread",
+    "mirror_csg",
+    "peg_array",
+    "sphere_cluster",
+    "spur_gear",
+    "torus_ring"
+   ],
+   "delta_T_K": 0.3,
+   "skipped_programs": 0,
+   "mlx_parity_max_abs_db": 1.4860040273845243e-06,
+   "drift_mean_abs_db": 0.04924805927764964,
+   "max_program_bytes": 36,
+   "texts_truncated": 0
+  }
+ },
+ "batch_spec": {
+  "text_emb": [
+   [
+    null
+   ],
+   "float32"
+  ],
+  "text_bytes": [
+   [
+    512
+   ],
+   "int32"
+  ],
+  "text_len": [
+   [],
+   "int32"
+  ],
+  "ast": [
+   [
+    300
+   ],
+   "int32"
+  ],
+  "ast_len": [
+   [],
+   "int32"
+  ],
+  "sdf": [
+   [
+    32,
+    32,
+    32
+   ],
+   "float32"
+  ],
+  "z": [
+   [
+    32,
+    32,
+    32
+   ],
+   "int32"
+  ],
+  "physics": [
+   [
+    10
+   ],
+   "float32"
+  ],
+  "hleq": [
+   [
+    288
+   ],
+   "int32"
+  ],
+  "hleq_len": [
+   [],
+   "int32"
+  ],
+  "delta_T_K": [
+   [],
+   "float32"
+  ],
+  "family_id": [
+   [],
+   "int32"
+  ]
+ },
+ "registers": {
+  "focal_gain": "SIMULATED (Born, cached r=120 mm operator; MLX GPU, float64 NumPy cross-check)",
+  "stiffness": "DERIVED (voxel FEM, procedural_worlds)",
+  "geometry_mass_stress_iou": "DERIVED",
+  "plus03k": "air c + 0.18 m/s in the Born term; port transfer H held at the nominal solve"
+ },
+ "files": {
+  "chunk_emb.npz": "3e2147b8b79a7bc43d543fd82ba9edabfa553e74839ae26d849d7c81cfddabf7",
+  "chunks.jsonl": "3929265e01340a3644b0e3ea24c320734bea492833c9ea2f1d9b58be96e19701",
+  "test_plus03k.jsonl": "c4ac333d50c7edb8cce052d592b1c21a87c844722efccdbed6c8f73b9b67273a",
+  "test_plus03k.npz": "30151b93788a8f45e31687baad8b39571511f087763581d936dec8552970914e",
+  "test_unseen_family.jsonl": "54f525647c9d6278dedc3640b3f52952006bb3c9a9d5fa5f21fde4e6030c23d6",
+  "test_unseen_family.npz": "f3c88f7ce5a31792ad5f0775a29089f64b7060900beba42558bc35f6efa6e220",
+  "train.jsonl": "fcb23fa5a48d9fb01ae5f1d4d73be1abae3b8c8cfadb2266c50cfbab16f19c9d",
+  "train.npz": "0192367e7ad3b9fcde22dd7a773090664ef42b38d10e9a01db2979bff559c07e",
+  "val.jsonl": "dd9391140eae8c916a7a3b0875fb9fea6376054bc93ac7928e0dab358916f924",
+  "val.npz": "be9db2dacfd88ef345ecbf606d7ffb28038ae0f216d6dc88484bda03df87b00d"
+ },
+ "build_seconds": 6.79
+}
