@@ -1,0 +1,531 @@
+{
+ "receipt": "u0ps_3d_fem_check",
+ "task": 92,
+ "insight": "INS-41",
+ "status": "SIMULATED",
+ "generated_utc": "2026-11-24T11:20:46+00:00",
+ "question": "does the U0PS-1 relief, which gained +34 % p10 lift over the bare wafer in the #76 axis model, beat the bare wafer on the full 3D cached r = 120 mm operator grid?",
+ "program": {
+  "id": "U0PS-1",
+  "hex": "553050530120031800280a0100030312141400060802aade3fbd",
+  "bytes": 26,
+  "sha256": "c1206f8ddf0708c19a8c4a161373f8dfb2ccafa018c439ccbacaf219114ed3b7",
+  "decoded": {
+   "version": 1,
+   "diameter_mm": 40.0,
+   "base_mm": 1.2000000000000002,
+   "ring_width_mm": 2.0,
+   "species": "eps_foam_30",
+   "relief_units": [
+    0,
+    3,
+    3,
+    18,
+    20,
+    20,
+    0,
+    6,
+    8,
+    2
+   ],
+   "rings_mm": [
+    {
+     "r0": 0.0,
+     "r1": 2.0,
+     "z0": 0.0,
+     "z1": 1.2
+    },
+    {
+     "r0": 2.0,
+     "r1": 4.0,
+     "z0": 0.0,
+     "z1": 1.35
+    },
+    {
+     "r0": 4.0,
+     "r1": 6.0,
+     "z0": 0.0,
+     "z1": 1.35
+    },
+    {
+     "r0": 6.0,
+     "r1": 8.0,
+     "z0": 0.0,
+     "z1": 2.1
+    },
+    {
+     "r0": 8.0,
+     "r1": 10.0,
+     "z0": 0.0,
+     "z1": 2.2
+    },
+    {
+     "r0": 10.0,
+     "r1": 12.0,
+     "z0": 0.0,
+     "z1": 2.2
+    },
+    {
+     "r0": 12.0,
+     "r1": 14.0,
+     "z0": 0.0,
+     "z1": 1.2
+    },
+    {
+     "r0": 14.0,
+     "r1": 16.0,
+     "z0": 0.0,
+     "z1": 1.5
+    },
+    {
+     "r0": 16.0,
+     "r1": 18.0,
+     "z0": 0.0,
+     "z1": 1.6
+    },
+    {
+     "r0": 18.0,
+     "r1": 20.0,
+     "z0": 0.0,
+     "z1": 1.3
+    }
+   ]
+  }
+ },
+ "model": "The closed r = 120 mm chamber with an axisymmetric raised mirror on the lower wafer, on duct modes.\n\n    The lower end wall reflects mode j into mode i with  R_ij = r delta_ij + (2 pi / norm_i) int J_m(k_i s) J_m(k_j s)\n    [r_s e^{-i (kz_i + kz_j) h(s)} - r] s ds  over the insert footprint (Kirchhoff raised mirror, propagating modes only),\n    and the wafer does not radiate under the footprint. An axisymmetric insert does not mix azimuthal orders m, so the\n    solve is one small dense block per m.\n\n    points None: the #76 axis model, orders |m| <= 1, fields on the axis around mid-gap (operators / lift_form / best_lift).\n    points (N, 3): every order of the solid-FEM face velocity is kept and field() returns H, gradH, dz_gradH at those\n    points (mid-gap frame), the shapes of the cached operator file, so holo_equation scores an insert in 3D.",
+ "chamber": {
+  "ops": "he3_closed_chamber_r120_p12_ops.npz",
+  "face": "desktop200_ports6_O16x0.4_fem_face_velocity.npz",
+  "radius_m": 0.12,
+  "gap_m": 0.24,
+  "end_reflection": 0.88,
+  "tone_hz": 160000.0,
+  "rail_v": 22.92,
+  "grid_points": 5577,
+  "duct_modes": 32994,
+  "azimuthal_blocks": 713
+ },
+ "anchor_all_mode_bare_vs_cached_3d_operator": {
+  "pass": true,
+  "limit": 0.02,
+  "relative_error": {
+   "H": 2.534280686592315e-08,
+   "gradH": 0.003177352561810866,
+   "dz_gradH": 0.0018352507891223294
+  }
+ },
+ "scores": {
+  "direct solve": "holo_equation.direct_port_strokes on each configuration's own operator (drive recalibrated per configuration), truth_scores: weakest lift / weight at the rail on the 2 mm column under every target, 160 kHz only",
+  "axis_phase_only_best_lift": "the #76 objective evaluated on the 3D operator: every port at the rail, phase only, best lift on the cached z levels of the 2 mm column under the centre"
+ },
+ "nominal": {
+  "bare_wafer_cached_operator": {
+   "centre_site": {
+    "weakest_lift_over_weight_at_rail": 22.622958791865656,
+    "parasitic_fraction_in_bound_ball": 0.03725490196078431,
+    "targets_grid_minimum_fraction": 1.0
+   },
+   "pair_2mm_x": {
+    "weakest_lift_over_weight_at_rail": 16.294803324445922,
+    "parasitic_fraction_in_bound_ball": 0.09072978303747535,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "tetrahedron_3mm": {
+    "weakest_lift_over_weight_at_rail": 2.734490717948915,
+    "parasitic_fraction_in_bound_ball": 0.2714570858283433,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "cube_2mm": {
+    "weakest_lift_over_weight_at_rail": 3.2927160526984243,
+    "parasitic_fraction_in_bound_ball": 0.25557809330628806,
+    "targets_grid_minimum_fraction": 0.125
+   },
+   "off_axis_4mm": {
+    "weakest_lift_over_weight_at_rail": 7.540313561436361,
+    "parasitic_fraction_in_bound_ball": 0.09765625,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "off_axis_diag_4mm": {
+    "weakest_lift_over_weight_at_rail": 15.280095664804609,
+    "parasitic_fraction_in_bound_ball": 0.11695906432748537,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "axis_phase_only_best_lift": 60.01534622428508
+  },
+  "bare_wafer_all_mode_model": {
+   "centre_site": {
+    "weakest_lift_over_weight_at_rail": 22.71018580713855,
+    "parasitic_fraction_in_bound_ball": 0.03725490196078431,
+    "targets_grid_minimum_fraction": 1.0
+   },
+   "pair_2mm_x": {
+    "weakest_lift_over_weight_at_rail": 16.358144967539726,
+    "parasitic_fraction_in_bound_ball": 0.09072978303747535,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "tetrahedron_3mm": {
+    "weakest_lift_over_weight_at_rail": 2.7439986327032986,
+    "parasitic_fraction_in_bound_ball": 0.27345309381237526,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "cube_2mm": {
+    "weakest_lift_over_weight_at_rail": 3.3052944316294846,
+    "parasitic_fraction_in_bound_ball": 0.25557809330628806,
+    "targets_grid_minimum_fraction": 0.125
+   },
+   "off_axis_4mm": {
+    "weakest_lift_over_weight_at_rail": 7.566879612691541,
+    "parasitic_fraction_in_bound_ball": 0.09765625,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "off_axis_diag_4mm": {
+    "weakest_lift_over_weight_at_rail": 15.358853602066064,
+    "parasitic_fraction_in_bound_ball": 0.11695906432748537,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "axis_phase_only_best_lift": 60.270180267234686
+  },
+  "seat_ring_only": {
+   "centre_site": {
+    "weakest_lift_over_weight_at_rail": 17.62591952833822,
+    "parasitic_fraction_in_bound_ball": 0.047058823529411764,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "pair_2mm_x": {
+    "weakest_lift_over_weight_at_rail": 12.96423028283427,
+    "parasitic_fraction_in_bound_ball": 0.10256410256410256,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "tetrahedron_3mm": {
+    "weakest_lift_over_weight_at_rail": 2.7420048958019025,
+    "parasitic_fraction_in_bound_ball": 0.2994011976047904,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "cube_2mm": {
+    "weakest_lift_over_weight_at_rail": 3.7764239194625575,
+    "parasitic_fraction_in_bound_ball": 0.23935091277890466,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "off_axis_4mm": {
+    "weakest_lift_over_weight_at_rail": 6.74710271143927,
+    "parasitic_fraction_in_bound_ball": 0.099609375,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "off_axis_diag_4mm": {
+    "weakest_lift_over_weight_at_rail": 15.650303013915362,
+    "parasitic_fraction_in_bound_ball": 0.0935672514619883,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "axis_phase_only_best_lift": 49.23980995341353
+  },
+  "flat_disc": {
+   "centre_site": {
+    "weakest_lift_over_weight_at_rail": 18.837430710457777,
+    "parasitic_fraction_in_bound_ball": 0.041176470588235294,
+    "targets_grid_minimum_fraction": 1.0
+   },
+   "pair_2mm_x": {
+    "weakest_lift_over_weight_at_rail": 12.666819896788846,
+    "parasitic_fraction_in_bound_ball": 0.10256410256410256,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "tetrahedron_3mm": {
+    "weakest_lift_over_weight_at_rail": 2.2064455261333342,
+    "parasitic_fraction_in_bound_ball": 0.2694610778443114,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "cube_2mm": {
+    "weakest_lift_over_weight_at_rail": 3.0196275660907395,
+    "parasitic_fraction_in_bound_ball": 0.25557809330628806,
+    "targets_grid_minimum_fraction": 0.125
+   },
+   "off_axis_4mm": {
+    "weakest_lift_over_weight_at_rail": 5.590707884533546,
+    "parasitic_fraction_in_bound_ball": 0.1328125,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "off_axis_diag_4mm": {
+    "weakest_lift_over_weight_at_rail": 12.254717351687006,
+    "parasitic_fraction_in_bound_ball": 0.10331384015594541,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "axis_phase_only_best_lift": 51.23684155028924
+  },
+  "cad_example_relief": {
+   "centre_site": {
+    "weakest_lift_over_weight_at_rail": 25.73728082477593,
+    "parasitic_fraction_in_bound_ball": 0.03529411764705882,
+    "targets_grid_minimum_fraction": 1.0
+   },
+   "pair_2mm_x": {
+    "weakest_lift_over_weight_at_rail": 19.101734233673408,
+    "parasitic_fraction_in_bound_ball": 0.07100591715976332,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "tetrahedron_3mm": {
+    "weakest_lift_over_weight_at_rail": 4.604627707558518,
+    "parasitic_fraction_in_bound_ball": 0.2275449101796407,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "cube_2mm": {
+    "weakest_lift_over_weight_at_rail": 6.2584358448276145,
+    "parasitic_fraction_in_bound_ball": 0.23732251521298176,
+    "targets_grid_minimum_fraction": 0.125
+   },
+   "off_axis_4mm": {
+    "weakest_lift_over_weight_at_rail": 3.761879003727786,
+    "parasitic_fraction_in_bound_ball": 0.15625,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "off_axis_diag_4mm": {
+    "weakest_lift_over_weight_at_rail": 11.589103414382755,
+    "parasitic_fraction_in_bound_ball": 0.15594541910331383,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "axis_phase_only_best_lift": 68.13924598270812
+  },
+  "U0PS-1": {
+   "centre_site": {
+    "weakest_lift_over_weight_at_rail": 32.08975496600763,
+    "parasitic_fraction_in_bound_ball": 0.03137254901960784,
+    "targets_grid_minimum_fraction": 1.0
+   },
+   "pair_2mm_x": {
+    "weakest_lift_over_weight_at_rail": 23.02012767153886,
+    "parasitic_fraction_in_bound_ball": 0.07495069033530571,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "tetrahedron_3mm": {
+    "weakest_lift_over_weight_at_rail": 3.9050156990841565,
+    "parasitic_fraction_in_bound_ball": 0.24550898203592814,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "cube_2mm": {
+    "weakest_lift_over_weight_at_rail": 5.834289518541924,
+    "parasitic_fraction_in_bound_ball": 0.24746450304259635,
+    "targets_grid_minimum_fraction": 0.125
+   },
+   "off_axis_4mm": {
+    "weakest_lift_over_weight_at_rail": 4.5222063564848485,
+    "parasitic_fraction_in_bound_ball": 0.16015625,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "off_axis_diag_4mm": {
+    "weakest_lift_over_weight_at_rail": 10.579247143741346,
+    "parasitic_fraction_in_bound_ball": 0.1871345029239766,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "axis_phase_only_best_lift": 86.52880018470943
+  }
+ },
+ "reflection_sensitivity_U0PS-1": {
+  "r_shim_0.80": {
+   "centre_site": {
+    "weakest_lift_over_weight_at_rail": 29.55272842756622,
+    "parasitic_fraction_in_bound_ball": 0.029411764705882353,
+    "targets_grid_minimum_fraction": 1.0
+   },
+   "pair_2mm_x": {
+    "weakest_lift_over_weight_at_rail": 21.228919194750624,
+    "parasitic_fraction_in_bound_ball": 0.07100591715976332,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "tetrahedron_3mm": {
+    "weakest_lift_over_weight_at_rail": 3.612084792452256,
+    "parasitic_fraction_in_bound_ball": 0.24550898203592814,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "cube_2mm": {
+    "weakest_lift_over_weight_at_rail": 5.420758810622183,
+    "parasitic_fraction_in_bound_ball": 0.2413793103448276,
+    "targets_grid_minimum_fraction": 0.125
+   },
+   "off_axis_4mm": {
+    "weakest_lift_over_weight_at_rail": 4.389603519774252,
+    "parasitic_fraction_in_bound_ball": 0.158203125,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "off_axis_diag_4mm": {
+    "weakest_lift_over_weight_at_rail": 10.072641923807243,
+    "parasitic_fraction_in_bound_ball": 0.18518518518518517,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "axis_phase_only_best_lift": 79.71000074254383
+  },
+  "r_shim_0.97": {
+   "centre_site": {
+    "weakest_lift_over_weight_at_rail": 35.12721648895534,
+    "parasitic_fraction_in_bound_ball": 0.03333333333333333,
+    "targets_grid_minimum_fraction": 1.0
+   },
+   "pair_2mm_x": {
+    "weakest_lift_over_weight_at_rail": 25.1567345144164,
+    "parasitic_fraction_in_bound_ball": 0.07297830374753451,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "tetrahedron_3mm": {
+    "weakest_lift_over_weight_at_rail": 4.259069911573176,
+    "parasitic_fraction_in_bound_ball": 0.2435129740518962,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "cube_2mm": {
+    "weakest_lift_over_weight_at_rail": 6.324793235939531,
+    "parasitic_fraction_in_bound_ball": 0.2413793103448276,
+    "targets_grid_minimum_fraction": 0.125
+   },
+   "off_axis_4mm": {
+    "weakest_lift_over_weight_at_rail": 4.679749696817451,
+    "parasitic_fraction_in_bound_ball": 0.162109375,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "off_axis_diag_4mm": {
+    "weakest_lift_over_weight_at_rail": 11.2105339564967,
+    "parasitic_fraction_in_bound_ball": 0.19298245614035087,
+    "targets_grid_minimum_fraction": 0.0
+   },
+   "axis_phase_only_best_lift": 94.67981402168564
+  }
+ },
+ "tolerance": {
+  "draws": 16,
+  "per_ring_uniform_m": 0.00015,
+  "p10": {
+   "U0PS-1": {
+    "centre_site": 26.41728753333053,
+    "pair_2mm_x": 19.298476511585008,
+    "tetrahedron_3mm": 2.9957511934222416,
+    "cube_2mm": 4.661154400595606,
+    "off_axis_4mm": 3.7317701685508182,
+    "off_axis_diag_4mm": 6.563969912976748,
+    "axis_phase_only_best_lift": 71.98731073563619
+   },
+   "flat_disc": {
+    "centre_site": 13.085735375001157,
+    "pair_2mm_x": 9.631020490825325,
+    "tetrahedron_3mm": 1.63874734960187,
+    "cube_2mm": 2.2155143135847,
+    "off_axis_4mm": 4.511414669738874,
+    "off_axis_diag_4mm": 10.122172971312487,
+    "axis_phase_only_best_lift": 37.89949568988325
+   }
+  }
+ },
+ "parasitic_fraction_nominal": {
+  "bare_wafer_all_mode_model": {
+   "centre_site": 0.03725490196078431,
+   "pair_2mm_x": 0.09072978303747535,
+   "tetrahedron_3mm": 0.27345309381237526,
+   "cube_2mm": 0.25557809330628806,
+   "off_axis_4mm": 0.09765625,
+   "off_axis_diag_4mm": 0.11695906432748537
+  },
+  "flat_disc": {
+   "centre_site": 0.041176470588235294,
+   "pair_2mm_x": 0.10256410256410256,
+   "tetrahedron_3mm": 0.2694610778443114,
+   "cube_2mm": 0.25557809330628806,
+   "off_axis_4mm": 0.1328125,
+   "off_axis_diag_4mm": 0.10331384015594541
+  },
+  "U0PS-1": {
+   "centre_site": 0.03137254901960784,
+   "pair_2mm_x": 0.07495069033530571,
+   "tetrahedron_3mm": 0.24550898203592814,
+   "cube_2mm": 0.24746450304259635,
+   "off_axis_4mm": 0.16015625,
+   "off_axis_diag_4mm": 0.1871345029239766
+  }
+ },
+ "verdict_per_probe": {
+  "centre_site": {
+   "bare": 22.71018580713855,
+   "U0PS-1_nominal": 32.08975496600763,
+   "U0PS-1_p10": 26.41728753333053,
+   "flat_disc_p10": 13.085735375001157,
+   "nominal_gain_over_bare": 0.413011555190393,
+   "p10_gain_over_bare": 0.1632352001728985,
+   "p10_beats_bare": true,
+   "p10_beats_flat_disc": true
+  },
+  "pair_2mm_x": {
+   "bare": 16.358144967539726,
+   "U0PS-1_nominal": 23.02012767153886,
+   "U0PS-1_p10": 19.298476511585008,
+   "flat_disc_p10": 9.631020490825325,
+   "nominal_gain_over_bare": 0.40725783499405543,
+   "p10_gain_over_bare": 0.17974724822893595,
+   "p10_beats_bare": true,
+   "p10_beats_flat_disc": true
+  },
+  "tetrahedron_3mm": {
+   "bare": 2.7439986327032986,
+   "U0PS-1_nominal": 3.9050156990841565,
+   "U0PS-1_p10": 2.9957511934222416,
+   "flat_disc_p10": 1.63874734960187,
+   "nominal_gain_over_bare": 0.42311138662524095,
+   "p10_gain_over_bare": 0.09174660574481575,
+   "p10_beats_bare": true,
+   "p10_beats_flat_disc": true
+  },
+  "cube_2mm": {
+   "bare": 3.3052944316294846,
+   "U0PS-1_nominal": 5.834289518541924,
+   "U0PS-1_p10": 4.661154400595606,
+   "flat_disc_p10": 2.2155143135847,
+   "nominal_gain_over_bare": 0.7651345861087675,
+   "p10_gain_over_bare": 0.4102085296823901,
+   "p10_beats_bare": true,
+   "p10_beats_flat_disc": true
+  },
+  "off_axis_4mm": {
+   "bare": 7.566879612691541,
+   "U0PS-1_nominal": 4.5222063564848485,
+   "U0PS-1_p10": 3.7317701685508182,
+   "flat_disc_p10": 4.511414669738874,
+   "nominal_gain_over_bare": -0.40236840177819366,
+   "p10_gain_over_bare": -0.5068283943236376,
+   "p10_beats_bare": false,
+   "p10_beats_flat_disc": false
+  },
+  "off_axis_diag_4mm": {
+   "bare": 15.358853602066064,
+   "U0PS-1_nominal": 10.579247143741346,
+   "U0PS-1_p10": 6.563969912976748,
+   "flat_disc_p10": 10.122172971312487,
+   "nominal_gain_over_bare": -0.31119552162941166,
+   "p10_gain_over_bare": -0.5726263116347585,
+   "p10_beats_bare": false,
+   "p10_beats_flat_disc": false
+  },
+  "axis_phase_only_best_lift": {
+   "bare": 60.270180267234686,
+   "U0PS-1_nominal": 86.52880018470943,
+   "U0PS-1_p10": 71.98731073563619,
+   "flat_disc_p10": 37.89949568988325,
+   "nominal_gain_over_bare": 0.4356817882582307,
+   "p10_gain_over_bare": 0.19441007835796054,
+   "p10_beats_bare": true,
+   "p10_beats_flat_disc": true
+  }
+ },
+ "summary": {
+  "probes_where_U0PS-1_p10_beats_bare": [
+   "centre_site",
+   "pair_2mm_x",
+   "tetrahedron_3mm",
+   "cube_2mm"
+  ],
+  "probes_total": 6,
+  "axis_objective_p10_gain_over_bare": 0.19441007835796054,
+  "task_76_axis_model_p10_gain_over_bare": 0.3365734137843328
+ },
+ "limits": [
+  "still the Kirchhoff raised-mirror phase screen of #76: no edge diffraction, no air cavity under the disc, carrier arm and datum pins ignored. 3D here means every duct mode and the whole cached grid, not a meshed acoustic FEM of the insert",
+  "one tone (160 kHz); the S-HE3 22.7 x figure used five",
+  "drive is recalibrated per configuration (K-INCHAMBER-CAL is a prerequisite of U0)",
+  "one wafer (nominal 6+6 O16 x 0.4 face velocity), nominal air, end reflection 0.88",
+  "tolerance draws: 16 per configuration",
+  "U0 itself stays blocked on INS-29 drive authority and INS-24 consolidation"
+ ],
+ "seconds": 647.2
+}
