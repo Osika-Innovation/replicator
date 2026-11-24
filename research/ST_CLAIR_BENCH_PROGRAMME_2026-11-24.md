@@ -74,15 +74,20 @@ Each study is a separate pre-registration committed before the first switch-on, 
 - A positive triggers an independent replication before any design change. It must not be quoted outside the project before that.
 - A **null** is published internally at its sensitivity, and the claim is graded CLOSED at that level for that drive range.
 
-### 3a. Cross-channel prediction from the OPH fixed-cell door (2026-11-24)
+### 3a. Two-knob signature from OPH (2026-11-24; replaces the earlier single 3.02 ratio)
 
-The St. Clair framework paper (§18b) adds a door. It is our assumption, not an OPH theorem: the screen cell A_pix = P·ħG/c³ stays fixed while a device shifts ħ locally. Under it, softening and weight loss are one mechanism, with d ln G/d ln ħ = −0.9921. That gives:
-- **frozen ratio for SC-SOFT-1 and SC-LIFT-1: Δf/f (quartz) = 3.02 × ΔW/W**, both negative under St. Clair;
-- the quartz channel tests lift about 10⁴ times more sensitively than the balance;
-- a weight change at the balance's 10⁻⁵ level with no quartz shift ≤ 3 × 10⁻⁵ falsifies the door, not necessarily St. Clair;
-- the Kibble-balance / XRCD agreement on h (~10⁻⁸) bounds the effect in ordinary magnet geometries, so each study adds an **ordinary-solenoid arm** at matched field energy. A positive must depend on the geometry (bucking, B ≈ 0 on the axis).
+The St. Clair framework paper (§18b–d) reads St. Clair's claims through OPH's official pixel definition, P = φ + √π/A_T(P) with A_T = α⁻¹. It identifies two places a local effect could act:
+- **Grain knob**, a local shift of P. α moves 126× faster than P (d ln α/d ln P = 126.1), and atomic binding (∝ α²) about 252×. Signature: **quartz shifts strongly, weight barely.** This is St. Clair's softening ("change of h").
+- **Scale knob**, the underived gravity normalisation. Signature: **weight shifts, quartz flat to first order.** Lift with the matter intact (cranes, a rigid Graviflyer).
+- Baalbek-type claims (floated *and* soft) need both knobs.
 
-Receipt: `karma-is-all-you-need/runtime_receipts/stclair_oph_door_probe.json`.
+**Frozen for SC-SOFT-1 and SC-LIFT-1/3:** log quartz and weight together and classify every positive as grain, scale or both. The earlier single ratio (quartz = 3.02 × weight) belonged to an older convention (α ∝ 1/ħ at fixed e) and is withdrawn.
+
+Every lifting device under test (including the Graviflyer, SC-LIFT-3) carries a **logged onboard quartz oscillator**: a flat quartz with lift means the scale knob or an external reaction, and a shifted quartz means the grain knob.
+
+The Kibble-balance / XRCD agreement on h (~10⁻⁸) bounds both knobs in ordinary magnet geometries, so each study keeps an **ordinary-solenoid arm** at matched field energy.
+
+Receipts: `karma-is-all-you-need/runtime_receipts/stclair_oph_door_probe.json`, `stclair_infographic_deep_probe.json`, `stclair_official_p_probe.json`.
 
 ## 4. Safety
 
