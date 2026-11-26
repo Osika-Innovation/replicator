@@ -1,0 +1,634 @@
+{
+ "screen": {
+  "value": {
+   "ports": 12,
+   "adjacent_axis_angle_deg": 63.435
+  },
+  "limit": "12 ports, 63.435 deg",
+  "pass": true,
+  "note": "full icosahedron, no vertex removed (closed machine)"
+ },
+ "triad_partition": {
+  "value": {
+   "n_triads": 4,
+   "triads": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     8
+    ],
+    [
+     5,
+     9,
+     10
+    ],
+    [
+     6,
+     7,
+     11
+    ]
+   ]
+  },
+  "limit": "4 disjoint triangular triads cover all 12 ports",
+  "pass": true,
+  "note": "Sheet H pulse triads; each triad is an icosahedron face, so its three ports are equidistant"
+ },
+ "portal_ratio": {
+  "value": 3.0,
+  "limit": "1:3 concentric, counter-wound",
+  "pass": true,
+  "note": "centre-line field 8/9 of the inner ring; DOOR part, callout only"
+ },
+ "thermal_dump": {
+  "value": {
+   "volume_l": 39.2,
+   "capacity_mj": 8.21
+  },
+  "limit": ">= 5.3 MJ (one loop, full recapture failure)",
+  "pass": true,
+  "note": "BOUNDS.md fault floor: a mid-write recapture failure thermalizes the 5.3 MJ loop; the dump absorbs it within 50 K; never the room"
+ },
+ "pod_to_work_volume_m": {
+  "value": 0.06,
+  "limit": ">= 0.020",
+  "pass": true,
+  "note": "pod faces must not enter the work sphere"
+ },
+ "crown_opening": {
+  "value": {
+   "inradius_m": 0.362,
+   "object_radius_m": 0.2
+  },
+  "limit": ">= 0.05 m clear",
+  "pass": true,
+  "note": "top vertex pod hinges out with the crown pentagon; the written object leaves upward"
+ },
+ "keeper_capacity": {
+  "value": {
+   "bits": 8000000000000.0,
+   "mesoscale_equation_bits": 640000000000.0
+  },
+  "limit": "keeper >= mesoscale equation",
+  "pass": true,
+  "note": "the household machine is a mesoscale machine (BOUNDS.md \u00a72); atom-exact is never stored"
+ },
+ "loop_bus": {
+  "value": {
+   "current_a": 8.8,
+   "bus_ampacity_a": 100.0
+  },
+  "limit": "current < ampacity",
+  "pass": true,
+  "note": "10 kV bus: one 250 g loop cycle per minute is 8.8 A; the bus is a control cable, not a power plant"
+ },
+ "work_volume_vs_panels_m": {
+  "value": 0.178,
+  "limit": ">= 0.100",
+  "pass": true,
+  "note": "work sphere clears the inscribed panel planes"
+ },
+ "mass_budget_kg": {
+  "value": {
+   "total": 226.4,
+   "struts": 41.0,
+   "panels": 17.2,
+   "pods": 42.4,
+   "plinth": 61.5,
+   "dump_water": 39.2
+  },
+  "limit": "<= 300.0 kg",
+  "pass": true,
+  "note": ""
+ },
+ "s1_balance": {
+  "value": {
+   "machine_kg": 226.4,
+   "test_resolution_mg": 1.0
+  },
+  "limit": "informational",
+  "pass": true,
+  "note": "Sheet C test S1: the whole chamber sits on the balance (38); a 1 kg parcel entering the store moves the reading by 9.8 N if D1 is open, nothing if it is closed"
+ },
+ "appearance_time": {
+  "value": {
+   "field_set_ns": 1.33
+  },
+  "limit": "informational",
+  "pass": true,
+  "note": "BOUNDS.md \u00a74: appearance time is energy-delivery bound (~530 s at 10 kW), not field bound"
+ },
+ "quantities": {
+  "envelope_m": [
+   0.994,
+   1.15
+  ],
+  "screen_edge_m": 0.5257,
+  "triads": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    3,
+    4,
+    8
+   ],
+   [
+    5,
+    9,
+    10
+   ],
+   [
+    6,
+    7,
+    11
+   ]
+  ],
+  "work_volume_litres": 33.5,
+  "dump_litres": 39.2,
+  "keeper_bits": 8000000000000.0,
+  "loop_bus_current_a": 8.8
+ },
+ "all_pass": true,
+ "barrel_variant": {
+  "covering_radius_deg": {
+   "value": 21.83,
+   "limit": "minimise",
+   "note": "sky coverage of the port directions; icosahedron-12 = 37.0 deg"
+  },
+  "n_ports": {
+   "value": 62
+  },
+  "wafer_port_pitch_m": {
+   "value": 0.135,
+   "limit": ">= 0.11",
+   "pass": true
+  },
+  "wall_clear_m": {
+   "value": 0.252,
+   "limit": ">= 0.05",
+   "pass": true
+  },
+  "gap_clear_m": {
+   "value": 0.075,
+   "limit": ">= 0.05",
+   "pass": true
+  },
+  "mass_budget_kg": {
+   "value": {
+    "total": 296.4,
+    "tube": 27.1,
+    "plates": 34.0,
+    "pods": 109.6,
+    "plinth": 61.5,
+    "dump_water": 39.2
+   },
+   "limit": "<= 300.0 kg",
+   "pass": true,
+   "note": "same budget as the icosahedral head; plate material and pod mass are ASSUMED"
+  },
+  "icosahedron_covering_radius_deg": 37.02
+ },
+ "unified_ladder": {
+  "datum": "axis Z; mid-plane Z = 0 at the lower end plate's radiating face; build cylinder 0..H; mid-plane module and plinth below",
+  "rungs": [
+   {
+    "key": "desktop",
+    "name": "Desktop Replicator Rev S",
+    "chamber_od": 0.25,
+    "chamber_id": 0.24,
+    "build_h": 0.24,
+    "plate_d": 0.2,
+    "plinth_d": 0.294,
+    "plinth_h": 0.34,
+    "plinth_is_cylinder": false,
+    "register": "CAD verified, not built; 17.08 kg nominal, brake-free 240.00 mm hard stops, 0 W hold (#128)",
+    "source": "coordination/system_constants.json desktop_geometry (Rev S); lower zone = 313 x 294 mm chassis (plinth foot z 0-76) + O250 x 5 DURAN bucket; lower bezel top z = 340 mm (desktop_replicator_params.json derived.lowerBezelTop). Bays M01-M08: module_ladder.py",
+    "aspect_h_over_id": 1.0,
+    "plate_fill": 0.833,
+    "end_annulus_m": 0.02,
+    "plinth_over_chamber": 1.176
+   },
+   {
+    "key": "freestanding",
+    "name": "Freestanding RH-1",
+    "chamber_od": 0.464,
+    "chamber_id": 0.436,
+    "build_h": 0.46,
+    "plate_d": 0.41,
+    "plinth_d": 0.46,
+    "plinth_h": 1.06,
+    "plinth_is_cylinder": true,
+    "register": "twin-generated CAD; base and crown contents are envelopes only",
+    "source": "cad/rh1-freestanding/rh1_params.json design: frontGlassOD 464, rearGlassOD 444 - 2 x 4 wall, chamberFloor 1060 -> chamberCeiling 1520, plateDiameter 410, bodyDiameter 460",
+    "aspect_h_over_id": 1.055,
+    "plate_fill": 0.94,
+    "end_annulus_m": 0.013,
+    "plinth_over_chamber": 0.991
+   },
+   {
+    "key": "ultimate",
+    "name": "Ultimate Barrel",
+    "chamber_od": 0.92,
+    "chamber_id": 0.904,
+    "build_h": 0.55,
+    "plate_d": 0.9,
+    "plinth_d": 1.24,
+    "plinth_h": 0.5800000000000001,
+    "plinth_is_cylinder": true,
+    "register": "DERIVED concept geometry",
+    "source": "final_chamber.py BarrelParams",
+    "aspect_h_over_id": 0.608,
+    "plate_fill": 0.996,
+    "end_annulus_m": 0.002,
+    "plinth_over_chamber": 1.348
+   }
+  ],
+  "scale_steps": {
+   "value": [
+    1.86,
+    1.98
+   ],
+   "limit": "each rung larger than the last in chamber OD, plate and build height",
+   "pass": true,
+   "note": "chamber OD ratio rung to rung"
+  },
+  "plate_inside_wall": {
+   "value": {
+    "desktop": 0.02,
+    "freestanding": 0.013,
+    "ultimate": 0.002
+   },
+   "limit": "end plate fits inside the closing wall at every rung",
+   "pass": true,
+   "note": "radial room left for the hard reflector annulus (INS-40); 2 mm at the Ultimate rung is not a designed annulus, the plate is the end"
+  },
+  "plinth_carries_plate": {
+   "value": {
+    "desktop": 1.47,
+    "freestanding": 1.122,
+    "ultimate": 1.378
+   },
+   "limit": "plinth diameter >= end-plate diameter at every rung",
+   "pass": true,
+   "note": "the lower end plate and its annulus sit wholly on the lower zone (coaxial two-zone stack)"
+  },
+  "ultimate_envelope_m": {
+   "value": {
+    "head_over_side_pods": 1.02,
+    "plinth": 1.24,
+    "height_floor_to_upper_plate": 1.13
+   },
+   "limit": "1.0 m <= head <= plinth <= 1.24 m (2026-11-24 ruling)",
+   "pass": true,
+   "note": ""
+  },
+  "aspect_note": {
+   "value": {
+    "desktop": 1.0,
+    "freestanding": 1.055,
+    "ultimate": 0.608
+   },
+   "limit": "informational",
+   "pass": true,
+   "note": "H/D is about 1 at Desktop and RH-1 and 0.61 at the Ultimate rung: the family shares axis, datum and stack order, not one aspect ratio. A similar-aspect barrel (H = 0.9 m) needs a third side ring (74 ports) to match the 62-port coverage of the squat one."
+  },
+  "all_pass": true
+ },
+ "module_ladder": {
+  "register": "bookkeeping; status per rung as listed",
+  "modules": [
+   {
+    "id": "M01",
+    "name": "Boundary stacks (Stacks 1/2/3, O238 bore-plug datum)",
+    "rung1": "undrilled O200 x 1 Borofloat (2 mm liquid option, #124: 3.6-3.8x Pa/V at 32-64 kHz), 6 PZT-8 per stack, HAPTIC PCB, rim pogo pins",
+    "rung1_status": "MEASURED parts / SIMULATED response",
+    "rung2": "18-port lamina or optically addressed transducer tile on the same O238 plug",
+    "rung2_status": "DESIGN DECISION",
+    "rung3": "~1e5-pixel optically gated / phoxonic (X-1) aperture plate",
+    "rung3_status": "CLAIM",
+    "ucl_rows": [
+     "UCL-02",
+     "UCL-03",
+     "UCL-06"
+    ]
+   },
+   {
+    "id": "M02",
+    "name": "Interconnect and signal/energy routing",
+    "rung1": "rolling copper service loop in the right corner piece (R 15 mm, 8 mm strip) + rim pogo pins, 18 V, SpinalBus 50-150 Mbps",
+    "rung1_status": "DERIVED (CAD)",
+    "rung2": "12-fibre ribbon across the same loop: 6 panel lanes, bus down/up, optical clock, loop monitor, 2 spare; copper kept for power only",
+    "rung2_status": "DESIGN DECISION",
+    "rung3": "free-space axial relay through the duct slot + inductive power at the seated stops: zero cables",
+    "rung3_status": "CLAIM",
+    "ucl_rows": [
+     "UCL-14",
+     "UCL-21"
+    ]
+   },
+   {
+    "id": "M03",
+    "name": "Compute core (plinth compute bay)",
+    "rung1": "RP2350B Prime-Edge (59,548 B < 60 kB) + M.2 Prime-Core",
+    "rung1_status": "SIMULATED / host-tested",
+    "rung2": "hybrid Sb2S3 photonic tensor co-processor; analog light stays in the plinth, results cross M02 as data",
+    "rung2_status": "DESIGN DECISION",
+    "rung3": "all-optical toroidal / wave compute core (HOLO P_M twin, #123)",
+    "rung3_status": "CLAIM",
+    "ucl_rows": [
+     "UCL-10",
+     "UCL-19"
+    ]
+   },
+   {
+    "id": "M04",
+    "name": "Pattern and equation memory (plinth memory bay)",
+    "rung1": "flash / host .holo / HLEQ v1",
+    "rung1_status": "DERIVED",
+    "rung2": "K-1 angle-multiplexed Fe:LiNbO3 volume-grating store (~1e5 bit/page)",
+    "rung2_status": "Documented components; integration OPEN",
+    "rung3": "petabit-class 3D holographic crystal memory (1 cm3, R138)",
+    "rung3_status": "CLAIM",
+    "ucl_rows": [
+     "UCL-11"
+    ]
+   },
+   {
+    "id": "M05",
+    "name": "Six internal rear panels (180 deg, r_in 108.5 mm)",
+    "rung1": "passive Al Pinna baffles + TMP117/RH, clear windows; build-zone panels hang from Stack 3 and ride the head",
+    "rung1_status": "DERIVED (CAD)",
+    "rung2": "fibre-fed single-shot volumetric hologram projectors, one SLM per panel, pages sent as data",
+    "rung2_status": "DESIGN DECISION",
+    "rung3": "active programmable metasurface panels (R141, R084)",
+    "rung3_status": "CLAIM",
+    "ucl_rows": [
+     "UCL-08"
+    ]
+   },
+   {
+    "id": "M06",
+    "name": "Lower storage bucket and matter feed (O250 x 5 DURAN)",
+    "rung1": "waterproof Stack 1 bore plug, O6 fill/drain, M1 sealed cassette with O12 rim transfer port (#90)",
+    "rung1_status": "SIMULATED (S-UNI1)",
+    "rung2": "6-sector feedstock carousel + rim louver ring + acoustic tubes without walls (R156)",
+    "rung2_status": "DESIGN DECISION",
+    "rung3": "closed-loop release and CPA reclaim bin",
+    "rung3_status": "CLAIM",
+    "ucl_rows": [
+     "UCL-12",
+     "UCL-13",
+     "UCL-18"
+    ]
+   },
+   {
+    "id": "M07",
+    "name": "Chassis, brake-free hard-stop lift and spine",
+    "rung1": "Rev S 17.08 kg, 240.00 mm hard stops, 0 W hold, windings-shorted 55 mm/s sink (#128)",
+    "rung1_status": "DERIVED (CAD)",
+    "rung2": "same bay topology, parametric scale to Freestanding",
+    "rung2_status": "DERIVED",
+    "rung3": "same bay topology at the Ultimate barrel",
+    "rung3_status": "DERIVED",
+    "ucl_rows": [
+     "UCL-01",
+     "UCL-15",
+     "UCL-17",
+     "UCL-20"
+    ]
+   },
+   {
+    "id": "M08",
+    "name": "Metrology, sensing and safety interlocks",
+    "rung1": "AD7380 HAPTIC + 150 MHz PIO ring-length lock (#119/#129) + Bench Gate 0 flood interlock (#117/#129)",
+    "rung1_status": "SIMULATED / host-tested",
+    "rung2": "fibre-coupled interferometry, multi-carrier material ID (INS-33), fibre loop monitor",
+    "rung2_status": "DESIGN DECISION",
+    "rung3": "same, per pod",
+    "rung3_status": "OPEN",
+    "ucl_rows": [
+     "UCL-07",
+     "UCL-16"
+    ]
+   }
+  ],
+  "retired": {
+   "UCL-04": {
+    "was": "RH-1 back-to-back plate stacks fed through a O12 axial bore",
+    "by": "M06 + M01: M1 sealed cassette with a O12 rim transfer port (#90 S-UNI1 2.37x / 1.93x), undrilled wafers at every stack, light routed through windows not bores (M05/M02)",
+    "register": "SIMULATED (#90) + DESIGN DECISION (INS-47)"
+   },
+   "UCL-05": {
+    "was": "+-1 mm / 0.02 mm gap actuator riding with Rung 1",
+    "by": "M07 + M08: head on 240.00 mm hard stops, 0 W hold, no brake (#128); thermal gap/c drift tracked in drive frequency by the 150 MHz PIO ring-length lock, 18,750 ticks, 107 ppm = 0.063 K per ring word (#119/#129)",
+    "register": "SIMULATED (#119) + DERIVED (#128) + host-tested firmware (#129)"
+   },
+   "UCL-09": {
+    "was": "RH-1 three contrawound toroids in the plinth (and the U4/U5 EM options as a rung module)",
+    "by": "INS-09 / INS-25: a toroid acts only on matter that links its core; Rung 1 keeps a non-toroidal linear drive; the toroidal idea moves to compute (M03 Rung 2-3, HOLO P_M twin #123); M03/M04 take the plinth bays",
+    "register": "DERIVED (INS-25) + SIMULATED twin (#123)"
+   }
+  },
+  "every_ucl_row_placed": {
+   "value": [],
+   "limit": "no UCL row without a module or a retirement",
+   "pass": true,
+   "note": ""
+  },
+  "modules_are_m01_m08": {
+   "value": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08"
+   ],
+   "limit": "exactly M01..M08, in order",
+   "pass": true,
+   "note": ""
+  },
+  "every_module_has_a_row": {
+   "value": [],
+   "limit": "every bay carries at least one UCL row (M04 carries UCL-11)",
+   "pass": true,
+   "note": ""
+  },
+  "all_pass": true
+ },
+ "m02_interconnect": {
+  "register": "DERIVED arithmetic; constants DOCUMENTED or ASSUMED as marked; nothing MEASURED",
+  "params": {
+   "loop_bend_r": 0.015,
+   "clad_d": 8e-05,
+   "proof_pa": 1380000000.0,
+   "stress_ratio_max": 0.2,
+   "link_len": 1.0,
+   "n_fibres": 12,
+   "ribbon_pitch": 0.00025,
+   "lane_gbps": 10.0,
+   "channel_loss_alloc_db": 6.2,
+   "connector_db": 0.5,
+   "n_connectors": 2,
+   "bend_loss_db_per_half_turn": 0.0015,
+   "n_half_turns": 6,
+   "fibre_db_per_km": 0.4,
+   "xt_db_per_km": -30.0,
+   "xt_required_db": -20.0,
+   "length_mismatch": 0.01,
+   "panels": 6,
+   "slm_px": [
+    1920,
+    1080
+   ],
+   "slm_bits": 8,
+   "slm_fps": 60.0,
+   "k1_page_bits": 100000.0,
+   "k1_pages_per_s": 1000.0,
+   "sense_channels": 18,
+   "sense_msps": 4.0,
+   "sense_bits": 16
+  },
+  "loop_bend_stress_ratio": {
+   "value": 0.139,
+   "limit": "<= 0.2 of proof",
+   "pass": true,
+   "note": "rolling loop at the Rev S R; every section of fibre is bent and straightened once per stroke"
+  },
+  "fibre_vs_loop_radius": {
+   "125 um, 100 kpsi": {
+    "stress_ratio_at_loop": 0.435,
+    "r_min_mm": 32.6,
+    "fits_rev_s_loop": false
+   },
+   "125 um, 200 kpsi": {
+    "stress_ratio_at_loop": 0.217,
+    "r_min_mm": 16.3,
+    "fits_rev_s_loop": false
+   },
+   "80 um, 100 kpsi": {
+    "stress_ratio_at_loop": 0.278,
+    "r_min_mm": 20.9,
+    "fits_rev_s_loop": false
+   },
+   "80 um, 200 kpsi": {
+    "stress_ratio_at_loop": 0.139,
+    "r_min_mm": 10.4,
+    "fits_rev_s_loop": true
+   },
+   "7-core MCF 186 um, 100 kpsi": {
+    "stress_ratio_at_loop": 0.647,
+    "r_min_mm": 48.5,
+    "fits_rev_s_loop": false
+   },
+   "105/125 MM cure fibre, 100 kpsi": {
+    "stress_ratio_at_loop": 0.435,
+    "r_min_mm": 32.6,
+    "fits_rev_s_loop": false
+   },
+   "400/440 MM cure fibre, 100 kpsi": {
+    "stress_ratio_at_loop": 1.53,
+    "r_min_mm": 114.8,
+    "fits_rev_s_loop": false
+   }
+  },
+  "ribbon_fits_loop_strip": {
+   "value": 3.0,
+   "limit": "<= 8.0 mm strip width",
+   "pass": true,
+   "note": "ribbon shares the loop with a narrowed power FFC; width split is a #132 keep-out request"
+  },
+  "link_loss_margin_db": {
+   "value": 5.19,
+   "limit": ">= 3 dB",
+   "pass": true,
+   "note": "loss 1.009 dB against the 6.2 dB allocation"
+  },
+  "dispersion_over_bit": {
+   "value": {
+    "chromatic_smf_ps": 0.018,
+    "modal_step_index_mm_ps": 55.3,
+    "bit_ps": 100.0
+   },
+   "limit": "chosen SMF spread < 0.01 bit",
+   "pass": true,
+   "note": "SMF spread is 5,000x below the bit: the budget is set by bend reliability, not dispersion. A step-index multimode fibre would spread 55 ps (0.55 bit at 10 Gb/s) even over 1 m, so multimode, if ever used, is graded-index (OM4 class, ~0.1 ps over 1 m)"
+  },
+  "lane_skew_ns": {
+   "value": 0.049,
+   "limit": "<= 2.0 ns (one clock, every port)",
+   "pass": true,
+   "note": "4.90 ns/m group delay; fibre thermal delay ~0.04 ps/(m K) is negligible"
+  },
+  "clock_note": {
+   "pio_tick_ns": 6.667,
+   "skew_in_ticks": 0.0073,
+   "ring_word_ppm": 106.7
+  },
+  "crosstalk_margin_db": {
+   "value": 40.0,
+   "limit": ">= 20 dB",
+   "pass": true,
+   "note": "coupled-power growth linear in length; ribbon fibres are uncoupled, so this bounds the MCF option for the static plinth and head runs"
+  },
+  "traffic_gbps": {
+   "per_panel": 0.995,
+   "k1_pages": 0.1,
+   "sense_up": 1.152,
+   "lanes": {
+    "panel lanes (one per M05 panel)": 6,
+    "bus down (K-1 pages, M01 patterns, control)": 1,
+    "bus up (M01 sense, M08)": 1,
+    "optical clock": 1,
+    "loop monitor (break = interlock)": 1
+   },
+   "spare_fibres": 2
+  },
+  "lane_utilisation": {
+   "value": 0.115,
+   "limit": "<= 0.8 per lane, >= 1 spare fibre",
+   "pass": true,
+   "note": ""
+  },
+  "optical_phase_page_transport": {
+   "value": 43.8,
+   "limit": "< pi rad over a 0.1 K job drift to relay a phase page",
+   "pass": false,
+   "note": "DERIVED: fails by design; a phase hologram cannot be relayed through fibre cores across a moving loop without per-stroke recalibration, so pages travel as data and the SLM sits in the panel",
+   "expected_fail": true
+  },
+  "rung3_relay_fits_duct_slot": {
+   "value": {
+    "waist_mm": 0.54,
+    "end_radius_mm": 0.764,
+    "aperture_mm": 4.58,
+    "beams_in_slot": 12,
+    "slot_mm": [
+     8.0,
+     100.0
+    ]
+   },
+   "limit": ">= 10 beams in the 8 x 100 mm duct slot",
+   "pass": true,
+   "note": "CLAIM as a rung; arithmetic DERIVED. Beams run along Z, so the 265 mm stroke changes path length only"
+  },
+  "rung3_power": {
+   "head_load_w": 8.02,
+   "power_over_fibre_laser_w": 32.1,
+   "decision": "inductive coupler at the seated hard stops (61.6 N seat); head rides 2.5 s moves on a supercap; power over fibre rejected (Class 4 source for ~8 W delivered)",
+   "register": "DERIVED load from Rev S README figures; coupler DESIGN DECISION; rung CLAIM"
+  },
+  "all_pass": true
+ },
+ "family_pass": true,
+ "exports": {}
+}
