@@ -47,6 +47,8 @@ Every datasheet has the same lines. Owner is the guide that holds the detail.
 | Open | Head return repeatability after a lift. Raising the head with no power. Screw-slot seals and pinch detection. The Rev S model (storage bucket and cassette under the chamber) has no acoustic study yet |
 | Owner | [Desktop Replicator](desktop-replicator.html#the-enclosure) |
 
+<div class="cad-mini" data-module="M07" data-initial="R1" data-title="S01 / M07 Chassis &amp; lift: prototype lift tower → lift-free cantilevered C-spine"></div>
+
 ### S02 Storage and release plinth
 
 | | |
@@ -58,6 +60,8 @@ Every datasheet has the same lines. Owner is the guide that holds the detail.
 | Budgets | Material moves only as neutral grains or droplets, never as a charged stream. The liquid riser has 6.8 mm of floor between the wafer socket and the smallest glass bore the catalogue tolerance allows (*Derived*) |
 | Open | An automated path for powder and seed stock. Removing joined material. A mass balance in simulation |
 | Owner | [Scan, recover and matter stores](matter-loop.html#the-stores-equation-library-vs-matter-pantry) |
+
+<div class="cad-mini" data-module="M06" data-initial="R1" data-title="S02 / M06 Storage &amp; feed: DURAN bucket → 6-sector carousel → CPA reclaim → flush drawer"></div>
 
 ### S03 Mid-plane interface
 
@@ -82,6 +86,8 @@ Every datasheet has the same lines. Owner is the guide that holds the detail.
 | Budgets | Each disc is a {{c:haptic_pzt.c0_nominal_pf}} pF load, with at most {{c:haptic_pzt.max_trace_cap_pf}} pF of added wiring (*Derived*). One 160 kHz tone on the full supply lifts about 1.2 times a foam bead's weight (1.22 in the force check) and holds 40 % of targets in three dimensions. Voltage margin 1.19 at the median gap, 0.87 at the worst. Five tones sharing the supply lift about 7 %. Glass bending stress 3.7 to 5.0 MPa for the foam bead against a {{c:desktop_geometry.plate_bending_stress_limit_mpa}} MPa limit (*Simulated*; [why](acoustics.html#drive-strength-and-lift)) |
 | Open | Solid beads: the glass would exceed its stress limit with any drive. Unwanted traps above the 2 % limit ([scores](acoustics.html#how-a-field-is-scored)). Each real plate's response, which must be measured. Whether mixing products stay on the five tones at holding level |
 | Owner | [Acoustic bodies](acoustics.html) |
+
+<div class="cad-mini" data-module="M01" data-initial="R1" data-title="S04 / M01 Boundary stacks: 6-port PZT-8 → U0 &amp; PX-1 → 18-port spiral → X-1 phoxonic"></div>
 
 ### S05 Gap actuator and resonance lock
 
@@ -108,6 +114,8 @@ Every datasheet has the same lines. Owner is the guide that holds the detail.
 | Open | Amplifier bandwidth at the top tone. Laser class of the assembled machine. Laser tolerance to the returned light level |
 | Owner | [Optics and metamaterials](optics.html#in-the-desktop-replicator) |
 
+<div class="cad-mini" data-module="M05" data-initial="R1" data-title="S06 / M05 Optical boundary: passive Pinna → SLM &amp; TiO₂ tiles → open active metasurface alcove"></div>
+
 ### S07 Electromagnetics and consolidation
 
 | | |
@@ -131,6 +139,8 @@ Every datasheet has the same lines. Owner is the guide that holds the detail.
 | Open | No main program, build or board. Whether one controller sustains converter data beside the drive output. The firmware pin map has one shared enable where the boards draw three groups |
 | Owner | [Compute, sensing and control](compute-control.html#in-the-desktop-replicator) |
 
+<div class="cad-mini" data-module="M02" data-initial="R1" data-title="S08 / M02 Interconnect spine: copper FFC → 12-fibre ribbon → monolithic optical glass bus"></div>
+
 ### S09 Prime world model
 
 | | |
@@ -142,6 +152,10 @@ Every datasheet has the same lines. Owner is the guide that holds the detail.
 | Budgets | Settle target {{c:cadence_brain.rp2350_settle_target_ms_range|range}} ms (*Design target*); instruction counts give 4.4 to 6.1 ms, and a calibrated read 2.3 ms, at an assumed cycle count per operation (*Derived*). Test scenes exactly right: 99.7 to 100 % with a fresh calibration, even after 1 K of warming; with an old calibration 99.7 % at no drift, 20.9 % at 0.3 K and 16.6 % at 1 K (*Simulated*, 320 scenes each) |
 | Open | The bus message that carries the calibration image. Combining the network's answer with the calibrated read. Any result on a board |
 | Owner | [Cadence, memory and wave compute](cadence-memory.html#in-the-desktop-replicator) |
+
+<div class="cad-mini" data-module="M03" data-initial="R1" data-title="S09 / M03 Compute core: RP2350B → 5.8 GHz RF Torus → φ-Annulus → Dual-Organ Diamond+Torus"></div>
+
+<div class="cad-mini" data-module="M04" data-initial="R2" data-title="S09 / M04 Holographic memory: HDR141 reserved bay → K-1 crystal/PCM → 8-crystal vault"></div>
 
 ### S10 Metrology and calibration
 
@@ -155,6 +169,8 @@ Every datasheet has the same lines. Owner is the guide that holds the detail.
 | Start-up order | (1) Measure: with the chamber empty, every source is pinged and every source listens. (2) Lock: the gap is tuned onto its resonance ([S05](#s05-gap-actuator-and-resonance-lock)). (3) Fill: the resonance is pumped up to working level over many cycles. No job starts before step 3 ends. *Design decision; not yet in firmware* |
 | Open | The acceptance run on a built machine. The planning plate model disagrees with the solid model |
 | Owner | [Digital twin](digital-twin.html), [Desktop Replicator](desktop-replicator.html#what-gets-checked-before-anything-is-bought) |
+
+<div class="cad-mini" data-module="M08" data-initial="R1" data-title="S10 / M08 Metrology &amp; safety: switches → balance load cells &amp; fibre → 1 mg feet &amp; optical curtain"></div>
 
 ### S11 Thermal and safety
 

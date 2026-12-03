@@ -93,6 +93,8 @@ The bare 2 mm wafer, the "simple alternative" in the screen, raised the pressure
 
 **Status: Derived, built only if needed.** Bench Gate 0 will measure whether sound really crosses through the structure. If the early arrival through glass (about 43 µs, against about 700 µs through air) is louder than a limit the software team sets (a suggested −40 dB against the first echo, Open), PX-1 gets built. If not, it never is.
 
+<div class="cad-mini" data-module="M01" data-initial="R1.5" data-title="Phononic &amp; phoxonic crystals in 3D: PX-1 quiet seat (R1.5) → X-1 phoxonic plates (R3 / T9)"></div>
+
 ## Rung 2: crystals of light
 
 ### K-1: a light-written crystal that stores drive patterns
@@ -105,6 +107,8 @@ What it would store for the machine:
 - In plain iron-doped crystal, every read partly erases the page. Heating to fix it, or two kinds of dopant, gives readout that does not erase ([Buse, Adibi and Psaltis, *Nature* 1998](https://doi.org/10.1038/31429), `R198`) (Documented).
 
 **Status: physics Documented, as our store Open.** It does not need the liquid chamber or Bench Gate 0, so it can run alongside Rung 1. The test is a round trip: write one page, then ten, recall a real compiled drive pattern and play it in the twin. It passes if the recalled pattern holds the same trap and the measured memory metric, erase rate and retention are reported. It fails if not, and then K-1 leaves the plan. The costed build plan is a separate private document. Nothing is bought, and any purchase needs the operator's approval.
+
+<div class="cad-mini" data-module="M04" data-initial="R2" data-title="K-1 Fe:LiNbO₃ crystal &amp; PCM (R2) → 8-crystal petabit vault (R3 / T9)"></div>
 
 ### P-1: an opal made with sound
 

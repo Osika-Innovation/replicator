@@ -510,10 +510,20 @@ async function start(el) {
     for (const b of st.badges || []) head.append(mkBadge(b));
     const sub = el2('p', st.what_arrives, { class: 'cad-tl-desc' });
     const metaRow = el2('div', null, { class: 'cad-tl-meta' });
+    const compSt = timeline && timeline.complexity && timeline.complexity.stages;
+    const cNow = compSt && compSt[st.id];
+    const cBase = compSt && compSt.T0;
+    let compTxt = '';
+    if (cNow && cBase) {
+      const pPct = cNow.parts < cBase.parts ? ` (−${Math.round((1 - cNow.parts / cBase.parts) * 100)}%)` : '';
+      const mPct = cNow.moving === 0 ? ' (lift-free!)' : '';
+      compTxt = `Complexity: ${cNow.parts} parts${pPct} · ${cNow.moving} moving${mPct} · ${cNow.wired} wired/elec`;
+    }
     metaRow.append(
       el2('span', `Made by: ${st.made_by}`),
       el2('span', `Unlock gate: ${st.unlock_gate}`),
     );
+    if (compTxt) metaRow.append(el2('span', compTxt, { class: 'cad-tl-comp' }));
     tlBanner.append(head, sub, metaRow);
   }
 
@@ -906,7 +916,20 @@ async function start(el) {
 
   el.classList.add('cad-ready');
   resize();
-  applyState(false);
-  glideTo('iso', true);
+  // Support direct deep links from embedded subsystem viewers: cad-3d.html?stage=T6&mod=M03 (or hash fallback)
+  const rawParams = window.location.search ? window.location.search.slice(1) : (window.location.hash || '').replace(/^#/, '');
+  const params = new URLSearchParams(rawParams);
+  const reqStage = params.get('stage');
+  const reqMod = params.get('mod');
+  const targetIdx = reqStage ? stages.findIndex((s) => s.id.toUpperCase() === reqStage.toUpperCase()) : -1;
+  if (targetIdx >= 0) {
+    setStage(targetIdx, true).then(() => {
+      if (reqMod && MOD_IDS.includes(reqMod.toUpperCase())) pickModule(reqMod.toUpperCase());
+    });
+  } else {
+    applyState(false);
+    glideTo('iso', true);
+    if (reqMod && MOD_IDS.includes(reqMod.toUpperCase())) pickModule(reqMod.toUpperCase());
+  }
   frame();
 }

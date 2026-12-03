@@ -150,6 +150,8 @@ Three driven acoustic bodies (stacks) are built from one cartridge design: Stack
 - **Behind the plate.** A {{c:desktop_geometry.moth_absorber_thickness_mm}} mm absorbing layer damps reflections from the cavity behind the wafer. The electronics sit within millimetres of the discs.
 - **Small preset.** `boro12` uses Ø{{c:desktop_geometry.boro12_reducer_wafer_mm}} mm wafers {{c:desktop_geometry.boro12_gap_mm}} mm apart with Ø{{c:desktop_geometry.boro12_pzt_diameter_mm}} mm discs and tones of {{c:desktop_geometry.boro12_comb_tones_hz|khz}} kHz.
 
+<div class="cad-mini" data-module="M01" data-initial="R1" data-title="M01 Acoustic &amp; phoxonic boundary stacks: 6-port PZT-8 → U0 &amp; PX-1 → 18-port → X-1 phoxonic"></div>
+
 **What the rest of the machine sees.** At each frequency f, the pressure p in the chamber is a fixed linear map H of the drive amplitudes u: p(f) = H(f) u(f). It is stored in a [plate-response file](digital-twin.html#the-plate-response-file). Version `body-response/0.2` adds the receive path and refuses an export sampled more coarsely than half a wavelength at the top tone. Today the map comes from a reduced thin-plate model. An in-chamber measurement of each plate will replace it.
 
 **Why plates, and no narrow-band parts.** Plates driven in bending give a large radiating face from few wires. A resonant part can couple strongly or over a wide band, not both: the Bode–Fano limit (Documented, source not yet registered). So no single-resonance source or matching layer goes in a path that several tones must pass, and bolt-clamped Langevin horn transducers are parked.

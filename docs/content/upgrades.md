@@ -25,6 +25,8 @@ Each rung carries a badge, so what exists is never mixed up with what is hoped f
 
 **No module has a Measured badge.** No part has been bought, built or weighed. Rung 1 means "designed, and checked in CAD or simulation", not "built".
 
+<div class="callout note"><strong>Upgrading as a decrease in complexity (subtractive simplicity).</strong> Each subsystem upgrade removes mechanical complexity rather than piling parts on top. In the live CAD manifests (<em>Derived</em>), the prototype <code>T0</code> uses <strong>380</strong> discrete parts (<strong>126</strong> moving, <strong>168</strong> wired/electronic) — brushless servo, twin ball screws, linear rails, drive and sync belts, corner lift towers, top glass cylinder, copper umbilical and 18 wired PZT bridge channels. Once wave confinement and monolithic optical buses mature, <code>T8</code> drops to <strong>70</strong> parts (<strong>−82 %</strong>) with <strong>0 moving parts</strong> (the top glass cylinder and lift mechanism disappear completely into a cantilevered ceramic C-spine), and <code>T9</code> collapses to <strong>34</strong> assemblies with <strong>0 moving parts</strong> and <strong>1</strong> permanent digital Verifier blade. Compare any subsystem in prototype vs. upgraded 3D directly inside the swap cards below.</div>
+
 ## The Rev S master platform, pulled apart
 
 <!-- generated:exploded:begin -->
@@ -147,7 +149,7 @@ The last machine has no electrical cable. It gets there in three steps, and each
 <path d="M726 319 C738 300 744 280 750 270" stroke="#2f7a72" stroke-width="2" stroke-dasharray="3 5" fill="none"/>
 <text x="618" y="362" font-size="13" fill="#33443f">Waveguide chips and small mirrors pass</text><text x="618" y="377" font-size="13" fill="#33443f">light across gaps. No cable at all.</text>
 </svg>
-<p>The same machine skeleton three times. Rung 1 is the CAD design. Rung 2 is a design decision whose link budget is not yet calculated. Rung 3 is a claim.</p>
+<p>The same machine skeleton three times. Rung 1 is the CAD design. Rung 2 carries a derived 5.19 dB link budget and 0.049 ns skew (#133, Design decision). Rung 3 retires moving cables completely (Claim).</p>
 </div>
 <!-- generated:ladder:end -->
 
@@ -166,6 +168,7 @@ Each card shows the three rungs side by side, with the seat that stays fixed. Th
 <section class="mod-card" id="m01" style="--mc:#186b60">
 <header><span class="mod-chip">M01</span><h3>Boundary stacks</h3></header>
 <p class="mod-kid">The flat glass plates that make the sound. There are three: floor, middle and ceiling. Each is a cartridge you can lift out and swap.</p>
+<div class="cad-mini" data-module="M01" data-initial="R1" data-title="Boundary stacks: prototype vs. upgraded 3D"></div>
 <div class="mod-rungs">
 <div class="mod-rung r1"><span class="mod-rn">Rung 1 · Today</span><span class="bd bd-derived">Derived</span><span class="bd bd-sim">Simulated</span><p>An undrilled Ø200 mm Borofloat wafer (1 mm thick, with 2 mm as the water option), six Ø16 mm PZT-8 discs and a haptic board, in a Ø238 mm cartridge with rim pogo pins. The sealed mid-plane cassette reaches 1.9 to 2.4 times a foam bead&#x27;s weight in simulation. The steel-dot grating RG-1 was killed (1.08 times against 1.3 needed). A 2 mm wafer gives 3.6 to 3.8 times the pressure per volt in water at 32 and 64 kHz.</p></div>
 <div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next</span><span class="bd bd-dec">Design decision</span><p>An 18-port lamina, or an optically addressed transducer tile, in the same cartridge and the same seat.</p></div>
@@ -176,6 +179,7 @@ Each card shows the three rungs side by side, with the seat that stays fixed. Th
 <section class="mod-card" id="m02" style="--mc:#9a542e">
 <header><span class="mod-chip">M02</span><h3>Interconnect and routing</h3></header>
 <p class="mod-kid">How power, timing and messages travel up the machine. Today it is wires. Next it is light inside glass threads. At the end there are no wires at all.</p>
+<div class="cad-mini" data-module="M02" data-initial="R1" data-title="Interconnect and routing: prototype vs. upgraded 3D"></div>
 <div class="mod-rungs">
 <div class="mod-rung r1"><span class="mod-rn">Rung 1 · Today (copper)</span><span class="bd bd-derived">Derived</span><p>A rolling flexible copper loop in the right corner piece carries power and signals to the moving head. Spring pogo pins on each cartridge rim carry the 18 V supply and the data bus, so no cable is plugged in when a cartridge is swapped (CAD; electrical figures are design values).</p></div>
 <div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next (fibre bundles)</span><span class="bd bd-derived">Derived</span><span class="bd bd-dec">Design decision</span><span class="bd bd-open">Open</span><p>One 12-fibre 80 µm 200-kpsi bend-insensitive SMF ribbon rolls outboard of the narrowed copper power strip in the right corner piece (HDR145; 5.19 dB link margin, 0.049 ns skew, #133) with static multi-core and hollow-core photonic-crystal fibre patches in the plinth and head fan-out tray. Hologram pages travel digitally because thermal drift shifts optical phase by 43.8 rad/(m·K).</p></div>
@@ -186,6 +190,7 @@ Each card shows the three rungs side by side, with the seat that stays fixed. Th
 <section class="mod-card" id="m03" style="--mc:#2f5aa0">
 <header><span class="mod-chip">M03</span><h3>Compute core</h3></header>
 <p class="mod-kid">The small computer that works out what every sound plate should do.</p>
+<div class="cad-mini" data-module="M03" data-initial="R1" data-title="Compute core: prototype vs. upgraded 3D"></div>
 <div class="mod-rungs">
 <div class="mod-rung r1"><span class="mod-rn">Rung 1 · Today</span><span class="bd bd-sim">Simulated</span><p>An RP2350B controller running the small pattern network: 59,548 bytes of the 60,000-byte static memory on the Cortex-M33 build, with 452 workstation checks passing (#129). The larger Prime-Core network on a plug-in M.2 card scores J = 0.36318 on validation in simulation (#123; see the Prime guide). Nothing has run on a board.</p></div>
 <div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next (RF Heart R1.5 → Planar φ-Annular Optical Core R2)</span><span class="bd bd-dec">Design decision</span><span class="bd bd-doc">Documented</span><p>Split by dynamical regime inside HDR140 (INS-52): Rung 1.5 introduces a deterministic FPGA Mind &amp; Verifier alongside a 6-layer Rogers RO4003C 5.8 GHz 12-node RF toroidal Heart PCB; Rung 2 upgrades to a 12-port golden-ratio Planar φ-Annular Toroidal Optical Chamber (Regime II Heart) optically coupled to an Sb₂S₃/SiN photonic tensor crossbar (Regime I Mind, R129†, R134†), WDM light engine and permanent FPGA verifier.</p></div>
@@ -196,6 +201,7 @@ Each card shows the three rungs side by side, with the seat that stays fixed. Th
 <section class="mod-card" id="m04" style="--mc:#7a4f9a">
 <header><span class="mod-chip">M04</span><h3>Pattern and holographic memory</h3></header>
 <p class="mod-kid">Where the shapes the machine knows how to make are kept.</p>
+<div class="cad-mini" data-module="M04" data-initial="R1" data-title="Pattern and holographic memory: prototype vs. upgraded 3D"></div>
 <div class="mod-rungs">
 <div class="mod-rung r1"><span class="mod-rn">Rung 1 · Today</span><span class="bd bd-dec">Design decision</span><span class="bd bd-sim">Simulated</span><p>Digital flash on the controller, and holographic-equation files (.holo, HLEQ v1) kept on the host.</p></div>
 <div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next</span><span class="bd bd-doc">Documented</span><span class="bd bd-open">Open</span><p>K-1, an angle-multiplexed Fe:LiNbO₃ volume-grating crystal, about 100 kbit a page and 500 to 1,600 pages per cm³ (R100†, R195–R198†). Other groups have done the pieces. Putting them in this machine is open.</p></div>
@@ -206,6 +212,7 @@ Each card shows the three rungs side by side, with the seat that stays fixed. Th
 <section class="mod-card" id="m05" style="--mc:#8f6d10">
 <header><span class="mod-chip">M05</span><h3>Six rear active panels</h3></header>
 <p class="mod-kid">Six flat strips on the back wall inside the glass. Now they only reflect sound and read the temperature. Later they shine patterned light.</p>
+<div class="cad-mini" data-module="M05" data-initial="R1" data-title="Six rear active panels: prototype vs. upgraded 3D"></div>
 <div class="mod-rungs">
 <div class="mod-rung r1"><span class="mod-rn">Rung 1 · Today</span><span class="bd bd-derived">Derived</span><p>Passive flat aluminium baffles (the &quot;pinna&quot;), temperature and humidity sensors and clear windows. They sit inside the glass, so the curved wall never bends the light (CAD; light transmission figure from the S-VOL1 study).</p></div>
 <div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next</span><span class="bd bd-dec">Design decision</span><span class="bd bd-doc">Documented</span><p>Fibre-fed volumetric optical hologram projectors that lock a whole 3D shape in one exposure. Others have shown the effect in the lab (R083, R151). Our version is a design decision.</p></div>
@@ -216,6 +223,7 @@ Each card shows the three rungs side by side, with the seat that stays fixed. Th
 <section class="mod-card" id="m06" style="--mc:#3f7a28">
 <header><span class="mod-chip">M06</span><h3>Lower bucket and feed</h3></header>
 <p class="mod-kid">The glass tube below the build chamber. It holds the stuff the machine builds from, and takes leftovers back.</p>
+<div class="cad-mini" data-module="M06" data-initial="R1" data-title="Lower bucket and feed: prototype vs. upgraded 3D"></div>
 <div class="mod-rungs">
 <div class="mod-rung r1"><span class="mod-rn">Rung 1 · Today</span><span class="bd bd-derived">Derived</span><p>A waterproof Stack 1 bore plug seals the glass tube. It has a Ø6 mm fill-and-drain tube. Matter goes up through the 12 mm rim port of the cassette (CAD).</p></div>
 <div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next</span><span class="bd bd-dec">Design decision</span><p>A six-sector feedstock carousel, a louver ring at the rim and acoustic guidance of matter along curved paths with no walls (R156).</p></div>
@@ -226,6 +234,7 @@ Each card shows the three rungs side by side, with the seat that stays fixed. Th
 <section class="mod-card" id="m07" style="--mc:#55616b">
 <header><span class="mod-chip">M07</span><h3>Chassis, lift and spine</h3></header>
 <p class="mod-kid">The body, the motor that lifts the top, and two stops it rests on. It holds still without using power.</p>
+<div class="cad-mini" data-module="M07" data-initial="R1" data-title="Chassis, lift and spine: prototype vs. upgraded 3D"></div>
 <div class="mod-rungs">
 <div class="mod-rung r1"><span class="mod-rn">Rung 1 · Today</span><span class="bd bd-derived">Derived</span><p>17.08 kg, no brake. During a job the head rests on two hard stops at 240.00 mm with the servo off, so holding costs 0 W (about 4.3 W saved against holding on current). The motor windings are shorted on power loss, so a raised head sinks at about 55 mm/s. 6.28 kg moves. CAD-derived; motor constants are assumed; nothing weighed.</p></div>
 <div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next (internal DMLS)</span><span class="bd bd-dec">Design decision</span><p>Metal-3D-printed topology-optimized head truss and conformal Ti &lt;50 mK thermal baffle installed cleanly inside the unchanged matte-white Rev S outer shell.</p></div>
@@ -236,6 +245,7 @@ Each card shows the three rungs side by side, with the seat that stays fixed. Th
 <section class="mod-card" id="m08" style="--mc:#a83f3f">
 <header><span class="mod-chip">M08</span><h3>Metrology and interlocks</h3></header>
 <p class="mod-kid">The listening, the temperature checks and the safety switches that tell the machine when something is wrong.</p>
+<div class="cad-mini" data-module="M08" data-initial="R1" data-title="Metrology and interlocks: prototype vs. upgraded 3D"></div>
 <div class="mod-rungs">
 <div class="mod-rung r1"><span class="mod-rn">Rung 1 · Today</span><span class="bd bd-sim">Simulated</span><p>A 16-bit AD7380 receive path on the piezo discs. A 150 MHz ring-length lock that follows temperature (±136 steps, 0.063 K per two steps). Bench Gate 0, whose echo test doubles as a cassette-flood interlock. An optional Class 1 laser reading. Host-tested only; the laser class is open.</p></div>
 <div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next</span><span class="bd bd-dec">Design decision</span><p>Fibre-coupled interferometry, and material identification that uses sound and several colours of light together (INS-33).</p></div>

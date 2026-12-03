@@ -42,9 +42,52 @@ All keyframes below are rendered directly from the exact OpenCascade B-rep STEP 
 <figcaption><strong>T9 · Ultimate Open-Alcove Scale-Up (Ø920 mm, Claim / Derived geometry).</strong> The exact T8 ceramic-titanium open-alcove architecture scaled 3.7×: cantilevered rear optical C-spine (zero lift hardware, zero outer cylinder wall), open 550 mm reach-in work alcove, 62 flush tri-field apertures (2 × 19 golden-spiral end rings + 24 recessed curved rear-alcove apertures) and flush 350 × 350 × 180 mm release drawer.</figcaption>
 </figure>
 <figure>
-<img src="../assets/cad/timeline_T9_ultimate_barrel_cutaway.png" alt="T9 Ultimate Open-Alcove cutaway revealing the large glowing sapphire Nested Clifford-Torus Optical Core, 10 kV copper energy-recapture torus, translucent 39 L thermal quench water annulus, 8 cm3 crystal vault and flush release drawer." width="1400" height="1050">
-<figcaption><strong>T9 · Ultimate Open-Alcove Plinth Cutaway (Derived bounds / Claim).</strong> Plinth interior showcasing the scaled Nested Clifford/Hopf sapphire toroidal optical core (<em>R</em><sub>out</sub> = 152 mm, <em>R</em><sub>in</sub> = <em>R</em><sub>out</sub>/φ), 10 kV copper L2 energy-recapture torus, translucent 39 L / 8.2 MJ thermal quench water annulus (1.3 kg TNT fault containment), 8 cm³ Fe:LiNbO₃ keeper vault, flush release drawer and 3 brushed-titanium 1 mg balance feet.</figcaption>
+<img src="../assets/cad/timeline_T9_ultimate_barrel_cutaway.png" alt="T9 Ultimate Open-Alcove cutaway revealing the Dual-Organ Compute Core (Ø150 mm CVD-diamond Geodesic Mind inside the concentric R=155 mm sapphire Toroidal Heart Ring with 6 evanescent bridges), 10 kV copper energy-recapture torus, translucent 39 L thermal quench water annulus, 8 cm3 crystal vault and flush release drawer." width="1400" height="1050">
+<figcaption><strong>T9 · Ultimate Open-Alcove Plinth Cutaway &amp; Dual-Organ Core (Derived bounds / Claim).</strong> Plinth interior showcasing the Dual-Organ Ultimate Core — the ice-crystal <strong>Ø150 mm CVD-Diamond Acousto-Optic Geodesic Mind</strong> (12 gold SAW transducers × 12 optical waveguides) suspended inside the <strong>concentric R = 155 mm sapphire Toroidal Optical Heart Ring</strong> (6 evanescent bridges, permanent FPGA Verifier blade &amp; Master Light Engine), 10 kV copper L2 energy-recapture torus, translucent 39 L / 8.2 MJ thermal quench water annulus, 8 cm³ Fe:LiNbO₃ keeper vault, flush release drawer and 3 brushed-titanium 1 mg balance feet.</figcaption>
 </figure>
+</div>
+
+## Upgrading as a decrease in complexity (subtractive simplicity)
+
+Upgrading the Replicator subsystem by subsystem does not accumulate layers of mechanical complexity — it **deletes** them. The first prototype (`T0`) needs `380` discrete mechanical and electronic parts (`126` of them moving: brushless servo, twin ball screws, linear rails, drive and sync belts, pulleys, corner lift towers, moving top glass cylinder, rolling copper umbilical, 18 spring pogo pins, 18 discrete PZT bridge channels and 60 passive Pinna facets). As wave confinement, optical interconnects and monolithic phoxonic apertures mature, moving hardware and wiring collapse toward zero:
+
+<div class="diagram">
+<svg viewBox="0 0 860 230" role="img" aria-labelledby="comp-t comp-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+<title id="comp-t">Subtractive complexity reduction from T0 prototype to T9 ultimate scale-up</title>
+<desc id="comp-d">Horizontal bar chart comparing discrete CAD part counts, moving parts and wired electrical parts across T0 (380 parts, 126 moving, 168 wired), T7 (265 parts, 67 moving, 58 wired), T8 (70 parts, 0 moving, 6 wired) and T9 (34 parts, 0 moving, 1 permanent verifier blade).</desc>
+<rect width="860" height="230" rx="8" fill="#fffefa"/>
+<text x="20" y="26" font-size="13" font-weight="700" fill="#173630">Live CAD part count, moving parts &amp; wired electronics across the upgrade trajectory (Derived from manifests)</text>
+<g font-size="11.5" fill="#4a5a54">
+<rect x="520" y="15" width="11" height="11" rx="2" fill="#186b60"/><text x="536" y="25">Total solids</text>
+<rect x="625" y="15" width="11" height="11" rx="2" fill="#b87a4a"/><text x="641" y="25">Moving parts</text>
+<rect x="735" y="15" width="11" height="11" rx="2" fill="#2f5aa0"/><text x="751" y="25">Wired / elec</text>
+</g>
+<g transform="translate(0 46)">
+<text x="20" y="18" font-size="12.5" font-weight="700" fill="#173630">T0 · Rev S Prototype</text>
+<rect x="195" y="4" width="520" height="13" rx="3" fill="#186b60"/><text x="723" y="15" font-size="11.5" font-weight="600" fill="#173630">380 parts</text>
+<rect x="195" y="20" width="172" height="9" rx="2" fill="#b87a4a"/><text x="373" y="28" font-size="10.5" fill="#7a4c28">126 moving</text>
+<rect x="460" y="20" width="230" height="9" rx="2" fill="#2f5aa0"/><text x="696" y="28" font-size="10.5" fill="#1d3a6b">168 wired/elec</text>
+</g>
+<g transform="translate(0 90)">
+<text x="20" y="18" font-size="12.5" font-weight="700" fill="#173630">T7 · R2 Upgraded Desktop</text>
+<rect x="195" y="4" width="363" height="13" rx="3" fill="#186b60"/><text x="566" y="15" font-size="11.5" font-weight="600" fill="#173630">265 parts (−30%)</text>
+<rect x="195" y="20" width="92" height="9" rx="2" fill="#b87a4a"/><text x="293" y="28" font-size="10.5" fill="#7a4c28">67 moving (−47%)</text>
+<rect x="460" y="20" width="79" height="9" rx="2" fill="#2f5aa0"/><text x="545" y="28" font-size="10.5" fill="#1d3a6b">58 wired/elec (−65%)</text>
+</g>
+<g transform="translate(0 134)">
+<text x="20" y="18" font-size="12.5" font-weight="700" fill="#173630">T8 · Open-Alcove Desktop</text>
+<rect x="195" y="4" width="96" height="13" rx="3" fill="#186b60"/><text x="299" y="15" font-size="11.5" font-weight="700" fill="#186b60">70 parts (−82%)</text>
+<rect x="195" y="20" width="4" height="9" rx="2" fill="#b87a4a"/><text x="205" y="28" font-size="10.5" font-weight="600" fill="#186b60">0 moving (−100%, lift &amp; top cylinder retired)</text>
+<rect x="460" y="20" width="10" height="9" rx="2" fill="#2f5aa0"/><text x="476" y="28" font-size="10.5" fill="#1d3a6b">6 elec (console &amp; verifier, −96%)</text>
+</g>
+<g transform="translate(0 178)">
+<text x="20" y="18" font-size="12.5" font-weight="700" fill="#173630">T9 · Ultimate Scale-Up</text>
+<rect x="195" y="4" width="47" height="13" rx="3" fill="#186b60"/><text x="250" y="15" font-size="11.5" font-weight="700" fill="#186b60">34 assemblies (−91%)</text>
+<rect x="195" y="20" width="4" height="9" rx="2" fill="#b87a4a"/><text x="205" y="28" font-size="10.5" font-weight="600" fill="#186b60">0 moving (−100%)</text>
+<rect x="460" y="20" width="4" height="9" rx="2" fill="#2f5aa0"/><text x="470" y="28" font-size="10.5" fill="#1d3a6b">1 permanent digital Verifier blade (−99%)</text>
+</g>
+</svg>
+<p>Exact CAD solid counts (excluding 31 decorative touchscreen graphic polygons) computed directly from <code>desktop.json</code>, <code>upgrades.json</code> and <code>ultimate_barrel.json</code> (<em>Derived</em>). Every subsystem swap can also be inspected individually in Prototype vs. Upgraded 3D on the <a href="upgrades.html#swap-cards-m01-to-m08">Upgrade swap cards</a> and <a href="subsystems.html">Subsystems</a> pages.</p>
 </div>
 
 ## Prototype manufacturing routes (`T0`, normal manufacturing)
@@ -78,7 +121,7 @@ Every row tracks the exact state of all eight modules (`M01`–`M08`) on the fix
 | **T6** | `M03` | U0 + PX-1 | 12-fibre + MCF/PCF | **12-port Planar φ-Annular Toroidal Optical Chamber + Sb₂S₃/SiN Mind + WDM + FPGA Verifier** | K-1 Fe:LiNbO₃ crystal + PCM | 6 hologram tiles | 6-sector carousel | Continuous Rev S shell | Fibre interferometry + feet | *Documented / Decision* |
 | **T7** | `M01`, `M07` | **18-port spiral / opto-addressed tiles** | 12-fibre + MCF/PCF | Split φ-annulus + Sb₂S₃ + FPGA | K-1 Fe:LiNbO₃ crystal + PCM | 6 hologram tiles | 6-sector carousel | **Internal DMLS truss + <50 mK Ti deck (same outer shell)** | Fibre interferometry + feet | *Simulated / Decision* |
 | **T8** | All (`R3`) | **Open-air X-1 ~10⁵-px phoxonic halos (no top glass)** | **Uninterrupted monolithic fused-silica optical spine (zero moving joints)** | **Nested Clifford/Hopf high-Q optical toroids + FPGA Verifier** | **8-crystal petabit vault** | **Curved obsidian-sapphire rear alcove (250° open front)** | **Coaxial CPA reclaim core** | **Lift-free cantilevered ceramic-Ti C-spine on Rev S plinth** | **Optical curtain rim + 1 mg feet** | *Claim / Derived geo.* |
-| **T9** | `M07` Scale | **Ø900 phoxonic halos + 38 flush spiral rings** | **10 kV L2 copper torus + 16-ch monolithic optical spine** | **Scaled Nested Clifford/Hopf toroid + FPGA Verifier** | **8 cm³ keeper vault (12.5×)** | **Curved obsidian-sapphire alcove + 24 flush apertures (220° open)** | **Flush 350×350×180 release drawer + store** | **Lift-free cantilevered ceramic monolith + 39 L / 8.2 MJ dump** | **3× 1 mg balance feet + safety rim** | *Claim / Derived geo.* |
+| **T9** | `M07` Scale | **Ø900 phoxonic halos + 38 flush spiral rings** | **10 kV L2 copper torus + 16-ch monolithic optical spine** | **Dual-Organ Core: Ø150 mm Diamond Geodesic Mind + R=155 mm Toroidal Heart Ring + Verifier Blade** | **8 cm³ keeper vault (12.5×)** | **Curved obsidian-sapphire alcove + 24 flush apertures (220° open)** | **Flush 350×350×180 release drawer + store** | **Lift-free cantilevered ceramic monolith + 39 L / 8.2 MJ dump** | **3× 1 mg balance feet + safety rim** | *Claim / Derived geo.* |
 
 ## How the models and verification tests are built
 

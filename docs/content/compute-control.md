@@ -176,6 +176,10 @@ The count of {{c:clock_and_bus.pcb_count}} boards means the field boards: two id
 
 Part numbers are in [Desktop Replicator](desktop-replicator.html#electronics). The power estimate is 17.0 W with the first compute card and 22.5 W with the second. The warmest internal air is 12.7 K above ambient against a 20 K limit (Derived; [Heat](desktop-replicator.html#heat)).
 
+<div class="cad-mini" data-module="M03" data-initial="R1" data-title="M03 Compute core: RP2350B → RF Toroidal Heart → φ-Annulus Optical → Dual-Organ Core"></div>
+
+<div class="cad-mini" data-module="M02" data-initial="R1" data-title="M02 Interconnect spine: copper FFC → 12-fibre ribbon → uninterrupted glass bus"></div>
+
 <a id="shared-xin-sync-clock-and-the-topographic-spinal-bus"></a>
 
 ### Clock and timing
@@ -285,6 +289,206 @@ Raw peak operations per second and geometric cavity mode counts routinely flatte
 No card may claim a speedup without also publishing a **six-row hidden-resource audit**: (1) host pre-compilation, (2) calibration sweeps after thermal drift, (3) DAC/ADC/modulator conversion power, (4) cooling and thermal stabilisation (`INS-15`), (5) verification and analog retry tax, and (6) external fabrication seeds. Bring-up progresses through a strict five-tier ladder: **`FILTER` → `MEMORY` → `ERROR_CORRECTION` → `FIXED_POINT` → `PRODUCTION_PASS`**. Clearing the first four tiers earns a **`MECHANISM_PASS`** (the physics works); only beating the digital baseline on `J_wall`, accuracy and latency with all six hidden rows included earns a **`PRODUCTION_PASS`** and authorizes replacing the incumbent card.
 
 Card 2A is justified immediately by faster reflexes, dense block-RAM accuracy on solid-FEM echoes, and driving `Card 2B` or optical modulators. Tests of the sparse network for Card 1 are in the [Cadence guide](cadence-memory.html#in-the-desktop-replicator).
+
+<a id="optimal-transducer-to-compute-coupling"></a>
+
+### Optimal transducer-to-compute coupling: breaking the conversion wall (Design decision; R2–R3 Open)
+
+Most analogue and optical computers fail at the **electronic conversion wall** (`O → E → ADC → Digital → DAC → E → O`): repeatedly digitising and re-modulating fast internal wave states burns nearly all of the wall-plug power budget (`J_wall` hidden-resource row 3), breaks phase coherence, and adds orders of magnitude more latency than the wave cavity itself. The optimal Replicator control loop therefore obeys one coupling law: **keep every fast physical signal wave-native across the inner loop, couple domains through phase-preserving physical transducers, and digitise only once per frame on the compact settled boundary chord entering the permanent Piece-D verifier.**
+
+<!-- COMPUTE_SVG:COUPLING_LOOP:BEGIN -->
+<div class="diagram">
+<svg viewBox="0 0 960 718" role="group" aria-labelledby="cl-title cl-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title id="cl-title">Optimal multi-carrier transducer and compute coupling architecture</title>
+<desc id="cl-desc">Seven physical coupling junctions J1 through J7 linking the build chamber, zero-cable spine, holographic crystal vault, toroidal Heart, contractive or diamond geodesic Mind, and permanent digital Piece-D verifier while avoiding inner-loop analog-to-digital conversion.</desc>
+<rect x="0" y="0" width="960" height="718" rx="12" fill="#fffefa" stroke="#cbd5cf" stroke-width="1"/>
+<defs>
+<marker id="cl-arr-teal" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#186b60"/></marker>
+<marker id="cl-arr-teal-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#186b60"/></marker>
+<marker id="cl-arr-gold" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#8f6d10"/></marker>
+<marker id="cl-arr-gold-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#8f6d10"/></marker>
+<marker id="cl-arr-purple" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#6b3fa0"/></marker>
+<marker id="cl-arr-purple-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#6b3fa0"/></marker>
+<marker id="cl-arr-blue" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#1e4985"/></marker>
+<marker id="cl-arr-blue-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#1e4985"/></marker>
+<marker id="cl-arr-copper" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#b45309"/></marker>
+<marker id="cl-arr-copper-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#b45309"/></marker>
+<marker id="cl-arr-crimson" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#9b2226"/></marker>
+<marker id="cl-arr-crimson-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#9b2226"/></marker>
+<marker id="cl-arr-dim" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#5e6f68"/></marker>
+<marker id="cl-arr-dim-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#5e6f68"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="52" rx="11" fill="#f2f5ef"/>
+<line x1="1" y1="53" x2="959" y2="53" stroke="#cbd5cf" stroke-width="1"/>
+<text x="20" y="24" font-size="13.2" font-weight="800" letter-spacing="0.35" fill="#173630">OPTIMAL TRANSDUCER-TO-COMPUTE COUPLING · MINIMUM-CONVERSION-WALL LOOP</text>
+<text x="20" y="42" font-size="10.2" fill="#3d4d47">Seven physical junctions (J1–J7): keep fast settling wave-native; digitise once per frame on the compact boundary chord</text>
+<rect x="802.4" y="14" width="139.6" height="24" rx="5" fill="#fffefa" stroke="#186b60" stroke-width="1.1"/>
+<text x="872.2" y="29.5" text-anchor="middle" font-size="9" font-weight="750" letter-spacing="0.4" fill="#186b60">DESIGN · R2–R3 OPEN</text>
+<rect x="24" y="63" width="11" height="11" rx="2.5" fill="#186b60"/>
+<text x="40" y="72.5" font-size="9.6" font-weight="600" fill="#3d4d47">Acoustic / mechanical</text>
+<rect x="182" y="63" width="11" height="11" rx="2.5" fill="#8f6d10"/>
+<text x="198" y="72.5" font-size="9.6" font-weight="600" fill="#3d4d47">Coherent optical wavefront</text>
+<rect x="376" y="63" width="11" height="11" rx="2.5" fill="#6b3fa0"/>
+<text x="392" y="72.5" font-size="9.6" font-weight="600" fill="#3d4d47">Photorefractive / PCM (E → E*)</text>
+<rect x="586" y="63" width="11" height="11" rx="2.5" fill="#b45309"/>
+<text x="602" y="72.5" font-size="9.6" font-weight="600" fill="#3d4d47">RF / microwave Heart</text>
+<rect x="742" y="63" width="11" height="11" rx="2.5" fill="#9b2226"/>
+<text x="758" y="72.5" font-size="9.6" font-weight="600" fill="#3d4d47">Permanent digital safety (Piece D)</text>
+<rect x="20" y="86" width="920" height="48" rx="8" fill="#fdf6e3" stroke="#8f6d10" stroke-width="1.4"/>
+<text x="480" y="106" text-anchor="middle" font-size="11.6" font-weight="800" fill="#6b5006">MASTER COHERENT OPTICAL COMB ENGINE + SHARED CLOCK ({{c:clock_and_bus.xin_hz|mhz}} / {{c:clock_and_bus.sys_clk_hz|mhz}} MHz · skew ≤ {{c:clock_and_bus.sync_skew_max_ns}} ns)</text>
+<text x="480" y="124" text-anchor="middle" font-size="9.8" fill="#7c5d0a">One phase-locked frequency comb feeds every optical cavity · Two-color gating: λ_gate writes M04; λ_read computes non-destructively · Optical LO for homodyne readout</text>
+<rect x="20" y="158" width="248" height="424" rx="10" fill="#f7faf8" stroke="#186b60" stroke-width="1.5"/>
+<text x="144" y="177" text-anchor="middle" font-size="10.8" font-weight="800" letter-spacing="0.35" fill="#173630">BUILD CHAMBER (SEPARATE CAVITY)</text>
+<text x="144" y="191" text-anchor="middle" font-size="8.9" fill="#5e6f68">Sound pushes 900,000× harder · Light senses &amp; locks</text>
+<rect x="32" y="204" width="224" height="114" rx="8" fill="#fffefa" stroke="#186b60" stroke-width="1.4"/>
+<text x="48" y="223" font-size="11" font-weight="750" fill="#173630">Chamber → Optical Carrier</text>
+<text x="40" y="241" font-size="9.4" fill="#3d4d47">• Bulk LightRead: {{c:mosquito_smi.lightread_coef_rad_per_pa_m}} rad/(Pa·m)</text>
+<text x="40" y="256" font-size="9.4" fill="#3d4d47">• X-1 / diaphragm boundary reflection</text>
+<text x="40" y="271" font-size="9.4" fill="#3d4d47">• Sound rides as optical sidebands</text>
+<text x="40" y="286" font-size="9.4" fill="#3d4d47">  (ω_opt ± Ω_ac) → homodyne wavefront</text>
+<text x="40" y="301" font-size="9.4" fill="#3d4d47">• Zero inner-loop ADCs at ~10⁵ pixels</text>
+<circle cx="32.0" cy="204.0" r="11.0" fill="#186b60" stroke="#fffefa" stroke-width="1.8"/><text x="32.0" y="207.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fffefa">J1</text>
+<rect x="32" y="330" width="224" height="78" rx="8" fill="#f2f5ef" stroke="#cbd5cf" stroke-width="1.1"/>
+<rect x="54" y="337" width="180" height="4.5" rx="2" fill="#186b60" opacity="0.8"/>
+<rect x="54" y="396" width="180" height="4.5" rx="2" fill="#186b60" opacity="0.8"/>
+<polyline points="60.0,369.0 64.6,369.3 69.2,370.2 73.8,371.5 78.4,372.7 83.0,373.6 87.6,373.8 92.2,373.1 96.8,371.4 101.4,369.0 106.0,366.1 110.6,363.2 115.2,360.8 119.8,359.2 124.4,358.8 129.0,359.8 133.6,362.0 138.2,365.3 142.8,369.0 147.4,372.7 152.0,376.0 156.6,378.2 161.2,379.2 165.8,378.8 170.4,377.2 175.0,374.8 179.6,371.9 184.2,369.0 188.8,366.6 193.4,364.9 198.0,364.2 202.6,364.4 207.2,365.3 211.8,366.5 216.4,367.8 221.0,368.7 225.6,369.0" fill="none" stroke="#186b60" stroke-width="1.4" opacity="0.7"/>
+<line x1="42" y1="354" x2="246" y2="384" stroke="#8f6d10" stroke-width="1.3" stroke-dasharray="4 2"/>
+<line x1="42" y1="384" x2="246" y2="354" stroke="#8f6d10" stroke-width="1.3" stroke-dasharray="4 2"/>
+<circle cx="144" cy="369" r="6" fill="#b45309" stroke="#fffefa" stroke-width="1.5"/>
+<rect x="64" y="344" width="160" height="14" rx="4" fill="#fffefa" fill-opacity="0.86"/>
+<text x="144" y="354" text-anchor="middle" font-size="8.4" font-weight="700" fill="#173630">Acoustic node + Optical AND-lock</text>
+<rect x="58" y="381" width="172" height="13" rx="3" fill="#fffefa" fill-opacity="0.86"/>
+<text x="144" y="390.5" text-anchor="middle" font-size="8.2" fill="#5e6f68">Neutral matter only (q ≤ {{c:electrostatics_and_matter_loop.max_bead_charge_pc}} pC)</text>
+<rect x="32" y="420" width="224" height="148" rx="8" fill="#fffefa" stroke="#8f6d10" stroke-width="1.4"/>
+<text x="48" y="439" font-size="11" font-weight="750" fill="#173630">Direct Wave Actuation</text>
+<text x="40" y="457.0" font-size="9.4" fill="#3d4d47">• R1–R2: 6+6 PZT-8 ({{c:clock_and_bus.pio_tick_ns}} ns PIO)</text>
+<text x="40" y="472.2" font-size="9.4" fill="#3d4d47">  + head-mounted M05 cure + 6 SLMs</text>
+<text x="40" y="487.4" font-size="9.4" fill="#3d4d47">• R3 T9: Optically-gated piezo film</text>
+<text x="40" y="502.6" font-size="9.4" fill="#3d4d47">  1 shared AC rail + 1 projected</text>
+<text x="40" y="517.8" font-size="9.4" fill="#3d4d47">  optical hologram → ~10⁵ pixels</text>
+<text x="40" y="533.0" font-size="9.4" fill="#3d4d47">• Zero per-pixel copper drive wires</text>
+<text x="40" y="548.2" font-size="9.4" fill="#3d4d47">• Stops only when J1 echo matches</text>
+<circle cx="32.0" cy="420.0" r="11.0" fill="#8f6d10" stroke="#fffefa" stroke-width="1.8"/><text x="32.0" y="423.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fffefa">J7</text>
+<rect x="284" y="158" width="130" height="424" rx="10" fill="#e2ede5" stroke="#186b60" stroke-width="1.4"/>
+<text x="349" y="177" text-anchor="middle" font-size="10.8" font-weight="800" fill="#173630">M02 SPINE</text>
+<text x="349" y="191" text-anchor="middle" font-size="8.9" fill="#5e6f68">Defeats fiber drift</text>
+<rect x="294" y="204" width="110" height="148" rx="7" fill="#fffefa" stroke="#6b3fa0" stroke-width="1.3"/>
+<text x="349" y="222" text-anchor="middle" font-size="9.6" font-weight="750" fill="#6b3fa0">Afferent Return</text>
+<text x="349" y="238.0" text-anchor="middle" font-size="8.6" fill="#3d4d47">SM fiber drifts</text>
+<text x="349" y="250.8" text-anchor="middle" font-size="8.6" fill="#3d4d47">43.8 rad/(m·K)</text>
+<text x="349" y="263.6" text-anchor="middle" font-size="8.6" fill="#3d4d47">───────────</text>
+<text x="349" y="276.4" text-anchor="middle" font-size="8.6" fill="#3d4d47">R2: 12-fibre 80 µm</text>
+<text x="349" y="289.2" text-anchor="middle" font-size="8.6" fill="#3d4d47">digital ribbon</text>
+<text x="349" y="302.0" text-anchor="middle" font-size="8.6" fill="#3d4d47">T8: 12 axial 1310 nm</text>
+<text x="349" y="314.8" text-anchor="middle" font-size="8.6" fill="#3d4d47">free-space beams</text>
+<text x="349" y="327.6" text-anchor="middle" font-size="8.6" fill="#3d4d47">T9: Double-pass</text>
+<text x="349" y="340.4" text-anchor="middle" font-size="8.6" fill="#3d4d47">PCM (E → E*) heals</text>
+<circle cx="294.0" cy="204.0" r="11.0" fill="#6b3fa0" stroke="#fffefa" stroke-width="1.8"/><text x="294.0" y="207.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fffefa">J2</text>
+<rect x="294" y="420" width="110" height="148" rx="7" fill="#fffefa" stroke="#186b60" stroke-width="1.3"/>
+<text x="349" y="438" text-anchor="middle" font-size="9.6" font-weight="750" fill="#186b60">Certified Drive</text>
+<text x="349" y="454.0" text-anchor="middle" font-size="8.6" fill="#3d4d47">Verified .fcode</text>
+<text x="349" y="466.8" text-anchor="middle" font-size="8.6" fill="#3d4d47">+ SLM pages</text>
+<text x="349" y="479.6" text-anchor="middle" font-size="8.6" fill="#3d4d47">───────────</text>
+<text x="349" y="492.4" text-anchor="middle" font-size="8.6" fill="#3d4d47">R2: Head-mounted</text>
+<text x="349" y="505.2" text-anchor="middle" font-size="8.6" fill="#3d4d47">M05 cure laser</text>
+<text x="349" y="518.0" text-anchor="middle" font-size="8.6" fill="#3d4d47">(no bend loss)</text>
+<text x="349" y="530.8" text-anchor="middle" font-size="8.6" fill="#3d4d47">T8: Hard-stop</text>
+<text x="349" y="543.6" text-anchor="middle" font-size="8.6" fill="#3d4d47">inductive power</text>
+<text x="349" y="556.4" text-anchor="middle" font-size="8.6" fill="#3d4d47">T9: Optical gate</text>
+<rect x="430" y="158" width="510" height="424" rx="10" fill="#f7faf8" stroke="#173630" stroke-width="1.5"/>
+<text x="685" y="177" text-anchor="middle" font-size="10.8" font-weight="800" letter-spacing="0.35" fill="#173630">PLINTH WAVE-NATIVE COMPUTE &amp; STORAGE BAY (ZERO INNER ADC/DAC)</text>
+<text x="685" y="191" text-anchor="middle" font-size="9.1" fill="#5e6f68">All internal settling passes stay optical or RF · Only the compact final boundary chord hits digital silicon</text>
+<rect x="444" y="204" width="230" height="144" rx="8" fill="#f4eff9" stroke="#6b3fa0" stroke-width="1.5"/>
+<text x="462" y="223" font-size="11" font-weight="750" fill="#6b3fa0">M04 · Store &amp; Passive PCM</text>
+<text x="454" y="241" font-size="9.3" fill="#3d4d47">• K-1 Fe:LiNbO₃ (10 mm → 8 cm³)</text>
+<text x="454" y="256" font-size="9.3" fill="#3d4d47">• Two-color gating (R198): non-volatile</text>
+<text x="454" y="271" font-size="9.3" fill="#3d4d47">• Parallel Bragg recall ⟨ψ_echo | ψ_k⟩</text>
+<text x="454" y="286" font-size="9.3" fill="#3d4d47">  directly seeds M03 optically</text>
+<text x="454" y="301" font-size="9.3" fill="#3d4d47">• Passive PCM (E → E*) supplies true</text>
+<text x="454" y="316" font-size="9.3" fill="#3d4d47">  Hermitian adjoint W_fb = W_fwd†</text>
+<text x="454" y="331" font-size="9.3" fill="#3d4d47">• Output tagged: inferred</text>
+<circle cx="444.0" cy="204.0" r="11.0" fill="#6b3fa0" stroke="#fffefa" stroke-width="1.8"/><text x="444.0" y="207.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fffefa">J3</text>
+<rect x="698" y="204" width="228" height="134" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+<text x="716" y="223" font-size="11" font-weight="750" fill="#b45309">HEART · Toroidal Context (χ = 0)</text>
+<text x="708" y="241" font-size="9.3" fill="#3d4d47">• Damped complex resonators (#151):</text>
+<text x="708" y="256" font-size="9.3" fill="#3d4d47">  m(t+1) = D·R(ωΔt)m(t) + B·e(t)</text>
+<text x="708" y="271" font-size="9.3" fill="#3d4d47">• R1.5: 5.8 GHz 6-layer RF SIW PCB</text>
+<text x="708" y="286" font-size="9.3" fill="#3d4d47">• R2: 12-laser planar φ-annulus</text>
+<text x="708" y="301" font-size="9.3" fill="#3d4d47">• R3 T9: High-Q toroidal optical ring</text>
+<text x="708" y="316" font-size="9.3" fill="#3d4d47">• Grounded by afferent errors (INS-51)</text>
+<circle cx="698.0" cy="204.0" r="11.0" fill="#b45309" stroke="#fffefa" stroke-width="1.8"/><text x="698.0" y="207.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fffefa">J4</text>
+<rect x="700" y="349" width="224" height="24" rx="12" fill="#ecfeff" stroke="#0e7490" stroke-width="1.2"/>
+<text x="812" y="364.5" text-anchor="middle" font-size="8.8" font-weight="750" fill="#0e7490">Evanescent tap κ = 0.05–0.15 (Small-Gain)</text>
+<rect x="698" y="386" width="228" height="182" rx="8" fill="#eef4fb" stroke="#1e4985" stroke-width="1.5"/>
+<text x="716" y="405" font-size="11" font-weight="750" fill="#1e4985">MIND · Contractive / Geodesic</text>
+<text x="708" y="423.0" font-size="9.2" fill="#3d4d47">• Strictly contractive settle (q &lt; 1)</text>
+<text x="708" y="438.2" font-size="9.2" fill="#3d4d47">• R1.5: FPGA BRAM Cadence (&lt; 5 µs)</text>
+<text x="708" y="453.4" font-size="9.2" fill="#3d4d47">• R2: Sb₂S₃ crossbar + 1.2 ns SiN</text>
+<text x="708" y="468.6" font-size="9.2" fill="#3d4d47">• R3 T9: Achiral / double-gyroid</text>
+<text x="708" y="483.8" font-size="9.2" fill="#3d4d47">  CVD-diamond geodesic (|ξ| &lt; 10⁻¹²)</text>
+<text x="708" y="499.0" font-size="9.2" fill="#3d4d47">• M GHz SAWs write Δn = −½n³p_eff·ε</text>
+<text x="708" y="514.2" font-size="9.2" fill="#3d4d47">  across N waveguides → M·N weights</text>
+<text x="708" y="529.4" font-size="9.2" fill="#3d4d47">• 10,000× Born–Oppenheimer split</text>
+<text x="708" y="544.6" font-size="9.2" fill="#3d4d47">  (10 µs SAW frame · 1 ns light settle)</text>
+<circle cx="698.0" cy="386.0" r="11.0" fill="#1e4985" stroke="#fffefa" stroke-width="1.8"/><text x="698.0" y="389.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fffefa">J5</text>
+<rect x="444" y="386" width="230" height="182" rx="8" fill="#fdeeee" stroke="#9b2226" stroke-width="1.6"/>
+<text x="462" y="405" font-size="10.9" font-weight="800" fill="#9b2226">PERMANENT VERIFIER (Piece D)</text>
+<text x="454" y="423.0" font-size="9.2" fill="#5c1a1d">• FPGA / ASIC — NEVER DELETED</text>
+<text x="454" y="438.2" font-size="9.2" fill="#5c1a1d">• Taps ONLY compact settled chord</text>
+<text x="454" y="453.4" font-size="9.2" fill="#5c1a1d">  (12–62 ports, 100 Hz–10 kHz)</text>
+<text x="454" y="468.6" font-size="9.2" fill="#5c1a1d">• Tempo-1 &lt; 1 ms hardware interlocks</text>
+<text x="454" y="483.8" font-size="9.2" fill="#5c1a1d">• &lt; {{c:desktop_geometry.plate_bending_stress_limit_mpa}} MPa glass CBF-QP filter</text>
+<text x="454" y="499.0" font-size="9.2" fill="#5c1a1d">• Exact F₂ / discrete parity check</text>
+<text x="454" y="514.2" font-size="9.2" fill="#5c1a1d">• measured | inferred firewall</text>
+<text x="454" y="529.4" font-size="9.2" fill="#5c1a1d">• Streams grounded error e(t) → Heart</text>
+<text x="454" y="544.6" font-size="9.2" fill="#5c1a1d">  &amp; fresh LMQ8 calibration → Mind</text>
+<circle cx="444.0" cy="386.0" r="11.0" fill="#9b2226" stroke="#fffefa" stroke-width="1.8"/><text x="444.0" y="389.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fffefa">J6</text>
+<g fill="none" stroke-width="2">
+<path d="M144 134 V156" stroke="#8f6d10" marker-end="url(#cl-arr-gold)"/>
+<path d="M559 134 V156" stroke="#8f6d10" marker-end="url(#cl-arr-gold)"/>
+<path d="M812 134 V156" stroke="#8f6d10" marker-end="url(#cl-arr-gold)"/>
+<path d="M256 261 H292" stroke="#8f6d10" marker-end="url(#cl-arr-gold)"/>
+<path d="M404 261 H442" stroke="#6b3fa0" marker-end="url(#cl-arr-purple)"/>
+<path d="M674 252 H696" stroke="#6b3fa0" marker-end="url(#cl-arr-purple)"/>
+<path d="M698 270 H676" stroke="#6b3fa0" marker-end="url(#cl-arr-purple)"/>
+<path d="M620 348 V366 H686 V428 H696" stroke="#8f6d10" marker-end="url(#cl-arr-gold)"/>
+<path d="M812 338 V349" stroke="#b45309"/>
+<path d="M812 373 V384" stroke="#1e4985" marker-end="url(#cl-arr-blue)"/>
+<path d="M698 476 H676" stroke="#9b2226" marker-end="url(#cl-arr-crimson)"/>
+<path d="M559 386 V362 H686 V300 H696" stroke="#9b2226" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#cl-arr-crimson)"/>
+<path d="M444 494 H406" stroke="#186b60" marker-end="url(#cl-arr-teal)"/>
+<path d="M294 494 H258" stroke="#186b60" marker-end="url(#cl-arr-teal)"/>
+</g>
+<rect x="20" y="596" width="296" height="104" rx="8" fill="#f2f5ef" stroke="#186b60" stroke-width="1.2"/>
+<text x="34" y="618" font-size="10.2" font-weight="800" fill="#186b60">1 · CONVERSION WALL BROKEN</text>
+<text x="34" y="638" font-size="9.5" fill="#3d4d47">Internal dimension (10⁴–10⁶ modes) never crosses</text>
+<text x="34" y="655" font-size="9.5" fill="#3d4d47">an ADC/DAC; only 12–62 boundary ports digitise</text>
+<text x="34" y="672" font-size="9.5" fill="#3d4d47">once per frame at Piece-D Verifier.</text>
+<rect x="332" y="596" width="296" height="104" rx="8" fill="#f2f5ef" stroke="#1e4985" stroke-width="1.2"/>
+<text x="346" y="618" font-size="10.2" font-weight="800" fill="#1e4985">2 · STABILITY BY GEOMETRY</text>
+<text x="346" y="638" font-size="9.5" fill="#3d4d47">Fixed evanescent tap κ = 0.05–0.15 physically</text>
+<text x="346" y="655" font-size="9.5" fill="#3d4d47">enforces Small-Gain stability so Heart memory</text>
+<text x="346" y="672" font-size="9.5" fill="#3d4d47">never breaks Mind contraction (q &lt; 1).</text>
+<rect x="644" y="596" width="296" height="104" rx="8" fill="#f2f5ef" stroke="#8f6d10" stroke-width="1.2"/>
+<text x="658" y="618" font-size="10.2" font-weight="800" fill="#8f6d10">3 · DUAL-SCALE SOUND + LIGHT</text>
+<text x="658" y="638" font-size="9.5" fill="#3d4d47">Chamber: sound writes matter, light senses/locks.</text>
+<text x="658" y="655" font-size="9.5" fill="#3d4d47">T9 Diamond Core: GHz SAW writes Δn weights,</text>
+<text x="658" y="672" font-size="9.5" fill="#3d4d47">optical waveguides settle M·N couplings in ns.</text>
+</svg>
+</div>
+<!-- COMPUTE_SVG:COUPLING_LOOP:END -->
+
+Seven physical junctions (`J1`–`J7`) close this loop from the build chamber through the plinth and back to actuation:
+
+| Junction | Interface | Optimal coupling mechanism | Evolution (`R1.5 → R2 → R3 T9`) |
+|---|---|---|---|
+| **J1 · Readout** | Chamber acoustics → optical carrier | Bulk `LightRead` ({{c:mosquito_smi.lightread_coef_rad_per_pa_m}} rad/(Pa·m)) + boundary `X-1` optomechanical reflection impressing sound onto optical sidebands (`ω_opt ± Ω_ac`); optical homodyne with the master comb yields a complex wavefront without inner ADCs | `12` {{c:haptic_pzt.adc_fallback_mpn}} + `24` `SMI` → `U2` diffractive strips → `62` tri-field / `X-1` optomechanical tiles |
+| **J2 · Spine (`M02`)** | Moving lift stroke & rigid barrel wall | Defeats standard single-mode fibre drift (`43.8 rad/(m·K)`) and moving bend loss by keeping phase-critical optics inside the rigid plinth on Desktop and healing barrel trunks with double-pass phase-conjugate mirrors (`E → E*`) at `T9` | `12`-fibre `80 µm` digital ribbon + head-mounted `M05` cure → `12` axial `1310 nm` free-space beams + inductive hard-stop power → double-pass PCM trunks |
+| **J3 · Store (`M04`)** | Light engine → crystal vault ↔ compute core | One master coherent optical comb locked to the {{c:clock_and_bus.xin_hz|mhz}} / {{c:clock_and_bus.sys_clk_hz|mhz}} MHz clock; **two-color photorefractive gating** (`R198`, short `λ_gate` writes, long `λ_read` reads non-destructively); parallel Bragg recall seeds `M03`; passive PCM (`E → E*`) supplies true Hermitian feedback `W_fb = W_fwd†` | Plinth seed rail + `K-1` (`10×10×10 mm` `Fe:LiNbO₃`) → comb engine + `8 cm³` Keeper Vault & PCM |
+| **J4 · Heart ↔ Mind** | Toroidal context (`χ = 0`) ↔ contractive inference (`q < 1`) | Hardware **Small-Gain Theorem** (`‖G_Heart‖·‖G_Mind‖ < 1`): a grounded bank of damped complex resonators (`#151`: Damped Complex LRU beat GRU and nonlinear Hopf-Tonnetz by `21.5–30.1 %` on blackout NRMSE in 5-seed solid-FEM simulation) couples through fixed weak evanescent tap bridges (`κ = 0.05–0.15`) so Heart memory never breaks Mind contraction | `Card 2B` `5.8 GHz` RF SIW torus ↔ `Card 2A` FPGA → `12`-laser φ-annulus ↔ `Sb₂S₃`/`SiN` → `6` evanescent bridges linking Heart Ring to Diamond Geodesic |
+| **J5 · Inside `T9` Mind** | Programming `M·N` optical weights without `N²` wires | Inside an achiral or mirror-paired double-gyroid CVD-diamond geodesic shell (`|ξ| < 10⁻¹²`), `M` GHz SAW transducers write strain gratings (`Δn = −½ n³ p_eff ε`) Bragg-matched to `N` optical waveguides: `M + N` boundary ports yield `M · N` zero-wear dynamic weights with a `10,000×` internal Born–Oppenheimer split (`~10 µs` SAW frame vs. `~1 ns` optical settle) | Static/slow `Sb₂S₃` weights (`R2`) → CVD-diamond `M` SAW × `N` waveguide geodesic (`T9`, `Claim / Open`, gated on `G1`–`G5`) |
+| **J6 · Verification** | Wave core → permanent digital Piece-D verifier | Never digitise internal iterations (`10⁴–10⁶` modes); tap **only the compact settled boundary chord** (`12`–`62` ports) at frame rate into `Card 2A` / the Verifier Blade for Tempo-1 `< 1 ms` interlocks, `< {{c:desktop_geometry.plate_bending_stress_limit_mpa}} MPa` glass CBF, exact `F₂`/parity checks and the `measured | inferred` firewall | `Card 2A` M.2 FPGA (`R1.5`–`T8`) → dedicated vertical FPGA/ASIC Verifier Blade (`T9`) |
+| **J7 · Actuation** | Verified command → chamber `M01` + `M05` | Desktop uses wired PZT-8 bridges (`{{c:clock_and_bus.pio_tick_ns}} ns` PIO timing) + `M05` multi-field AND-gating. Long-term `T9` uses an **optically-gated photoconductive piezo film**: one shared AC ultrasonic power rail + one projected optical hologram switches conductivity locally, driving `~10⁵` virtual acoustic pixels with zero per-pixel wires | `6+6` PZT-8 + `6` flat SLM panels → `62` tri-field pods + optically-gated continuous piezo film (`~10⁵` elements) |
 
 ## Long-term direction
 

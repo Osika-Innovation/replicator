@@ -81,12 +81,14 @@ Each step is a smaller case of the same write operation.
 
 The Desktop Replicator's eight fixed-datum modules (`M01`–`M08`) carry directly up the ladder (`UNIFIED_CYLINDER_LADDER.md`, `#133`, `Derived` scaling rule; full machine `Claim` / `Open`). Three legacy concepts were retired in `#133`: the central axial wafer bore (`UCL-04`, replaced by undrilled wafers and the sealed `M1` rim transfer port), the moving `±1 mm` gap actuator (`UCL-05`, replaced by `240.00 mm` hard stops and the `150 MHz` PIO ring-length lock), and plinth propulsion toroids (`UCL-09`, whose toroidal topology moved into `M03` optical wave compute). Their wiring culminates in `M02` Rung 3's cable-free free-space axial optical relay and inductive hard-stop power couplers ([upgrade map](upgrades.html#the-rev-s-master-platform-pulled-apart)).
 
-Inspect the full `M01`–`M08` Ultimate Open-Alcove Scale-Up B-rep CAD (`Ø900 mm` X-1 phoxonic end plates, `550 mm` open reach-in work gap with no lift mechanism and no outer top cylinder wall, monolithic cantilevered ceramic-titanium C-spine, 62 flush tri-field apertures, Hero Nested Clifford/Hopf optical toroidal core, `8 cm³` `Fe:LiNbO₃` keeper vault, `10 kV` copper loop bus torus, `39 L` / `8.2 MJ` thermal quench water annulus, flush release drawer and 3 precision balance feet) interactively at stage **`T9`** on the [3D CAD timeline page](cad-3d.html).
+Inspect the full `M01`–`M08` Ultimate Open-Alcove Scale-Up B-rep CAD (`Ø900 mm` X-1 phoxonic end plates, `550 mm` open reach-in work gap with no lift mechanism and no outer top cylinder wall, monolithic cantilevered ceramic-titanium C-spine, 62 flush tri-field apertures, Dual-Organ Compute Core with `Ø150 mm` CVD-diamond geodesic Mind inside a concentric `R = 155 mm` sapphire Toroidal Heart Ring, `8 cm³` `Fe:LiNbO₃` keeper vault, `10 kV` copper loop bus torus, `39 L` / `8.2 MJ` thermal quench water annulus, flush release drawer and 3 precision balance feet) interactively at stage **`T9`** on the [3D CAD timeline page](cad-3d.html?stage=T9).
 
 <div class="diagram">
-<img src="../assets/cad/timeline_T9_ultimate_barrel_cutaway.png" alt="Cutaway B-rep CAD render of the Ø920 mm Ultimate Open-Alcove Replicator showing the lift-free cantilevered ceramic C-spine, 62 flush tri-field apertures, glowing sapphire Nested Clifford-Torus Optical Core, 39-litre translucent thermal quench water annulus, 10 kV copper loop bus torus, 8 cm3 crystal vault and flush release drawer." width="1400" height="1050">
-<p>Ultimate Open-Alcove Scale-Up B-rep cutaway (<code>cad/ultimate-replicator/final_chamber_barrel.step</code>, stage <code>T9</code>): lift-free cantilevered ceramic-titanium C-spine, 62 flush tri-field apertures (2 × 19 golden-spiral end rings + 24 curved rear-alcove apertures), scaled Nested Clifford/Hopf sapphire toroidal optical core, translucent 39 L / 8.2 MJ thermal quench annulus, 10 kV copper L2 energy-recapture torus, 8 cm³ keeper vault, flush 350 × 350 × 180 mm release drawer and 3 load-cell feet (<em>Derived</em> concept geometry; <em>Claim / Open</em> machine).</p>
+<img src="../assets/cad/timeline_T9_ultimate_barrel_cutaway.png" alt="Cutaway B-rep CAD render of the Ø920 mm Ultimate Open-Alcove Replicator showing the lift-free cantilevered ceramic C-spine, 62 flush tri-field apertures, Ø150 mm CVD-diamond Geodesic Mind inside the concentric R=155 mm sapphire Toroidal Heart Ring, 39-litre translucent thermal quench water annulus, 10 kV copper loop bus torus, 8 cm3 crystal vault and flush release drawer." width="1400" height="1050">
+<p>Ultimate Open-Alcove Scale-Up B-rep cutaway (<code>cad/ultimate-replicator/final_chamber_barrel.step</code>, stage <code>T9</code>): lift-free cantilevered ceramic-titanium C-spine, 62 flush tri-field apertures (2 × 19 golden-spiral end rings + 24 curved rear-alcove apertures), Dual-Organ Core (Ø150 mm CVD-diamond Geodesic Mind inside concentric R = 155 mm sapphire Toroidal Heart Ring + Permanent Verifier Blade), translucent 39 L / 8.2 MJ thermal quench annulus, 10 kV copper L2 energy-recapture torus, 8 cm³ keeper vault, flush 350 × 350 × 180 mm release drawer and 3 load-cell feet (<em>Derived</em> concept geometry; <em>Claim / Open</em> machine).</p>
 </div>
+
+<div class="cad-mini" data-module="M03" data-initial="T9" data-title="M03 Compute core: prototype to T9 Dual-Organ Core"></div>
 
 ### Compute core at T9: toroidal Heart and diamond geodesic Mind (`Claim` / `Open`)
 
@@ -96,7 +98,284 @@ Unlike the Desktop Replicator's `22.5 mm`-tall `HDR140` plinth slot — which fo
 2. **CVD-Diamond Acousto-Optic Geodesic Mind (`χ = 2`):** A `Ø140–160 mm` achiral or mirror-paired double-gyroid synthetic-diamond geodesic shell (`UV 225 nm–THz` transparency, intrinsic `Q > 10⁹`, birefringence leakage suppressed below `10⁻¹²` in simulation) where `M` gigahertz surface-acoustic-wave transducers write dynamic strain gratings (`Δn = −½ n³ p_eff ε`) across `N` optical waveguides, yielding `M · N` programmable couplings from `M + N` transducers — extending *"sound writes, light reads"* from the build chamber into the computer itself.
 3. **Master Coherent Optical Engine and Permanent Digital Verifier Blade:** Supplies phase-locked coherent optical power to the compute core and the 62 tri-field pods while enforcing immutable safety interlocks, exact discrete verification (`Piece D`) and the `measured | inferred` firewall.
 
-The first `T9` B-rep render above shows the earlier nested-toroid placeholder inside the plinth; upgrading the `T9` B-rep solid to the dual-organ Geodesic Mind + Toroidal Heart Ring is queued for the CAD lane (`COMPUTE_HARDWARE_ARCHITECTURE_SPEC.md` §7), and the entire diamond geodesic core remains strictly `Claim` / `Open` pending all five pre-registered bench measurements ([Gates `G1`–`G5`](cadence-memory.html#five-pre-registered-gates-for-the-diamond-geodesic-core-open)).
+<!-- COMPUTE_SVG:T9_DUAL_ORGAN_CORE:BEGIN -->
+<div class="diagram">
+<svg viewBox="0 0 960 646" role="group" aria-labelledby="t9-title t9-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title id="t9-title">CAD blueprint of Ultimate Barrel T9 dual-organ compute core and optically-gated chamber aperture</title>
+<desc id="t9-desc">Left panel shows the equatorial plan view inside the Ø1,240 by 550 mm T9 plinth: a central Ø150 mm achiral CVD-diamond acousto-optic geodesic Mind shell with 12 gold GHz SAW transducers and 12 cyan optical waveguides creating M times N photoelastic couplings, encircled by a concentric R_major 155 mm toroidal high-Q optical Heart ring linked by six radial evanescent small-gain bridges, flanked by the Master Light Comb Engine, 8 cm3 Fe:LiNbO3 Keeper Vault with passive PCM, and permanent digital Verifier Blade. Right panels show the full T9 Ultimate Barrel axial cutaway and the optically-gated photoconductive piezo film inset.</desc>
+<rect x="0" y="0" width="960" height="646" rx="12" fill="#fffefa" stroke="#cbd5cf" stroke-width="1"/>
+<defs>
+<marker id="t9-arr-teal" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#186b60"/></marker>
+<marker id="t9-arr-teal-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#186b60"/></marker>
+<marker id="t9-arr-gold" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#8f6d10"/></marker>
+<marker id="t9-arr-gold-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#8f6d10"/></marker>
+<marker id="t9-arr-purple" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#6b3fa0"/></marker>
+<marker id="t9-arr-purple-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#6b3fa0"/></marker>
+<marker id="t9-arr-blue" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#1e4985"/></marker>
+<marker id="t9-arr-blue-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#1e4985"/></marker>
+<marker id="t9-arr-cyan" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#0e7490"/></marker>
+<marker id="t9-arr-cyan-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#0e7490"/></marker>
+<marker id="t9-arr-copper" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#b45309"/></marker>
+<marker id="t9-arr-copper-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#b45309"/></marker>
+<marker id="t9-arr-crimson" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#9b2226"/></marker>
+<marker id="t9-arr-crimson-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#9b2226"/></marker>
+<marker id="t9-arr-dim" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#5e6f68"/></marker>
+<marker id="t9-arr-dim-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#5e6f68"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="52" rx="11" fill="#f2f5ef"/>
+<line x1="1" y1="53" x2="959" y2="53" stroke="#cbd5cf" stroke-width="1"/>
+<text x="20" y="24" font-size="13.2" font-weight="800" letter-spacing="0.35" fill="#173630">CAD BLUEPRINT · ULTIMATE BARREL T9: DUAL-ORGAN CORE &amp; OPTICALLY-GATED APERTURE</text>
+<text x="20" y="42" font-size="10.2" fill="#3d4d47">Optimizing Compute §10 · Toroidal Heart Ring + CVD-Diamond SAW×Waveguide Geodesic Mind (M·N) + Permanent Verifier</text>
+<rect x="757.6" y="14" width="184.4" height="24" rx="5" fill="#fffefa" stroke="#186b60" stroke-width="1.1"/>
+<text x="849.8" y="29.5" text-anchor="middle" font-size="9" font-weight="750" letter-spacing="0.4" fill="#186b60">CLAIM / OPEN · GATES G1–G5</text>
+<rect x="18" y="64" width="518" height="564" rx="9" fill="#f7faf8" stroke="#cbd5cf" stroke-width="1.2"/>
+<g stroke="#cbd5cf" stroke-width="0.5" opacity="0.42">
+<line x1="42.0" y1="64.0" x2="42.0" y2="628.0"/>
+<line x1="66.0" y1="64.0" x2="66.0" y2="628.0"/>
+<line x1="90.0" y1="64.0" x2="90.0" y2="628.0"/>
+<line x1="114.0" y1="64.0" x2="114.0" y2="628.0"/>
+<line x1="138.0" y1="64.0" x2="138.0" y2="628.0"/>
+<line x1="162.0" y1="64.0" x2="162.0" y2="628.0"/>
+<line x1="186.0" y1="64.0" x2="186.0" y2="628.0"/>
+<line x1="210.0" y1="64.0" x2="210.0" y2="628.0"/>
+<line x1="234.0" y1="64.0" x2="234.0" y2="628.0"/>
+<line x1="258.0" y1="64.0" x2="258.0" y2="628.0"/>
+<line x1="282.0" y1="64.0" x2="282.0" y2="628.0"/>
+<line x1="306.0" y1="64.0" x2="306.0" y2="628.0"/>
+<line x1="330.0" y1="64.0" x2="330.0" y2="628.0"/>
+<line x1="354.0" y1="64.0" x2="354.0" y2="628.0"/>
+<line x1="378.0" y1="64.0" x2="378.0" y2="628.0"/>
+<line x1="402.0" y1="64.0" x2="402.0" y2="628.0"/>
+<line x1="426.0" y1="64.0" x2="426.0" y2="628.0"/>
+<line x1="450.0" y1="64.0" x2="450.0" y2="628.0"/>
+<line x1="474.0" y1="64.0" x2="474.0" y2="628.0"/>
+<line x1="498.0" y1="64.0" x2="498.0" y2="628.0"/>
+<line x1="522.0" y1="64.0" x2="522.0" y2="628.0"/>
+<line x1="18.0" y1="88.0" x2="536.0" y2="88.0"/>
+<line x1="18.0" y1="112.0" x2="536.0" y2="112.0"/>
+<line x1="18.0" y1="136.0" x2="536.0" y2="136.0"/>
+<line x1="18.0" y1="160.0" x2="536.0" y2="160.0"/>
+<line x1="18.0" y1="184.0" x2="536.0" y2="184.0"/>
+<line x1="18.0" y1="208.0" x2="536.0" y2="208.0"/>
+<line x1="18.0" y1="232.0" x2="536.0" y2="232.0"/>
+<line x1="18.0" y1="256.0" x2="536.0" y2="256.0"/>
+<line x1="18.0" y1="280.0" x2="536.0" y2="280.0"/>
+<line x1="18.0" y1="304.0" x2="536.0" y2="304.0"/>
+<line x1="18.0" y1="328.0" x2="536.0" y2="328.0"/>
+<line x1="18.0" y1="352.0" x2="536.0" y2="352.0"/>
+<line x1="18.0" y1="376.0" x2="536.0" y2="376.0"/>
+<line x1="18.0" y1="400.0" x2="536.0" y2="400.0"/>
+<line x1="18.0" y1="424.0" x2="536.0" y2="424.0"/>
+<line x1="18.0" y1="448.0" x2="536.0" y2="448.0"/>
+<line x1="18.0" y1="472.0" x2="536.0" y2="472.0"/>
+<line x1="18.0" y1="496.0" x2="536.0" y2="496.0"/>
+<line x1="18.0" y1="520.0" x2="536.0" y2="520.0"/>
+<line x1="18.0" y1="544.0" x2="536.0" y2="544.0"/>
+<line x1="18.0" y1="568.0" x2="536.0" y2="568.0"/>
+<line x1="18.0" y1="592.0" x2="536.0" y2="592.0"/>
+<line x1="18.0" y1="616.0" x2="536.0" y2="616.0"/>
+</g>
+<text x="32" y="84" font-size="10.8" font-weight="800" fill="#173630">A · T9 PLINTH DUAL-ORGAN CORE (EQUATORIAL PLAN VIEW)</text>
+<text x="32" y="99" font-size="9.0" fill="#3d4d47">Inside Ø1,240 × 550 mm plinth (free of Rev S 22.5 mm flat-slot cap)</text>
+<circle cx="277.0" cy="352.0" r="168" fill="none" stroke="#cbd5cf" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="341.1" y1="315.0" x2="384.4" y2="290.0" stroke="#0e7490" stroke-width="3.8" opacity="0.75"/>
+<line x1="341.1" y1="315.0" x2="384.4" y2="290.0" stroke="#fffefa" stroke-width="1.2" stroke-dasharray="3 2"/>
+<circle cx="362.7" cy="302.5" r="5.2" fill="#ecfeff" stroke="#0e7490" stroke-width="1.3"/>
+<line x1="277.0" y1="278.0" x2="277.0" y2="228.0" stroke="#0e7490" stroke-width="3.8" opacity="0.75"/>
+<line x1="277.0" y1="278.0" x2="277.0" y2="228.0" stroke="#fffefa" stroke-width="1.2" stroke-dasharray="3 2"/>
+<circle cx="277.0" cy="253.0" r="5.2" fill="#ecfeff" stroke="#0e7490" stroke-width="1.3"/>
+<line x1="212.9" y1="315.0" x2="169.6" y2="290.0" stroke="#0e7490" stroke-width="3.8" opacity="0.75"/>
+<line x1="212.9" y1="315.0" x2="169.6" y2="290.0" stroke="#fffefa" stroke-width="1.2" stroke-dasharray="3 2"/>
+<circle cx="191.3" cy="302.5" r="5.2" fill="#ecfeff" stroke="#0e7490" stroke-width="1.3"/>
+<line x1="212.9" y1="389.0" x2="169.6" y2="414.0" stroke="#0e7490" stroke-width="3.8" opacity="0.75"/>
+<line x1="212.9" y1="389.0" x2="169.6" y2="414.0" stroke="#fffefa" stroke-width="1.2" stroke-dasharray="3 2"/>
+<circle cx="191.3" cy="401.5" r="5.2" fill="#ecfeff" stroke="#0e7490" stroke-width="1.3"/>
+<line x1="277.0" y1="426.0" x2="277.0" y2="476.0" stroke="#0e7490" stroke-width="3.8" opacity="0.75"/>
+<line x1="277.0" y1="426.0" x2="277.0" y2="476.0" stroke="#fffefa" stroke-width="1.2" stroke-dasharray="3 2"/>
+<circle cx="277.0" cy="451.0" r="5.2" fill="#ecfeff" stroke="#0e7490" stroke-width="1.3"/>
+<line x1="341.1" y1="389.0" x2="384.4" y2="414.0" stroke="#0e7490" stroke-width="3.8" opacity="0.75"/>
+<line x1="341.1" y1="389.0" x2="384.4" y2="414.0" stroke="#fffefa" stroke-width="1.2" stroke-dasharray="3 2"/>
+<circle cx="362.7" cy="401.5" r="5.2" fill="#ecfeff" stroke="#0e7490" stroke-width="1.3"/>
+<circle cx="277.0" cy="352.0" r="134.0" fill="none" stroke="#186b60" stroke-width="20" opacity="0.22"/>
+<circle cx="277.0" cy="352.0" r="144.0" fill="none" stroke="#186b60" stroke-width="1.8"/>
+<circle cx="277.0" cy="352.0" r="124.0" fill="none" stroke="#186b60" stroke-width="1.8"/>
+<circle cx="277.0" cy="352.0" r="134.0" fill="none" stroke="#186b60" stroke-width="1.3" stroke-dasharray="10 6"/>
+<rect x="130" y="180" width="356" height="20" rx="4" fill="#fffefa" fill-opacity="0.94" stroke="#186b60" stroke-width="0.9"/>
+<text x="308" y="193.2" text-anchor="middle" font-size="7.9" font-weight="800" fill="#186b60">TOROIDAL HIGH-Q OPTICAL HEART RING (R_maj = 155 · r_min = 18 mm · χ = 0)</text>
+<circle cx="277.0" cy="352.0" r="70.0" fill="#eef4fb" stroke="#1e4985" stroke-width="2.4"/>
+<circle cx="277.0" cy="352.0" r="62.0" fill="#fffefa" fill-opacity="0.5" stroke="#1e4985" stroke-width="1.1" stroke-dasharray="3 2"/>
+<g stroke="#1e4985" stroke-width="0.9" opacity="0.48" fill="none">
+<polygon points="302.0,352.0 289.5,330.3 264.5,330.3 252.0,352.0 264.5,373.7 289.5,373.7"/>
+<polygon points="328.0,352.0 321.2,326.5 302.5,307.8 277.0,301.0 251.5,307.8 232.8,326.5 226.0,352.0 232.8,377.5 251.5,396.2 277.0,403.0 302.5,396.2 321.2,377.5"/>
+<line x1="302.0" y1="352.0" x2="321.2" y2="377.5"/>
+<line x1="302.0" y1="352.0" x2="328.0" y2="352.0"/>
+<line x1="302.0" y1="352.0" x2="321.2" y2="326.5"/>
+<line x1="289.5" y1="330.3" x2="321.2" y2="326.5"/>
+<line x1="289.5" y1="330.3" x2="302.5" y2="307.8"/>
+<line x1="289.5" y1="330.3" x2="277.0" y2="301.0"/>
+<line x1="264.5" y1="330.3" x2="277.0" y2="301.0"/>
+<line x1="264.5" y1="330.3" x2="251.5" y2="307.8"/>
+<line x1="264.5" y1="330.3" x2="232.8" y2="326.5"/>
+<line x1="252.0" y1="352.0" x2="232.8" y2="326.5"/>
+<line x1="252.0" y1="352.0" x2="226.0" y2="352.0"/>
+<line x1="252.0" y1="352.0" x2="232.8" y2="377.5"/>
+<line x1="264.5" y1="373.7" x2="232.8" y2="377.5"/>
+<line x1="264.5" y1="373.7" x2="251.5" y2="396.2"/>
+<line x1="264.5" y1="373.7" x2="277.0" y2="403.0"/>
+<line x1="289.5" y1="373.7" x2="277.0" y2="403.0"/>
+<line x1="289.5" y1="373.7" x2="302.5" y2="396.2"/>
+<line x1="289.5" y1="373.7" x2="321.2" y2="377.5"/>
+</g>
+<circle cx="277.0" cy="352.0" r="19" fill="none" stroke="#8f6d10" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.72"/>
+<circle cx="277.0" cy="352.0" r="34" fill="none" stroke="#8f6d10" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.72"/>
+<circle cx="277.0" cy="352.0" r="48" fill="none" stroke="#8f6d10" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.72"/>
+<line x1="335.9" y1="336.2" x2="218.1" y2="367.8" stroke="#0e7490" stroke-width="1.1" opacity="0.65"/>
+<line x1="320.1" y1="308.9" x2="233.9" y2="395.1" stroke="#0e7490" stroke-width="1.1" opacity="0.65"/>
+<line x1="292.8" y1="293.1" x2="261.2" y2="410.9" stroke="#0e7490" stroke-width="1.1" opacity="0.65"/>
+<line x1="261.2" y1="293.1" x2="292.8" y2="410.9" stroke="#0e7490" stroke-width="1.1" opacity="0.65"/>
+<line x1="233.9" y1="308.9" x2="320.1" y2="395.1" stroke="#0e7490" stroke-width="1.1" opacity="0.65"/>
+<line x1="218.1" y1="336.2" x2="335.9" y2="367.8" stroke="#0e7490" stroke-width="1.1" opacity="0.65"/>
+<rect x="345.2" y="347.0" width="7.6" height="10" rx="1.5" transform="rotate(-0.0 349.0 352.0)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="347.5" cy="333.1" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="335.6" y="311.0" width="7.6" height="10" rx="1.5" transform="rotate(-30.0 339.4 316.0)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="328.6" cy="300.4" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="309.2" y="284.6" width="7.6" height="10" rx="1.5" transform="rotate(-60.0 313.0 289.6)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="295.9" cy="281.5" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="273.2" y="275.0" width="7.6" height="10" rx="1.5" transform="rotate(-90.0 277.0 280.0)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="258.1" cy="281.5" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="237.2" y="284.6" width="7.6" height="10" rx="1.5" transform="rotate(-120.0 241.0 289.6)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="225.4" cy="300.4" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="210.8" y="311.0" width="7.6" height="10" rx="1.5" transform="rotate(-150.0 214.6 316.0)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="206.5" cy="333.1" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="201.2" y="347.0" width="7.6" height="10" rx="1.5" transform="rotate(-180.0 205.0 352.0)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="206.5" cy="370.9" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="210.8" y="383.0" width="7.6" height="10" rx="1.5" transform="rotate(-210.0 214.6 388.0)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="225.4" cy="403.6" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="237.2" y="409.4" width="7.6" height="10" rx="1.5" transform="rotate(-240.0 241.0 414.4)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="258.1" cy="422.5" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="273.2" y="419.0" width="7.6" height="10" rx="1.5" transform="rotate(-270.0 277.0 424.0)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="295.9" cy="422.5" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="309.2" y="409.4" width="7.6" height="10" rx="1.5" transform="rotate(-300.0 313.0 414.4)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="328.6" cy="403.6" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="335.6" y="383.0" width="7.6" height="10" rx="1.5" transform="rotate(-330.0 339.4 388.0)" fill="#eab308" stroke="#713f12" stroke-width="1"/>
+<circle cx="347.5" cy="370.9" r="3.4" fill="#0e7490" stroke="#fffefa" stroke-width="0.9"/>
+<rect x="214.0" y="330.0" width="126" height="44" rx="6" fill="#fffefa" fill-opacity="0.94" stroke="#1e4985" stroke-width="1.2"/>
+<text x="277.0" y="345.0" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e4985">CVD-DIAMOND MIND</text>
+<text x="277.0" y="357.0" text-anchor="middle" font-size="7.7" font-weight="700" fill="#173630">OD 150 mm · M SAW × N opt</text>
+<text x="277.0" y="368.0" text-anchor="middle" font-size="7.4" fill="#5e6f68">Achiral / 2-gyroid · |ξ| &lt; 10⁻¹²</text>
+<rect x="358" y="218" width="166" height="28" rx="5" fill="#ecfeff" stroke="#0e7490" stroke-width="1.1"/>
+<text x="441" y="230" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0e7490">6× Evanescent Tap Bridges</text>
+<text x="441" y="241" text-anchor="middle" font-size="7.5" fill="#3d4d47">κ = 0.05–0.15 (Small-Gain lock)</text>
+<rect x="30" y="110" width="152" height="54" rx="7" fill="#fdf6e3" stroke="#8f6d10" stroke-width="1.4"/>
+<text x="106" y="127" text-anchor="middle" font-size="9.0" font-weight="800" fill="#6b5006">MASTER LIGHT COMB</text>
+<text x="106" y="140" text-anchor="middle" font-size="8.0" fill="#3d4d47">160×90×55 mm enclosure</text>
+<text x="106" y="153" text-anchor="middle" font-size="7.8" fill="#7c5d0a">Feeds Heart, Mind &amp; 62 pods</text>
+<rect x="30" y="514" width="174" height="66" rx="7" fill="#f4eff9" stroke="#6b3fa0" stroke-width="1.5"/>
+<text x="117" y="532" text-anchor="middle" font-size="9.0" font-weight="800" fill="#6b3fa0">8 cm³ KEEPER VAULT (M04)</text>
+<text x="117" y="547" text-anchor="middle" font-size="8.0" fill="#3d4d47">Fe:LiNbO₃ + Passive PCM (E→E*)</text>
+<text x="117" y="560" text-anchor="middle" font-size="7.8" fill="#6b3fa0">Two-color non-destructive recall</text>
+<text x="117" y="572" text-anchor="middle" font-size="7.6" fill="#5e6f68">Heals barrel trunk phase drift</text>
+<rect x="348" y="514" width="174" height="66" rx="7" fill="#fdeeee" stroke="#9b2226" stroke-width="1.5"/>
+<text x="435" y="532" text-anchor="middle" font-size="9.0" font-weight="800" fill="#9b2226">PERMANENT VERIFIER BLADE</text>
+<text x="435" y="547" text-anchor="middle" font-size="8.0" fill="#6b1d23">FPGA / ASIC · 140×12×95 mm</text>
+<text x="435" y="560" text-anchor="middle" font-size="7.8" fill="#6b1d23">Compact 62-pod chord tap ONLY</text>
+<text x="435" y="572" text-anchor="middle" font-size="7.6" fill="#9b2226">Tempo-1 safety + Piece-D check</text>
+<g fill="none" stroke-width="2">
+<path d="M88 164 V246 L166 276" stroke="#8f6d10" marker-end="url(#t9-arr-gold)"/>
+<path d="M132 514 V468 L174 446" stroke="#6b3fa0" marker-end="url(#t9-arr-purple)"/>
+<path d="M178 442 L138 464 V514" stroke="#6b3fa0" stroke-dasharray="4 2.5"/>
+<path d="M380 448 L422 478 V512" stroke="#9b2226" marker-end="url(#t9-arr-crimson)"/>
+</g>
+<rect x="30" y="592" width="492" height="24" rx="4" fill="#f2f5ef"/>
+<text x="276" y="607" text-anchor="middle" font-size="7.9" font-weight="700" fill="#173630">■ Gold = M GHz SAW (AlN/ScAlN)   ● Cyan = N optical waveguides   → M·N couplings (Δn = −½n³p_eff·ε)</text>
+<rect x="550" y="64" width="392" height="360" rx="9" fill="#f7faf8" stroke="#cbd5cf" stroke-width="1.2"/>
+<text x="564" y="84" font-size="10.8" font-weight="800" fill="#173630">B · T9 BARREL AXIAL CUTAWAY</text>
+<text x="564" y="98" font-size="8.9" fill="#3d4d47">Ø920 mm chamber + 39 L quench + Ø1,240 × 550 mm plinth</text>
+<rect x="624.0" y="122" width="244" height="148" rx="10" fill="#dbeafe" fill-opacity="0.72" stroke="#1e4985" stroke-width="1.4"/>
+<rect x="652.0" y="132" width="188" height="128" rx="6" fill="#fffefa" stroke="#186b60" stroke-width="1.8"/>
+<rect x="669.0" y="126" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="669.0" y="259" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="693.0" y="126" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="693.0" y="259" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="717.0" y="126" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="717.0" y="259" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="741.0" y="126" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="741.0" y="259" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="765.0" y="126" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="765.0" y="259" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="789.0" y="126" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="789.0" y="259" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="813.0" y="126" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="813.0" y="259" width="10" height="7" rx="1.5" fill="#186b60"/>
+<rect x="645.0" y="150" width="8" height="8" rx="1.5" fill="#186b60"/>
+<rect x="839.0" y="150" width="8" height="8" rx="1.5" fill="#186b60"/>
+<rect x="645.0" y="178" width="8" height="8" rx="1.5" fill="#186b60"/>
+<rect x="839.0" y="178" width="8" height="8" rx="1.5" fill="#186b60"/>
+<rect x="645.0" y="206" width="8" height="8" rx="1.5" fill="#186b60"/>
+<rect x="839.0" y="206" width="8" height="8" rx="1.5" fill="#186b60"/>
+<rect x="645.0" y="234" width="8" height="8" rx="1.5" fill="#186b60"/>
+<rect x="839.0" y="234" width="8" height="8" rx="1.5" fill="#186b60"/>
+<text x="746.0" y="176" text-anchor="middle" font-size="10.0" font-weight="800" fill="#173630">Ø920 × 8 mm CHAMBER</text>
+<text x="746.0" y="192" text-anchor="middle" font-size="8.7" fill="#186b60">62 Tri-Field Pods (Sound+Light+EM)</text>
+<text x="746.0" y="207" text-anchor="middle" font-size="8.3" fill="#1e4985">39 L / 8.2 MJ Quench Water Jacket</text>
+<text x="746.0" y="222" text-anchor="middle" font-size="8.1" fill="#5e6f68">Optically-gated continuous aperture</text>
+<rect x="612.0" y="274" width="268" height="16" rx="8" fill="#fed7aa" stroke="#b45309" stroke-width="1.5"/>
+<text x="746.0" y="285.2" text-anchor="middle" font-size="8.3" font-weight="800" fill="#b45309">10 kV L2 ENERGY-RECAPTURE BUS TORUS</text>
+<rect x="600.0" y="294" width="292" height="100" rx="8" fill="#f2f5ef" stroke="#173630" stroke-width="1.6"/>
+<circle cx="746.0" cy="340" r="24" fill="#eef4fb" stroke="#1e4985" stroke-width="1.8"/>
+<text x="746.0" y="343" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1e4985">Geodesic</text>
+<path d="M732.0 361 L722.0 394 M760.0 361 L770.0 394 M746.0 364 V394" stroke="#173630" stroke-width="1.5"/>
+<circle cx="698.0" cy="340" r="9" fill="#d6ece7" stroke="#186b60" stroke-width="1.8"/>
+<circle cx="794.0" cy="340" r="9" fill="#d6ece7" stroke="#186b60" stroke-width="1.8"/>
+<line x1="707.0" y1="340" x2="722.0" y2="340" stroke="#0e7490" stroke-width="2.2"/>
+<line x1="770.0" y1="340" x2="785.0" y2="340" stroke="#0e7490" stroke-width="2.2"/>
+<rect x="612.0" y="318" width="56" height="46" rx="4" fill="#f4eff9" stroke="#6b3fa0" stroke-width="1.3"/>
+<text x="640.0" y="338" text-anchor="middle" font-size="7.7" font-weight="800" fill="#6b3fa0">8 cm³</text>
+<text x="640.0" y="350" text-anchor="middle" font-size="7.4" fill="#3d4d47">Vault/PCM</text>
+<rect x="824.0" y="318" width="56" height="46" rx="4" fill="#fdeeee" stroke="#9b2226" stroke-width="1.3"/>
+<text x="852.0" y="338" text-anchor="middle" font-size="7.7" font-weight="800" fill="#9b2226">Verifier</text>
+<text x="852.0" y="350" text-anchor="middle" font-size="7.4" fill="#6b1d23">Piece D</text>
+<path d="M640.0 318 V266" stroke="#6b3fa0" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#t9-arr-purple)"/>
+<path d="M852.0 318 V266" stroke="#8f6d10" stroke-width="1.8" marker-end="url(#t9-arr-gold)"/>
+<rect x="622.0" y="394" width="28" height="12" rx="3" fill="#173630"/>
+<rect x="732.0" y="394" width="28" height="12" rx="3" fill="#173630"/>
+<rect x="842.0" y="394" width="28" height="12" rx="3" fill="#173630"/>
+<text x="746.0" y="417" text-anchor="middle" font-size="8.0" font-weight="700" fill="#5e6f68">3× Load-Cell Balance Feet · Plinth Ø1,240 × 550 mm (≥ 25 mm clearances)</text>
+<rect x="550" y="436" width="392" height="192" rx="9" fill="#f7faf8" stroke="#8f6d10" stroke-width="1.3"/>
+<text x="564" y="456" font-size="10.4" font-weight="800" fill="#173630">C · INSET J7: OPTICALLY-GATED PIEZO FILM (~10⁵ PIXELS)</text>
+<text x="564" y="470" font-size="8.7" fill="#3d4d47">1 shared AC rail + 1 projected hologram replaces 10⁵ drive wires</text>
+<text x="572" y="495" font-size="7.9" font-weight="750" fill="#186b60">Lit patches launch</text>
+<text x="572" y="505" font-size="7.9" font-weight="750" fill="#186b60">acoustic wave →</text>
+<rect x="572" y="510" width="344" height="8" fill="#475569"/>
+<rect x="572" y="518" width="344" height="22" fill="#d6ece7" stroke="#186b60" stroke-width="1.1"/>
+<text x="580" y="532" font-size="8.2" font-weight="750" fill="#173630">Continuous Piezo Film</text>
+<rect x="572" y="540" width="344" height="21" fill="#e2e8f0" stroke="#64748b" stroke-width="1.1"/>
+<text x="580" y="553.5" font-size="8.2" font-weight="750" fill="#334155">Photoconductive Layer</text>
+<rect x="572" y="561" width="344" height="12" fill="#fdf6e3" stroke="#8f6d10" stroke-width="1.1"/>
+<text x="580" y="570" font-size="7.8" font-weight="800" fill="#6b5006">1 Shared Global AC Ultrasonic Rail (ITO transparent electrode)</text>
+<path d="M728 604 V575" stroke="#8f6d10" stroke-width="2.8" marker-end="url(#t9-arr-gold)"/>
+<rect x="715" y="540" width="26" height="21" fill="#fde047" opacity="0.88" stroke="#8f6d10" stroke-width="1"/>
+<text x="728" y="553.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#713f12">ON</text>
+<rect x="715" y="518" width="26" height="22" fill="#186b60" opacity="0.35"/>
+<path d="M728 509 V486" stroke="#186b60" stroke-width="2" marker-end="url(#t9-arr-teal)"/>
+<path d="M796 604 V575" stroke="#8f6d10" stroke-width="2.8" marker-end="url(#t9-arr-gold)"/>
+<rect x="783" y="540" width="26" height="21" fill="#fde047" opacity="0.88" stroke="#8f6d10" stroke-width="1"/>
+<text x="796" y="553.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#713f12">ON</text>
+<rect x="783" y="518" width="26" height="22" fill="#186b60" opacity="0.35"/>
+<path d="M796 509 V486" stroke="#186b60" stroke-width="2" marker-end="url(#t9-arr-teal)"/>
+<path d="M864 604 V575" stroke="#8f6d10" stroke-width="2.8" marker-end="url(#t9-arr-gold)"/>
+<rect x="851" y="540" width="26" height="21" fill="#fde047" opacity="0.88" stroke="#8f6d10" stroke-width="1"/>
+<text x="864" y="553.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#713f12">ON</text>
+<rect x="851" y="518" width="26" height="22" fill="#186b60" opacity="0.35"/>
+<path d="M864 509 V486" stroke="#186b60" stroke-width="2" marker-end="url(#t9-arr-teal)"/>
+<text x="762" y="553.5" text-anchor="middle" font-size="7.2" fill="#64748b">OFF</text>
+<text x="830" y="553.5" text-anchor="middle" font-size="7.2" fill="#64748b">OFF</text>
+<text x="746" y="618" text-anchor="middle" font-size="8.0" font-weight="750" fill="#6b5006">Projected optical control wavefront from M03 / M05 (sets local amplitude &amp; phase)</text>
+</svg>
+</div>
+<!-- COMPUTE_SVG:T9_DUAL_ORGAN_CORE:END -->
+
+Both the `T9` B-rep cutaway and interactive 3D viewer above now implement this full dual-organ Geodesic Mind + Toroidal Heart Ring + Permanent Verifier Blade blueprint inside the `Ø1,240 × 550 mm` plinth (`COMPUTE_HARDWARE_ARCHITECTURE_SPEC.md` §7–§8), while the entire diamond geodesic core remains strictly `Claim` / `Open` pending all five pre-registered bench measurements ([Gates `G1`–`G5`](cadence-memory.html#five-pre-registered-gates-for-the-diamond-geodesic-core-open)).
 
 A step can be skipped once its test passes. A prototype part is replaced only when its measured test passes ([the swap rule](upgrades.html#the-swap-rule)).
 
