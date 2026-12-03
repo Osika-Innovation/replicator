@@ -16,14 +16,14 @@
       "work_gap_mm": 240.0
     },
     "ultimate_barrel": {
-      "label": "Ultimate Open-Alcove D-Arch Monolith (Ø920 mm Scale-Up)",
+      "label": "Ultimate Biomimetic & Crystalline D-Arch Monolith (Ø920 mm Scale-Up)",
       "bundle": "../assets/cad/ultimate_barrel",
       "envelope_mm": [
         1171,
         1060,
-        1806
+        2300
       ],
-      "work_gap_mm": 550.0
+      "work_gap_mm": 860.0
     }
   },
   "manufacturing_processes": [
@@ -245,13 +245,13 @@
     "barrel_iso": {
       "label": "Ultimate Scale-Up",
       "offset": [
-        3550,
-        1650,
-        2950
+        4150,
+        1850,
+        3400
       ],
       "target": [
         0,
-        885,
+        1140,
         0
       ]
     }
@@ -592,8 +592,8 @@
       "camera": "barrel_iso",
       "cut_suggestion": 100,
       "what_leaves": "Ø240 mm benchtop work envelope and flat appliance bevels.",
-      "what_arrives": "Biomimetic and crystalline refinement of the exact Rev S → T8 full-width flat-backed D-arch architecture at floor-standing stature (1,060 × 1,115 × 1,806 mm, Ø920 mm active aperture, 550.0 mm open reach-in work gap, zero lift, zero top glass wall): (M07) monolithic porcelain D-arch sculpted with two-step 51.83° (arccos(1/φ)) α-quartz crown/plinth facets, carved Wolff's-law trabecular flank coves, flush curved panoramic obsidian visor (zero protruding box), and 45 L (>39 L / 8.2 MJ) plinth quench water annulus; (M01) Ø900 mm X-1 phoxonic end plates with Inverse-Cochlea 8:13 Fibonacci spiral guide ribs, 2×19 flush tri-field apertures ringed in P-1 iridescent colloidal opal collars, backed by Ø880 mm four-layer Holographic EM Plates; (M05) curved deep-sapphire rear alcove with 7 mullions, hexagonal crystal bezels, P-1 opal Huygens bands & 24 flush apertures (62 total, 214° open); (M02) 10 kV copper L2 torus, centered 16-ch fused-silica spine & luminous optical vascular nerve channels; (M03) centered Dual-Organ Compute Core — transparent Ø150 mm CVD-diamond icosahedral Geodesic Mind (30 gold ribs, 12 pentagonal SAW pads, inner harmonic crystal prism) suspended inside a concentric R = 155 mm Torrent-Guasp braided double-helix sapphire Toroidal Heart Ring + 12 hexagonal crystal EML prisms, finned Master Light Engine & finned Permanent FPGA Verifier Blade; (M04) 8 cm³ faceted hexagonal Fe:LiNbO3 crystal keeper vault; (M06) lower optical-quartz vessel housing a 12-flute hyperbolic α-quartz vortex funnel, counter-wound helical titanium vanes, 6 hexagonal crystal return prisms, burnished rose-copper 1:3 DOOR rings & flush curved release drawer; (M08) 4 symmetrical 1 mg balance feet + 24 dragonfly-inspired compound SMI ommatidia lenses.",
-      "video_beat": "Camera pulls back as the iconic T8 desktop D-arch scales smoothly into its 1.81 m biomimetic-crystalline twin — showcasing the 51.83° α-quartz crown, carved Wolff's-law flank ribs, curved panoramic visor, Inverse-Cochlea X-1 spiral work plates and 12-flute hyperbolic quartz reclaim core — before opening cleanly into the braided Torrent-Guasp Toroidal Heart, transparent icosahedral Diamond Mind and hexagonal amber Fe:LiNbO3 crystal vault."
+      "what_arrives": "Full-aspect biomimetic and crystalline scale-up of the exact Rev S → T8 full-width D-arch architecture (1,060 × 1,115 × 2,300 mm, H/W = 2.17:1 matching T8's 2.19:1 — zero chamber shrinking!): (M07) sleek 336 mm porcelain plinth (16% height), monolithic D-arch cradle & two-step 51.83° (arccos(1/φ)) α-quartz crown, carved Wolff's-law flank coves, flush curved panoramic obsidian visor, and 45.4 L (>39 L / 8.2 MJ) plinth quench water annulus; (M01) Ø900 mm X-1 phoxonic end plates across an open 860.0 mm work gap (H/D = 0.935) with Inverse-Cochlea 8:13 Fibonacci spiral ribs, 2×19 P-1 opal-collared tri-field apertures, and Ø880 mm Holographic EM Plates; (M05) full-height 860 mm curved deep-sapphire rear alcove with 7 mullions, hexagonal bezels, P-1 opal Huygens bars & 3×12 = 36 flush apertures (74 total ports matching final_chamber.py full-aspect coverage, 214° open); (M02) 10 kV copper L2 torus, centered 16-ch fused-silica spine & luminous optical vascular veins; (M03) centered Dual-Organ Compute Core — transparent Ø150 mm CVD-diamond icosahedral Geodesic Mind inside a concentric R = 155 mm Torrent-Guasp braided double-helix sapphire Toroidal Heart Ring + 12 hexagonal crystal EML prisms, finned Master Light Engine & finned Permanent FPGA Verifier Blade; (M04) 8 cm³ faceted hexagonal Fe:LiNbO3 crystal keeper vault; (M06) tall 840 mm (H/D = 0.91) lower optical-quartz storage/reclaim vessel housing a 12-flute hyperbolic α-quartz vortex funnel, counter-wound helical titanium vanes, 6 tall hexagonal crystal return prisms, burnished rose-copper 1:3 DOOR rings & flush curved release drawer; (M08) 4 symmetrical 1 mg balance feet + 24 dragonfly-inspired compound SMI ommatidia lenses.",
+      "video_beat": "Camera pulls back smoothly as the iconic T8 desktop D-arch scales directly 3.6× into its 2.30 m biomimetic-crystalline twin — keeping the exact same generous tall build alcove and lower storage vessel proportions — before opening cleanly into the braided Torrent-Guasp Toroidal Heart, transparent icosahedral Diamond Mind and hexagonal amber Fe:LiNbO3 crystal vault."
     }
   ],
   "replace_rules": {

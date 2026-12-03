@@ -231,10 +231,10 @@ async function start(el) {
     const narrowPad = aspect < 0.95 ? (0.98 / aspect) : 1.0;
     const stdKeys = new Set(['iso', 'front', 'rear', 'top', 'side']);
     if (isB && stdKeys.has(presetKey)) {
-      const c = new THREE.Vector3(0, 885, 0);
-      const s = 3.05 * narrowPad;
+      const c = new THREE.Vector3(0, 1140, 0);
+      const s = 3.55 * narrowPad;
       const mapB = {
-        iso: [1180 * s, 540 * s, 960 * s],
+        iso: [1180 * s, 520 * s, 960 * s],
         front: [1750 * s, 260 * s, 0],
         rear: [-1750 * s, 260 * s, 0],
         top: [1, 2100 * s, 1],
@@ -252,8 +252,8 @@ async function start(el) {
         tgt: new THREE.Vector3(p.target[0], p.target[1], p.target[2]),
       };
     }
-    const c = isB ? new THREE.Vector3(0, 885, 0) : new THREE.Vector3(0, 320, 0);
-    const s = (isB ? 3.05 : 1.0) * narrowPad;
+    const c = isB ? new THREE.Vector3(0, 1140, 0) : new THREE.Vector3(0, 320, 0);
+    const s = (isB ? 3.55 : 1.0) * narrowPad;
     const map = {
       iso: [1180 * s, 520 * s, 960 * s],
       front: [1750 * s, 260 * s, 0],
