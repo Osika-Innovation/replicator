@@ -93,7 +93,7 @@
             "derived"
           ],
           "title": "Target (no cables, no lift)",
-          "short": "Uninterrupted monolithic fused-silica optical spine bus inside the cantilevered C-spine.",
+          "short": "Uninterrupted monolithic fused-silica optical spine bus centered inside the full-width D-arch rear wall.",
           "text": "Once perfected feed and confinement retire the top enclosure and lift mechanism (T8–T9), a continuous laser-written fused-silica waveguide spine connects the plinth toroidal optical core and crystal vault straight into the upper halo and rear active metasurface alcove. Zero moving joints and zero electrical cables."
         }
       ]
@@ -312,8 +312,8 @@
             "open"
           ],
           "title": "Target (open alcove, no lift)",
-          "short": "Monolithic cantilevered ceramic C-spine — top glass cylinder and lift mechanism retired (T8 → T9).",
-          "text": "Perfected feed and field confinement remove the outer top glass cylinder and the entire servo/ball-screw lift mechanism, slimming the rear tower into a single cantilevered porcelain-ceramic and satin-titanium optical C-spine over an open reach-in work alcove (scaled cleanly from Ø240 mm at T8 to Ø920 mm at T9)."
+          "short": "Full-width monolithic porcelain-titanium D-arch — top glass cylinder and lift mechanism retired (T8 → T9).",
+          "text": "Perfected feed and field confinement remove the outer top glass cylinder and the entire servo/ball-screw lift mechanism while preserving the strong, bilaterally symmetrical full-width Rev S D-arch silhouette — fusing the rear cradle and chamfered upper crown into one seamless porcelain-titanium arch over an open reach-in work alcove (scaled directly from Ø240 mm at T8 to Ø920 mm at T9)."
         }
       ]
     },

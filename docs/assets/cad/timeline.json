@@ -16,12 +16,12 @@
       "work_gap_mm": 240.0
     },
     "ultimate_barrel": {
-      "label": "Ultimate Open-Alcove Replicator (Ø920 mm Scale-Up)",
+      "label": "Ultimate Open-Alcove D-Arch Monolith (Ø920 mm Scale-Up)",
       "bundle": "../assets/cad/ultimate_barrel",
       "envelope_mm": [
-        1240,
-        1240,
-        1250
+        1171,
+        1060,
+        1806
       ],
       "work_gap_mm": 550.0
     }
@@ -245,13 +245,13 @@
     "barrel_iso": {
       "label": "Ultimate Scale-Up",
       "offset": [
-        2650,
-        1280,
-        2180
+        3550,
+        1650,
+        2950
       ],
       "target": [
         0,
-        595,
+        885,
         0
       ]
     }
@@ -526,8 +526,8 @@
       "id": "T8",
       "index": 8,
       "short": "T8 · Asymptotic Desktop",
-      "title": "Asymptotic Open-Alcove Desktop: No Enclosure, No Lift, Nested Toroidal Core",
-      "subtitle": "Perfected feed & wave confinement retire the top glass cylinder and entire lift mechanism — slimming the rear into one cantilevered optical C-spine",
+      "title": "Asymptotic Open-Alcove Desktop: Monolithic D-Arch, No Lift, Nested Toroidal Core",
+      "subtitle": "Perfected feed & wave confinement retire the top glass cylinder and entire lift mechanism while preserving the strong full-width Rev S D-arch silhouette",
       "model": "desktop",
       "module_states": {
         "M01": "R3",
@@ -549,7 +549,7 @@
         "M07",
         "M08"
       ],
-      "made_by": "Monolithic ceramic-titanium C-spine + laser-written glass waveguides + foundry X-1 phoxonic plates & high-Q Hopf toroids",
+      "made_by": "Monolithic porcelain-titanium D-arch + laser-written glass waveguides + foundry X-1 phoxonic plates & high-Q Hopf toroids",
       "unlock_gate": "Perfected open-air feed & confinement + Doors D2/D3 + U3 optical core parity",
       "badges": [
         "claim",
@@ -558,16 +558,16 @@
       ],
       "camera": "iso",
       "cut_suggestion": 100,
-      "what_leaves": "Top glass enclosure cylinder, lift servo, twin ball screws, linear rails, corner lift towers, moving FFC/fiber loops, and every discrete wire.",
-      "what_arrives": "Cohesive open-alcove evolution on the exact Rev S plinth footprint: (M07) razor-slim cantilevered matte-white ceramic & satin-titanium optical C-spine supporting a low-profile upper halo crown with zero lift parts and an open 240.00 mm reach-in work alcove; (M01) satin-quartz X-1 ~10^5-pixel phoxonic boundary plates; (M02) uninterrupted monolithic fused-silica optical spine bus (zero moving joints, zero cables); (M03) sculpted Nested Clifford/Hopf high-Q optical toroidal chamber (R/r = φ) + permanent FPGA verifier; (M04) 8-crystal petabit holographic vault; (M05) sculpted curved obsidian-sapphire active metasurface rear alcove leaving 230° open in front; (M06) compact coaxial CPA reclaim core; (M08) optical rim metrology collar + 1 mg balance feet.",
-      "video_beat": "Graceful subtraction on the exact same porcelain-white plinth: the upper glass cylinder and twin ball-screw lift towers melt away into a single razor-slim cantilevered optical C-spine, opening a crystal-clear 240 mm reach-in work alcove over the glowing nested toroidal optical core and 8-crystal vault."
+      "what_leaves": "Top glass enclosure cylinder, lift servo, twin ball screws, linear rails, bolted lift-tower seams, moving FFC/fiber loops, and every discrete wire.",
+      "what_arrives": "Strong, bilaterally symmetrical monolithic evolution of the exact Rev S D-arch (294 × 307 × 644 mm): (M07) full-width porcelain-ceramic rear cradle and chamfered D-arch upper crown fused into one solid lift-free monolith with twin vertical satin-titanium cheek flutes and an open 240.00 mm reach-in work alcove; (M01) satin-quartz X-1 ~10^5-pixel phoxonic boundary plates; (M02) centered uninterrupted monolithic fused-silica optical spine bus (zero moving joints, zero cables); (M03) sculpted Nested Clifford/Hopf high-Q optical toroidal chamber (R/r = φ) + permanent FPGA verifier; (M04) 8-crystal petabit holographic vault; (M05) deep obsidian-sapphire vertical-column active metasurface rear alcove (6 mirror-symmetric bays, 7 titanium mullions, leaving 216° open in front); (M06) compact coaxial CPA reclaim core; (M08) optical rim metrology collar + 1 mg balance feet.",
+      "video_beat": "Graceful subtraction inside the exact same iconic Rev S D-arch outline: the top glass cylinder, lift screws, rails, and bolted seams melt away into one rigid seamless porcelain-titanium D-arch monolith opening a crystal-clear 240 mm reach-in work alcove over the glowing nested toroidal optical core and 8-crystal vault."
     },
     {
       "id": "T9",
       "index": 9,
       "short": "T9 · Ultimate Scale-Up",
-      "title": "Ultimate Open-Alcove Scale-Up (Ø920 mm Asymptotic Machine)",
-      "subtitle": "The exact T8 ceramic-titanium open-alcove architecture scaled cleanly to a Ø920 mm / 550 mm work alcove with 62 flush tri-field apertures & 8.2 MJ quench",
+      "title": "Ultimate Open-Alcove D-Arch Monolith (Ø920 mm Asymptotic Scale-Up)",
+      "subtitle": "The exact iconic Rev S / T8 full-width D-arch silhouette scaled cleanly to a 1.81 m floor-standing monolith with Ø920 mm / 550 mm open work alcove, 62 flush apertures & Dual-Organ Core",
       "model": "ultimate_barrel",
       "module_states": {
         "M01": "R3-Barrel",
@@ -582,8 +582,8 @@
       "upgraded_modules": [
         "M07"
       ],
-      "made_by": "Scaled monolithic ceramic-titanium C-monolith + self-replicated flush tri-field & optical modules",
-      "unlock_gate": "U7-ASYMPTOTIC-CELL (BOUNDS.md floors + FINAL_CHAMBER.md bounds + open-alcove confinement)",
+      "made_by": "Scaled monolithic porcelain-titanium D-arch + self-replicated flush tri-field & Dual-Organ optical core",
+      "unlock_gate": "U7-ASYMPTOTIC-CELL (BOUNDS.md floors + FINAL_CHAMBER.md bounds + Gates G1–G5)",
       "badges": [
         "claim",
         "derived",
@@ -592,8 +592,8 @@
       "camera": "barrel_iso",
       "cut_suggestion": 100,
       "what_leaves": "Ø240 mm benchtop work envelope.",
-      "what_arrives": "Same sleek ceramic-white, satin-titanium, and obsidian-sapphire open-alcove language scaled 3.7× (Ø920 mm active aperture, 550 mm open reach-in work gap, Ø1,240×550 mm chamfered plinth, zero lift mechanism, zero outer cylinder wall): (M01) Ø900 mm satin-quartz X-1 phoxonic end halos with 2×19 flush golden-spiral tri-field rings; (M05) sculpted obsidian-sapphire curved rear metasurface alcove carrying 24 flush recessed tri-field apertures (62 total, leaving 220° open in front); (M07) monolithic cantilevered rear C-spine + 39 L / 8.2 MJ thermal quench water annulus inside plinth; (M02) 10 kV copper L2 recapture torus + 16-channel monolithic optical spine bus; (M03) hero large Nested Clifford-Torus optical wave core + permanent FPGA Verifier; (M04) 8 cm³ Fe:LiNbO3 petabit keeper vault; (M06) flush 350×350×180 mm release drawer + coaxial species store; (M08) 3 brushed-titanium 1 mg balance feet (test S1).",
-      "video_beat": "Camera pulls back smoothly as the sleek T8 open-alcove desktop scales cleanly into its floor-standing Ø1.24 m sibling — sharing the identical ceramic-white cantilever silhouette — before a clean cutaway reveals the large nested sapphire toroidal optical core, amber 8 cm³ crystal vault, 10 kV copper bus torus, and 39 L quench annulus."
+      "what_arrives": "Identical iconic Rev S → T8 full-width flat-backed D-arch architecture scaled cleanly to floor-standing stature (1,060 × 1,115 × 1,806 mm, Ø920 mm active aperture, 550.0 mm open reach-in work gap, zero lift, zero top glass wall): (M07) monolithic porcelain D-arch cradle, chamfered upper crown, twin vertical satin-titanium cheek flutes, angled front console wedge, and 45 L (>39 L / 8.2 MJ) plinth quench water annulus; (M01) Ø900 mm satin-quartz X-1 phoxonic end plates with 2×19 flush golden-spiral tri-field rings; (M05) curved obsidian-sapphire rear alcove with 7 titanium mullions & 24 flush tri-field apertures (62 total, leaving 214° open); (M02) 10 kV copper L2 recapture torus + centered 16-ch monolithic optical spine bus; (M03) centered Dual-Organ Compute Core (Ø150 mm CVD-diamond Geodesic Mind inside concentric R = 155 mm sapphire Toroidal Heart Ring + symmetrical Master Light Engine + Permanent FPGA Verifier Blade); (M04) symmetrical 8 cm³ Fe:LiNbO3 petabit keeper vault; (M06) lower translucent optical-quartz CPA reclaim cylinder + sorting core + flush front release drawer; (M08) 4 symmetrical brushed-titanium 1 mg balance feet (test S1).",
+      "video_beat": "Camera pulls back smoothly as the iconic T8 desktop D-arch scales directly into its 1.81 m floor-standing twin — keeping the exact same monolithic porcelain-titanium form and twin-zone rhythm — before a clean cutaway reveals the centered Dual-Organ Diamond Geodesic Mind + Toroidal Heart Ring, symmetrical 8 cm³ crystal vault & light engine, 10 kV copper torus, and 45 L quench water annulus."
     }
   ],
   "replace_rules": {
@@ -801,7 +801,7 @@
         "wired": 6
       },
       "T9": {
-        "parts": 34,
+        "parts": 39,
         "moving": 0,
         "wired": 1
       }
@@ -964,7 +964,7 @@
           "wired": 0
         },
         "T9": {
-          "parts": 3,
+          "parts": 7,
           "moving": 0,
           "wired": 0
         }
@@ -991,7 +991,7 @@
           "wired": 0
         },
         "T9": {
-          "parts": 8,
+          "parts": 9,
           "moving": 0,
           "wired": 0
         }

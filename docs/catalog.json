@@ -429,18 +429,19 @@
       "group": "Systems",
       "status": "Current guide",
       "owner": "Electromagnetic control",
-      "summary": "Ultimate J x B melt/sorting vs. Prototype P0 omission and X-EM modal exciter; toroidal classification and patent audits.",
+      "summary": "Ruled-out 300 mm counter-wound coils vs. close solenoid shot induction (376 vs. 33,000 A-turns), throat pulsed Faraday ring (E = -dA/dt), microwave/RF loss heating, and X-EM modal exciter.",
       "topics": [
         "toroid",
         "coils",
+        "induction",
         "X-EM",
         "MHD",
         "pulsed fields",
         "vortex",
         "levitation"
       ],
-      "reviewed": "2026-11-17",
-      "review_scope": "Ultimate vs. Prototype EM scope alignment, R5 winding correction, and EM-CTL study summary",
+      "reviewed": "2026-12-03",
+      "review_scope": "Counter-wound toroidal vs. close solenoid shot/powder skin-depth scaling (S-EM5), pulsed Faraday closed-loop bound, Conrad 2000 anchor, and GHz microwave/RF distinction",
       "related": [
         "architecture",
         "status",
