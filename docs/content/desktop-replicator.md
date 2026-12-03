@@ -86,9 +86,11 @@ Each driven plate has its own stack of boards. A backplane in the plinth holds t
 
 All part numbers are candidates. Their electrical values are typical figures and must be re-read from current datasheets before the design is frozen. Stock and price have not been checked.
 
-## Eight swappable modules
+## Eight swappable modules & zero-tooling prototype manufacturing
 
-Rev S is built from eight modules that swap in place on the same frame: boundary stacks, interconnect, compute core, memory, six rear panels, lower bucket, chassis with lift, and metrology with interlocks. The head's brake-free lift (about 4.3 W of holding heat avoided) belongs to the chassis module. The [upgrade page](upgrades.html#the-rev-s-master-platform-pulled-apart) shows the machine pulled apart. It also gives each module's three upgrade steps, from today's design to a cable-free target. Each module can be isolated in the [3D model](cad-3d.html).
+Rev S is built from eight fixed-datum modules (`M01`–`M08`) that swap in place on the same frame: boundary stacks, interconnect, compute core, holographic memory bay, six rear panels, lower bucket, chassis with brake-free lift, and metrology with interlocks. Every Rung 1 part (`T0`, 410 solids, `17.08 kg`) is manufactured with **zero hard tooling** (`#118`): CNC-milled/turned aluminium skeleton and precision datums, laser-cut and press-brake bent 2.5 mm aluminium centre spine, white SLS/MJF PA12 3D-printed skins (`--metal-skins` selects aluminium), SLA-printed micro-perforated absorbers and Pinna baffles, and catalogue glass, motion hardware and 4-layer FR-4 PCBs. Metal 3D printing (DMLS Ti/Cu/AlSi10Mg/316L) and self-made in-chamber parts enter cleanly along stages `T1`–`T7`.
+
+Scrub through the complete **`T0` → `T9` evolution timeline**, inspect every part's manufacturing route with the **Manufacturing color mode**, or isolate any module in the [interactive 3D CAD viewer](cad-3d.html). The [upgrade page](upgrades.html#the-rev-s-master-platform-pulled-apart) lists every swap card and unlock gate.
 
 ## Heat
 

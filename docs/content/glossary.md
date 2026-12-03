@@ -87,8 +87,8 @@ Plain definitions of the terms used in this handbook. A linked term opens the gu
 
 | Term | Meaning |
 |---|---|
-| [Prime](subsystems.html#s09-prime-world-model) | The project's model, built on the Cadence library. It reads the chamber's state from echoes and chooses the drive for a goal. |
-| [Cadence](cadence-memory.html#the-cadence-wave-equilibrium-model-eqprop) | The library that Prime is built on: a pattern network that settles on an answer. |
+| [Prime](prime.html) | The model this project trains on top of Cadence. It has a small member for the machine's controller (Prime-Edge) and a large one for the workstation (Prime-Core). |
+| [Cadence](prime.html#what-prime-takes-from-cadence-and-what-it-adds) | The upstream research library of settling networks, `cadence-net` by Bernhard Mueller (MIT licence). Prime is built on it. |
 | Equilibrium propagation | A way of training a settling network using only quantities available locally at each connection. |
 | Hermitian, reciprocal | A property of the network's weights that mirrors a physical fact: a wave path works the same in both directions. |
 | Sparse network | A network with most weights removed. The target keeps {{c:cadence_brain.target_block_sparsity_range|pct}} % so that it fits in {{c:cadence_brain.cadence_sparse_max_kb}} kB. |

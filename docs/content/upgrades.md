@@ -65,8 +65,8 @@ Each rung carries a badge, so what exists is never mixed up with what is hoped f
 <rect x="34" y="121" width="46" height="22" rx="11" fill="#186b60"/><text x="57.0" y="136.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">M01</text><text x="88" y="137" text-anchor="start" font-size="15" font-weight="600" fill="#173630">Boundary stacks</text><text x="88" y="156" text-anchor="start" font-size="13" fill="#4a5a54">three swappable cartridges</text>
 <rect x="34" y="241" width="46" height="22" rx="11" fill="#8f6d10"/><text x="57.0" y="256.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">M05</text><text x="88" y="257" text-anchor="start" font-size="15" font-weight="600" fill="#173630">Rear active panels</text><text x="88" y="276" text-anchor="start" font-size="13" fill="#4a5a54">six strips inside the glass</text>
 <rect x="34" y="481" width="46" height="22" rx="11" fill="#3f7a28"/><text x="57.0" y="496.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">M06</text><text x="88" y="497" text-anchor="start" font-size="15" font-weight="600" fill="#173630">Lower bucket and feed</text><text x="88" y="516" text-anchor="start" font-size="13" fill="#4a5a54">holds the matter to build from</text>
-<rect x="34" y="651" width="46" height="22" rx="11" fill="#2f5aa0"/><text x="57.0" y="666.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">M03</text><text x="88" y="667" text-anchor="start" font-size="15" font-weight="600" fill="#173630">Compute core</text><text x="88" y="686" text-anchor="start" font-size="13" fill="#4a5a54">plug-in card on the plinth</text>
-<rect x="34" y="702" width="46" height="22" rx="11" fill="#7a4f9a"/><text x="57.0" y="717.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">M04</text><text x="88" y="718" text-anchor="start" font-size="15" font-weight="600" fill="#173630">Pattern memory</text><text x="88" y="737" text-anchor="start" font-size="13" fill="#4a5a54">bay still being drawn (#132)</text>
+<rect x="34" y="651" width="46" height="22" rx="11" fill="#2f5aa0"/><text x="57.0" y="666.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">M03</text><text x="88" y="667" text-anchor="start" font-size="15" font-weight="600" fill="#173630">Compute core</text><text x="88" y="686" text-anchor="start" font-size="13" fill="#4a5a54">M.2 card now · Sb2S3 / toroid next</text>
+<rect x="34" y="702" width="46" height="22" rx="11" fill="#7a4f9a"/><text x="57.0" y="717.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">M04</text><text x="88" y="718" text-anchor="start" font-size="15" font-weight="600" fill="#173630">Pattern memory</text><text x="88" y="737" text-anchor="start" font-size="13" fill="#4a5a54">K-1 crystal bay HDR141 (42×60 mm)</text>
 <rect x="700" y="300" width="46" height="22" rx="11" fill="#55616b"/><text x="723.0" y="315.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">M07</text><text x="754" y="316" text-anchor="start" font-size="15" font-weight="600" fill="#173630">Rear spine, lift and stops</text><text x="754" y="335" text-anchor="start" font-size="13" fill="#4a5a54">brake-free: rests on 240.00 mm stops</text>
 <rect x="700" y="420" width="46" height="22" rx="11" fill="#9a542e"/><text x="723.0" y="435.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">M02</text><text x="754" y="436" text-anchor="start" font-size="15" font-weight="600" fill="#173630">Service channel</text><text x="754" y="455" text-anchor="start" font-size="13" fill="#4a5a54">copper now, fibre next, none last</text>
 <rect x="700" y="540" width="46" height="22" rx="11" fill="#a83f3f"/><text x="723.0" y="555.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">M08</text><text x="754" y="556" text-anchor="start" font-size="15" font-weight="600" fill="#173630">Sensors and safety</text><text x="754" y="575" text-anchor="start" font-size="13" fill="#4a5a54">dots: air, camera, switch, echo test</text>
@@ -88,7 +88,7 @@ The eight modules are:
 | M07 | Chassis, lift and spine | The frame, the lift and the stops |
 | M08 | Metrology and interlocks | Listens, measures and keeps the machine safe |
 
-You can pick any module in the [3D model](cad-3d.html) and see where it sits. The module map comes from the founder ruling INS-47. The tagged CAD export that assigns every part to a module is task #132. Until it lands, the 3D page groups parts with rules of its own, and M04 has no drawn part yet.
+You can scrub through the full subsystem-by-subsystem evolution (`T0` prototype → `T8` asymptotic desktop → `T9` Ultimate Barrel) and isolate any module in the [interactive 3D CAD timeline viewer](cad-3d.html). All 410 Rev S Rung 1 solids and 21 Rung 2–3 keep-out envelopes are tagged by module in `module_manifest.json` (`#132`), and all Rung 1.5–3 upgrade assemblies are modelled as OpenCascade B-rep solids checked inside those exact bays (`#170`).
 
 ## The zero-cables ladder (M02)
 
@@ -111,7 +111,7 @@ The last machine has no electrical cable. It gets there in three steps, and each
 <text x="138" y="214" text-anchor="end" font-size="12" fill="#68736b">spine</text>
 <rect x="308" y="12" width="280" height="376" rx="10" fill="#f7f7f2" stroke="#dce1d7"/>
 <text x="322" y="38" font-size="16" font-weight="700" fill="#2f7a72">Rung 2 · fibre bundles</text>
-<text x="322" y="56" font-size="13" fill="#68736b">Design decision; link budget Open</text>
+<text x="322" y="56" font-size="13" fill="#68736b">Derived budget (5.19 dB) · Design decision</text>
 <rect x="332" y="300" width="90" height="38" rx="6" fill="#e2e9f5" stroke="#2f5aa0" stroke-width="1.4"/><text x="377" y="323" text-anchor="middle" font-size="13" fill="#1d3a6b">plinth bays</text>
 <rect x="458" y="84" width="104" height="34" rx="6" fill="#e3efe9" stroke="#186b60" stroke-width="1.4"/><text x="510" y="105" text-anchor="middle" font-size="13" fill="#173630">stacks M01</text>
 <rect x="458" y="170" width="104" height="34" rx="6" fill="#f3ecd5" stroke="#8f6d10" stroke-width="1.4"/><text x="510" y="191" text-anchor="middle" font-size="13" fill="#5c4609">panels M05</text>
@@ -120,7 +120,7 @@ The last machine has no electrical cable. It gets there in three steps, and each
 <text x="434" y="214" text-anchor="end" font-size="12" fill="#68736b">spine</text>
 <rect x="604" y="12" width="280" height="376" rx="10" fill="#f7f7f2" stroke="#dce1d7"/>
 <text x="618" y="38" font-size="16" font-weight="700" fill="#55616b">Rung 3 · no cables</text>
-<text x="618" y="56" font-size="13" fill="#68736b">Claim</text>
+<text x="618" y="56" font-size="13" fill="#68736b">Claim · axial relay Derived</text>
 <rect x="628" y="300" width="90" height="38" rx="6" fill="#e2e9f5" stroke="#2f5aa0" stroke-width="1.4"/><text x="673" y="323" text-anchor="middle" font-size="13" fill="#1d3a6b">plinth bays</text>
 <rect x="754" y="84" width="104" height="34" rx="6" fill="#e3efe9" stroke="#186b60" stroke-width="1.4"/><text x="806" y="105" text-anchor="middle" font-size="13" fill="#173630">stacks M01</text>
 <rect x="754" y="170" width="104" height="34" rx="6" fill="#f3ecd5" stroke="#8f6d10" stroke-width="1.4"/><text x="806" y="191" text-anchor="middle" font-size="13" fill="#5c4609">panels M05</text>
@@ -151,9 +151,11 @@ The last machine has no electrical cable. It gets there in three steps, and each
 </div>
 <!-- generated:ladder:end -->
 
-- **Rung 1, copper (Derived, CAD).** A flexible copper loop and spring pins carry power and data. It is simple and it can be built today.
-- **Rung 2, fibre bundles (Design decision; Open).** A bundle of optical fibres, or a photonic-crystal fibre, carries the clock, hologram pages and sensing from the plinth up the spine to the rear panels and the stacks. Nobody has yet worked out how much light survives the bends and joints. That link budget is task #133. Until it exists, this rung is a plan.
-- **Rung 3, no cables (Claim).** Small waveguide chips and mirrors pass light across the gaps. This is the target. It is not simulated.
+- **Rung 1, copper (Derived, CAD).** A flexible copper loop (`R = 15 mm`) and spring pogo pins carry 18 V power and `50–150 Mbps` `SpinalBus` data. It is simple and buildable with normal COTS parts today.
+- **Rung 2, fibre bundles (Derived link budget `#133`; Design decision; bench Open).** One 12-fibre `80 µm` cladding / `200 kpsi` bend-insensitive SMF ribbon rolls outboard of the narrowed copper power strip inside the right corner piece (`HDR145`, `R ≈ 29 mm` against `10.4 mm` minimum bend radius at 1/5 proof stress): `1.01 dB` loss against `6.2 dB` allocation (`5.19 dB` margin), `0.049 ns` lane skew against the `2 ns` clock budget, carrying 6 × `10 Gb/s` `M05` hologram lanes, bus down/up, optical clock, live loop-break monitor and 2 spares. Static multi-core and hollow-core photonic-crystal fibre patches interconnect `M03` and `M04` inside the plinth (`R ≥ 50 mm`). Because fibre phase drifts `43.8 rad/(m·K)`, hologram pages travel digitally and each `M05` panel reconstructs its own optical field.
+- **Rung 3, no cables (Claim; axial-relay optics Derived `#133`).** Twelve collimated `1310 nm` beams (`w0 = 0.54 mm`, `4.6 mm` clear aperture, `8 mm` pitch) run straight up the `8 × 100 mm` spine duct slot parallel to the lift axis so stroke changes path length only, while laser-written fused-silica waveguides route light inside the plinth and head and twin inductive couplers inside the `240.00 mm` hard stops transfer `8 W` while seated (supercap bridges the `2.5 s` lift). Zero electrical cables cross any moving joint.
+
+Inspect all three states in 3D on the [CAD timeline page](cad-3d.html) (`T0` copper → `T3` fibre spine → `T8` cable-free axial beams).
 
 ## Swap cards, M01 to M08
 
@@ -176,8 +178,8 @@ Each card shows the three rungs side by side, with the seat that stays fixed. Th
 <p class="mod-kid">How power, timing and messages travel up the machine. Today it is wires. Next it is light inside glass threads. At the end there are no wires at all.</p>
 <div class="mod-rungs">
 <div class="mod-rung r1"><span class="mod-rn">Rung 1 · Today (copper)</span><span class="bd bd-derived">Derived</span><p>A rolling flexible copper loop in the right corner piece carries power and signals to the moving head. Spring pogo pins on each cartridge rim carry the 18 V supply and the data bus, so no cable is plugged in when a cartridge is swapped (CAD; electrical figures are design values).</p></div>
-<div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next (fibre bundles)</span><span class="bd bd-dec">Design decision</span><span class="bd bd-open">Open</span><p>Photonic-crystal or multi-core fibre bundles carry the optical clock, hologram pages and optical sensing from the plinth up the spine into the rear panels and the stacks. The link budget, the bend limits and the bundle keep-outs are being worked out in tasks #132 and #133. Nothing here is simulated yet.</p></div>
-<div class="mod-rung r3"><span class="mod-rn">Rung 3 · Target (no cables)</span><span class="bd bd-claim">Claim</span><p>Cable-free routing: integrated optical waveguides and free-space micro-optical relays between modules. No electrical cable in the final machine.</p></div>
+<div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next (fibre bundles)</span><span class="bd bd-derived">Derived</span><span class="bd bd-dec">Design decision</span><span class="bd bd-open">Open</span><p>One 12-fibre 80 µm 200-kpsi bend-insensitive SMF ribbon rolls outboard of the narrowed copper power strip in the right corner piece (HDR145; 5.19 dB link margin, 0.049 ns skew, #133) with static multi-core and hollow-core photonic-crystal fibre patches in the plinth and head fan-out tray. Hologram pages travel digitally because thermal drift shifts optical phase by 43.8 rad/(m·K).</p></div>
+<div class="mod-rung r3"><span class="mod-rn">Rung 3 · Target (no cables)</span><span class="bd bd-claim">Claim</span><span class="bd bd-derived">Derived</span><p>Cable-free routing: 12 collimated 1310 nm beams (w0 = 0.54 mm, 8 mm pitch) run straight up the 8×100 mm spine duct slot, laser-written fused-silica waveguides distribute light in plinth and head, and inductive couplers inside the 240.00 mm hard stops deliver 8 W while seated (supercap bridges the 2.5 s lift). Zero electrical cables.</p></div>
 </div>
 <p class="mod-fixed"><strong>Stays fixed:</strong> The service channel in the right corner piece and up the spine, and the rim contact positions on every cartridge. <strong>Read more:</strong> <a href="upgrades.html#the-zero-cables-ladder-m02">Interconnect ladder</a> · <a href="compute-control.html">Compute, sensing and control</a></p>
 </section>
@@ -185,11 +187,11 @@ Each card shows the three rungs side by side, with the seat that stays fixed. Th
 <header><span class="mod-chip">M03</span><h3>Compute core</h3></header>
 <p class="mod-kid">The small computer that works out what every sound plate should do.</p>
 <div class="mod-rungs">
-<div class="mod-rung r1"><span class="mod-rn">Rung 1 · Today</span><span class="bd bd-sim">Simulated</span><p>An RP2350B controller running the small pattern network: 59,548 bytes of the 60,000-byte static memory on the Cortex-M33 build, with 452 workstation checks passing (#129). The larger Prime-Core network on a plug-in M.2 card scores J = 0.36318 on validation in simulation (#123). Nothing has run on a board.</p></div>
+<div class="mod-rung r1"><span class="mod-rn">Rung 1 · Today</span><span class="bd bd-sim">Simulated</span><p>An RP2350B controller running the small pattern network: 59,548 bytes of the 60,000-byte static memory on the Cortex-M33 build, with 452 workstation checks passing (#129). The larger Prime-Core network on a plug-in M.2 card scores J = 0.36318 on validation in simulation (#123; see the Prime guide). Nothing has run on a board.</p></div>
 <div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next</span><span class="bd bd-dec">Design decision</span><span class="bd bd-doc">Documented</span><p>A hybrid photonic tensor co-processor built on antimony-sulphide phase-change material feeds the fibre bundles. The parts are reported by others (R129†, R134†). The way they connect to this machine is a design decision.</p></div>
 <div class="mod-rung r3"><span class="mod-rn">Rung 3 · Target</span><span class="bd bd-claim">Claim</span><p>An all-optical, toroidal wave-compute core, checked against the digital twin.</p></div>
 </div>
-<p class="mod-fixed"><strong>Stays fixed:</strong> The plinth compute slot and the backplane connector. <strong>Read more:</strong> <a href="compute-control.html">Compute, sensing and control</a> · <a href="cadence-memory.html">Cadence, memory and wave compute</a></p>
+<p class="mod-fixed"><strong>Stays fixed:</strong> The plinth compute slot and the backplane connector. <strong>Read more:</strong> <a href="compute-control.html">Compute, sensing and control</a> · <a href="cadence-memory.html">Cadence, memory and wave compute</a> · <a href="prime.html">Prime guide</a></p>
 </section>
 <section class="mod-card" id="m04" style="--mc:#7a4f9a">
 <header><span class="mod-chip">M04</span><h3>Pattern and holographic memory</h3></header>
@@ -199,7 +201,7 @@ Each card shows the three rungs side by side, with the seat that stays fixed. Th
 <div class="mod-rung r2"><span class="mod-rn">Rung 2 · Next</span><span class="bd bd-doc">Documented</span><span class="bd bd-open">Open</span><p>K-1, an angle-multiplexed Fe:LiNbO₃ volume-grating crystal, about 100 kbit a page and 500 to 1,600 pages per cm³ (R100†, R195–R198†). Other groups have done the pieces. Putting them in this machine is open.</p></div>
 <div class="mod-rung r3"><span class="mod-rn">Rung 3 · Target</span><span class="bd bd-claim">Claim</span><p>Petabit-class 3D optical memory. R138† reports a nanoscale optical disk with that capacity. Our version is a claim.</p></div>
 </div>
-<p class="mod-fixed"><strong>Stays fixed:</strong> The plinth memory bay (its keep-out is being drawn in task #132). <strong>Read more:</strong> <a href="cadence-memory.html">Cadence, memory and wave compute</a> · <a href="crystals.html#rung-2-crystals-of-light">Crystals (K-1)</a></p>
+<p class="mod-fixed"><strong>Stays fixed:</strong> The plinth rear-right memory bay HDR141 (42 × 60 × 22.5 mm, verified clear in CAD). <strong>Read more:</strong> <a href="cadence-memory.html">Cadence, memory and wave compute</a> · <a href="crystals.html#rung-2-crystals-of-light">Crystals (K-1)</a></p>
 </section>
 <section class="mod-card" id="m05" style="--mc:#8f6d10">
 <header><span class="mod-chip">M05</span><h3>Six rear active panels</h3></header>
@@ -303,11 +305,10 @@ Every upgrade waits for the in-chamber calibration, which produces the first mea
 
 ## What the graph does not yet contain
 
-- **Measured costs.** The human-minute figures, 0 to 180 minutes per record, are estimates.
-- **A part made by the platform.** There is no record made by the platform yet, and no module is made by the machine. Every record is bought, made in a workshop, a measurement, or shaped by calibration data but printed elsewhere. The first self-made upgrade should remove the most human work per unit of benefit. Candidates are fixtures, feed guides, field-shaping inserts and small optical structures, most likely in M05 or M06 (Open).
-- **A fibre-bundle link budget.** M02 Rung 2 has no light budget yet (task #133).
-- **The tagged module export.** The CAD files do not yet say which part belongs to which module (task #132).
-- **Results.** Each upgrade's benefit is an acceptance target written before any measurement.
+- **Measured costs.** The human-minute figures, 0 to 180 minutes per record, are estimates (`Open`).
+- **Measured self-made receipts.** `U0-SELF-PHASE-INSERT` (the first self-made acoustic phase-relief insert formed inside the chamber, previewed at stage `T1` in the [3D CAD timeline](cad-3d.html)) is defined in `upgrade_graph.json` and modelled in B-rep CAD, but remains `Open` until `K-INCHAMBER-CAL` and `M-A2` consolidation pass on physical hardware.
+- **Freestanding and `M02` fibre graph nodes.** The `M02` 12-fibre link budget (`#133`) and `M01`–`M08` tagged CAD manifest (`#132`) have landed in `cad/desktop-replicator/` and `cad/ultimate-replicator/`; their formal promotion nodes into `upgrade_graph.json` remain proposed triggers pending `K-INCHAMBER-CAL`.
+- **Measured outcomes.** Each upgrade's benefit is a pre-registered acceptance target written before any measurement.
 
 ## Long-term direction
 

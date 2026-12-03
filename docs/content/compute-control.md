@@ -117,6 +117,21 @@ A feature that cannot be written as calibrate, play or listen belongs to the sim
 
 The [plate-response file](digital-twin.html#the-plate-response-file) holds one machine's transfer from drive voltage to plate motion at each tone. Its current version, `body-response/0.2`, also holds the receive path, and it refuses an export sampled more coarsely than half a wavelength at the top tone. Version 0.1 had neither. The compiler maps the wanted field through this file. The presets are `desktop-200mm` and the small `boro12`.
 
+### Unified nerve descriptor, four tempi and graduated autonomy (`INS-53`, Design decision)
+
+Above the board firmware, `MachineBackend` implements one instance of Prime's general **nerve descriptor** contract (`afferent`, `efferent`, `reflexes`, `tempo`, `scope`; queued in `#155`). Using one declarative descriptor lets the same supervisory intelligence bind cleanly to a Desktop Replicator chamber, workstation telemetry, or an audio companion without changing board-level contracts.
+
+All control paths obey **four tempi** that never invert priority:
+
+| Tempo | Timescale | Role and hard boundary |
+|---|---|---|
+| **1 · Reflex** | Under `1 ms` hardware (`< 50 ms` local edge) | Hardware safety switch, flood shutdown, ring-lock freeze and `Prime-Edge` safety guards. Strictly inviolable; slower layers can never delay or override a reflex |
+| **2 · Rhythmic** | `10–300 ms` | Closed-loop `.fcode` frame scheduling, active `LISTEN` probes and `HAPTIC` / `SMI` phase tracking |
+| **3 · Deliberative** | `0.5–30 s` | Workstation `Prime-Core` counterfactual planning, exact MLX verification and operator communication |
+| **4 · Reflective** | Minutes to hours (offline) | Grounded sleep replay of verified records, calibration updates and `PrimeOS` law consolidation |
+
+Actuation authority follows **four-grade graduated autonomy** (**Listen** → **Predict** → **Act with Consent** → **Delegated**), automatically demoting to a lower grade whenever a hardware interlock trips or an unpredicted boundary error exceeds tolerance. See [Prime](prime.html#unified-personal-and-machine-architecture-ins-53-design-decision-open) for the full architecture.
+
 ### Holographic equations
 
 **Why chords cannot be the record (Simulated).** In a pre-registered simulation, drives optimised per shape on the nominal plate scored 0.60 to 1.00 overlap with their targets. Replayed on plates half a percent different in thickness, they fell to chance. The same happens when the cylinder changes size, sources are added, or the air warms by a couple of kelvin. A stored chord describes a chamber, not an object.

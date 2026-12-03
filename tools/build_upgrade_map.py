@@ -92,7 +92,7 @@ def exploded(mods):
     # left labels with leaders: (chip y, module, line1, line2, leader to x at chip centre)
     L = [(43, 'M07', 'Head shell', 'moving head, 6.28 kg moves', 215), (121, 'M01', 'Boundary stacks', 'three swappable cartridges', 222),
          (241, 'M05', 'Rear active panels', 'six strips inside the glass', 240), (481, 'M06', 'Lower bucket and feed', 'holds the matter to build from', 228),
-         (651, 'M03', 'Compute core', 'plug-in card on the plinth', 204), (702, 'M04', 'Pattern memory', 'bay still being drawn (#132)', 391)]
+         (651, 'M03', 'Compute core', 'M.2 card now · Sb2S3 / toroid next', 204), (702, 'M04', 'Pattern memory', 'K-1 crystal bay HDR141 (42×60 mm)', 391)]
     s.append('<g stroke="#b9c4bb" stroke-width="1" fill="none">')
     for y, mid, a, b, xo in L:
         s.append(f'<path d="M262 {y + 10} H{xo + 70}"/>' if mid != 'M04' else f'<path d="M262 {y + 10} H{391 + 70} V709"/>')
@@ -115,7 +115,7 @@ def ladder(mods):
     s.append('<title id="lad-t">The zero-cables ladder for module M02</title>')
     s.append('<desc id="lad-d">Three panels show the same machine skeleton, a plinth at the bottom, a spine and, at the top, the stacks and rear panels. In Rung 1 a copper loop and pogo pins link them. In Rung 2 a tube of optical fibres links them. In Rung 3 there is no cable: small optical waveguide chips pass light across gaps.</desc>')
     s.append('<rect width="900" height="400" fill="#fffefa"/>')
-    heads = [('Rung 1 · copper', 'Derived (CAD)', '#9a542e'), ('Rung 2 · fibre bundles', 'Design decision; link budget Open', '#2f7a72'), ('Rung 3 · no cables', 'Claim', '#55616b')]
+    heads = [('Rung 1 · copper', 'Derived (CAD)', '#9a542e'), ('Rung 2 · fibre bundles', 'Derived budget (5.19 dB) · Design decision', '#2f7a72'), ('Rung 3 · no cables', 'Claim · axial relay Derived', '#55616b')]
     for i, (t, bd, col) in enumerate(heads):
         x0 = 12 + i * 296
         s.append(f'<rect x="{x0}" y="12" width="280" height="376" rx="10" fill="#f7f7f2" stroke="#dce1d7"/>')

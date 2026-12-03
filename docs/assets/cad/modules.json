@@ -1,6 +1,6 @@
 {
   "schema": "handbook-modules/1",
-  "note": "Handbook copy of the Rev S module map M01-M08 (INS-47, FOUNDER_INTENT.md). The viewer uses the engineering module_manifest.json (task #132) for part membership when it is present, and the rules below when it is not. No module has a Measured badge: nothing has been built.",
+  "note": "Handbook copy of the Rev S module map M01-M08 (INS-47, #132 manifest, #133 M02 budget, #170 T0-T9 CAD timeline). No module has a Measured badge: nothing has been built.",
   "badges": {
     "derived": "Derived",
     "simulated": "Simulated",
@@ -79,20 +79,22 @@
         },
         {
           "badges": [
+            "derived",
             "decision",
             "open"
           ],
           "title": "Next (fibre bundles)",
-          "short": "Photonic-crystal or multi-core fibre bundles carry optical clock, hologram pages and sensing up the spine.",
-          "text": "Photonic-crystal or multi-core fibre bundles carry the optical clock, hologram pages and optical sensing from the plinth up the spine into the rear panels and the stacks. The link budget, the bend limits and the bundle keep-outs are being worked out in tasks #132 and #133. Nothing here is simulated yet."
+          "short": "12-fibre 80 µm rolling ribbon (R ≈ 29 mm, 5.19 dB margin) + static MCF/PCF plinth bundles.",
+          "text": "One 12-fibre 80 µm 200-kpsi bend-insensitive SMF ribbon rolls outboard of the narrowed copper power strip in the right corner piece (HDR145; 5.19 dB link margin, 0.049 ns skew, #133) with static multi-core and hollow-core photonic-crystal fibre patches in the plinth and head fan-out tray. Hologram pages travel digitally because thermal drift shifts optical phase by 43.8 rad/(m·K)."
         },
         {
           "badges": [
-            "claim"
+            "claim",
+            "derived"
           ],
           "title": "Target (no cables)",
-          "short": "Integrated optical waveguides and free-space micro-optical relays. No electrical cables.",
-          "text": "Cable-free routing: integrated optical waveguides and free-space micro-optical relays between modules. No electrical cable in the final machine."
+          "short": "12-beam free-space axial relay through the 8×100 mm spine duct + inductive hard-stop power couplers.",
+          "text": "Cable-free routing: 12 collimated 1310 nm beams (w0 = 0.54 mm, 8 mm pitch) run straight up the 8×100 mm spine duct slot, laser-written fused-silica waveguides distribute light in plinth and head, and inductive couplers inside the 240.00 mm hard stops deliver 8 W while seated (supercap bridges the 2.5 s lift). Zero electrical cables."
         }
       ]
     },
@@ -109,6 +111,10 @@
         [
           "Cadence, memory and wave compute",
           "cadence-memory.html"
+        ],
+        [
+          "Prime guide",
+          "prime.html"
         ]
       ],
       "rungs": [
@@ -118,7 +124,7 @@
           ],
           "title": "Today",
           "short": "RP2350B controller (59,548 of 60,000 bytes, 452 checks) plus a larger network, Prime-Core, on a plug-in card.",
-          "text": "An RP2350B controller running the small pattern network: 59,548 bytes of the 60,000-byte static memory on the Cortex-M33 build, with 452 workstation checks passing (#129). The larger Prime-Core network on a plug-in M.2 card scores J = 0.36318 on validation in simulation (#123). Nothing has run on a board."
+          "text": "An RP2350B controller running the small pattern network: 59,548 bytes of the 60,000-byte static memory on the Cortex-M33 build, with 452 workstation checks passing (#129). The larger Prime-Core network on a plug-in M.2 card scores J = 0.36318 on validation in simulation (#123; see the Prime guide). Nothing has run on a board."
         },
         {
           "badges": [
@@ -143,7 +149,7 @@
       "id": "M04",
       "name": "Pattern and holographic memory",
       "kid": "Where the shapes the machine knows how to make are kept.",
-      "fixed": "The plinth memory bay (its keep-out is being drawn in task #132)",
+      "fixed": "The plinth rear-right memory bay HDR141 (42 × 60 × 22.5 mm, verified clear in CAD)",
       "links": [
         [
           "Cadence, memory and wave compute",
