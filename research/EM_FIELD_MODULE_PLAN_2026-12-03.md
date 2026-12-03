@@ -213,3 +213,107 @@ calorimeter. It also logs temperature, current and a Geiger counter. The arm ord
 - Large coils pushing or heating matter across the chamber: ruled out (Handbook).
 - Any public capability claim before a MEASURED receipt.
 - The private testimony behind the programme. It motivates the arms and is not evidence (`research/intake/` only).
+
+---
+
+## 8. The holographic EM plate (operator direction, 2026-12-03)
+
+The operator's direction is to put the field sources **in the plates**, top, bottom and a middle plate, with as much copper as
+possible and bifilar toroidal windings. In the asymptotic machine, where the replicator prints any 3-D mix of copper, ferrite and
+dielectric, the question becomes: what is the best possible electromagnetic plate?
+
+### 8.1 The governing principle: the boundary writes the bulk
+
+**Equivalence theorem (Love / Schelkunoff, DOCUMENTED).** Inside a source-free volume, the field is fixed entirely by its boundary
+values. A closed surface carrying controllable **electric and magnetic surface currents** can therefore synthesise *any* field
+inside it that obeys Maxwell's equations. This is the "Huygens box".
+
+Our chamber is such a box:
+- **top plate** and **bottom plate** (behind or on the Borofloat wafers);
+- **middle band**, a ring on the DURAN wall at mid-height, which keeps the work volume open; a third disc would split the chamber.
+
+A plate that can set both the normal B and the tangential E across its face, pixel by pixel, is a holographic EM plate in the strict
+sense. This is the EM version of the `.holo` principle: the boundary is the equation and the bulk is its solution. It is also the
+OPH picture in miniature: the screen fixes the bulk.
+
+### 8.2 The limits, by frequency (what "crazy" is allowed to mean)
+
+| Band | Physics in the volume | What the plate can and cannot do | Resolution at depth z |
+|---|---|---|---|
+| **DC–kHz** (quasi-static) | Laplace: no waves | Any harmonic field is reachable. **No 3-D maximum of \|B\| away from the plates** (Earnshaw); local **minima** anywhere (traps). Detail decays as e^(−kz). | Feature ≈ 2π z / ln(D) for dynamic range D. At D = 10³: 1.8 mm at z = 2 mm; 18 mm at 20 mm; 55 mm at 60 mm; 109 mm at the centre. |
+| **kHz–MHz** | Induction, E = −∂A/∂t; spin resonance | Curl-free E patterns with zero B leakage (toroid pixels); spin-resonance addressing with gradients (§3.3) | Addressing: (linewidth)/G, independent of depth: 0.1–2 mm at 0.05–0.1 T/m |
+| **GHz–THz** | True waves | Real focusing anywhere in the volume (wave holography) | λ/2: 2.5 mm at 60 GHz, 1.1 mm at 140 GHz, 0.5 mm at 300 GHz (air) |
+
+So the plate is three plates in one stack, each layer owning one band:
+- a **quasi-static magnet layer**, which shapes the field;
+- an **induction / pixel layer**, which writes and senses;
+- a **millimetre-wave metasurface layer**, which focuses.
+
+### 8.3 The stack (from the chamber outward)
+
+| Layer | Made of | Does |
+|---|---|---|
+| **L0 Glass** | Borofloat wafer (the acoustic plate, unchanged) | Acoustic boundary; transparent to all EM layers |
+| **L1 mm-wave metasurface** | Printed copper patches on a thin low-loss dielectric, phase-programmable (varactor or PIN) or fixed per task | Focused 24–300 GHz heating and sensing of dielectrics in a chosen voxel (λ/2 spot); reciprocal imaging (radar) |
+| **L2 Pixel layer: bifilar toroid + pancake pairs** | An array of small printed toroids (ferrite core, bifilar copper) interleaved with pancake (dipole) coils. ~2–5 mm pitch near the work face, ~7,800 pixels at 2 mm on Ø200. | **Toroid pixel:** sets local A and tangential E = −∂A/∂t with no stray B. **Pancake pixel:** sets local normal B. Together: full boundary control (§8.1). **Bifilar:** common mode = field, differential mode = no field but resonant self-capacitance (Tesla bifilar), so each pixel is also a tuned LC resonator for RF and induction sensing. |
+| **L3 Bulk magnet: Bitter-style copper discs** | Thick helical copper plates (Bitter coil), printed with conformal internal cooling channels | Strong, smooth B₀ and first-order gradients. Rough Fabry estimate for dense copper around the volume: ~50–65 mT at 0.3 kW, ~0.1 T at 1 kW, ~0.2 T at 3 kW with water cooling (DERIVED, order of magnitude). 10× the plain-coil array of §3. |
+| **L4 Ferrite / Halbach back-plate** | Printed graded-μ ferrite; optionally a Halbach-sequenced magnetisation | Mirror: a high-μ back plane roughly **doubles** the field toward the chamber and **removes** it from the outside, protecting the RP2350 boards and the SMI optics. |
+| **Cooling** | Channels printed through L3 and L4 | Keeps the 0.1 K chamber budget; heat leaves by liquid, not through the glass |
+
+### 8.4 What the plate can do
+
+Ordered from proven physics to frontier. Each is OPEN in our chamber.
+
+1. **Programmable field and gradients, ~0.1 T class** (L3 + L4). This gives finer resonance addressing (§3.3): pulsed 1 T/m gives
+   0.01–0.1 mm shells. **Spin-selective softening, curing and heating in chosen voxels** (magnetoplasticity, radical-pair chemistry,
+   paramagnetic inclusions).
+2. **Magnetic traps and conveyors** (L2 + L3):
+   - field minima for paramagnetic, ferrofluid or magnetic-inclusion feedstock anywhere in the volume;
+   - travelling-wave patterns (a linear induction motor across the plate) that carry conductive shot and melts;
+   - diamagnetic levitation of graphite flakes within millimetres of the plate, where B∇B ≥ 60 T²/m is reachable at pole-pixel tips.
+3. **Electrode-free E-field patterns** (toroid pixels):
+   - E = −∂A/∂t pushes free charges (charged beads, ions, plasma) through the glass with no electrodes and no B;
+   - with a gas fill, the pixels strike and shape inductively coupled plasma in chosen regions (reclaim, surface activation).
+4. **Vector-potential holograms for electron beams** (a vacuum build only):
+   - each toroid pixel imprints an Aharonov–Bohm phase 2πΦ/Φ₀ on electrons passing near it;
+   - 10⁻¹² Wb per pixel is already 1,500 rad, so the pixel array is a programmable electron phase plate (shaping, vortex beams; the
+     principle is DOCUMENTED in electron holography and magnetic-needle vortex beams);
+   - this is St. Clair's "preserve the vector potential" put to a documented use.
+5. **mm-wave focusing** (L1): volumetric heating of dielectric powders and polymers at a chosen voxel. It fills the gap between
+   optics (surface, transparent media) and induction (conductors).
+6. **The plate as a camera** (reciprocity, as in the acoustics):
+   - the same pixels listen;
+   - magnetic induction tomography images conductive matter in the chamber;
+   - low-field NMR (with a prepolarising pulse from L3) images water-bearing matter;
+   - L1 does mm-wave radar.
+   The field compiler and the inverse problem use one transfer matrix, calibrated in the chamber like M(ω).
+7. **St. Clair and OPH arms in the plate itself:**
+   - every bucking or co-wound setting is a pixel pattern (SC-A, SC-B);
+   - travelling waves are a phase schedule (SC-E);
+   - a printed **micro-gap conductor stack** in the plate is the O-11 mode-suppression test structure (SC-F, the only lift-sign
+     ingredient OPH found).
+   The grain triple (quartz, weight, calorimeter) stays the readout.
+
+### 8.5 What it cannot do (so the design does not chase it)
+
+- **No 3-D focus of a static or quasi-static |B|** away from the plates (Earnshaw). Deep, fine static detail is exponentially
+  expensive. Depth comes from resonance addressing (kHz–MHz) or from waves (GHz+), not from static shaping.
+- **Static fields do not push** non-conducting, non-magnetic matter. Feedstock needs a handle: magnetic inclusions, conductivity,
+  spins or charge.
+- **Fields do not supply bond energy** at these strengths (10⁻⁸ eV per spin per mT scale). They gate spin-dependent processes.
+  Energy comes from sound, light or current.
+- **Anti-gravity:** in OPH as computed, every field and drive adds energy and weighs down. Only mode suppression has the lift sign,
+  at ~(cell/gap)⁴. The plate can host the test, not promise the effect.
+
+### 8.6 Path
+
+- **EM-P0.** Print or buy one test tile, 50 × 50 mm, with an L2 pixel cluster (3 × 3 toroid + pancake pairs) on an L4 ferrite back.
+  Measure:
+  - the near-field map and the stray field behind;
+  - the pixel cross-talk;
+  - the decay-vs-depth law (checks the 2π z / ln D rule).
+- **EM-P1.** A Ø200 bottom plate with L3 + L4 and a coarse L2 (5 mm pitch). Gates: B₀ ≥ 30 mT, the 0.1 K budget, resonance shell
+  placement within 1 mm (proton phantom).
+- **EM-P2.** Top plate plus a mid-height wall band, which completes the Huygens box; then L1 mm-wave layer on one plate.
+- **Self-made upgrade link:** once the replicator prints copper and ferrite, L2 and L4 are the first EM parts it makes for itself.
+  Pixel pitch, ferrite grading and the cooling channels improve with the machine's own resolution (the bootstrap strategy).
