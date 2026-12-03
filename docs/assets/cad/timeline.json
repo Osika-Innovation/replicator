@@ -491,9 +491,9 @@
     {
       "id": "T7",
       "index": 7,
-      "short": "T7 · 36-Port & DMLS",
-      "title": "18-Port Golden-Spiral Apertures & Internal DMLS Structure",
-      "subtitle": "High-authority boundary cartridges + lightweight DMLS head truss & <50 mK Ti deck inside the continuous Rev S shell",
+      "short": "T7 · 36-Port & EM Plate",
+      "title": "18-Port Golden-Spiral Apertures, 4-Layer Holographic EM Plates & DMLS Structure",
+      "subtitle": "High-authority boundary cartridges + top/bottom L1–L4 Huygens EM plates & mid-height wall band + internal DMLS head truss inside the continuous Rev S shell",
       "model": "desktop",
       "module_states": {
         "M01": "R2",
@@ -509,8 +509,8 @@
         "M01",
         "M07"
       ],
-      "made_by": "DMLS metal 3D printing (AlSi10Mg/Ti) + COTS 18-ch laminae / opto-addressed tiles",
-      "unlock_gate": "M-REV-G-36PORT (< 2% parasitic wells, < 3 W switching) + < 50 mK floor thermal split",
+      "made_by": "DMLS metal 3D printing (Bitter Cu, ferrite, AlSi10Mg/Ti) + 18-ch laminae + L1/L2 mm-wave & bifilar pixel PCBs",
+      "unlock_gate": "M-REV-G-36PORT (< 2% parasitic wells) + EM-P0/P1/P2 (≥ 30 mT, ≤ 0.1 K, 1 mm NMR shell) + < 50 mK floor thermal split",
       "badges": [
         "simulated",
         "decision",
@@ -519,8 +519,8 @@
       "camera": "chamber_panels",
       "cut_suggestion": 72,
       "what_leaves": "6-port Ø16 PZT laminae, heavy solid head drum, and passive melamine thermal baffle (the sculpted Rev S outer shell remains seamless).",
-      "what_arrives": "18-port golden-spiral Ø8×0.4 mm PZT-8 / optically-addressed transducer cartridges across Stacks 1–3 with rim optical ferrules, paired with an internal DMLS AlSi10Mg topology-optimized lightweight head truss and conformal DMLS Ti <50 mK thermal deck tucked cleanly inside the unchanged Rev S exterior.",
-      "video_beat": "A smooth cutaway reveals the dense 18-element golden spirals and internal metal-3D-printed lattice truss upgrading beneath the clean matte-white Rev S shell."
+      "what_arrives": "18-port golden-spiral Ø8×0.4 mm PZT-8 cartridges across Stacks 1–3, paired directly behind the top and bottom wafers with the 4-layer Holographic EM Plate (L1 60–300 GHz mm-wave metasurface, L2 bifilar toroid+pancake pixels, L3 conformal-cooled Bitter helical copper stack, L4 graded-μ ferrite mirror back-plate) plus the EM-P2 mid-height Huygens wall band on the Ø250 mm DURAN cylinder — alongside the internal DMLS AlSi10Mg topology head truss and Ti <50 mK thermal deck.",
+      "video_beat": "A smooth cutaway reveals the 18-element golden spirals, 4-layer copper/ferrite Holographic EM Plates, mid-height Huygens ring, and internal DMLS lattice truss upgrading beneath the clean matte-white Rev S shell."
     },
     {
       "id": "T8",
@@ -791,17 +791,17 @@
         "wired": 169
       },
       "T7": {
-        "parts": 265,
-        "moving": 67,
-        "wired": 58
+        "parts": 276,
+        "moving": 74,
+        "wired": 62
       },
       "T8": {
-        "parts": 70,
+        "parts": 75,
         "moving": 0,
         "wired": 6
       },
       "T9": {
-        "parts": 39,
+        "parts": 44,
         "moving": 0,
         "wired": 1
       }
@@ -819,17 +819,17 @@
           "wired": 123
         },
         "R2": {
-          "parts": 76,
-          "moving": 26,
-          "wired": 12
+          "parts": 87,
+          "moving": 33,
+          "wired": 16
         },
         "R3": {
-          "parts": 16,
+          "parts": 21,
           "moving": 0,
           "wired": 0
         },
         "T9": {
-          "parts": 6,
+          "parts": 11,
           "moving": 0,
           "wired": 0
         }

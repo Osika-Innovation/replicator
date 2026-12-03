@@ -21,6 +21,10 @@
           "subsystems.html#s04-acoustic-array"
         ],
         [
+          "Electromagnetic control",
+          "electromagnetics.html#the-holographic-em-plate-huygens-box-open"
+        ],
+        [
           "Crystals",
           "crystals.html"
         ]
@@ -37,19 +41,21 @@
         },
         {
           "badges": [
-            "decision"
+            "decision",
+            "open"
           ],
           "title": "Next",
-          "short": "An 18-port lamina or an optically addressed transducer tile, in the same cartridge.",
-          "text": "An 18-port lamina, or an optically addressed transducer tile, in the same cartridge and the same seat."
+          "short": "18-port golden-spiral lamina paired with the 4-layer Holographic EM Plate (L1–L4) & mid-height Huygens band.",
+          "text": "An 18-port golden-spiral lamina (or optically addressed transducer tile) in the same cartridge seat, backed by the four-layer Holographic EM Plate (L1 60–300 GHz mm-wave metasurface, L2 bifilar toroid and pancake pixel array, L3 conformal-cooled Bitter helical copper magnet stack, L4 graded-μ ferrite mirror back-plate) plus the mid-height Huygens wall band around the Ø250 mm DURAN cylinder."
         },
         {
           "badges": [
-            "claim"
+            "claim",
+            "open"
           ],
           "title": "Target",
-          "short": "A plate of about 100,000 optically gated pixels, or a sound-and-light (phoxonic) plate.",
-          "text": "An aperture plate of about 10⁵ optically gated pixels, or a phoxonic plate that steers sound and light together. Only factory-made chips at gigahertz do both today (X-1 in the crystals guide)."
+          "short": "X-1 ~10⁵-pixel phoxonic boundary fused with self-made 7,800-pixel Holographic EM Plates (Ø200 → Ø900 mm).",
+          "text": "An aperture plate of about 10⁵ optically gated phoxonic pixels (X-1 in the crystals guide) monolithically fused with self-made fine-pitch (~2 mm / ~7,800 bifilar toroid and pancake pixels) Holographic EM Plates, conformal-cooled Bitter copper, graded-μ ferrite mirror back-plates and curved rear Huygens bands — unifying acoustic force, optical heating and electromagnetic selection."
         }
       ]
     },
