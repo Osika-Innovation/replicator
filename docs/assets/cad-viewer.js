@@ -226,17 +226,34 @@ async function start(el) {
   });
 
   function cameraPresetCoords(presetKey) {
+    const isB = activeModel === 'ultimate_barrel';
+    const aspect = Math.max(0.45, (stageEl.clientWidth || 720) / Math.max(260, stageEl.clientHeight || 560));
+    const narrowPad = aspect < 0.95 ? (0.98 / aspect) : 1.0;
+    const stdKeys = new Set(['iso', 'front', 'rear', 'top', 'side']);
+    if (isB && stdKeys.has(presetKey)) {
+      const c = new THREE.Vector3(0, 885, 0);
+      const s = 3.05 * narrowPad;
+      const mapB = {
+        iso: [1180 * s, 540 * s, 960 * s],
+        front: [1750 * s, 260 * s, 0],
+        rear: [-1750 * s, 260 * s, 0],
+        top: [1, 2100 * s, 1],
+        side: [0, 260 * s, 1750 * s],
+      };
+      const v = mapB[presetKey] || mapB.iso;
+      return { pos: new THREE.Vector3(c.x + v[0], c.y + v[1], c.z + v[2]), tgt: c };
+    }
     const p = (timeline && timeline.camera_presets && timeline.camera_presets[presetKey]) || null;
     if (p) {
-      // camera_presets offset/target are already in Three.js (x, y_up, z)
+      // camera_presets offset/target are already in Three.js (x, y_up, z); pad on narrow portrait viewports so edges never clip
+      const pad = (presetKey === 'barrel_iso' || presetKey === 'iso') ? narrowPad : 1.0;
       return {
-        pos: new THREE.Vector3(p.target[0] + p.offset[0], p.target[1] + p.offset[1], p.target[2] + p.offset[2]),
+        pos: new THREE.Vector3(p.target[0] + p.offset[0] * pad, p.target[1] + p.offset[1] * pad, p.target[2] + p.offset[2] * pad),
         tgt: new THREE.Vector3(p.target[0], p.target[1], p.target[2]),
       };
     }
-    const isB = activeModel === 'ultimate_barrel';
-    const c = isB ? new THREE.Vector3(0, 580, 0) : new THREE.Vector3(0, 320, 0);
-    const s = isB ? 2.1 : 1.0;
+    const c = isB ? new THREE.Vector3(0, 885, 0) : new THREE.Vector3(0, 320, 0);
+    const s = (isB ? 3.05 : 1.0) * narrowPad;
     const map = {
       iso: [1180 * s, 520 * s, 960 * s],
       front: [1750 * s, 260 * s, 0],
