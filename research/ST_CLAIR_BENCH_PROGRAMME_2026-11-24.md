@@ -81,7 +81,8 @@ Each study is a separate pre-registration committed before the first switch-on, 
   - Clocks slow: atomic −37, quartz −35.
   - Chemistry barely moves: α −0.92, m_e/m_p +4.5.
   - **Signature: lighter, with the onboard quartz shifting about 0.9 × the fractional weight change (same sign).** This is the only OPH route to lift found so far.
-- **Scale knob**, the medium's edge tension. Theorem T (O-3b): every edge tension is ≤ 0 in every state, so this knob can only make things **heavier**. A pure weight *loss* with a flat quartz is not predicted by OPH as built.
+- **Scale knob**, the medium's edge tension. *Corrected 2026-12-03 (O-11, O-12):* the scaling identity Σℓ·T = −⟨H⟩ means **added** energy (fields, field-free holonomy, heat, any drive, reciprocal or travelling-wave) makes things **heavier** on net (Theorem L), while **removed** vacuum energy (Casimir-type mode suppression by conductors and gaps) gives the **lift sign**, with size ~(cell/gap)⁴. A pure weight loss with a flat quartz would therefore point to mode suppression, not to the cancelled field.
+- **Controllable in-chamber version of these studies:** `research/EM_FIELD_MODULE_PLAN_2026-12-03.md` (12-coil contrawound array; St. Clair arms SC-A…SC-F; a documented-effect replication, ESR-resonant magnetoplasticity, first).
 - **Ordinary baseline (O-1):**
   - ≤ 78 gf in air at 200 W for intermediate-plate devices;
   - ion wind capped near 90 Pa of plate area at any power by air breakdown;
