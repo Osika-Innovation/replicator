@@ -453,6 +453,34 @@
       ]
     },
     {
+      "id": "frontier",
+      "title": "Frontier claims, in engineering terms",
+      "source": "docs/content/frontier.md",
+      "url": "guides/frontier.html",
+      "type": "guide",
+      "group": "Systems",
+      "status": "Current guide",
+      "owner": "Electromagnetic control",
+      "summary": "Hover, weight, softening and cooling claims sorted into medium forces, field-gated material effects and sealed-vacuum metrology questions, with the vocabulary and tests for each.",
+      "topics": [
+        "medium manipulation",
+        "magnetoplasticity",
+        "electrohydrodynamics",
+        "sealed-vacuum metrology",
+        "boundary mode conditioning",
+        "claims"
+      ],
+      "reviewed": "2026-12-03",
+      "review_scope": "Frontier and patent claims: mainstream mechanisms, status tags and decisive tests",
+      "related": [
+        "electromagnetics",
+        "research",
+        "evidence",
+        "oph",
+        "acoustics"
+      ]
+    },
+    {
       "id": "compute-control",
       "title": "Compute, sensing and control",
       "source": "docs/content/compute-control.md",
