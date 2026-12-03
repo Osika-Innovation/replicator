@@ -79,7 +79,14 @@ Each step is a smaller case of the same write operation.
 4. An atom-array chamber tests D2 and D3 at atomic scale.
 5. The materialisation chamber writes whole objects.
 
-The Desktop Replicator's eight modules (M01 to M08) are meant to carry up the ladder. The larger machines keep the same bay layout and scale it by diameter and height (a Derived rule; the machines themselves are Open). Their wiring ends at the cable-free target of M02 Rung 3, which is a Claim ([upgrade map](upgrades.html#the-rev-s-master-platform-pulled-apart)). Task #133 is checking this long-term design against the module map. Older entries that assumed a ±1 mm gap trim, three contrawound toroids or a 12 mm axial bore are being retired there. This page does not yet reflect that review.
+The Desktop Replicator's eight fixed-datum modules (`M01`–`M08`) carry directly up the ladder (`UNIFIED_CYLINDER_LADDER.md`, `#133`, `Derived` scaling rule; full machine `Claim` / `Open`). Three legacy concepts were retired in `#133`: the central axial wafer bore (`UCL-04`, replaced by undrilled wafers and the sealed `M1` rim transfer port), the moving `±1 mm` gap actuator (`UCL-05`, replaced by `240.00 mm` hard stops and the `150 MHz` PIO ring-length lock), and plinth propulsion toroids (`UCL-09`, whose toroidal topology moved into `M03` optical wave compute). Their wiring culminates in `M02` Rung 3's cable-free free-space axial optical relay and inductive hard-stop power couplers ([upgrade map](upgrades.html#the-rev-s-master-platform-pulled-apart)).
+
+Inspect the full `M01`–`M08` Ultimate Barrel B-rep CAD (`Ø920 × 8 mm` build cylinder, 62 tri-field pods, brake-free lifting crown collar, `8 cm³` `Fe:LiNbO₃` keeper vault, nested toroidal optical wave core, `10 kV` loop bus torus, `39 L` / `8.2 MJ` thermal quench water annulus and 3 precision balance feet) interactively at stage **`T9`** on the [3D CAD timeline page](cad-3d.html).
+
+<div class="diagram">
+<img src="../assets/cad/timeline_T9_ultimate_barrel_cutaway.png" alt="Cutaway B-rep CAD render of the Ø920 mm Ultimate Barrel showing 62 tri-field pods, 39-litre blue thermal quench water annulus, 10 kV copper loop bus torus, 8 cm3 crystal vault and front release drawer." width="1400" height="1050">
+<p>Ultimate Barrel B-rep cutaway (<code>cad/ultimate-replicator/final_chamber_barrel.step</code>, stage <code>T9</code>): 62 tri-field pods (2 × 19 golden-spiral end pods + 2 × 12 belt pods), translucent 39 L / 8.2 MJ thermal quench annulus, 10 kV L2 energy-recapture torus, 8 cm³ keeper vault, toroidal optical core, 350 × 350 × 180 mm release drawer and 3 load-cell feet (<em>Derived</em> concept geometry; <em>Claim / Open</em> machine).</p>
+</div>
 
 A step can be skipped once its test passes. A prototype part is replaced only when its measured test passes ([the swap rule](upgrades.html#the-swap-rule)).
 

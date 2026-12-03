@@ -20,12 +20,14 @@ The first machine is the [Desktop Replicator](guides/desktop-replicator.html), a
 <a class="card" href="guides/status.html"><span class="eyebrow">02 / TODAY</span><h2>Current state</h2><p>What exists, the evidence behind it, and what blocks each next step.</p></a>
 <a class="card" href="guides/architecture.html"><span class="eyebrow">03 / THE SYSTEM</span><h2>Architecture</h2><p>How sound, light and electromagnetic fields share one work volume, now and in the long-term design.</p></a>
 <a class="card" href="guides/insights.html"><span class="eyebrow">04 / WHAT WE LEARNED</span><h2>Insight register</h2><p>The findings that changed the design and how far each has been carried into code.</p></a>
+<a class="card" href="guides/map.html"><span class="eyebrow">05 / TEMPORAL PINCER MAP</span><h2>System mind map</h2><p>Five timeless domains around the Replicator, unifying actuation and sensing with cards from bench reality to physics limits.</p></a>
 </div>
 
 ## Choose a route
 
 | You want to | Start with | Then read |
 |---|---|---|
+| See the whole machine from first principles (today to the limit) | [System mind map](guides/map.html) | [Architecture](guides/architecture.html), [The long-term machine](guides/ultimate-replicator.html) |
 | See the machine in 3D, pull it apart and click its parts | [The machine in 3D](guides/cad-3d.html) | [Subsystems and interfaces](guides/subsystems.html) |
 | Understand the project in ten minutes | [Start here](guides/start.html) | [Desktop Replicator](guides/desktop-replicator.html), [Current state](guides/status.html) |
 | Check the published science behind it | [Proven in the lab](guides/evidence.html) | [Research library](guides/research.html), [Current state](guides/status.html) |

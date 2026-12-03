@@ -1,0 +1,385 @@
+{
+  "schema": "replicator.cad_timeline/1",
+  "title": "Desktop Replicator Rev S -> Asymptotic Ultimate Modular Evolution Timeline",
+  "datum": "Axis Z up, floor z = 0 mm, front +x, left +y. Rev S build floor Z_build = 340.00 mm, ceiling Z_ceil = 580.00 mm (240.00 mm gap on brake-free hard stops). Ultimate Barrel uses unified coaxial two-zone datum shifted to floor z = 0 mm.",
+  "epistemic_note": "Nothing in this timeline has been built or bench-measured (MEASURED = 0). Rung 1 (T0) is CAD-verified (11/11 gates, 17.08 kg DERIVED) with SIMULATED subsystem checks. Rung 2 stages (T1-T7) combine DOCUMENTED third-party physics, DERIVED geometry/link budgets, and DESIGN DECISION module packaging. Rung 3 stages (T8-T9) are asymptotic CLAIM targets whose geometric fits and physical bounds are DERIVED.",
+  "manufacturing_processes": [
+    {
+      "id": "cnc_al",
+      "label": "CNC milled / turned metal",
+      "short": "CNC Metal",
+      "color": "#5b7c99",
+      "era": "prototype",
+      "description": "3-axis / 5-axis CNC milled or turned Al 6082/6061, phosphor bronze, and stainless steel structural skeleton and precision datums (zero tooling)."
+    },
+    {
+      "id": "sheet_metal",
+      "label": "Laser-cut & bent sheet metal",
+      "short": "Sheet Metal",
+      "color": "#7b8d9e",
+      "era": "prototype",
+      "description": "Laser- or waterjet-cut and press-brake bent 2.5 mm aluminium sheet (moving centre spine) and cut foam/silicone gaskets."
+    },
+    {
+      "id": "polymer_3dp",
+      "label": "Polymer 3D print (SLS / MJF / FDM)",
+      "short": "Polymer 3D Print",
+      "color": "#d8d4c8",
+      "era": "prototype",
+      "description": "SLS/MJF PA12 (or FDM for first builds) white skins, corner covers, head shell, top cap, and console wedge — zero injection moulds."
+    },
+    {
+      "id": "sla_resin",
+      "label": "SLA resin 3D print",
+      "short": "SLA Resin",
+      "color": "#4f565d",
+      "era": "prototype",
+      "description": "High-resolution photopolymer SLA prints for micro-perforated moth-scale acoustic absorbers and chirped rear Pinna baffles."
+    },
+    {
+      "id": "metal_3dp",
+      "label": "Metal 3D print (DMLS / SLM)",
+      "short": "Metal 3D Print",
+      "color": "#b07d4b",
+      "era": "hybrid",
+      "description": "Direct Metal Laser Sintering (AlSi10Mg / Ti-6Al-4V / Cu / 316L) for PX-1 phononic isolation flexures, K-1 kinematic mounts, micro-channel photonic cold plates, and topology-optimized head spider."
+    },
+    {
+      "id": "cots_glass",
+      "label": "COTS borosilicate glass & optics",
+      "short": "COTS Glass / Optics",
+      "color": "#74b8be",
+      "era": "prototype",
+      "description": "Stock SCHOTT DURAN Ø250×5 mm tubes, undrilled Ø200×1 mm / 2 mm Borofloat 33 wafers, optical lenses, and Fe:LiNbO3 crystals."
+    },
+    {
+      "id": "cots_mech",
+      "label": "COTS mechanical & motion",
+      "short": "COTS Motion",
+      "color": "#6f777d",
+      "era": "prototype",
+      "description": "Catalogue SFU1210 ball screws, MGN12H linear rails/carriages, HTD-3M belts/pulleys, brushless servo, silicone O-rings, and hardened stops."
+    },
+    {
+      "id": "pcb_elec",
+      "label": "PCB assembly & COTS electronics",
+      "short": "PCB / Electronics",
+      "color": "#2f7a57",
+      "era": "prototype",
+      "description": "Outsourced 4-layer FR-4 PCBs (backplane, HAPTIC laminae, M.2 compute card, console), RP2350B MCUs, IXDD604 drivers, AD7380 ADCs, PZT-8 discs, and copper FFC loops."
+    },
+    {
+      "id": "self_made",
+      "label": "Self-made in chamber",
+      "short": "Self-Made",
+      "color": "#d97706",
+      "era": "self_upgrade",
+      "description": "Parts consolidated or acoustically annealed inside the Replicator's own build chamber: U0-SELF-PHASE-INSERT phase kinoforms, calibrated Pinna reliefs, acoustic feed baffles, and P-1 opal filters."
+    },
+    {
+      "id": "fiber_optics",
+      "label": "Multi-core & photonic-crystal fiber",
+      "short": "Fiber Bundles",
+      "color": "#0ea5a4",
+      "era": "hybrid",
+      "description": "80 µm 200-kpsi bend-insensitive 12-fiber rolling ribbon (R = 30 mm), static multi-core (MCF) and hollow-core photonic-crystal fiber (PCF) interconnects, and MT ferrules."
+    },
+    {
+      "id": "photonic_foundry",
+      "label": "Photonic / phoxonic foundry & nano-imprint",
+      "short": "Photonic / Metamaterial",
+      "color": "#7c3aed",
+      "era": "asymptotic",
+      "description": "Replicated TiO2 metasurfaces (U2), SiN/Sb2S3 photonic tensor PICs, SLMs, X-1 phoxonic crystal boundary apertures, and active programmable metasurface panels."
+    },
+    {
+      "id": "monolithic_waveguide",
+      "label": "Monolithic optical waveguide & crystal",
+      "short": "Monolithic Waveguide",
+      "color": "#2563eb",
+      "era": "asymptotic",
+      "description": "Laser-written fused-silica planar optical waveguides, free-space collimated axial relays, inductive hard-stop couplers, toroidal optical resonant cavities, and petabit 3D crystal racks."
+    }
+  ],
+  "camera_presets": {
+    "iso": { "label": "Iso", "offset": [1180, 520, 960], "target": [0, 320, 0] },
+    "front": { "label": "Front", "offset": [1750, 320, 0], "target": [0, 320, 0] },
+    "side": { "label": "Side", "offset": [0, 320, 1750], "target": [0, 320, 0] },
+    "rear": { "label": "Rear", "offset": [-1750, 320, 0], "target": [0, 320, 0] },
+    "top": { "label": "Top", "offset": [1, 2050, 1], "target": [0, 320, 0] },
+    "plinth_core": { "label": "Plinth Core (M03/M04)", "offset": [360, 220, 340], "target": [-10, 36, 10] },
+    "fiber_spine": { "label": "Interconnect Spine (M02)", "offset": [340, 310, 920], "target": [-60, 295, 40] },
+    "chamber_panels": { "label": "Chamber & Panels (M01/M05)", "offset": [480, 520, 360], "target": [-15, 455, 0] },
+    "bucket_feed": { "label": "Bucket & Feed (M06)", "offset": [460, 250, 380], "target": [0, 210, 0] },
+    "barrel_iso": { "label": "Ultimate Barrel", "offset": [2350, 1180, 1950], "target": [0, 560, 0] }
+  },
+  "stages": [
+    {
+      "id": "T0",
+      "index": 0,
+      "short": "T0 · Prototype",
+      "title": "Rev S Prototype Baseline (Rung 1)",
+      "subtitle": "Normal manufacturing: CNC aluminium skeleton, 3D-printed PA12/SLA parts, COTS glass & PCBs",
+      "model": "desktop",
+      "module_states": {
+        "M01": "R1", "M02": "R1", "M03": "R1", "M04": "R1",
+        "M05": "R1", "M06": "R1", "M07": "R1", "M08": "R1"
+      },
+      "upgraded_modules": [],
+      "made_by": "External COTS + CNC + 3D Printing (zero tooling)",
+      "unlock_gate": "11/11 CAD gates, 74 fieldc tests, Bench Gate 0 empty-chamber sweep",
+      "badges": ["derived", "simulated"],
+      "camera": "iso",
+      "cut_suggestion": 100,
+      "what_leaves": "Baseline starting point — nothing replaced yet.",
+      "what_arrives": "Complete 17.08 kg brake-free Rev S machine: 3 undrilled Ø200×1 mm Borofloat wafers with 6 PZT-8 discs each, rolling copper FFC loop, RP2350B + M.2 Prime-Core, 6 passive SLA/Al rear panels, waterproof DURAN storage bucket, CNC Al skeleton + white PA12 printed skins.",
+      "video_beat": "Hero 360° orbit of the assembled Rev S prototype built with normal workshop CNC, 3D printing, and off-the-shelf glass; glass fades briefly to reveal the internal acoustic stacks and empty Rung 2–3 upgrade bays."
+    },
+    {
+      "id": "T1",
+      "index": 1,
+      "short": "T1 · Self-Made Inserts",
+      "title": "First Self-Made Acoustic Upgrades & PX-1 Quiet Seat",
+      "subtitle": "Machine calibrates itself and fabricates U0 phase inserts + calibrated chirped Pinna + PX-1 phononic isolators",
+      "model": "desktop",
+      "module_states": {
+        "M01": "R1.5", "M02": "R1", "M03": "R1", "M04": "R1",
+        "M05": "R1.5", "M06": "R1", "M07": "R1", "M08": "R1"
+      },
+      "upgraded_modules": ["M01", "M05"],
+      "made_by": "Self-made in chamber (U0/U1) + DMLS metal 3D print / CNC (PX-1)",
+      "unlock_gate": "K-INCHAMBER-CAL measured + M-A2 consolidation + U0-SELF-PHASE-INSERT",
+      "badges": ["simulated", "decision", "open"],
+      "camera": "chamber_panels",
+      "cut_suggestion": 100,
+      "what_leaves": "Bare M1 wafer surface (or 1 mm air wafer) and uncalibrated passive Pinna facets.",
+      "what_arrives": "Self-fabricated U0 acoustic phase-relief kinoform ring on M1, optional 2 mm liquid wafer (+3.6–3.8× Pa/V at 32–64 kHz), DMLS/turned PX-1 4-disc phononic crystal isolators under the 3 kinematic balls (>22 dB/stage crosstalk stopband above 16.4 kHz), and calibration-tuned 48-facet chirped Bragg Pinna baffles.",
+      "video_beat": "Head lifts 265 mm; the M1 cassette slides forward showing the self-formed golden acoustic phase kinoform and stainless PX-1 phononic crystal isolation legs snapping cleanly onto the kinematic seats."
+    },
+    {
+      "id": "T2",
+      "index": 2,
+      "short": "T2 · Feed Carousel",
+      "title": "6-Sector Feedstock Carousel & Acoustic Tubes Without Walls",
+      "subtitle": "Automated multi-species matter feed inside the lower bucket + plinth balance load cells",
+      "model": "desktop",
+      "module_states": {
+        "M01": "R1.5", "M02": "R1", "M03": "R1", "M04": "R1",
+        "M05": "R1.5", "M06": "R2", "M07": "R1", "M08": "R2_feet"
+      },
+      "upgraded_modules": ["M06", "M08"],
+      "made_by": "Self-made fluidic baffles + SLS/CNC carousel hub + COTS load cells",
+      "unlock_gate": "S-VOL1 liquid-host pass + hand-refill human-minutes trigger",
+      "badges": ["decision", "documented", "open"],
+      "camera": "bucket_feed",
+      "cut_suggestion": 100,
+      "what_leaves": "Open single-species bucket volume and unweighed passive elastomer feet.",
+      "what_arrives": "Coaxial 6-sector multi-species feedstock/ingot carousel inside the Ø250×5 mm DURAN bucket, rim acoustic louver ring, self-made curved acoustic vortex guide channels ('tubes without walls', R156) feeding the M1 Ø12 mm rim port, and 3 plinth balance load-cell feet for closed mass accounting.",
+      "video_beat": "Camera lowers to the transparent lower glass bucket; six colour-coded feedstock sectors and spiral acoustic guide channels drop cleanly over Stack 1 while precision load cells seat beneath the base."
+    },
+    {
+      "id": "T3",
+      "index": 3,
+      "short": "T3 · Fiber Spine",
+      "title": "Multi-Core & Photonic-Crystal Fiber Interconnect Spine",
+      "subtitle": "Optical backbone laid beside copper power across the R = 30 mm rolling loop up into the head fan-out tray",
+      "model": "desktop",
+      "module_states": {
+        "M01": "R1.5", "M02": "R2", "M03": "R1", "M04": "R1",
+        "M05": "R1.5", "M06": "R2", "M07": "R1", "M08": "R2"
+      },
+      "upgraded_modules": ["M02", "M08"],
+      "made_by": "COTS 80 µm G.657/MCF/PCF fiber + DMLS/CNC optical ferrule trays",
+      "unlock_gate": "M02 link budget (#133: 5.19 dB margin, 0.049 ns skew) + first M05 panel > 150 Mbps",
+      "badges": ["derived", "decision", "open"],
+      "camera": "fiber_spine",
+      "cut_suggestion": 58,
+      "what_leaves": "Empty HDR142–HDR160 reserved keep-out channel; copper FFC narrows to power-only duty.",
+      "what_arrives": "12-fiber 80 µm 200-kpsi bend-insensitive optical ribbon (R = 30 mm rolling loop outboard of copper in the right corner piece), static multi-core & photonic-crystal fiber (MCF/PCF) plinth tray, deck MT-ferrule bulkhead, spine fiber riser, head optical fan-out manifold, drops to M01 Stacks 1–3 & all 6 M05 panels, plus live loop-break optical interlock and fiber-coupled interferometry heads (M08).",
+      "video_beat": "Section cut opens the right corner piece and spine; glowing teal optical fiber ribbons snake from the plinth bulkhead up the rolling U-loop and fan out across the head manifold to every panel and stack."
+    },
+    {
+      "id": "T4",
+      "index": 4,
+      "short": "T4 · Hologram Panels",
+      "title": "Fiber-Fed Volumetric Optical Hologram Panels & TiO2 Metasurfaces",
+      "subtitle": "Six passive rear panels swap for single-shot volumetric light projectors with imprinted diffractive metasurfaces",
+      "model": "desktop",
+      "module_states": {
+        "M01": "R1.5", "M02": "R2", "M03": "R1", "M04": "R1",
+        "M05": "R2", "M06": "R2", "M07": "R1", "M08": "R2"
+      },
+      "upgraded_modules": ["M05"],
+      "made_by": "Nano-imprint TiO2 metasurfaces (S-META-MASTER) + COTS SLMs + self-made optical mounts",
+      "unlock_gate": "U2-TIO2-META (2× LightRead Fisher rank) + S-VOL1 single-shot lock test",
+      "badges": ["documented", "decision", "open"],
+      "camera": "chamber_panels",
+      "cut_suggestion": 100,
+      "what_leaves": "Six passive matte-black Pinna acoustic baffle panels.",
+      "what_arrives": "Six fiber-fed single-shot volumetric hologram projector tiles on the exact 30° internal facets (r_in = 108.5 mm): top optical ferrule receivers, collimating micro-optics, 1920×1080 SLM phase modulators, and replicated TiO2 diffractive metasurface strips (U2) / self-annealed P-1 opal colour filters — projecting distortion-free volumetric light sheets across the build zone.",
+      "video_beat": "The six passive black panels retract radially and six precision optical hologram tiles with glowing diffractive metasurface windows click into the top fiber ports, projecting crossed light sheets into the chamber."
+    },
+    {
+      "id": "T5",
+      "index": 5,
+      "short": "T5 · K-1 Crystal Store",
+      "title": "K-1 Holographic Crystal Storage (Fe:LiNbO3)",
+      "subtitle": "Empty plinth memory bay fills with an angle-multiplexed volume-grating crystal & phase-conjugate mirror",
+      "model": "desktop",
+      "module_states": {
+        "M01": "R1.5", "M02": "R2", "M03": "R1", "M04": "R2",
+        "M05": "R2", "M06": "R2", "M07": "R1", "M08": "R2"
+      },
+      "upgraded_modules": ["M04"],
+      "made_by": "COTS Fe:LiNbO3 crystal & micro-optics + DMLS Ti kinematic flexure mount",
+      "unlock_gate": "K-1 round-trip recall passes trap verification + 10 µm equation storage threshold",
+      "badges": ["documented", "open"],
+      "camera": "plinth_core",
+      "cut_suggestion": 42,
+      "what_leaves": "Empty reserved HDR141 plinth rear-right bay (host/flash digital storage only).",
+      "what_arrives": "K-1 Fe:LiNbO3 10×10×10 mm angle-multiplexed holographic crystal cube (500–1,600 pages/cm³ at ~100 kbit/page, R100/R195–R198) in a DMLS Ti kinematic flexure cradle with dual-axis MEMS reference-angle mirror, polarizing beam-splitter cube, collimating doublet, page readout array, and static MCF/PCF patch to the plinth fiber tray — doubling as a passive Phase-Conjugate Mirror (INS-49).",
+      "video_beat": "Camera dives through a cutaway of the plinth; the glowing amber-gold Fe:LiNbO3 crystal assembly glides into the rear-right bay as reference micro-mirrors align onto its volume grating planes."
+    },
+    {
+      "id": "T6",
+      "index": 6,
+      "short": "T6 · Photonic Core",
+      "title": "Hybrid Sb2S3 Photonic Tensor Co-Processor",
+      "subtitle": "Plinth front bay upgrades with non-volatile phase-change optical tensor compute & 1.2 ns contractive loopback",
+      "model": "desktop",
+      "module_states": {
+        "M01": "R1.5", "M02": "R2", "M03": "R2", "M04": "R2",
+        "M05": "R2", "M06": "R2", "M07": "R1", "M08": "R2"
+      },
+      "upgraded_modules": ["M03"],
+      "made_by": "Foundry SiN / Sb2S3 PIC die + DMLS Cu/Al micro-channel cold plate + static PCF patch",
+      "unlock_gate": "U3-WAVE-BRAIN (same MachineBackend suite, cos ≥ 0.90, settle ≤ 5 µs)",
+      "badges": ["documented", "decision", "open"],
+      "camera": "plinth_core",
+      "cut_suggestion": 42,
+      "what_leaves": "Empty HDR140 plinth front bay (digital M.2 card remains as host/interlock bridge).",
+      "what_arrives": "Hybrid Sb2S3 non-volatile phase-change photonic tensor co-processor (R129/R134) + 1.2 ns contractive SiN photonic iterative loopback (R243) in the 58×150×22.5 mm front bay: optical waveguide crossbar die, WDM laser-comb bank, balanced photodiode readout bar, MT-ferrule optical edge couplers linked directly to K-1 (M04) and the M02 fiber tray, capped by a DMLS metal-3D-printed micro-channel cold plate.",
+      "video_beat": "Alongside the amber K-1 crystal, the metallic photonic tensor co-processor descends into the front plinth bay; violet-cyan waveguide crossbars and WDM comb diodes link optically straight into K-1 and the fiber riser."
+    },
+    {
+      "id": "T7",
+      "index": 7,
+      "short": "T7 · 36-Port & DMLS",
+      "title": "18-Port Golden-Spiral / Opto-Addressed Apertures & DMLS Chassis",
+      "subtitle": "High-authority boundary cartridges + metal-3D-printed lightweight spider & < 50 mK thermal deck",
+      "model": "desktop",
+      "module_states": {
+        "M01": "R2", "M02": "R2", "M03": "R2", "M04": "R2",
+        "M05": "R2", "M06": "R2", "M07": "R2", "M08": "R2"
+      },
+      "upgraded_modules": ["M01", "M07"],
+      "made_by": "DMLS metal 3D printing (AlSi10Mg/Ti) + COTS 18-ch laminae / opto-addressed tiles",
+      "unlock_gate": "M-REV-G-36PORT (< 2% parasitic wells, < 3 W switching) + < 50 mK floor thermal split",
+      "badges": ["simulated", "decision", "open"],
+      "camera": "chamber_panels",
+      "cut_suggestion": 72,
+      "what_leaves": "6-port Ø16 PZT laminae, heavy machined head drum/spider, and passive melamine thermal baffle.",
+      "what_arrives": "18-port golden-spiral Ø8×0.4 mm PZT-8 / optically-addressed metamaterial transducer cartridges across Stacks 1–3 with rim optical ferrules, paired with a DMLS metal-3D-printed topology-optimized lightweight head spider truss and conformal micro-baffled thermal isolation deck closing the < 50 mK floor stability gap.",
+      "video_beat": "All three boundary cartridges expand outward showing the dense 18-element golden spiral swapping in, while the head lid reveals a sculpted metal-3D-printed lattice spider and conformal thermal barrier."
+    },
+    {
+      "id": "T8",
+      "index": 8,
+      "short": "T8 · Asymptotic Desktop",
+      "title": "Asymptotic Desktop: Zero Cables, Phoxonic Crystals & Toroidal Wave Core",
+      "subtitle": "The unimprovable Desktop form — every subsystem at Rung 3 on the exact same Rev S footprint",
+      "model": "desktop",
+      "module_states": {
+        "M01": "R3", "M02": "R3", "M03": "R3", "M04": "R3",
+        "M05": "R3", "M06": "R3", "M07": "R3", "M08": "R3"
+      },
+      "upgraded_modules": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08"],
+      "made_by": "Monolithic laser-written glass waveguides + foundry X-1 phoxonic/photonic dies + self-assembled metamaterials",
+      "unlock_gate": "Doors D2/D3 + M02 free-space axial relay alignment + U3 Card 3 optical wave-core parity",
+      "badges": ["claim", "derived", "open"],
+      "camera": "iso",
+      "cut_suggestion": 100,
+      "what_leaves": "Every remaining copper wire, FFC ribbon, pogo pin, discrete PZT PCB, M.2 electrical card, fiber loop, and plastic skin.",
+      "what_arrives": "Zero-cable monolithic optical machine: (M01) ~10^5-pixel optically-gated X-1 phoxonic crystal boundary plates; (M02) 12 collimated 1310 nm free-space axial beams through the 8×100 mm spine duct + inductive power couplers embedded inside the 240.00 mm hard stops + monolithic fused-silica waveguides; (M03) nested toroidal optical wave-compute cavity core; (M04) 8-crystal petabit holographic memory rack; (M05) 6 active programmable metasurface panels (R141/R084); (M06) closed-loop CPA reclaim chamber; (M07) monolithic ceramic-metamaterial shell; (M08) whole-volume reciprocal optical metrology + 1 mg balance feet.",
+      "video_beat": "Dramatic finale transform on the Desktop footprint: every wire and fiber ribbon dissolves away; 12 shimmering axial optical beams ignite up the spine duct, nested glowing toroidal optical rings pulse inside the plinth next to the 8-crystal petabit rack, and iridescent phoxonic crystal plates + active metasurface walls enclose the chamber."
+    },
+    {
+      "id": "T9",
+      "index": 9,
+      "short": "T9 · Ultimate Barrel",
+      "title": "Ultimate Barrel Scale-Up (Ø920 mm Asymptotic Machine)",
+      "subtitle": "Same M01–M08 coaxial two-zone topology scaled to a Ø0.4 m work volume with 62 tri-field pods & 8.2 MJ fault dump",
+      "model": "ultimate_barrel",
+      "module_states": {
+        "M01": "R3-Barrel", "M02": "R3-Barrel", "M03": "R3-Barrel", "M04": "R3-Barrel",
+        "M05": "R3-Barrel", "M06": "R3-Barrel", "M07": "R3-Barrel", "M08": "R3-Barrel"
+      },
+      "upgraded_modules": ["M07"],
+      "made_by": "Scaled monolithic fabrication + self-replicated tri-field pods & optical modules",
+      "unlock_gate": "U7-ASYMPTOTIC-CELL (BOUNDS.md floors + FINAL_CHAMBER.md barrel checks + 300 kg budget)",
+      "badges": ["claim", "derived", "open"],
+      "camera": "barrel_iso",
+      "cut_suggestion": 100,
+      "what_leaves": "Ø250 mm benchtop envelope.",
+      "what_arrives": "Ø920×8 mm glass build barrel (550 mm gap) over Ø1,240×550 mm coaxial plinth: (M01) Ø900 mm phoxonic end plates with 2×19 golden-spiral tri-field pods; (M05) 2×6 circumferential tri-field belt pods (62 total, 21.8° sky coverage) + active metasurface liners; (M02) 10 kV L2 recapture loop bus torus + cable-free axial optical bus; (M03) toroidal optical wave core; (M04) 8 cm³ Fe:LiNbO3 petabit keeper rack (12.5× mesoscale margin); (M06) 350×350×180 mm closed-loop release drawer + coaxial species store; (M07) brake-free lifting crown collar + 39 L / 8.2 MJ thermal quench water annulus (1.3 kg TNT fault containment); (M08) 3 precision load-cell balance feet (test S1).",
+      "video_beat": "Camera pulls back smoothly as the Desktop architecture scales radially by 3.7× into the gleaming Ø1.24 m Ultimate Barrel, section-cutting the plinth to showcase the glowing 8 cm³ holographic crystal rack, toroidal wave core, 10 kV energy-return torus, and 39 L thermal quench annulus."
+    }
+  ],
+  "replace_rules": {
+    "M01": {
+      "R1.5": [],
+      "R2": [
+        "pzt-patch-", "m1-pzt-patch-", "bridge-driver-", "series-inductor-",
+        "tap-network-", "ad7380-", "rp2350b-lamina-mcu"
+      ],
+      "R3": [
+        "pzt-patch-", "m1-pzt-patch-", "bridge-driver-", "series-inductor-",
+        "tap-network-", "ad7380-", "rp2350b-lamina-mcu", "haptic-lamina-pcb",
+        "m1-haptic-lamina-pcb", "moth-scale-backing-absorber", "m1-moth-scale-backing-absorber",
+        "c0-reference-piezo", "m1-c0-reference-piezo", "radiating-plate", "m1-wafer",
+        "reflector-annulus", "m1-reflector-annulus", "back-cover", "m1-back-cover",
+        "lamina-standoff-", "m1-lamina-standoff-", "bleed-edge-contact", "m1-bleed-edge-contact"
+      ]
+    },
+    "M02": {
+      "R2": [],
+      "R3": [
+        "umbilical-", "spring-contact-", "rim-pogo-block", "m1-rim-contact-pads",
+        "stack-1-bus-block", "master-xin-sync-clock-block", "modular-base-backplane-pcb",
+        "pcb-standoff-"
+      ]
+    },
+    "M03": {
+      "R2": [],
+      "R3": [
+        "swappable-compute-card", "compute-slot-socket", "compute-card-standoff-",
+        "compute-card-processor", "driver-copper-heatsink"
+      ]
+    },
+    "M04": {
+      "R2": [],
+      "R3": []
+    },
+    "M05": {
+      "R1.5": ["rear-pinna-step-"],
+      "R2": ["rear-panel-", "rear-pinna-step-"],
+      "R3": ["rear-panel-", "rear-pinna-step-", "bucket-panel-"]
+    },
+    "M06": {
+      "R2": [],
+      "R3": ["stack-1-filldrain-tube", "stack-1-dry-break-coupling"]
+    },
+    "M07": {
+      "R2": ["head-drum", "base-thermal-baffle", "baffle-radiation-shield"],
+      "R3": [
+        "head-drum", "base-thermal-baffle", "baffle-radiation-shield",
+        "isolation-foot-", "head-down-stop-"
+      ]
+    },
+    "M08": {
+      "R2_feet": [],
+      "R2": [],
+      "R3": ["head-down-interlock-switch", "interlock-plunger", "bucket-view-camera"]
+    }
+  }
+}

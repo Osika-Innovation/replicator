@@ -3,7 +3,7 @@
   "title": "Etherworks Replicator Handbook",
   "site_url": "https://osika-innovation.github.io/replicator/",
   "repository": "https://github.com/Osika-Innovation/replicator",
-  "updated": "2026-11-26",
+  "updated": "2026-12-03",
   "documents": [
     {
       "id": "home",
@@ -33,7 +33,8 @@
         "matter-loop",
         "status",
         "upgrades",
-        "physics"
+        "physics",
+        "map"
       ]
     },
     {
@@ -65,7 +66,49 @@
         "upgrades",
         "physics",
         "electromagnetics",
-        "optics"
+        "optics",
+        "map"
+      ]
+    },
+    {
+      "id": "map",
+      "title": "System mind map",
+      "source": "docs/content/map.md",
+      "url": "guides/map.html",
+      "type": "guide",
+      "group": "Start",
+      "status": "Current guide",
+      "owner": "Architecture",
+      "summary": "Timeless first-principles map of the Replicator across five domains, unifying actuation and sensing by reciprocity with Temporal Pincer links from bench reality to physical limits.",
+      "topics": [
+        "mind map",
+        "first principles",
+        "temporal pincer",
+        "reciprocity",
+        "matter loop",
+        "coherence",
+        "recursion"
+      ],
+      "reviewed": "2026-11-27",
+      "review_scope": "Prototype-agnostic 5-domain skeleton with dynamic canon and catalog Temporal Pincer cards",
+      "related": [
+        "start",
+        "architecture",
+        "desktop-replicator",
+        "cad-3d",
+        "acoustics",
+        "optics",
+        "electromagnetics",
+        "matter-loop",
+        "manufacturing",
+        "cadence-memory",
+        "prime",
+        "digital-twin",
+        "compute-control",
+        "upgrades",
+        "ultimate-replicator",
+        "physics",
+        "evidence"
       ]
     },
     {
@@ -94,7 +137,8 @@
         "compute-control",
         "insights",
         "glossary",
-        "cad-3d"
+        "cad-3d",
+        "map"
       ]
     },
     {
@@ -124,7 +168,8 @@
         "matter-loop",
         "optics",
         "subsystems",
-        "upgrades"
+        "upgrades",
+        "map"
       ]
     },
     {
@@ -157,7 +202,9 @@
         "optics",
         "cadence-memory",
         "matter-loop",
-        "crystals"
+        "crystals",
+        "prime",
+        "map"
       ]
     },
     {
@@ -176,7 +223,7 @@
         "ultimate vs prototype",
         "prototype"
       ],
-      "reviewed": "2026-11-26",
+      "reviewed": "2026-12-03",
       "review_scope": "Ultimate vs. Prototype programme checkpoint",
       "related": [
         "glossary",
@@ -186,7 +233,9 @@
         "cadence-memory",
         "matter-loop",
         "agents",
-        "oph"
+        "oph",
+        "prime",
+        "map"
       ]
     },
     {
@@ -209,7 +258,8 @@
       "related": [
         "start",
         "desktop-replicator",
-        "status"
+        "status",
+        "map"
       ]
     },
     {
@@ -249,7 +299,9 @@
         "manufacturing",
         "matter-loop",
         "evidence",
-        "cad-3d"
+        "cad-3d",
+        "prime",
+        "map"
       ]
     },
     {
@@ -294,7 +346,9 @@
         "upgrades",
         "status",
         "cad-3d",
-        "crystals"
+        "crystals",
+        "prime",
+        "map"
       ]
     },
     {
@@ -327,7 +381,8 @@
         "periodic-table",
         "materials",
         "physics-to-hardware",
-        "crystals"
+        "crystals",
+        "map"
       ]
     },
     {
@@ -361,7 +416,8 @@
         "digital-twin",
         "manufacturing",
         "research",
-        "crystals"
+        "crystals",
+        "map"
       ]
     },
     {
@@ -391,7 +447,8 @@
         "upgrades",
         "light-matter",
         "optics",
-        "manufacturing"
+        "manufacturing",
+        "map"
       ]
     },
     {
@@ -427,7 +484,9 @@
         "digital-twin",
         "matter-loop",
         "status",
-        "upgrades"
+        "upgrades",
+        "prime",
+        "map"
       ]
     },
     {
@@ -454,7 +513,7 @@
         "brain biomimicry",
         "thought and language"
       ],
-      "reviewed": "2026-11-26",
+      "reviewed": "2026-12-03",
       "review_scope": "Synthesis of holographic_memory_and_compute_plan, holo/ EqProp architecture, and minimal-electricity Ultimate substrate ladder",
       "related": [
         "biology",
@@ -464,7 +523,55 @@
         "digital-twin",
         "matter-loop",
         "status",
-        "agents"
+        "agents",
+        "prime",
+        "map"
+      ]
+    },
+    {
+      "id": "prime",
+      "title": "Prime, built on Cadence",
+      "source": "docs/content/prime.md",
+      "url": "guides/prime.html",
+      "type": "guide",
+      "group": "Systems",
+      "status": "Current guide",
+      "owner": "Intelligence / Cadence",
+      "summary": "The model family and symbolic/runtime stack trained on Cadence: certified ContractiveCore, Prime-Workspace, PrimeOS v0.4, Bicameral v3 & Self-Referential Waldorf-RSI v4.1, LTX-2 x WaveWorld validation, and coherent combinatorial settling laws.",
+      "topics": [
+        "Prime",
+        "Prime-Core",
+        "Prime-Edge",
+        "Cadence",
+        "cadence-net",
+        "MLX",
+        "Apple M5",
+        "Feynman Gate",
+        "certificate",
+        "equilibrium propagation",
+        "optical twin",
+        "self-improving loop",
+        "PrimeOS",
+        "Waldorf-RSI",
+        "SRWM",
+        "PrimeShell",
+        "LTX-2",
+        "Buckingham-Pi",
+        "GramSDP"
+      ],
+      "reviewed": "2026-12-03",
+      "review_scope": "Architecture, PrimeOS v0.4, Bicameral v3, Waldorf-RSI v4/v4.1 SRWM, LTX-2 x WaveWorld suite, and finite-lattice coherent-settling receipts through 2026-12-03; all results Derived, Simulated, or Open",
+      "related": [
+        "cadence-memory",
+        "compute-control",
+        "digital-twin",
+        "upgrades",
+        "status",
+        "evidence",
+        "subsystems",
+        "architecture",
+        "map",
+        "oph"
       ]
     },
     {
@@ -492,7 +599,8 @@
         "compute-control",
         "optics",
         "matter-loop",
-        "status"
+        "status",
+        "map"
       ]
     },
     {
@@ -522,7 +630,8 @@
         "status",
         "physics-to-hardware",
         "electromagnetics",
-        "optics"
+        "optics",
+        "map"
       ]
     },
     {
@@ -553,7 +662,8 @@
         "compute-control",
         "cadence-memory",
         "digital-twin",
-        "upgrades"
+        "upgrades",
+        "map"
       ]
     },
     {
@@ -586,7 +696,9 @@
         "status",
         "upgrades",
         "physics-to-hardware",
-        "optics"
+        "optics",
+        "prime",
+        "map"
       ]
     },
     {
@@ -623,7 +735,9 @@
         "manufacturing",
         "matter-loop",
         "physics-to-hardware",
-        "start"
+        "start",
+        "prime",
+        "map"
       ]
     },
     {
@@ -647,7 +761,8 @@
         "status",
         "desktop-replicator",
         "agents",
-        "upgrades"
+        "upgrades",
+        "map"
       ]
     },
     {
@@ -677,7 +792,8 @@
         "upgrades",
         "physics",
         "oph",
-        "optics"
+        "optics",
+        "map"
       ]
     },
     {
@@ -707,7 +823,8 @@
         "status",
         "upgrades",
         "physics",
-        "periodic-table"
+        "periodic-table",
+        "map"
       ]
     },
     {
@@ -734,7 +851,8 @@
         "periodic-table",
         "materials",
         "architecture",
-        "physics-to-hardware"
+        "physics-to-hardware",
+        "map"
       ]
     },
     {
@@ -754,14 +872,16 @@
         "boundary",
         "model validation"
       ],
-      "reviewed": "2026-11-13",
+      "reviewed": "2026-12-03",
       "review_scope": "Primary proof/source review at upstream revision 4483a9c; large numerical study and Lean build not rerun",
       "related": [
         "physics",
         "light-matter",
         "digital-twin",
         "status",
-        "physics-to-hardware"
+        "physics-to-hardware",
+        "map",
+        "prime"
       ]
     },
     {
@@ -788,7 +908,8 @@
         "oph",
         "periodic-table",
         "electromagnetics",
-        "optics"
+        "optics",
+        "map"
       ]
     },
     {
@@ -816,7 +937,8 @@
         "materials",
         "acoustics",
         "research",
-        "physics-to-hardware"
+        "physics-to-hardware",
+        "map"
       ]
     },
     {
@@ -847,7 +969,8 @@
         "upgrades",
         "physics-to-hardware",
         "optics",
-        "crystals"
+        "crystals",
+        "map"
       ]
     },
     {
@@ -876,7 +999,8 @@
         "optics",
         "evidence",
         "subsystems",
-        "status"
+        "status",
+        "map"
       ]
     },
     {
@@ -907,7 +1031,8 @@
         "manufacturing",
         "upgrades",
         "electromagnetics",
-        "optics"
+        "optics",
+        "map"
       ]
     },
     {
@@ -1353,7 +1478,8 @@
         "matter-loop",
         "upgrades",
         "status",
-        "desktop-replicator"
+        "desktop-replicator",
+        "map"
       ]
     }
   ]

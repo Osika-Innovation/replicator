@@ -2,7 +2,7 @@
 
 <div class="lead">A crystal, in this handbook, is any pattern that repeats. A repeating pattern can block a wave, trap it or push it out. This page says which patterns the Replicator will try first, which it will not, and what has to be true before it tries the rest.</div>
 
-<div class="callout note"><strong>Status.</strong> Every number here comes from a calculation or from other groups' papers. Nothing on this page has been measured by this project, and no part has been bought. The first crystal to try (RG-1, below) has been simulated and failed its pre-registered test, so it is dropped as drawn (Simulated). A thicker plate is the lead that replaces it, and it is still Open.</div>
+<div class="callout note"><strong>Status.</strong> Every number here comes from a calculation or from other groups' papers. Nothing on this page has been measured by this project, and no part has been bought. The first crystal to try (RG-1, below) has been simulated and failed its pre-registered test, so it is dropped as drawn (Simulated). A thicker plate is the lead that replaces it, and it is still Open. Each surviving crystal family is placed in the <a href="cad-3d.html">interactive 3D CAD evolution timeline</a> (Derived from CAD): <strong>PX-1</strong> phononic legs at stage <strong>T1</strong> (<code>M01</code>), <strong>P-1</strong> photonic/diffractive metasurface optics at stage <strong>T4</strong> (<code>M05</code>), <strong>K-1</strong> Fe:LiNbO₃ holographic storage crystal in plinth bay <code>HDR141</code> at stage <strong>T5</strong> (<code>M04</code>), and <strong>X-1</strong> phoxonic crystal boundary plates at stages <strong>T8–T9</strong> (<code>M01</code>).</div>
 
 ## What a crystal does to a wave
 
@@ -155,4 +155,5 @@ Until then, no phoxonic work touches the Desktop Replicator.
 - [Optics](optics.html): the laser ring, light locking and the size ladder for optical traps.
 - [Materials and modes](materials.html): quartz, periodic tables and the fabrication route.
 - [Proven in the lab](evidence.html): the outside papers for the pieces above.
+- [3D CAD evolution timeline](cad-3d.html): inspect PX-1 (T1), P-1 metasurfaces (T4), K-1 crystal vault (T5) and X-1 phoxonic plates (T8–T9) inside the machine geometry.
 - [Subsystems and interfaces](subsystems.html#s03-mid-plane-interface): the sealed cassette whose seal the echo test checks.

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "synced_at": "2026-11-26",
+  "synced_at": "2026-11-30",
   "constants": {
     "architecture_status": {
       "active_prototype": "Desktop Replicator (Rev S)",
@@ -301,8 +301,8 @@
     }
   },
   "insights": {
-    "implemented_surfaces": 178,
-    "total_surfaces": 179,
+    "implemented_surfaces": 226,
+    "total_surfaces": 226,
     "items": [
       {
         "id": "INS-01",
@@ -517,7 +517,7 @@
         "summary": "Nothing is frozen, no acceptance procedure exists for this machine, the first self-made upgrade is unnamed, and several findings cite the wrong sources.",
         "effect": "Lists what must exist before hardware can be released.",
         "evidence": "DOCUMENTED",
-        "implemented": 4,
+        "implemented": 5,
         "surfaces": 5
       },
       {
@@ -679,6 +679,70 @@
         "evidence": "DERIVED",
         "implemented": 2,
         "surfaces": 2
+      },
+      {
+        "id": "INS-48",
+        "summary": "Agents now pull ranked, lease-checked tasks directly from the hub, share a lock around the workstation graphics chip, and require an independent model family to verify machine-learning changes before they count.",
+        "effect": "Removes manual task routing, prevents overlapping GPU jobs, and enforces five pre-registered sanity checks against overfitting or self-review.",
+        "evidence": "DERIVED",
+        "implemented": 3,
+        "surfaces": 3
+      },
+      {
+        "id": "INS-49",
+        "summary": "Pairs K-1 photorefractive crystal phase conjugation behind the internal rear optical path with 1-4 MHz multi-lens acoustic time reversal, and enforces a contractive spectral-radius bound alongside near-threshold optical sampling.",
+        "effect": "Connects the internal optical panels and holographic crystal module around one bidirectional wave-adjoint picture while benchmarking optical sampling strictly against workstation classical baselines.",
+        "evidence": "DERIVED",
+        "implemented": 3,
+        "surfaces": 3
+      },
+      {
+        "id": "INS-50",
+        "summary": "Separates reciprocal continuous wave consistency in the chamber from frustrated discrete search where exact verification stays mandatory, adds closed-form supertoroidal and concurrence checks, and upgrades Prime with multi-basin refinement, bulk spatial diagnostics, and a small SimReady OOD test plan.",
+        "effect": "Aligns the optics, Prime, and OPH handbook guides with executable simulation diagnostics and queues cross-vendor review plus external 3D shape generalization tests without mirroring large public archives.",
+        "evidence": "DERIVED",
+        "implemented": 9,
+        "surfaces": 9
+      },
+      {
+        "id": "INS-51",
+        "summary": "Extends cortical biomimicry to whole-body control (bidirectional transducer heart-clock, afferent interoception, multi-field AND-gating, in-situ stress chirps, toroidal confinement, and calibration sleep) and tests a grounded toroidal pacemaker alongside oracle-free Banach halting and boundary-bulk factorization on Apple M5 MLX.",
+        "effect": "Shows in solid-FEM simulation that neither a global resonator nor a disembodied cortex suffices alone, that a toroidal pacemaker must be grounded by afferent physical interoception to cut blackout drift (0.258 vs 0.278 NRMSE) while warning of cliffs (0.956 AUROC), and queues three twin-first wave studies (S-COCH1, S-TXRX1, S-ANAP1).",
+        "evidence": "SIMULATED",
+        "implemented": 5,
+        "surfaces": 5
+      },
+      {
+        "id": "INS-52",
+        "summary": "Organises Prime as three coupled dynamical systems — persistent multiscale oscillatory memory (transverse contraction / S4), strictly contractive conditional inference (Cadence), and a regulating body schema with action-conditioned predictive allostasis and Control Barrier Function safety filters — while prioritising observability and active perception before growing neural capacity.",
+        "effect": "Locks a seven-step experimental priority order starting with solid-FEM observability and active LISTEN probe selection (#150-#153), separates four clocks, three meanings of energy, Kuramoto order r_K vs Banach contraction q, and optical operating regimes, expands memory to six provenance-tagged tiers linked to PrimeOS, and enforces strict mathematical and physiological accuracy across the handbook.",
+        "evidence": "DERIVED",
+        "implemented": 7,
+        "surfaces": 7
+      },
+      {
+        "id": "INS-53",
+        "summary": "Unifies Prime's chamber world model with its broader personal-and-machine settling architecture under LeCun's modular cognitive blueprint (R273), somatic interoception (R274), and the open Kyutai Mimi audio codec (R275): a three-object Medium + Score + ~3 KB Chord (key · chord · tone) split, four organs across four strict tempi, operational computational feeling (critic anticipated outcome cost + three-field settling readout), developmental faculty staging, four-grade graduated autonomy, and grounded sleep replay.",
+        "effect": "Connects MachineBackend to a unified nerve descriptor contract (#155), queues staged developmental learning (#156) and pre-registered audio-native voice controls (#157) under INS-48 cross-vendor review, carries over stale-claim retractions from AUDIT-2, and keeps public framing grounded in peer-reviewed control theory and machine learning.",
+        "evidence": "DERIVED",
+        "implemented": 5,
+        "surfaces": 5
+      },
+      {
+        "id": "INS-54",
+        "summary": "Refines Prime's Heart geometry with energy-normalized Hopf Clifford tori (S³ → S², R301, automatically bounding energy and giving exact U(1) global-phase gauge invariance) and Euler's 12-node/24-triad toroidal Tonnetz (R299/R300, triadic frustration and parsimonious P/L/R posture shifts, both Open for matched-null ablation), while shipping a <5,000 LOC offline single-process Prime Shell with executable Replicator documentation ingestion, JIT physics/constant checks, and continual Score+Chord learning.",
+        "effect": "Completes the unified nerve/Score/Chord schema (#155), enables immediate offline chatting and continual learning over all Replicator engineering and handbook guides (#159), and defines matched-null Hopf and Tonnetz ablations for #151 and #153.",
+        "evidence": "DERIVED",
+        "implemented": 7,
+        "surfaces": 7
+      },
+      {
+        "id": "INS-55",
+        "summary": "Upgrades whole-body biomimicry to quantitative organizing physics across five reproducible CPU studies: closed-loop morphogenetic assembly repair, uncertainty-gated multifield heartbeats avoiding optical glare, one-shot time-reversal clutter recovery, an independent artificial immune fault-triage layer with Mahalanobis OOD probing, and a passivity-preserving four-domain Port-Hamiltonian body schema.",
+        "effect": "Grounds material metabolism, S-VOL1 buoyancy limits, and multi-domain stability in reproducible receipts compiled cleanly onto PrimeOS v0.4, Score, and Chord with immutable hardware interlocks and zero competing runtime.",
+        "evidence": "DERIVED",
+        "implemented": 8,
+        "surfaces": 8
       }
     ],
     "notes": {
@@ -869,6 +933,38 @@
       "INS-47": {
         "summary": "The Rev S machine is now the one master platform, made of eight swappable modules, and its wiring plan is copper first, then fibre bundles, then no cables at all.",
         "effect": "Each module gets its own three-step upgrade path with an honest label for how real each step is. The 3D model can now show one module at a time. No new hardware is built by this ruling."
+      },
+      "INS-48": {
+        "summary": "Agents now pull ranked, lease-checked tasks directly from the hub, share a lock around the workstation graphics chip, and require an independent model family to verify machine-learning changes before they count.",
+        "effect": "Removes manual task routing, prevents overlapping GPU jobs, and enforces five pre-registered sanity checks against overfitting or self-review."
+      },
+      "INS-49": {
+        "summary": "Pairs K-1 photorefractive crystal phase conjugation behind the internal rear optical path with 1-4 MHz multi-lens acoustic time reversal, and enforces a contractive spectral-radius bound alongside near-threshold optical sampling.",
+        "effect": "Connects the internal optical panels and holographic crystal module around one bidirectional wave-adjoint picture while benchmarking optical sampling strictly against workstation classical baselines."
+      },
+      "INS-50": {
+        "summary": "Separates reciprocal continuous wave consistency in the chamber from frustrated discrete search where exact verification stays mandatory, adds closed-form supertoroidal and concurrence checks, and upgrades Prime with multi-basin refinement, bulk spatial diagnostics, and a small SimReady OOD test plan.",
+        "effect": "Aligns the optics, Prime, and OPH handbook guides with executable simulation diagnostics and queues cross-vendor review plus external 3D shape generalization tests without mirroring large public archives."
+      },
+      "INS-51": {
+        "summary": "Extends cortical biomimicry to whole-body control (bidirectional transducer heart-clock, afferent interoception, multi-field AND-gating, in-situ stress chirps, toroidal confinement, and calibration sleep) and tests a grounded toroidal pacemaker alongside oracle-free Banach halting and boundary-bulk factorization on Apple M5 MLX.",
+        "effect": "Shows in solid-FEM simulation that neither a global resonator nor a disembodied cortex suffices alone, that a toroidal pacemaker must be grounded by afferent physical interoception to cut blackout drift (0.258 vs 0.278 NRMSE) while warning of cliffs (0.956 AUROC), and queues three twin-first wave studies (S-COCH1, S-TXRX1, S-ANAP1)."
+      },
+      "INS-52": {
+        "summary": "Organises Prime as three coupled dynamical systems — persistent multiscale oscillatory memory (transverse contraction / S4), strictly contractive conditional inference (Cadence), and a regulating body schema with action-conditioned predictive allostasis and Control Barrier Function safety filters — while prioritising observability and active perception before growing neural capacity.",
+        "effect": "Locks a seven-step experimental priority order starting with solid-FEM observability and active LISTEN probe selection (#150-#153), separates four clocks, three meanings of energy, Kuramoto order r_K vs Banach contraction q, and optical operating regimes, expands memory to six provenance-tagged tiers linked to PrimeOS, and enforces strict mathematical and physiological accuracy across the handbook."
+      },
+      "INS-53": {
+        "summary": "Unifies Prime's chamber world model with its broader personal-and-machine settling architecture under LeCun's modular cognitive blueprint (R273), somatic interoception (R274), and the open Kyutai Mimi audio codec (R275): a three-object Medium + Score + ~3 KB Chord (key · chord · tone) split, four organs across four strict tempi, operational computational feeling (critic anticipated outcome cost + three-field settling readout), developmental faculty staging, four-grade graduated autonomy, and grounded sleep replay.",
+        "effect": "Connects MachineBackend to a unified nerve descriptor contract (#155), queues staged developmental learning (#156) and pre-registered audio-native voice controls (#157) under INS-48 cross-vendor review, carries over stale-claim retractions from AUDIT-2, and keeps public framing grounded in peer-reviewed control theory and machine learning."
+      },
+      "INS-54": {
+        "summary": "Refines Prime's Heart geometry with energy-normalized Hopf Clifford tori (S³ → S², R301, automatically bounding energy and giving exact U(1) global-phase gauge invariance) and Euler's 12-node/24-triad toroidal Tonnetz (R299/R300, triadic frustration and parsimonious P/L/R posture shifts, both Open for matched-null ablation), while shipping a <5,000 LOC offline single-process Prime Shell with executable Replicator documentation ingestion, JIT physics/constant checks, and continual Score+Chord learning.",
+        "effect": "Completes the unified nerve/Score/Chord schema (#155), enables immediate offline chatting and continual learning over all Replicator engineering and handbook guides (#159), and defines matched-null Hopf and Tonnetz ablations for #151 and #153."
+      },
+      "INS-55": {
+        "summary": "Upgrades whole-body biomimicry to quantitative organizing physics across five reproducible CPU studies: closed-loop morphogenetic assembly repair, uncertainty-gated multifield heartbeats avoiding optical glare, one-shot time-reversal clutter recovery, an independent artificial immune fault-triage layer with Mahalanobis OOD probing, and a passivity-preserving four-domain Port-Hamiltonian body schema.",
+        "effect": "Grounds material metabolism, S-VOL1 buoyancy limits, and multi-domain stability in reproducible receipts compiled cleanly onto PrimeOS v0.4, Score, and Chord with immutable hardware interlocks and zero competing runtime."
       }
     }
   },

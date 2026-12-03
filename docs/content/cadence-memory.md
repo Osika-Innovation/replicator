@@ -61,7 +61,7 @@
 
 *Status:* the training method is Documented ([Scellier &amp; Bengio, 2017](https://doi.org/10.3389/fncom.2017.00024)). The boards that run the network are in [Compute, sensing and control](compute-control.html). Terms are in the [Glossary](glossary.html).
 
-**Two names.** Prime is the project's model, built on the Cadence library. Prime is the network that reads the chamber and chooses the drive. Cadence is the library of equations and training code. This guide keeps the library's name in its title.
+<div class="callout"><strong>Two names.</strong> <strong>Cadence</strong> is the upstream research library of settling networks (<code>cadence-net</code>, by Bernhard Mueller, MIT licence). <strong>Prime</strong> is the model this project trains on it. Prime has a small member that runs on the machine's controller (Prime-Edge, covered below) and a large member on the workstation (Prime-Core). The whole architecture, the training method, the Apple GPU work and what has failed are on one page: <a href="prime.html"><strong>Prime: the model this project trains on Cadence</strong></a>.</div>
 
 ## What this subsystem does
 
@@ -71,7 +71,7 @@ Objects are stored as holographic equations (`.holo` files), which do not depend
 
 <a id="why-three-cavities-the-8v-33-mode-count-theorem"></a>
 
-**Why the sound field is not the computer (Derived).** Sound carries force and light carries information ([Architecture](architecture.html#two-carriers-five-wavelength-decades-and-volume-crossings)). A closed volume V holds about 8πV ÷ 3λ³ distinguishable wave patterns at wavelength λ, and half that for sound, which has one polarisation. The 10.9 L chamber gives about 9 × 10⁶ for 160 kHz sound and 7 × 10¹⁷ for 500 nm light, about 80 billion times more.
+**Why the sound field is not the computer (Derived).** Sound carries force and light carries information ([Architecture](architecture.html#two-carriers-five-wavelength-decades-and-volume-crossings)). A closed volume V holds about 8πV ÷ 3λ³ distinguishable wave patterns at wavelength λ, and half that for sound, which has one polarisation. The 10.9 L chamber gives about 9 × 10⁶ for 160 kHz sound and 7 × 10¹⁷ for 500 nm light, about 80 billion times more. *(Important bound, `INS-52`: a volume's geometric mode count is an upper physical ceiling, never the number of independently addressable, usable computational states — preparation, dissipation, bandwidth, coupling rank, noise and readout set actual usable capacity.)*
 
 <a id="the-cadence-wave-equilibrium-model-eqprop"></a>
 
@@ -91,7 +91,7 @@ The feedback weights are the conjugate transpose of the forward weights, and the
 
     ΔW_ij = η · ( z_i⁺ · z̄_j⁺ − z_i⁻ · z̄_j⁻ )
 
-These choices suit physical hardware (Derived). In a clear material, light going backward meets the same connections as light going forward, mirrored. That is the feedback, with no extra wiring. Two light fields meeting at a point give the product of one state with the conjugate of the other, which is the update rule. Whether a real medium does both with usable precision is Open.
+These choices suit physical hardware (Derived), with one essential physics distinction (`INS-52`): **reciprocity (`S = Sᵀ`), reverse propagation, phase conjugation (`E → E*`), and a complex Hermitian adjoint (`K† = K̄ᵀ`) are not automatically the same operation**. A passive linear reciprocal medium guarantees symmetric transmission (`S = Sᵀ`), not the complex conjugation required for a Hermitian feedback operator; obtaining conjugate feedback optically requires explicit phase conjugation (such as the `K-1` photorefractive phase-conjugate mirror) or matched complex detection. Likewise, interference of two fields supplies cross-terms related to `z_i z̄_j`, and whether a real medium performs both forward/adjoint settling and local updates with usable precision remains Open.
 
 **In simulation.** The outputs account for how the air pushes back on each source. They are also coupled to the chord memory, so a stored shape can be recalled within one settle (Simulated).
 
@@ -111,6 +111,8 @@ Memory has two layers (Design decision).
 | Store | Holographic equations for known objects, calibration data, and chords compiled for this chamber | `.holo` files on storage; compiled chords as a cache | Low-loss phase-change or photorefractive media |
 
 The store is rewritten rarely on purpose: phase-change material is expected to wear out after 10⁶ to 10⁹ rewrites (Claim, no source registered).
+
+**Expanding to a six-tier embodied memory hierarchy (`INS-52`, Design decision).** Above the two hardware tiers (volatile working state vs. non-volatile store), Prime separates knowledge into six functional stores with distinct update and provenance rules: (1) persistent multiscale dynamical context `m_t`, (2) recent episodic sensor/action/mismatch traces, (3) machine-specific calibration memory (`body-response/0.2` and live body schema `b_t`), (4) portable semantic knowledge (`.holo` equations and procedural 3D ASTs), (5) machine-specific procedural memory (compiled chamber chords invalidated when `b_t` shifts), and (6) verified mathematical and physical abstractions (`PrimeOS` scaling laws and exact rewrite rules). Speculative simulated discoveries are never allowed to enter the store silently as measured facts ([Prime](prime.html#prime-as-an-embodied-dynamical-system-ins-52-design-decision-open)).
 
 **Capacity is set by noise, not geometry (Derived).** A hologram spreads each pattern through the whole thickness, and many patterns share the same volume. The ceiling is the number of modes that fit. For 500 nm light, one mode per wavelength cube at 1 bit each is 8 × 10¹² modes per cubic centimetre, about 1 TB. One per half-wavelength cube is about 8 TB, and 8 bits per mode would be about 64 TB at very low noise.
 
@@ -215,7 +217,7 @@ A network needs a linear step and a bend. Without the bend, many layers act like
 
 - *Precision and wear.* Four to eight bits of analogue precision, the rewrite limit and the recall law above.
 - *Depth, not width.* Each pass through the cavity loses light. The steps that finish before the signal sinks into noise are set by the cavity's quality factor Q, how long it rings. An earlier project note reports Q of 10 to 100 for a printed resin cavity and a usable depth near ten steps (Claim; no record stored). The number of programs a cavity could be set to is far larger and must not be quoted as depth.
-- *Settling fights sensitivity.* The network must shrink disturbances on every pass. The laser is run at switch-on because it is most sensitive there, and a very sensitive system shrinks disturbances least. Whether one operating point does both is Open.
+- *Settling fights sensitivity.* The network must shrink disturbances on every pass. The laser is run at switch-on because it is most sensitive there, and a very sensitive system shrinks disturbances least. Whether one operating point does both is Open. `INS-52` therefore adopts an explicit architectural separation (Design decision / Open): rather than forcing one cavity operating point to satisfy conflicting objectives, separate **operating regimes** or functional subsystems across sensitive near-threshold acquisition/sampling, strictly contractive inference, non-volatile persistent memory (`Fe:LiNbO₃`/`Sb₂S₃`), and verified output, and test the split in the digital twin before building hardware.
 
 Until rewritable phase-change stores pass an endurance test, all training stays on a workstation and every result is checked outside the optical loop (Design decision).
 
@@ -249,5 +251,5 @@ None has been run (Open). Each step gives one number, and nothing after step 3 s
 | Can a real reciprocal medium supply feedback and local updates at useful precision, at an operating point that is sensitive and still shrinks noise? | Optical experiment; not scheduled |
 | Can thick, low-loss phase-change stacks be made? | Materials research |
 | Can the machine make its own memory material? Plastics and doped glass look possible; phase-change films of exact composition look hard | Materials research |
-| Does a frozen language model, reading Prime's settled state through a simple geometric map, beat the three controls above? | Task #127; not run |
+| Does a frozen language model, reading Prime's settled state through a simple geometric map, beat the three controls above? | Direct overwrite (`arm1`) failed (`parse 0.00`), while a trained residual adapter (`arm2`) **passed** `#138` (`80.8 %` vs. `50.0 %` shuffled null) and `92.5 %` in `Bicameral v3` ([Prime](prime.html)); `Mimi` audio tokens (`#157`) and real plate echoes remain Open |
 | Does the sound field in the chamber do any useful computing for free while it shapes material? | Not assigned. It must not be counted on in any budget ([reservoir question](biology.html#ideas-that-exist-only-on-paper)) |
