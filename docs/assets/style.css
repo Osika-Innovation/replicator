@@ -172,4 +172,34 @@ th,td{overflow-wrap:normal;word-break:normal}.diagram img{display:block;margin:a
 .mm-guide-chip span{font-size:10.5px;color:var(--muted)}
 @media(max-width:1040px){.mm-workspace{grid-template-columns:1fr}.mm-canvas-wrap{border-right:0;border-bottom:1px solid var(--line)}.mm-drawer{max-height:none}}
 @media(max-width:640px){.mm-toolbar{padding:10px 12px}.mm-drawer{padding:14px}}
+/* Live Complexity Badge & Embedded Per-Subsystem 3D CAD Viewers (.cad-mini) */
+.cad-tl-comp{color:var(--teal);font-weight:650}
+.cad-mini{margin:16px 0 20px;border:1px solid var(--line);border-top:3px solid var(--mc,var(--teal));border-radius:8px;background:var(--surface);overflow:hidden;box-shadow:0 2px 10px rgba(23,54,48,.04)}
+.cmini-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:9px 13px;background:var(--paper);border-bottom:1px solid var(--line)}
+.cmini-title{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink)}
+.cmini-chip{display:inline-block;flex:none;white-space:nowrap;padding:2px 8px;border-radius:999px;background:var(--mc,var(--teal));color:#fff;font-size:10.5px;font-weight:750;letter-spacing:.03em}
+.cmini-meta-right{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:11.5px}
+.cmini-delta{padding:2px 9px;border-radius:999px;background:#e8f2ee;color:#14564d;font-weight:650;font-variant-numeric:tabular-nums}
+.cmini-link{font-weight:650;color:var(--teal);text-decoration:none;white-space:nowrap}
+.cmini-link:hover{text-decoration:underline}
+.cmini-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:7px 12px;background:#faf9f4;border-bottom:1px solid var(--line)}
+.cmini-tabs{display:flex;flex-wrap:wrap;gap:4px}
+.cmini-tab{font:inherit;font-size:11.5px;font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--body);cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.cmini-tab:hover{border-color:var(--mc,var(--teal));color:var(--ink)}
+.cmini-tab[aria-selected="true"]{background:var(--mc,var(--teal));border-color:var(--mc,var(--teal));color:#fff}
+.cmini-tools{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:11.5px;color:var(--muted)}
+.cmini-chk{display:inline-flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
+.cmini-btn{font:inherit;font-size:11px;font-weight:600;padding:3px 9px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--body);cursor:pointer}
+.cmini-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fffefa}
+.cmini-stage{position:relative;height:290px;background:#f4f5f0;overflow:hidden}
+.cmini-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.cmini-canvas:active{cursor:grabbing}
+.cmini-tip{position:absolute;pointer-events:none;z-index:5;max-width:210px;padding:5px 9px;border-radius:5px;background:rgba(23,36,34,.92);color:#fffefa;font-size:11px;line-height:1.35;display:flex;flex-direction:column;gap:2px}
+.cmini-tip[hidden]{display:none}
+.cmini-tip small{opacity:.8;font-size:10px}
+.cmini-hint{position:absolute;right:9px;bottom:7px;font-size:10px;color:#5a6963;background:rgba(244,245,240,.82);padding:2px 7px;border-radius:999px;pointer-events:none}
+.cmini-foot{padding:8px 13px;font-size:12px;line-height:1.45;color:var(--muted);background:var(--paper);border-top:1px solid var(--line)}
+.mod-card .cad-mini{margin:10px 0 12px}
+.mod-card .cmini-stage{height:245px}
+@media(max-width:640px){.cmini-stage{height:230px}.cmini-hint{display:none}}
 @media print{.mm-toolbar,.mm-loop-banner{display:none}.mm-workspace{grid-template-columns:1fr}.mm-drawer{max-height:none;border-top:1px solid var(--line)}}

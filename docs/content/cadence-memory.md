@@ -206,11 +206,364 @@ The equations stay fixed while the hardware changes, and each step separates fun
 | **3 · `Card 4` high-Q planar (`T8`) & diamond geodesic (`T9`)** | Desktop `T8`: nested planar high-Q optical toroids in `HDR140`. Ultimate Barrel `T9`: Toroidal Optical Heart Ring encircling a CVD-diamond acousto-optic geodesic Mind (`M` SAW × `N` waveguides = `M·N` couplings) | Material bounds Documented; geometry Derived; shell integration Claim / Open (gated on five bench checks) |
 | **4 · Excitable soft-matter wave media** | Passive wave networks and excitable soft-matter wave substrates settling to fixed points without clocked logic | Research hypothesis (Open) |
 
+<div class="cad-mini" data-module="M03" data-initial="R1.5" data-title="M03 Compute substrate ladder: 5.8 GHz RF Torus → φ-Annulus Optical → Dual-Organ Diamond + Torus"></div>
+
+<div class="cad-mini" data-module="M04" data-initial="R2" data-title="M04 Holographic storage: reserved bay → K-1 Fe:LiNbO₃ crystal/PCM → 8-crystal vault"></div>
+
 <a id="rf-heart-pcb-card-2b"></a>
 
 ### Prototyping the Heart on a multilayer RF coupled-resonator PCB (`Card 2B`, Design decision; Open)
 
-Before paying for custom optics, the fastest, lowest-cost way to put a real physical wave **Heart** inside the Desktop Replicator is a **6-layer `5.8 GHz` hybrid RF substrate-integrated-waveguide (SIW) PCB** (`54 × 140 × 1.6 mm`, total height under `14 mm` with shield can, fitting cleanly inside the `58 × 150 × 22.5 mm` `HDR140` plinth bay).
+Before paying for custom optics, the fastest, lowest-cost way to put a real physical wave **Heart** inside the Desktop Replicator is a **6-layer `5.8 GHz` hybrid RF substrate-integrated-waveguide (SIW) PCB** (`54 × 140 × 1.6 mm`, total height under `14 mm` with shield can, fitting cleanly inside the `58 × 150 × 22.5 mm` `HDR140` plinth bay). Recent 5-seed solid-FEM ablations (`#151`, Simulated) reinforce this hardware choice: a **Damped Complex Linear Recurrent Unit** (`m_{t+1} = D·R(ωΔt)m_t + B·e_t`) beat both a matched GRU and a strongly nonlinear Hopf-Tonnetz by `21.5–30.1 %` on blackout tracking (`0.2056` NRMSE), which corresponds physically to a bank of weakly damped, frequency-diverse coupled physical resonators (`Q_u ≈ 150–300`) continuously grounded by real chamber errors.
+
+<!-- COMPUTE_SVG:CARD2B_RF_PCB:BEGIN -->
+<div class="diagram">
+<svg viewBox="0 0 960 624" role="group" aria-labelledby="rf-title rf-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title id="rf-title">CAD blueprint of Card 2B 6-layer 5.8 GHz RF SIW Torus Heart PCB inside HDR140</title>
+<desc id="rf-desc">Left panel shows the top plan view of the 54 by 140 mm Rogers RO4003C PCB seated inside the 58 by 150 mm HDR140 keep-out with 6 top L1 and 6 embedded L3 split-ring resonators coupled through L2 broadside aperture slots to form a genus-1 torus, stitched SIW via fences, two edge-launch NanoVNA ports, and the FPGA bias strip. Right panel shows the Z-axis clearance stackup inside the 22.5 mm HDR140 cavity and the magnified 6-layer hybrid copper-dielectric cross-section.</desc>
+<rect x="0" y="0" width="960" height="624" rx="12" fill="#fffefa" stroke="#cbd5cf" stroke-width="1"/>
+<defs>
+<marker id="rf-arr-teal" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#186b60"/></marker>
+<marker id="rf-arr-teal-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#186b60"/></marker>
+<marker id="rf-arr-copper" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#b45309"/></marker>
+<marker id="rf-arr-copper-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#b45309"/></marker>
+<marker id="rf-arr-crimson" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#9b2226"/></marker>
+<marker id="rf-arr-crimson-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#9b2226"/></marker>
+<marker id="rf-arr-blue" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#1e4985"/></marker>
+<marker id="rf-arr-blue-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#1e4985"/></marker>
+<marker id="rf-arr-dim" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#5e6f68"/></marker>
+<marker id="rf-arr-dim-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#5e6f68"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="52" rx="11" fill="#f2f5ef"/>
+<line x1="1" y1="53" x2="959" y2="53" stroke="#cbd5cf" stroke-width="1"/>
+<text x="20" y="24" font-size="13.2" font-weight="800" letter-spacing="0.35" fill="#173630">CAD BLUEPRINT · CARD 2B: 6-LAYER 5.8 GHz RF SIW TORUS HEART PCB (M03 R1.5)</text>
+<text x="20" y="42" font-size="10.2" fill="#3d4d47">Exact Rev S HDR140 envelope (x = 30..88, y = −75..+75, z = 21.5..44.0 mm) · Rogers RO4003C / FR-4 hybrid · Axis 4 ≈ 0.5–1.0 · ≤ 2.0 W</text>
+<rect x="796.0" y="14" width="146.0" height="24" rx="5" fill="#fffefa" stroke="#186b60" stroke-width="1.1"/>
+<text x="869.0" y="29.5" text-anchor="middle" font-size="9" font-weight="750" letter-spacing="0.4" fill="#186b60">DERIVED · BOARD OPEN</text>
+<rect x="18" y="64" width="474" height="542" rx="9" fill="#f7faf8" stroke="#cbd5cf" stroke-width="1.2"/>
+<g stroke="#cbd5cf" stroke-width="0.5" opacity="0.42">
+<line x1="40.0" y1="64.0" x2="40.0" y2="606.0"/>
+<line x1="62.0" y1="64.0" x2="62.0" y2="606.0"/>
+<line x1="84.0" y1="64.0" x2="84.0" y2="606.0"/>
+<line x1="106.0" y1="64.0" x2="106.0" y2="606.0"/>
+<line x1="128.0" y1="64.0" x2="128.0" y2="606.0"/>
+<line x1="150.0" y1="64.0" x2="150.0" y2="606.0"/>
+<line x1="172.0" y1="64.0" x2="172.0" y2="606.0"/>
+<line x1="194.0" y1="64.0" x2="194.0" y2="606.0"/>
+<line x1="216.0" y1="64.0" x2="216.0" y2="606.0"/>
+<line x1="238.0" y1="64.0" x2="238.0" y2="606.0"/>
+<line x1="260.0" y1="64.0" x2="260.0" y2="606.0"/>
+<line x1="282.0" y1="64.0" x2="282.0" y2="606.0"/>
+<line x1="304.0" y1="64.0" x2="304.0" y2="606.0"/>
+<line x1="326.0" y1="64.0" x2="326.0" y2="606.0"/>
+<line x1="348.0" y1="64.0" x2="348.0" y2="606.0"/>
+<line x1="370.0" y1="64.0" x2="370.0" y2="606.0"/>
+<line x1="392.0" y1="64.0" x2="392.0" y2="606.0"/>
+<line x1="414.0" y1="64.0" x2="414.0" y2="606.0"/>
+<line x1="436.0" y1="64.0" x2="436.0" y2="606.0"/>
+<line x1="458.0" y1="64.0" x2="458.0" y2="606.0"/>
+<line x1="480.0" y1="64.0" x2="480.0" y2="606.0"/>
+<line x1="18.0" y1="86.0" x2="492.0" y2="86.0"/>
+<line x1="18.0" y1="108.0" x2="492.0" y2="108.0"/>
+<line x1="18.0" y1="130.0" x2="492.0" y2="130.0"/>
+<line x1="18.0" y1="152.0" x2="492.0" y2="152.0"/>
+<line x1="18.0" y1="174.0" x2="492.0" y2="174.0"/>
+<line x1="18.0" y1="196.0" x2="492.0" y2="196.0"/>
+<line x1="18.0" y1="218.0" x2="492.0" y2="218.0"/>
+<line x1="18.0" y1="240.0" x2="492.0" y2="240.0"/>
+<line x1="18.0" y1="262.0" x2="492.0" y2="262.0"/>
+<line x1="18.0" y1="284.0" x2="492.0" y2="284.0"/>
+<line x1="18.0" y1="306.0" x2="492.0" y2="306.0"/>
+<line x1="18.0" y1="328.0" x2="492.0" y2="328.0"/>
+<line x1="18.0" y1="350.0" x2="492.0" y2="350.0"/>
+<line x1="18.0" y1="372.0" x2="492.0" y2="372.0"/>
+<line x1="18.0" y1="394.0" x2="492.0" y2="394.0"/>
+<line x1="18.0" y1="416.0" x2="492.0" y2="416.0"/>
+<line x1="18.0" y1="438.0" x2="492.0" y2="438.0"/>
+<line x1="18.0" y1="460.0" x2="492.0" y2="460.0"/>
+<line x1="18.0" y1="482.0" x2="492.0" y2="482.0"/>
+<line x1="18.0" y1="504.0" x2="492.0" y2="504.0"/>
+<line x1="18.0" y1="526.0" x2="492.0" y2="526.0"/>
+<line x1="18.0" y1="548.0" x2="492.0" y2="548.0"/>
+<line x1="18.0" y1="570.0" x2="492.0" y2="570.0"/>
+<line x1="18.0" y1="592.0" x2="492.0" y2="592.0"/>
+</g>
+<text x="32" y="84" font-size="10.8" font-weight="800" fill="#173630">A · TOP PLAN VIEW (HDR140 KEEP-OUT · 1:1 PROPORTIONAL)</text>
+<rect x="124.0" y="118.0" width="171.1" height="442.5" rx="4" fill="none" stroke="#9b2226" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="129.9" y="132.8" width="159.3" height="413.0" rx="4" fill="#efe5cf" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="140.2" cy="535.4" r="5.2" fill="#d4a017" stroke="#173630" stroke-width="1"/>
+<circle cx="140.2" cy="535.4" r="2.2" fill="#fffefa"/>
+<circle cx="140.2" cy="143.1" r="5.2" fill="#d4a017" stroke="#173630" stroke-width="1"/>
+<circle cx="140.2" cy="143.1" r="2.2" fill="#fffefa"/>
+<circle cx="278.9" cy="535.4" r="5.2" fill="#d4a017" stroke="#173630" stroke-width="1"/>
+<circle cx="278.9" cy="535.4" r="2.2" fill="#fffefa"/>
+<circle cx="278.9" cy="143.1" r="5.2" fill="#d4a017" stroke="#173630" stroke-width="1"/>
+<circle cx="278.9" cy="143.1" r="2.2" fill="#fffefa"/>
+<rect x="135.8" y="138.7" width="147.5" height="312.7" rx="3" fill="#f8f2e4" stroke="#64748b" stroke-width="2.2"/>
+<g fill="#475569">
+<circle cx="135.8" cy="141.0" r="1.2"/>
+<circle cx="135.8" cy="449.0" r="1.2"/>
+<circle cx="144.7" cy="141.0" r="1.2"/>
+<circle cx="144.7" cy="449.0" r="1.2"/>
+<circle cx="153.5" cy="141.0" r="1.2"/>
+<circle cx="153.5" cy="449.0" r="1.2"/>
+<circle cx="162.3" cy="141.0" r="1.2"/>
+<circle cx="162.3" cy="449.0" r="1.2"/>
+<circle cx="171.2" cy="141.0" r="1.2"/>
+<circle cx="171.2" cy="449.0" r="1.2"/>
+<circle cx="180.1" cy="141.0" r="1.2"/>
+<circle cx="180.1" cy="449.0" r="1.2"/>
+<circle cx="188.9" cy="141.0" r="1.2"/>
+<circle cx="188.9" cy="449.0" r="1.2"/>
+<circle cx="197.8" cy="141.0" r="1.2"/>
+<circle cx="197.8" cy="449.0" r="1.2"/>
+<circle cx="206.6" cy="141.0" r="1.2"/>
+<circle cx="206.6" cy="449.0" r="1.2"/>
+<circle cx="215.4" cy="141.0" r="1.2"/>
+<circle cx="215.4" cy="449.0" r="1.2"/>
+<circle cx="224.3" cy="141.0" r="1.2"/>
+<circle cx="224.3" cy="449.0" r="1.2"/>
+<circle cx="233.2" cy="141.0" r="1.2"/>
+<circle cx="233.2" cy="449.0" r="1.2"/>
+<circle cx="242.0" cy="141.0" r="1.2"/>
+<circle cx="242.0" cy="449.0" r="1.2"/>
+<circle cx="250.9" cy="141.0" r="1.2"/>
+<circle cx="250.9" cy="449.0" r="1.2"/>
+<circle cx="259.7" cy="141.0" r="1.2"/>
+<circle cx="259.7" cy="449.0" r="1.2"/>
+<circle cx="268.6" cy="141.0" r="1.2"/>
+<circle cx="268.6" cy="449.0" r="1.2"/>
+<circle cx="277.4" cy="141.0" r="1.2"/>
+<circle cx="277.4" cy="449.0" r="1.2"/>
+<circle cx="138.2" cy="147.5" r="1.2"/>
+<circle cx="280.9" cy="147.5" r="1.2"/>
+<circle cx="138.2" cy="156.3" r="1.2"/>
+<circle cx="280.9" cy="156.3" r="1.2"/>
+<circle cx="138.2" cy="165.2" r="1.2"/>
+<circle cx="280.9" cy="165.2" r="1.2"/>
+<circle cx="138.2" cy="174.1" r="1.2"/>
+<circle cx="280.9" cy="174.1" r="1.2"/>
+<circle cx="138.2" cy="182.9" r="1.2"/>
+<circle cx="280.9" cy="182.9" r="1.2"/>
+<circle cx="138.2" cy="191.8" r="1.2"/>
+<circle cx="280.9" cy="191.8" r="1.2"/>
+<circle cx="138.2" cy="200.6" r="1.2"/>
+<circle cx="280.9" cy="200.6" r="1.2"/>
+<circle cx="138.2" cy="209.4" r="1.2"/>
+<circle cx="280.9" cy="209.4" r="1.2"/>
+<circle cx="138.2" cy="218.3" r="1.2"/>
+<circle cx="280.9" cy="218.3" r="1.2"/>
+<circle cx="138.2" cy="227.2" r="1.2"/>
+<circle cx="280.9" cy="227.2" r="1.2"/>
+<circle cx="138.2" cy="236.0" r="1.2"/>
+<circle cx="280.9" cy="236.0" r="1.2"/>
+<circle cx="138.2" cy="244.9" r="1.2"/>
+<circle cx="280.9" cy="244.9" r="1.2"/>
+<circle cx="138.2" cy="253.7" r="1.2"/>
+<circle cx="280.9" cy="253.7" r="1.2"/>
+<circle cx="138.2" cy="262.6" r="1.2"/>
+<circle cx="280.9" cy="262.6" r="1.2"/>
+<circle cx="138.2" cy="271.4" r="1.2"/>
+<circle cx="280.9" cy="271.4" r="1.2"/>
+<circle cx="138.2" cy="280.2" r="1.2"/>
+<circle cx="280.9" cy="280.2" r="1.2"/>
+<circle cx="138.2" cy="289.1" r="1.2"/>
+<circle cx="280.9" cy="289.1" r="1.2"/>
+<circle cx="138.2" cy="298.0" r="1.2"/>
+<circle cx="280.9" cy="298.0" r="1.2"/>
+<circle cx="138.2" cy="306.8" r="1.2"/>
+<circle cx="280.9" cy="306.8" r="1.2"/>
+<circle cx="138.2" cy="315.6" r="1.2"/>
+<circle cx="280.9" cy="315.6" r="1.2"/>
+<circle cx="138.2" cy="324.5" r="1.2"/>
+<circle cx="280.9" cy="324.5" r="1.2"/>
+<circle cx="138.2" cy="333.4" r="1.2"/>
+<circle cx="280.9" cy="333.4" r="1.2"/>
+<circle cx="138.2" cy="342.2" r="1.2"/>
+<circle cx="280.9" cy="342.2" r="1.2"/>
+<circle cx="138.2" cy="351.1" r="1.2"/>
+<circle cx="280.9" cy="351.1" r="1.2"/>
+<circle cx="138.2" cy="359.9" r="1.2"/>
+<circle cx="280.9" cy="359.9" r="1.2"/>
+<circle cx="138.2" cy="368.8" r="1.2"/>
+<circle cx="280.9" cy="368.8" r="1.2"/>
+<circle cx="138.2" cy="377.6" r="1.2"/>
+<circle cx="280.9" cy="377.6" r="1.2"/>
+<circle cx="138.2" cy="386.4" r="1.2"/>
+<circle cx="280.9" cy="386.4" r="1.2"/>
+<circle cx="138.2" cy="395.3" r="1.2"/>
+<circle cx="280.9" cy="395.3" r="1.2"/>
+<circle cx="138.2" cy="404.2" r="1.2"/>
+<circle cx="280.9" cy="404.2" r="1.2"/>
+<circle cx="138.2" cy="413.0" r="1.2"/>
+<circle cx="280.9" cy="413.0" r="1.2"/>
+<circle cx="138.2" cy="421.9" r="1.2"/>
+<circle cx="280.9" cy="421.9" r="1.2"/>
+<circle cx="138.2" cy="430.7" r="1.2"/>
+<circle cx="280.9" cy="430.7" r="1.2"/>
+<circle cx="138.2" cy="439.6" r="1.2"/>
+<circle cx="280.9" cy="439.6" r="1.2"/>
+</g>
+<circle cx="209.6" cy="295.0" r="51.6" fill="none" stroke="#b45309" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+<circle cx="254.3" cy="269.2" r="13.0" fill="#eef4fb" fill-opacity="0.45" stroke="#1e4985" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+<text x="254.3" y="272.2" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e4985">B0</text>
+<circle cx="209.6" cy="243.4" r="13.0" fill="#eef4fb" fill-opacity="0.45" stroke="#1e4985" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+<text x="209.6" y="246.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e4985">B1</text>
+<circle cx="164.8" cy="269.2" r="13.0" fill="#eef4fb" fill-opacity="0.45" stroke="#1e4985" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+<text x="164.8" y="272.2" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e4985">B2</text>
+<circle cx="164.8" cy="320.8" r="13.0" fill="#eef4fb" fill-opacity="0.45" stroke="#1e4985" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+<text x="164.8" y="323.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e4985">B3</text>
+<circle cx="209.6" cy="346.6" r="13.0" fill="#eef4fb" fill-opacity="0.45" stroke="#1e4985" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+<text x="209.6" y="349.6" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e4985">B4</text>
+<circle cx="254.3" cy="320.8" r="13.0" fill="#eef4fb" fill-opacity="0.45" stroke="#1e4985" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+<text x="254.3" y="323.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e4985">B5</text>
+<rect x="254.9" y="280.0" width="9.0" height="3.2" rx="1" transform="rotate(-15.0 259.4 281.6)" fill="#9b2226" opacity="0.9"/>
+<rect x="241.6" y="256.9" width="9.0" height="3.2" rx="1" transform="rotate(-45.0 246.1 258.5)" fill="#9b2226" opacity="0.9"/>
+<rect x="218.4" y="243.5" width="9.0" height="3.2" rx="1" transform="rotate(-75.0 222.9 245.1)" fill="#9b2226" opacity="0.9"/>
+<rect x="191.7" y="243.5" width="9.0" height="3.2" rx="1" transform="rotate(-105.0 196.2 245.1)" fill="#9b2226" opacity="0.9"/>
+<rect x="168.5" y="256.9" width="9.0" height="3.2" rx="1" transform="rotate(-135.0 173.0 258.5)" fill="#9b2226" opacity="0.9"/>
+<rect x="155.2" y="280.0" width="9.0" height="3.2" rx="1" transform="rotate(-165.0 159.7 281.6)" fill="#9b2226" opacity="0.9"/>
+<rect x="155.2" y="306.8" width="9.0" height="3.2" rx="1" transform="rotate(-195.0 159.7 308.4)" fill="#9b2226" opacity="0.9"/>
+<rect x="168.5" y="329.9" width="9.0" height="3.2" rx="1" transform="rotate(-225.0 173.0 331.5)" fill="#9b2226" opacity="0.9"/>
+<rect x="191.7" y="343.3" width="9.0" height="3.2" rx="1" transform="rotate(-255.0 196.2 344.9)" fill="#9b2226" opacity="0.9"/>
+<rect x="218.4" y="343.3" width="9.0" height="3.2" rx="1" transform="rotate(-285.0 222.9 344.9)" fill="#9b2226" opacity="0.9"/>
+<rect x="241.6" y="329.9" width="9.0" height="3.2" rx="1" transform="rotate(-315.0 246.1 331.5)" fill="#9b2226" opacity="0.9"/>
+<rect x="254.9" y="306.8" width="9.0" height="3.2" rx="1" transform="rotate(-345.0 259.4 308.4)" fill="#9b2226" opacity="0.9"/>
+<circle cx="261.2" cy="295.0" r="13.0" fill="#fce7cc" stroke="#b45309" stroke-width="2.4"/>
+<circle cx="274.2" cy="295.0" r="2.7" fill="#fffefa" stroke="#173630" stroke-width="1.1"/>
+<text x="261.2" y="298.2" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b45309">T0</text>
+<circle cx="235.4" cy="250.3" r="13.0" fill="#fce7cc" stroke="#b45309" stroke-width="2.4"/>
+<circle cx="241.9" cy="239.1" r="2.7" fill="#fffefa" stroke="#173630" stroke-width="1.1"/>
+<text x="235.4" y="253.5" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b45309">T1</text>
+<circle cx="183.7" cy="250.3" r="13.0" fill="#fce7cc" stroke="#b45309" stroke-width="2.4"/>
+<circle cx="177.2" cy="239.1" r="2.7" fill="#fffefa" stroke="#173630" stroke-width="1.1"/>
+<text x="183.7" y="253.5" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b45309">T2</text>
+<circle cx="157.9" cy="295.0" r="13.0" fill="#fce7cc" stroke="#b45309" stroke-width="2.4"/>
+<circle cx="144.9" cy="295.0" r="2.7" fill="#fffefa" stroke="#173630" stroke-width="1.1"/>
+<text x="157.9" y="298.2" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b45309">T3</text>
+<circle cx="183.7" cy="339.7" r="13.0" fill="#fce7cc" stroke="#b45309" stroke-width="2.4"/>
+<circle cx="177.2" cy="350.9" r="2.7" fill="#fffefa" stroke="#173630" stroke-width="1.1"/>
+<text x="183.7" y="342.9" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b45309">T4</text>
+<circle cx="235.4" cy="339.7" r="13.0" fill="#fce7cc" stroke="#b45309" stroke-width="2.4"/>
+<circle cx="241.9" cy="350.9" r="2.7" fill="#fffefa" stroke="#173630" stroke-width="1.1"/>
+<text x="235.4" y="342.9" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b45309">T5</text>
+<text x="209.6" y="291.0" text-anchor="middle" font-size="8.4" font-weight="800" fill="#173630">12-NODE</text>
+<text x="209.6" y="302.0" text-anchor="middle" font-size="8.1" font-weight="700" fill="#b45309">GENUS-1 TORUS</text>
+<rect x="285.2" y="288.5" width="16" height="13" rx="1.5" fill="#d4a017" stroke="#173630" stroke-width="1.1"/>
+<text x="293.2" y="298.0" text-anchor="middle" font-size="7.6" font-weight="800" fill="#173630">P1</text>
+<rect x="285.2" y="377.0" width="16" height="13" rx="1.5" fill="#d4a017" stroke="#173630" stroke-width="1.1"/>
+<text x="293.2" y="386.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#173630">P2</text>
+<rect x="138.8" y="463.2" width="141.6" height="70.8" rx="4" fill="#e2ede5" stroke="#186b60" stroke-width="1.3"/>
+<text x="209.6" y="482.2" text-anchor="middle" font-size="8.4" font-weight="800" fill="#173630">BIAS &amp; INTEROCEPTION</text>
+<text x="209.6" y="498.2" text-anchor="middle" font-size="7.7" fill="#3d4d47">12-ch SPI DAC (SMV123x)</text>
+<text x="209.6" y="512.2" text-anchor="middle" font-size="7.7" fill="#3d4d47">I-Q tap + coax → Card 2A</text>
+<line x1="124.0" y1="118.0" x2="124.0" y2="102.0" stroke="#9b2226" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="295.1" y1="118.0" x2="295.1" y2="102.0" stroke="#9b2226" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="124.0" y1="102.0" x2="295.1" y2="102.0" stroke="#9b2226" stroke-width="1.1" marker-start="url(#rf-arr-dim-start)" marker-end="url(#rf-arr-dim)"/>
+<text x="209.6" y="97.0" text-anchor="middle" font-size="9.2" font-weight="650" fill="#9b2226">58.0 mm HDR140 (x = 30..88)</text>
+<line x1="129.9" y1="545.8" x2="129.9" y2="586.0" stroke="#b45309" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="289.2" y1="545.8" x2="289.2" y2="586.0" stroke="#b45309" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="129.9" y1="586.0" x2="289.2" y2="586.0" stroke="#b45309" stroke-width="1.1" marker-start="url(#rf-arr-dim-start)" marker-end="url(#rf-arr-dim)"/>
+<text x="209.6" y="598.0" text-anchor="middle" font-size="9.2" font-weight="650" fill="#b45309">54.0 mm PCB</text>
+<line x1="124.0" y1="118.0" x2="74.0" y2="118.0" stroke="#9b2226" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="124.0" y1="560.5" x2="74.0" y2="560.5" stroke="#9b2226" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="74.0" y1="118.0" x2="74.0" y2="560.5" stroke="#9b2226" stroke-width="1.1" marker-start="url(#rf-arr-dim-start)" marker-end="url(#rf-arr-dim)"/>
+<text transform="rotate(-90 66.0 339.2)" x="66.0" y="339.2" text-anchor="middle" font-size="9.2" font-weight="650" fill="#9b2226">150.0 mm HDR140 (y = −75..+75)</text>
+<line x1="129.9" y1="132.8" x2="102.0" y2="132.8" stroke="#b45309" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="129.9" y1="545.8" x2="102.0" y2="545.8" stroke="#b45309" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="102.0" y1="132.8" x2="102.0" y2="545.8" stroke="#b45309" stroke-width="1.1" marker-start="url(#rf-arr-dim-start)" marker-end="url(#rf-arr-dim)"/>
+<text transform="rotate(-90 94.0 339.2)" x="94.0" y="339.2" text-anchor="middle" font-size="9.2" font-weight="650" fill="#b45309">140.0 mm PCB</text>
+<path d="M301.2 295.0 L316 376" stroke="#8f6d10" stroke-width="1" stroke-dasharray="3 2" fill="none"/>
+<path d="M301.2 383.5 L316 388" stroke="#8f6d10" stroke-width="1" stroke-dasharray="3 2" fill="none"/>
+<rect x="316" y="116" width="166" height="36" rx="5" fill="#fffefa" fill-opacity="0.95" stroke="#b45309" stroke-width="1"/>
+<text x="322" y="128" font-size="8.7" font-weight="750" fill="#b45309">L1 Top: 6× Ø8.8 mm</text>
+<text x="322" y="142" font-size="8.7" font-weight="500" fill="#3d4d47">copper split-rings (T0–T5)</text>
+<rect x="316" y="162" width="166" height="36" rx="5" fill="#fffefa" fill-opacity="0.95" stroke="#1e4985" stroke-width="1"/>
+<text x="322" y="174" font-size="8.7" font-weight="750" fill="#1e4985">L3 Embedded: 6× rings</text>
+<text x="322" y="188" font-size="8.7" font-weight="500" fill="#3d4d47">(B0–B5), rotated 30°</text>
+<rect x="316" y="208" width="166" height="50" rx="5" fill="#fffefa" fill-opacity="0.95" stroke="#9b2226" stroke-width="1"/>
+<text x="322" y="220" font-size="8.7" font-weight="750" fill="#9b2226">L2 Broadside slots:</text>
+<text x="322" y="234" font-size="8.7" font-weight="500" fill="#3d4d47">12× vertical H-coupling</text>
+<text x="322" y="248" font-size="8.7" font-weight="500" fill="#3d4d47">non-planar torus (0 crossovers)</text>
+<rect x="316" y="270" width="166" height="50" rx="5" fill="#fffefa" fill-opacity="0.95" stroke="#475569" stroke-width="1"/>
+<text x="322" y="282" font-size="8.7" font-weight="750" fill="#475569">SIW via fence ≤ 2.5 mm</text>
+<text x="322" y="296" font-size="8.7" font-weight="500" fill="#3d4d47">+ 50×106 mm shield frame</text>
+<text x="322" y="310" font-size="8.7" font-weight="500" fill="#3d4d47">(&gt; 60 dB @ 160 kHz)</text>
+<rect x="316" y="364" width="166" height="50" rx="5" fill="#fffefa" fill-opacity="0.95" stroke="#8f6d10" stroke-width="1"/>
+<text x="322" y="376" font-size="8.7" font-weight="750" fill="#8f6d10">P1 &amp; P2: Edge-launch SMA</text>
+<text x="322" y="390" font-size="8.7" font-weight="500" fill="#3d4d47">flush to x = 88 mm hatch</text>
+<text x="322" y="404" font-size="8.7" font-weight="500" fill="#3d4d47">for 6.3 GHz NanoVNA</text>
+<rect x="316" y="484" width="166" height="50" rx="5" fill="#fffefa" fill-opacity="0.95" stroke="#186b60" stroke-width="1"/>
+<text x="322" y="496" font-size="8.7" font-weight="750" fill="#186b60">Grounded bias (INS-51):</text>
+<text x="322" y="510" font-size="8.7" font-weight="500" fill="#3d4d47">AD7380 + TMP117 errors</text>
+<text x="322" y="524" font-size="8.7" font-weight="500" fill="#3d4d47">from Card 2A M.2 FPGA</text>
+<rect x="504" y="64" width="438" height="264" rx="9" fill="#f7faf8" stroke="#cbd5cf" stroke-width="1.2"/>
+<text x="518" y="84" font-size="10.8" font-weight="800" fill="#173630">B · Z-AXIS CLEARANCE INSIDE HDR140 (22.5 mm CAP)</text>
+<rect x="556" y="104.0" width="290" height="10" fill="#cbd5e1" stroke="#173630" stroke-width="1.1"/>
+<text x="701" y="111.8" text-anchor="middle" font-size="8.2" font-weight="750" fill="#173630">INS-15 THERMAL BAFFLE CEILING (z = 44.0 mm)</text>
+<rect x="556" y="294.0" width="290" height="10" fill="#94a3b8" stroke="#173630" stroke-width="1.1"/>
+<text x="701" y="302.2" text-anchor="middle" font-size="8.2" font-weight="750" fill="#fffefa">PLINTH FLOOR DATUM (z = 21.5 mm)</text>
+<rect x="572" y="114.0" width="258" height="67.2" fill="#d6ece7" fill-opacity="0.45"/>
+<text x="701" y="151.1" text-anchor="middle" font-size="9.8" font-weight="800" fill="#186b60">8.4 mm CLEARANCE HEADROOM</text>
+<rect x="578" y="181.2" width="218" height="76.0" rx="2" fill="#e2e8f0" fill-opacity="0.82" stroke="#475569" stroke-width="2"/>
+<text x="687" y="215.2" text-anchor="middle" font-size="9.2" font-weight="750" fill="#173630">Nickel-Silver RF Shield Can</text>
+<text x="687" y="229.2" text-anchor="middle" font-size="8.3" fill="#3d4d47">9.5 mm tall · cutaway lid · z_max = 35.6 mm</text>
+<rect x="810" y="241.2" width="24" height="16" fill="#d4a017" stroke="#173630" stroke-width="1"/>
+<text x="822" y="237.2" text-anchor="middle" font-size="8" font-weight="700" fill="#173630">SMA</text>
+<rect x="572" y="257.2" width="244" height="12.8" fill="#d97706" stroke="#173630" stroke-width="1.1"/>
+<text x="694" y="266.6" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fffefa">6-LAYER HYBRID PCB (1.6 mm)</text>
+<rect x="584" y="270.0" width="12" height="24.0" fill="#d4a017" stroke="#173630" stroke-width="1"/>
+<rect x="796" y="270.0" width="12" height="24.0" fill="#d4a017" stroke="#173630" stroke-width="1"/>
+<text x="696" y="285.5" text-anchor="middle" font-size="8.6" font-weight="650" fill="#3d4d47">4× M2.5 brass standoffs (3.0 mm)</text>
+<line x1="556.0" y1="114.0" x2="534.0" y2="114.0" stroke="#9b2226" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="556.0" y1="294.0" x2="534.0" y2="294.0" stroke="#9b2226" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="534.0" y1="114.0" x2="534.0" y2="294.0" stroke="#9b2226" stroke-width="1.1" marker-start="url(#rf-arr-dim-start)" marker-end="url(#rf-arr-dim)"/>
+<text transform="rotate(-90 526.0 204.0)" x="526.0" y="204.0" text-anchor="middle" font-size="9.2" font-weight="650" fill="#9b2226">22.5 mm HDR140</text>
+<line x1="846.0" y1="181.2" x2="872.0" y2="181.2" stroke="#173630" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="846.0" y1="294.0" x2="872.0" y2="294.0" stroke="#173630" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="872.0" y1="181.2" x2="872.0" y2="294.0" stroke="#173630" stroke-width="1.1" marker-start="url(#rf-arr-dim-start)" marker-end="url(#rf-arr-dim)"/>
+<text transform="rotate(-90 884.0 237.6)" x="884.0" y="237.6" text-anchor="middle" font-size="9.2" font-weight="650" fill="#173630">14.1 mm stack</text>
+<line x1="846.0" y1="114.0" x2="872.0" y2="114.0" stroke="#186b60" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="846.0" y1="181.2" x2="872.0" y2="181.2" stroke="#186b60" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="872.0" y1="114.0" x2="872.0" y2="181.2" stroke="#186b60" stroke-width="1.1" marker-start="url(#rf-arr-dim-start)" marker-end="url(#rf-arr-dim)"/>
+<text transform="rotate(-90 884.0 147.6)" x="884.0" y="147.6" text-anchor="middle" font-size="9.2" font-weight="650" fill="#186b60">8.4 mm</text>
+<rect x="504" y="342" width="438" height="264" rx="9" fill="#f7faf8" stroke="#cbd5cf" stroke-width="1.2"/>
+<text x="518" y="362" font-size="10.8" font-weight="800" fill="#173630">C · MAGNIFIED 6-LAYER HYBRID STACKUP (1.60 mm)</text>
+<rect x="518" y="374" width="218" height="14" fill="#d97706" stroke="#173630" stroke-width="0.7"/>
+<text x="524" y="384.1" font-size="8.3" font-weight="750" fill="#fffefa">L1 · RF Top (Cu 1 oz)</text>
+<text x="744" y="384.1" font-size="8.2" fill="#3d4d47">6× split-rings (T0–T5) + SMV123x</text>
+<rect x="518" y="390" width="218" height="24" fill="#efe5cf" stroke="#173630" stroke-width="0.7"/>
+<text x="524" y="405.1" font-size="8.3" font-weight="750" fill="#173630">Core 1 · RO4003C (0.508 mm)</text>
+<text x="744" y="405.1" font-size="8.2" fill="#3d4d47">ε_r = 3.55 · tan δ = 0.0027 · λ_g = 27.4</text>
+<rect x="518" y="416" width="218" height="14" fill="#64748b" stroke="#173630" stroke-width="0.7"/>
+<text x="524" y="426.1" font-size="8.3" font-weight="750" fill="#fffefa">L2 · Internal RF GND (slot)</text>
+<text x="744" y="426.1" font-size="8.2" fill="#3d4d47">Broadside aperture → genus-1 torus</text>
+<rect x="518" y="432" width="218" height="24" fill="#efe5cf" stroke="#173630" stroke-width="0.7"/>
+<text x="524" y="447.1" font-size="8.3" font-weight="750" fill="#173630">Core 2 · RO4003C (0.508 mm)</text>
+<text x="744" y="447.1" font-size="8.2" fill="#3d4d47">Symmetric embedded stripline cavity</text>
+<rect x="518" y="458" width="218" height="14" fill="#2563eb" stroke="#173630" stroke-width="0.7"/>
+<text x="524" y="468.1" font-size="8.3" font-weight="750" fill="#fffefa">L3 · RF Embedded (Cu 1 oz)</text>
+<text x="744" y="468.1" font-size="8.2" fill="#3d4d47">6× rings (B0–B5, rotated 30°)</text>
+<rect x="518" y="474" width="218" height="14" fill="#334155" stroke="#173630" stroke-width="0.7"/>
+<text x="524" y="484.1" font-size="8.3" font-weight="750" fill="#fffefa">L4 · Solid Faraday GND</text>
+<text x="744" y="484.1" font-size="8.2" fill="#3d4d47">Unbroken RF / digital EMI shield</text>
+<rect x="518" y="490" width="218" height="18" fill="#d6e6da" stroke="#173630" stroke-width="0.7"/>
+<text x="524" y="502.1" font-size="8.3" font-weight="750" fill="#173630">Prepreg · FR-4 (0.35 mm)</text>
+<text x="744" y="502.1" font-size="8.2" fill="#3d4d47">Standard low-cost digital stack</text>
+<rect x="518" y="510" width="218" height="13" fill="#186b60" stroke="#173630" stroke-width="0.7"/>
+<text x="524" y="519.6" font-size="8.3" font-weight="750" fill="#fffefa">L5 · Digital Power &amp; SPI</text>
+<text x="744" y="519.6" font-size="8.2" fill="#3d4d47">Low-noise 3.3 V / 5 V LDOs + DACs</text>
+<rect x="518" y="525" width="218" height="13" fill="#0f5249" stroke="#173630" stroke-width="0.7"/>
+<text x="524" y="534.6" font-size="8.3" font-weight="750" fill="#fffefa">L6 · Bottom Bias &amp; Readout</text>
+<text x="744" y="534.6" font-size="8.2" fill="#3d4d47">λ/4 chokes + envelope/I-Q tap</text>
+<rect x="710" y="416" width="16" height="14" fill="#9b2226"/>
+<line x1="718" y1="400" x2="718" y2="446" stroke="#9b2226" stroke-width="1.8" marker-start="url(#rf-arr-crimson-start)" marker-end="url(#rf-arr-crimson)"/>
+<rect x="518" y="558" width="410" height="38" rx="6" fill="#fdf6e3" stroke="#8f6d10" stroke-width="1.1"/>
+<text x="723" y="573" text-anchor="middle" font-size="8.2" font-weight="800" fill="#6b5006">f₀ = 5.80 GHz · Q_u ≈ 150–300 · τ ≈ 8–16 ns · Settle &lt; 150 ns (30,000× faster)</text>
+<text x="723" y="587" text-anchor="middle" font-size="8.0" fill="#7c5d0a">Isolation &gt; 60 dB @ 160 kHz · ≤ 2.0 W (Card 2A+2B ≤ 5.0 W) · Round-26 R26.1–R26.4</text>
+</svg>
+</div>
+<!-- COMPUTE_SVG:CARD2B_RF_PCB:END -->
 
 - **Why `5.8 GHz` on Rogers `RO4003C` (Derived).** At `5.8 GHz`, frequency separation from the `160 kHz` piezo bridges exceeds `36,000×`, and the guided wavelength in `RO4003C` (`ε_r = 3.55`, `tan δ = 0.0027`) shrinks to `λ_g ≈ 27.4 mm` (`λ_g/2 ≈ 13.7 mm`), giving split-ring resonators about `8.8 mm` wide. Twelve coupled resonators therefore fit on one card and can be characterised completely on a standard `6.3 GHz` NanoVNA.
 - **Building a true non-planar torus on a flat board.** A 12-node toroidal Tonnetz (`INS-54`) is non-planar and would require messy crossovers on a single layer. The 6-layer hybrid stack puts **6 resonators on L1 (`RO4003C`)** and **6 resonators on L3 (`RO4003C`)**, coupled vertically through precision broadside aperture slots in **L2 (internal RF ground)** above an unbroken **L4 shield ground** and **L5–L6 FR-4** digital bias/SPI layers. Every node connects symmetrically (`W = Wᵀ`) to its toroidal neighbours.
@@ -232,7 +585,253 @@ Choosing between a **toroidal** and a **spherical/geodesic** optical compute cha
 | **Degeneracy & birefringence** | Clean planar TE/TM TIR; printed photopolymer resin rings are limited to `Q ≈ 10–100` (depth `~10` passes) | Bare spheres are degenerate; textured or internal split-and-mix shells break degeneracy. Single-handed chiral `srs` gyroids leak `|ξ| = 0.004–0.021`, whereas **achiral or mirror-paired double-gyroids** drop `|ξ| < 10⁻¹²` (Simulated) | Outer symmetry must pair with internal texture, and any Rung 3 geodesic shell must be **achiral or mirror-paired double-gyroid**, never single-handed chiral `srs` |
 | **Mechanical envelope** | Planar `3.5 mm` φ-annulus (`R_out = 23 mm`, `R_in = 14.2 mm`) fits inside Rev S `HDR140` (`22.5 mm` tall) | `Ø140–160 mm` 3D shell cannot fit `HDR140`, but fits easily inside the Ultimate Barrel `T9` plinth (`Ø1,240 × 550 mm`) | Packaging reinforces the rung progression |
 
-- **At Rung 2 (`Card 3`, Desktop `HDR140`):** The **planar φ-annulus** (`R_in = R_out / φ`, `24` paired outer/inner Gaussian bulb taps supporting outer and inner toroidal whispering-gallery modes plus a central 12-beam interference pocket) serves as the compact **Optical Heart** beside a flat `Sb₂S₃`/`SiN` **Optical Mind** and the `M04` `K-1` photorefractive phase-conjugate mirror.
+- **At Rung 2 (`Card 3`, Desktop `HDR140`):** The **planar φ-annulus** (`R_out = 23.0 mm`, `R_in = R_out / φ = 14.2 mm`, `24` paired outer/inner Gaussian bulb taps supporting outer and inner toroidal whispering-gallery modes plus a central 12-beam interference pocket) serves as the compact **Optical Heart** beside a flat `Sb₂S₃`/`SiN` **Optical Mind** and the `M04` `K-1` photorefractive phase-conjugate mirror, while `Card 2A` stays permanently installed in the M.2 slot.
+
+<!-- COMPUTE_SVG:PLINTH_OPTICAL_R2:BEGIN -->
+<div class="diagram">
+<svg viewBox="0 0 960 600" role="group" aria-labelledby="po-title po-desc" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title id="po-title">CAD blueprint of Rev S plinth optical floorplan for M03 R2, M04 R2 and permanent Card 2A</title>
+<desc id="po-desc">Exact coordinate floorplan of the Ø188 mm Rev S plinth backplane showing HDR140 partitioned into the Master Light Seed rail, Sb2S3/SiN Optical Mind on a micro-channel cold plate, and the 12-laser 24-tap planar phi-annulus Optical Heart, linked by a rigid optical bridge to the HDR141 K-1 Fe:LiNbO3 crystal store and passive phase-conjugate mirror, with the permanent Card 2A FPGA in the M.2 slot. Right panel magnifies the golden-ratio phi-annulus and bottom panel shows the 22.5 mm Z-axis elevation.</desc>
+<rect x="0" y="0" width="960" height="600" rx="12" fill="#fffefa" stroke="#cbd5cf" stroke-width="1"/>
+<defs>
+<marker id="po-arr-teal" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#186b60"/></marker>
+<marker id="po-arr-teal-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#186b60"/></marker>
+<marker id="po-arr-gold" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#8f6d10"/></marker>
+<marker id="po-arr-gold-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#8f6d10"/></marker>
+<marker id="po-arr-purple" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#6b3fa0"/></marker>
+<marker id="po-arr-purple-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#6b3fa0"/></marker>
+<marker id="po-arr-blue" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#1e4985"/></marker>
+<marker id="po-arr-blue-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#1e4985"/></marker>
+<marker id="po-arr-copper" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#b45309"/></marker>
+<marker id="po-arr-copper-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#b45309"/></marker>
+<marker id="po-arr-crimson" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#9b2226"/></marker>
+<marker id="po-arr-crimson-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#9b2226"/></marker>
+<marker id="po-arr-dim" markerWidth="8" markerHeight="8" refX="6.8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5 0.8 L7.5 4 L0.5 7.2 Z" fill="#5e6f68"/></marker>
+<marker id="po-arr-dim-start" markerWidth="8" markerHeight="8" refX="1.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M7.5 0.8 L0.5 4 L7.5 7.2 Z" fill="#5e6f68"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="52" rx="11" fill="#f2f5ef"/>
+<line x1="1" y1="53" x2="959" y2="53" stroke="#cbd5cf" stroke-width="1"/>
+<text x="20" y="24" font-size="13.2" font-weight="800" letter-spacing="0.35" fill="#173630">CAD BLUEPRINT · REV S PLINTH OPTICAL FLOORPLAN (M03 R2 + M04 R2 + PERMANENT CARD 2A)</text>
+<text x="20" y="42" font-size="10.2" fill="#3d4d47">Stages T5–T6 · Exact coordinates on Ø188 mm backplane · HDR140 3-zone optical bay + HDR141 K-1 PCM + M.2 FPGA Verifier</text>
+<rect x="776.8" y="14" width="165.2" height="24" rx="5" fill="#fffefa" stroke="#186b60" stroke-width="1.1"/>
+<text x="859.4" y="29.5" text-anchor="middle" font-size="9" font-weight="750" letter-spacing="0.4" fill="#186b60">DERIVED CAD · LOOP OPEN</text>
+<rect x="18" y="64" width="600" height="380" rx="9" fill="#f7faf8" stroke="#cbd5cf" stroke-width="1.2"/>
+<g stroke="#cbd5cf" stroke-width="0.5" opacity="0.42">
+<line x1="38.0" y1="64.0" x2="38.0" y2="444.0"/>
+<line x1="58.0" y1="64.0" x2="58.0" y2="444.0"/>
+<line x1="78.0" y1="64.0" x2="78.0" y2="444.0"/>
+<line x1="98.0" y1="64.0" x2="98.0" y2="444.0"/>
+<line x1="118.0" y1="64.0" x2="118.0" y2="444.0"/>
+<line x1="138.0" y1="64.0" x2="138.0" y2="444.0"/>
+<line x1="158.0" y1="64.0" x2="158.0" y2="444.0"/>
+<line x1="178.0" y1="64.0" x2="178.0" y2="444.0"/>
+<line x1="198.0" y1="64.0" x2="198.0" y2="444.0"/>
+<line x1="218.0" y1="64.0" x2="218.0" y2="444.0"/>
+<line x1="238.0" y1="64.0" x2="238.0" y2="444.0"/>
+<line x1="258.0" y1="64.0" x2="258.0" y2="444.0"/>
+<line x1="278.0" y1="64.0" x2="278.0" y2="444.0"/>
+<line x1="298.0" y1="64.0" x2="298.0" y2="444.0"/>
+<line x1="318.0" y1="64.0" x2="318.0" y2="444.0"/>
+<line x1="338.0" y1="64.0" x2="338.0" y2="444.0"/>
+<line x1="358.0" y1="64.0" x2="358.0" y2="444.0"/>
+<line x1="378.0" y1="64.0" x2="378.0" y2="444.0"/>
+<line x1="398.0" y1="64.0" x2="398.0" y2="444.0"/>
+<line x1="418.0" y1="64.0" x2="418.0" y2="444.0"/>
+<line x1="438.0" y1="64.0" x2="438.0" y2="444.0"/>
+<line x1="458.0" y1="64.0" x2="458.0" y2="444.0"/>
+<line x1="478.0" y1="64.0" x2="478.0" y2="444.0"/>
+<line x1="498.0" y1="64.0" x2="498.0" y2="444.0"/>
+<line x1="518.0" y1="64.0" x2="518.0" y2="444.0"/>
+<line x1="538.0" y1="64.0" x2="538.0" y2="444.0"/>
+<line x1="558.0" y1="64.0" x2="558.0" y2="444.0"/>
+<line x1="578.0" y1="64.0" x2="578.0" y2="444.0"/>
+<line x1="598.0" y1="64.0" x2="598.0" y2="444.0"/>
+<line x1="18.0" y1="84.0" x2="618.0" y2="84.0"/>
+<line x1="18.0" y1="104.0" x2="618.0" y2="104.0"/>
+<line x1="18.0" y1="124.0" x2="618.0" y2="124.0"/>
+<line x1="18.0" y1="144.0" x2="618.0" y2="144.0"/>
+<line x1="18.0" y1="164.0" x2="618.0" y2="164.0"/>
+<line x1="18.0" y1="184.0" x2="618.0" y2="184.0"/>
+<line x1="18.0" y1="204.0" x2="618.0" y2="204.0"/>
+<line x1="18.0" y1="224.0" x2="618.0" y2="224.0"/>
+<line x1="18.0" y1="244.0" x2="618.0" y2="244.0"/>
+<line x1="18.0" y1="264.0" x2="618.0" y2="264.0"/>
+<line x1="18.0" y1="284.0" x2="618.0" y2="284.0"/>
+<line x1="18.0" y1="304.0" x2="618.0" y2="304.0"/>
+<line x1="18.0" y1="324.0" x2="618.0" y2="324.0"/>
+<line x1="18.0" y1="344.0" x2="618.0" y2="344.0"/>
+<line x1="18.0" y1="364.0" x2="618.0" y2="364.0"/>
+<line x1="18.0" y1="384.0" x2="618.0" y2="384.0"/>
+<line x1="18.0" y1="404.0" x2="618.0" y2="404.0"/>
+<line x1="18.0" y1="424.0" x2="618.0" y2="424.0"/>
+</g>
+<text x="32" y="84" font-size="10.8" font-weight="800" fill="#173630">A · PLINTH FLOORPLAN (TRUE REV S mm DATUMS)</text>
+<circle cx="352.0" cy="260.0" r="158.4" fill="none" stroke="#cbd5cf" stroke-width="1.2" stroke-dasharray="6 4"/>
+<circle cx="352.0" cy="260.0" r="124.1" fill="#f2f5ef" fill-opacity="0.55" stroke="#186b60" stroke-width="1.5"/>
+<text x="306.0" y="153.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#186b60">Ø188 mm Backplane</text>
+<text x="352.0" y="430.4" text-anchor="middle" font-size="8.0" fill="#5e6f68">Dashed reference: Ø240 mm glass cylinder ID</text>
+<line x1="342.0" y1="260.0" x2="362.0" y2="260.0" stroke="#5e6f68" stroke-width="0.9"/>
+<line x1="352.0" y1="250.0" x2="352.0" y2="270.0" stroke="#5e6f68" stroke-width="0.9"/>
+<text x="357.0" y="271.0" font-size="7.8" fill="#5e6f68">(0,0)</text>
+<rect x="209.4" y="312.8" width="55.4" height="79.2" rx="4" fill="#f4eff9" stroke="#6b3fa0" stroke-width="1.6"/>
+<rect x="230.6" y="345.8" width="13.2" height="13.2" transform="rotate(22 237.2 352.4)" fill="#c084fc" stroke="#6b3fa0" stroke-width="1.6"/>
+<text x="237.2" y="324.8" text-anchor="middle" font-size="8.0" font-weight="800" fill="#6b3fa0">HDR141</text>
+<rect x="30" y="328" width="160" height="58" rx="6" fill="#fffefa" stroke="#6b3fa0" stroke-width="1.2"/>
+<text x="110" y="344" text-anchor="middle" font-size="8.8" font-weight="800" fill="#6b3fa0">M04 · K-1 Fe:LiNbO₃</text>
+<text x="110" y="358" text-anchor="middle" font-size="8.1" fill="#3d4d47">10×10×10 mm Store + PCM</text>
+<text x="110" y="372" text-anchor="middle" font-size="7.9" fill="#5e6f68">x=−108..−66, y=−100..−40</text>
+<line x1="190" y1="356" x2="209.4" y2="352.4" stroke="#6b3fa0" stroke-width="1.1" stroke-dasharray="3 2"/>
+<rect x="254.3" y="186.1" width="89.8" height="31.7" rx="4" fill="#fdeeee" stroke="#9b2226" stroke-width="1.6"/>
+<text x="299.2" y="199.1" text-anchor="middle" font-size="7.3" font-weight="800" fill="#9b2226">CARD 2A · M.2 FPGA</text>
+<text x="299.2" y="210.6" text-anchor="middle" font-size="6.8" fill="#6b1d23">PERMANENT VERIFIER</text>
+<rect x="207.3" y="241.5" width="46" height="26" rx="4" fill="#e2ede5" stroke="#186b60" stroke-width="1.4"/>
+<text x="230.3" y="253.0" text-anchor="middle" font-size="8.0" font-weight="800" fill="#186b60">M02</text>
+<text x="230.3" y="263.0" text-anchor="middle" font-size="7.2" fill="#3d4d47">12-fibre</text>
+<rect x="391.6" y="161.0" width="76.6" height="198.0" rx="4" fill="#fffefa" stroke="#173630" stroke-width="1.8"/>
+<rect x="395.6" y="172.9" width="68.6" height="73.9" rx="4" fill="#fff7ed" stroke="#b45309" stroke-width="1.3"/>
+<circle cx="429.9" cy="209.8" r="30.4" fill="#fde68a" fill-opacity="0.45" stroke="#b45309" stroke-width="1.6"/>
+<circle cx="429.9" cy="209.8" r="18.7" fill="#fffefa" stroke="#b45309" stroke-width="1.2"/>
+<circle cx="462.9" cy="209.8" r="1.7" fill="#b45309"/>
+<circle cx="458.5" cy="193.3" r="1.7" fill="#b45309"/>
+<circle cx="446.4" cy="181.3" r="1.7" fill="#b45309"/>
+<circle cx="429.9" cy="176.8" r="1.7" fill="#b45309"/>
+<circle cx="413.4" cy="181.3" r="1.7" fill="#b45309"/>
+<circle cx="401.3" cy="193.3" r="1.7" fill="#b45309"/>
+<circle cx="396.9" cy="209.8" r="1.7" fill="#b45309"/>
+<circle cx="401.3" cy="226.3" r="1.7" fill="#b45309"/>
+<circle cx="413.4" cy="238.4" r="1.7" fill="#b45309"/>
+<circle cx="429.9" cy="242.8" r="1.7" fill="#b45309"/>
+<circle cx="446.4" cy="238.4" r="1.7" fill="#b45309"/>
+<circle cx="458.5" cy="226.3" r="1.7" fill="#b45309"/>
+<text x="429.9" y="207.8" text-anchor="middle" font-size="7.2" font-weight="800" fill="#b45309">ZONE C</text>
+<text x="429.9" y="217.3" text-anchor="middle" font-size="6.9" font-weight="700" fill="#173630">φ-Annulus</text>
+<rect x="395.6" y="252.1" width="68.6" height="71.3" rx="4" fill="#eef4fb" stroke="#1e4985" stroke-width="1.3"/>
+<line x1="406.6" y1="272.1" x2="406.6" y2="305.4" stroke="#1e4985" stroke-width="0.85" opacity="0.45"/>
+<line x1="402.6" y1="276.1" x2="457.2" y2="276.1" stroke="#1e4985" stroke-width="0.85" opacity="0.45"/>
+<line x1="420.6" y1="272.1" x2="420.6" y2="305.4" stroke="#1e4985" stroke-width="0.85" opacity="0.45"/>
+<line x1="402.6" y1="286.1" x2="457.2" y2="286.1" stroke="#1e4985" stroke-width="0.85" opacity="0.45"/>
+<line x1="434.6" y1="272.1" x2="434.6" y2="305.4" stroke="#1e4985" stroke-width="0.85" opacity="0.45"/>
+<line x1="402.6" y1="296.1" x2="457.2" y2="296.1" stroke="#1e4985" stroke-width="0.85" opacity="0.45"/>
+<line x1="448.6" y1="272.1" x2="448.6" y2="305.4" stroke="#1e4985" stroke-width="0.85" opacity="0.45"/>
+<line x1="402.6" y1="306.1" x2="457.2" y2="306.1" stroke="#1e4985" stroke-width="0.85" opacity="0.45"/>
+<text x="429.9" y="265.1" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1e4985">ZONE B · MIND</text>
+<text x="429.9" y="317.4" text-anchor="middle" font-size="6.9" font-weight="700" fill="#173630">Sb₂S₃ + SiN</text>
+<rect x="395.6" y="328.6" width="68.6" height="26.4" rx="4" fill="#fdf6e3" stroke="#8f6d10" stroke-width="1.3"/>
+<text x="429.9" y="339.6" text-anchor="middle" font-size="7.2" font-weight="800" fill="#6b5006">ZONE A · SEED</text>
+<text x="429.9" y="349.6" text-anchor="middle" font-size="6.8" fill="#7c5d0a">532/650/1310</text>
+<g fill="none" stroke-width="1.9">
+<path d="M395.6 341.6 H255.2 L243.2 356.4" stroke="#8f6d10" marker-end="url(#po-arr-gold)"/>
+<path d="M243.2 348.4 L269.2 318.4 H393.6" stroke="#6b3fa0" marker-end="url(#po-arr-purple)"/>
+<path d="M373.1 318.4 V219.8 H393.6" stroke="#6b3fa0" stroke-dasharray="4 2.5" marker-end="url(#po-arr-purple)"/>
+<path d="M344.1 201.1 H393.6" stroke="#9b2226" stroke-width="1.6" marker-start="url(#po-arr-crimson-start)" marker-end="url(#po-arr-crimson)"/>
+<path d="M254.3 201.1 H230.3 V241.5" stroke="#186b60" stroke-width="1.6" marker-end="url(#po-arr-teal)"/>
+</g>
+<rect x="268" y="346" width="122" height="28" rx="4" fill="#fffefa" fill-opacity="0.95" stroke="#6b3fa0" stroke-width="0.9"/>
+<text x="329" y="358" text-anchor="middle" font-size="8.0" font-weight="750" fill="#6b3fa0">Rigid Optical Bridge</text>
+<text x="329" y="369" text-anchor="middle" font-size="7.3" fill="#3d4d47">λ_gate / λ_read + PCM</text>
+<line x1="391.6" y1="161.0" x2="391.6" y2="134.0" stroke="#173630" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="468.2" y1="161.0" x2="468.2" y2="134.0" stroke="#173630" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="391.6" y1="134.0" x2="468.2" y2="134.0" stroke="#173630" stroke-width="1.1" marker-start="url(#po-arr-dim-start)" marker-end="url(#po-arr-dim)"/>
+<text x="429.9" y="129.0" text-anchor="middle" font-size="9.2" font-weight="650" fill="#173630">58 mm HDR140</text>
+<line x1="468.2" y1="161.0" x2="514.0" y2="161.0" stroke="#173630" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="468.2" y1="359.0" x2="514.0" y2="359.0" stroke="#173630" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="514.0" y1="161.0" x2="514.0" y2="359.0" stroke="#173630" stroke-width="1.1" marker-start="url(#po-arr-dim-start)" marker-end="url(#po-arr-dim)"/>
+<text transform="rotate(-90 526.0 260.0)" x="526.0" y="260.0" text-anchor="middle" font-size="9.2" font-weight="650" fill="#173630">150 mm (y = −75..+75)</text>
+<rect x="632" y="64" width="310" height="380" rx="9" fill="#f7faf8" stroke="#cbd5cf" stroke-width="1.2"/>
+<text x="646" y="84" font-size="10.8" font-weight="800" fill="#173630">B · PLANAR φ-ANNULUS HEART (2×)</text>
+<text x="646" y="99" font-size="9.0" fill="#3d4d47">R_out = 23.0 mm · R_in = 14.2 mm (R_out / φ) · 3.5 mm slab</text>
+<circle cx="787.0" cy="224.0" r="84.0" fill="#fef3c7" fill-opacity="0.7" stroke="#b45309" stroke-width="2.2"/>
+<circle cx="787.0" cy="224.0" r="51.9" fill="#fffefa" stroke="#b45309" stroke-width="1.8"/>
+<circle cx="787.0" cy="224.0" r="76.0" fill="none" stroke="#8f6d10" stroke-width="1.4" stroke-dasharray="6 3"/>
+<circle cx="787.0" cy="224.0" r="58.9" fill="none" stroke="#6b3fa0" stroke-width="1.3" stroke-dasharray="5 3"/>
+<line x1="838.9" y1="224.0" x2="735.1" y2="224.0" stroke="#8f6d10" stroke-width="0.9" opacity="0.55"/>
+<circle cx="871.0" cy="224.0" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="838.9" cy="224.0" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="879.0" y="221.0" width="10" height="6" rx="1.5" transform="rotate(-0.0 884.0 224.0)" fill="#173630"/>
+<line x1="832.0" y1="198.0" x2="742.0" y2="250.0" stroke="#8f6d10" stroke-width="0.9" opacity="0.55"/>
+<circle cx="859.7" cy="182.0" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="832.0" cy="198.0" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="866.0" y="172.5" width="10" height="6" rx="1.5" transform="rotate(-30.0 871.0 175.5)" fill="#173630"/>
+<line x1="813.0" y1="179.0" x2="761.0" y2="269.0" stroke="#8f6d10" stroke-width="0.9" opacity="0.55"/>
+<circle cx="829.0" cy="151.3" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="813.0" cy="179.0" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="830.5" y="137.0" width="10" height="6" rx="1.5" transform="rotate(-60.0 835.5 140.0)" fill="#173630"/>
+<line x1="787.0" y1="172.1" x2="787.0" y2="275.9" stroke="#8f6d10" stroke-width="0.9" opacity="0.55"/>
+<circle cx="787.0" cy="140.0" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="787.0" cy="172.1" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="782.0" y="124.0" width="10" height="6" rx="1.5" transform="rotate(-90.0 787.0 127.0)" fill="#173630"/>
+<line x1="761.0" y1="179.0" x2="813.0" y2="269.0" stroke="#8f6d10" stroke-width="0.9" opacity="0.55"/>
+<circle cx="745.0" cy="151.3" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="761.0" cy="179.0" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="733.5" y="137.0" width="10" height="6" rx="1.5" transform="rotate(-120.0 738.5 140.0)" fill="#173630"/>
+<line x1="742.0" y1="198.0" x2="832.0" y2="250.0" stroke="#8f6d10" stroke-width="0.9" opacity="0.55"/>
+<circle cx="714.3" cy="182.0" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="742.0" cy="198.0" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="698.0" y="172.5" width="10" height="6" rx="1.5" transform="rotate(-150.0 703.0 175.5)" fill="#173630"/>
+<circle cx="703.0" cy="224.0" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="735.1" cy="224.0" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="685.0" y="221.0" width="10" height="6" rx="1.5" transform="rotate(-180.0 690.0 224.0)" fill="#173630"/>
+<circle cx="714.3" cy="266.0" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="742.0" cy="250.0" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="698.0" y="269.5" width="10" height="6" rx="1.5" transform="rotate(-210.0 703.0 272.5)" fill="#173630"/>
+<circle cx="745.0" cy="296.7" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="761.0" cy="269.0" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="733.5" y="305.0" width="10" height="6" rx="1.5" transform="rotate(-240.0 738.5 308.0)" fill="#173630"/>
+<circle cx="787.0" cy="308.0" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="787.0" cy="275.9" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="782.0" y="318.0" width="10" height="6" rx="1.5" transform="rotate(-270.0 787.0 321.0)" fill="#173630"/>
+<circle cx="829.0" cy="296.7" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="813.0" cy="269.0" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="830.5" y="305.0" width="10" height="6" rx="1.5" transform="rotate(-300.0 835.5 308.0)" fill="#173630"/>
+<circle cx="859.7" cy="266.0" r="3.4" fill="#b45309" stroke="#fffefa" stroke-width="0.8"/>
+<circle cx="832.0" cy="250.0" r="2.8" fill="#6b3fa0" stroke="#fffefa" stroke-width="0.8"/>
+<rect x="866.0" y="269.5" width="10" height="6" rx="1.5" transform="rotate(-330.0 871.0 272.5)" fill="#173630"/>
+<circle cx="787.0" cy="224.0" r="22" fill="#fffefa" fill-opacity="0.90" stroke="#8f6d10" stroke-width="1.1"/>
+<text x="787.0" y="222.0" text-anchor="middle" font-size="7.4" font-weight="800" fill="#173630">12-BEAM</text>
+<text x="787.0" y="232.0" text-anchor="middle" font-size="7.0" font-weight="700" fill="#6b5006">POCKET</text>
+<rect x="646" y="346" width="282" height="86" rx="6" fill="#fffefa" stroke="#b45309" stroke-width="1.1"/>
+<text x="656" y="363" font-size="8.9" font-weight="800" fill="#b45309">• 24 paired OD/ID Gaussian bulb taps</text>
+<text x="656" y="378" font-size="8.6" fill="#3d4d47">  Outer/inner toroidal WGMs + central interference</text>
+<text x="656" y="394" font-size="8.9" font-weight="800" fill="#9b2226">• Gate 5 → 6 Bench Blockers (OPEN):</text>
+<text x="656" y="409" font-size="8.4" fill="#6b1d23">  (1) TARGET_REACHES_FREE_FIELD verification</text>
+<text x="656" y="423" font-size="8.4" fill="#6b1d23">  (2) Per-port HAPTIC correction-stream FIFO</text>
+<rect x="18" y="458" width="924" height="128" rx="9" fill="#f7faf8" stroke="#cbd5cf" stroke-width="1.2"/>
+<text x="32" y="477" font-size="10.6" font-weight="800" fill="#173630">C · PLINTH Z-ELEVATION PROFILE (z = 21.5..44.0 mm · STRICT 22.5 mm CAP)</text>
+<line x1="68" y1="494.0" x2="922" y2="494.0" stroke="#9b2226" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="68" y1="562.0" x2="922" y2="562.0" stroke="#173630" stroke-width="1.6"/>
+<text x="72" y="490.0" font-size="8.3" font-weight="750" fill="#9b2226">INS-15 Thermal Baffle (z = 44.0 mm)</text>
+<text x="72" y="574.0" font-size="8.3" font-weight="750" fill="#173630">Plinth Floor Datum (z = 21.5 mm)</text>
+<line x1="68.0" y1="494.0" x2="46.0" y2="494.0" stroke="#9b2226" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="68.0" y1="562.0" x2="46.0" y2="562.0" stroke="#9b2226" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="46.0" y1="494.0" x2="46.0" y2="562.0" stroke="#9b2226" stroke-width="1.1" marker-start="url(#po-arr-dim-start)" marker-end="url(#po-arr-dim)"/>
+<text transform="rotate(-90 38.0 528.0)" x="38.0" y="528.0" text-anchor="middle" font-size="9.2" font-weight="650" fill="#9b2226">22.5 mm</text>
+<line x1="120" y1="527.0" x2="720" y2="527.0" stroke="#8f6d10" stroke-width="1.8" stroke-dasharray="6 3"/>
+<rect x="106" y="511" width="98" height="51" rx="3" fill="#f4eff9" stroke="#6b3fa0" stroke-width="1.3"/>
+<text x="155.0" y="534.5" text-anchor="middle" font-size="8.2" font-weight="750" fill="#6b3fa0">HDR141 · K-1</text>
+<text x="155.0" y="546.0" text-anchor="middle" font-size="7.5" fill="#3d4d47">10 mm crystal + stage</text>
+<rect x="252" y="532" width="108" height="30" rx="3" fill="#fdeeee" stroke="#9b2226" stroke-width="1.3"/>
+<text x="306.0" y="545.0" text-anchor="middle" font-size="8.2" font-weight="750" fill="#9b2226">M.2 Card 2A</text>
+<text x="306.0" y="556.5" text-anchor="middle" font-size="7.5" fill="#3d4d47">FPGA (4.5 mm)</text>
+<rect x="394" y="548" width="146" height="14" rx="3" fill="#cbd5e1" stroke="#173630" stroke-width="1.3"/>
+<text x="467.0" y="558.0" text-anchor="middle" font-size="8.0" font-weight="750" fill="#173630">DMLS cold plate (4 mm)</text>
+<rect x="402" y="520" width="130" height="28" rx="3" fill="#eef4fb" stroke="#1e4985" stroke-width="1.3"/>
+<text x="467.0" y="532.0" text-anchor="middle" font-size="8.2" font-weight="750" fill="#1e4985">Zone B · Mind</text>
+<text x="467.0" y="543.5" text-anchor="middle" font-size="7.5" fill="#3d4d47">Sb₂S₃ / SiN (8 mm)</text>
+<rect x="556" y="519" width="110" height="15" rx="3" fill="#fff7ed" stroke="#b45309" stroke-width="1.3"/>
+<text x="611.0" y="529.5" text-anchor="middle" font-size="8.0" font-weight="750" fill="#b45309">Zone C · φ-Annulus</text>
+<rect x="684" y="516" width="102" height="46" rx="3" fill="#fdf6e3" stroke="#8f6d10" stroke-width="1.3"/>
+<text x="735.0" y="537.0" text-anchor="middle" font-size="8.2" font-weight="750" fill="#8f6d10">Zone A · Seed</text>
+<text x="735.0" y="548.5" text-anchor="middle" font-size="7.5" fill="#3d4d47">14 mm laser + TEC</text>
+<rect x="570" y="534" width="8" height="28" fill="#94a3b8"/>
+<rect x="644" y="534" width="8" height="28" fill="#94a3b8"/>
+<rect x="802" y="501" width="128" height="54" rx="5" fill="#fdf6e3" stroke="#8f6d10" stroke-width="1.1"/>
+<text x="866" y="516" text-anchor="middle" font-size="8.2" font-weight="800" fill="#6b5006">M05 Cure Source:</text>
+<text x="866" y="529" text-anchor="middle" font-size="7.7" fill="#3d4d47">Mounts on Head Crown</text>
+<text x="866" y="541" text-anchor="middle" font-size="7.5" fill="#3d4d47">(avoids tight fibre bends</text>
+<text x="866" y="551" text-anchor="middle" font-size="7.5" fill="#3d4d47">across 265 mm lift)</text>
+</svg>
+</div>
+<!-- COMPUTE_SVG:PLINTH_OPTICAL_R2:END -->
 - **At Rung 3 (`Card 4`, Ultimate Barrel `T9`):** Inside the `550 mm`-tall barrel plinth, the architecture graduates to a **dual-organ core**: a **Toroidal High-Q Optical Heart Ring** encircling a **CVD synthetic-diamond acousto-optic geodesic Mind** (`UV 225 nm–THz` transparency, intrinsic `Q > 10⁹`). `M` gigahertz surface-acoustic-wave (SAW) transducers write dynamic photoelastic strain gratings (`Δn = −½ n³ p_eff ε`) while `N` optical waveguides propagate light across them — yielding **`M · N` programmable optical couplings from only `M + N` boundary transducers** (`Axis 4` target `~10⁻¹`). This unifies **"sound writes, light reads"** across both the build chamber and the computer itself (`Claim` / `Open`).
 
 <a id="four-optical-compute-regimes-and-the-four-piece-program"></a>

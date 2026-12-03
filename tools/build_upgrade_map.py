@@ -164,6 +164,7 @@ def cards(mods):
         out.append(f'<section class="mod-card" id="{m["id"].lower()}" style="--mc:{col}">')
         out.append(f'<header><span class="mod-chip">{m["id"]}</span><h3>{e(m["name"])}</h3></header>')
         out.append(f'<p class="mod-kid">{e(m["kid"])}</p>')
+        out.append(f'<div class="cad-mini" data-module="{m["id"]}" data-initial="R1" data-title="{e(m["name"])}: prototype vs. upgraded 3D"></div>')
         out.append('<div class="mod-rungs">')
         for i, r in enumerate(m['rungs'], 1):
             out.append(f'<div class="mod-rung r{i}"><span class="mod-rn">Rung {i} · {e(r["title"])}</span>{badge_html(r["badges"])}<p>{e(r["text"])}</p></div>')
@@ -187,7 +188,7 @@ def main():
     text = PAGE.read_text()
     new = text
     new = region(new, 'exploded', '<div class="diagram">\n' + exploded(mods) + '\n<p>The Rev S machine pulled apart along its axis. Click a coloured label or shape to jump to that module\'s swap card. The picture is a schematic, not to scale. The 3D model on the <a href="cad-3d.html">CAD page</a> has the real geometry.</p>\n</div>')
-    new = region(new, 'ladder', '<div class="diagram">\n' + ladder(mods) + '\n<p>The same machine skeleton three times. Rung 1 is the CAD design. Rung 2 is a design decision whose link budget is not yet calculated. Rung 3 is a claim.</p>\n</div>')
+    new = region(new, 'ladder', '<div class="diagram">\n' + ladder(mods) + '\n<p>The same machine skeleton three times. Rung 1 is the CAD design. Rung 2 carries a derived 5.19 dB link budget and 0.049 ns skew (#133, Design decision). Rung 3 retires moving cables completely (Claim).</p>\n</div>')
     new = region(new, 'cards', cards(mods))
     if '--check' in sys.argv:
         sys.exit(0 if new == text else 1)

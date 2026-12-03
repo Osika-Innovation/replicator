@@ -8,13 +8,21 @@
       "label": "Desktop Replicator (Rev S → Asymptotic Open Alcove)",
       "bundle": "../assets/cad/desktop",
       "upgrades_bundle": "../assets/cad/upgrades",
-      "envelope_mm": [379, 294, 644],
+      "envelope_mm": [
+        379,
+        294,
+        644
+      ],
       "work_gap_mm": 240.0
     },
     "ultimate_barrel": {
       "label": "Ultimate Open-Alcove Replicator (Ø920 mm Scale-Up)",
       "bundle": "../assets/cad/ultimate_barrel",
-      "envelope_mm": [1240, 1240, 1250],
+      "envelope_mm": [
+        1240,
+        1240,
+        1250
+      ],
       "work_gap_mm": 550.0
     }
   },
@@ -117,16 +125,136 @@
     }
   ],
   "camera_presets": {
-    "iso": { "label": "Iso", "offset": [1180, 520, 960], "target": [0, 320, 0] },
-    "front": { "label": "Front", "offset": [1750, 320, 0], "target": [0, 320, 0] },
-    "side": { "label": "Side", "offset": [0, 320, 1750], "target": [0, 320, 0] },
-    "rear": { "label": "Rear", "offset": [-1750, 320, 0], "target": [0, 320, 0] },
-    "top": { "label": "Top", "offset": [1, 2050, 1], "target": [0, 320, 0] },
-    "plinth_core": { "label": "Plinth Core (M03/M04)", "offset": [260, 355, 250], "target": [18, 30, 15] },
-    "fiber_spine": { "label": "Interconnect Spine (M02)", "offset": [340, 310, 920], "target": [-60, 295, 40] },
-    "chamber_panels": { "label": "Chamber & Panels (M01/M05)", "offset": [480, 520, 360], "target": [-15, 455, 0] },
-    "bucket_feed": { "label": "Bucket & Feed (M06)", "offset": [460, 250, 380], "target": [0, 210, 0] },
-    "barrel_iso": { "label": "Ultimate Scale-Up", "offset": [2650, 1280, 2180], "target": [0, 595, 0] }
+    "iso": {
+      "label": "Iso",
+      "offset": [
+        1180,
+        520,
+        960
+      ],
+      "target": [
+        0,
+        320,
+        0
+      ]
+    },
+    "front": {
+      "label": "Front",
+      "offset": [
+        1750,
+        320,
+        0
+      ],
+      "target": [
+        0,
+        320,
+        0
+      ]
+    },
+    "side": {
+      "label": "Side",
+      "offset": [
+        0,
+        320,
+        1750
+      ],
+      "target": [
+        0,
+        320,
+        0
+      ]
+    },
+    "rear": {
+      "label": "Rear",
+      "offset": [
+        -1750,
+        320,
+        0
+      ],
+      "target": [
+        0,
+        320,
+        0
+      ]
+    },
+    "top": {
+      "label": "Top",
+      "offset": [
+        1,
+        2050,
+        1
+      ],
+      "target": [
+        0,
+        320,
+        0
+      ]
+    },
+    "plinth_core": {
+      "label": "Plinth Core (M03/M04)",
+      "offset": [
+        260,
+        355,
+        250
+      ],
+      "target": [
+        18,
+        30,
+        15
+      ]
+    },
+    "fiber_spine": {
+      "label": "Interconnect Spine (M02)",
+      "offset": [
+        340,
+        310,
+        920
+      ],
+      "target": [
+        -60,
+        295,
+        40
+      ]
+    },
+    "chamber_panels": {
+      "label": "Chamber & Panels (M01/M05)",
+      "offset": [
+        480,
+        520,
+        360
+      ],
+      "target": [
+        -15,
+        455,
+        0
+      ]
+    },
+    "bucket_feed": {
+      "label": "Bucket & Feed (M06)",
+      "offset": [
+        460,
+        250,
+        380
+      ],
+      "target": [
+        0,
+        210,
+        0
+      ]
+    },
+    "barrel_iso": {
+      "label": "Ultimate Scale-Up",
+      "offset": [
+        2650,
+        1280,
+        2180
+      ],
+      "target": [
+        0,
+        595,
+        0
+      ]
+    }
   },
   "stages": [
     {
@@ -137,13 +265,22 @@
       "subtitle": "Zero-tooling normal manufacturing: CNC aluminium skeleton, white PA12 3D-printed skins, COTS DURAN glass & PCBs",
       "model": "desktop",
       "module_states": {
-        "M01": "R1", "M02": "R1", "M03": "R1", "M04": "R1",
-        "M05": "R1", "M06": "R1", "M07": "R1", "M08": "R1"
+        "M01": "R1",
+        "M02": "R1",
+        "M03": "R1",
+        "M04": "R1",
+        "M05": "R1",
+        "M06": "R1",
+        "M07": "R1",
+        "M08": "R1"
       },
       "upgraded_modules": [],
       "made_by": "External COTS + CNC + 3D Printing (zero tooling)",
       "unlock_gate": "11/11 CAD gates, 74 fieldc tests, Bench Gate 0 empty-chamber sweep",
-      "badges": ["derived", "simulated"],
+      "badges": [
+        "derived",
+        "simulated"
+      ],
       "camera": "iso",
       "cut_suggestion": 100,
       "what_leaves": "Baseline starting point — nothing replaced yet.",
@@ -158,13 +295,26 @@
       "subtitle": "Machine calibrates itself and fabricates U0 phase inserts + calibrated chirped Pinna + PX-1 phononic isolators",
       "model": "desktop",
       "module_states": {
-        "M01": "R1.5", "M02": "R1", "M03": "R1", "M04": "R1",
-        "M05": "R1.5", "M06": "R1", "M07": "R1", "M08": "R1"
+        "M01": "R1.5",
+        "M02": "R1",
+        "M03": "R1",
+        "M04": "R1",
+        "M05": "R1.5",
+        "M06": "R1",
+        "M07": "R1",
+        "M08": "R1"
       },
-      "upgraded_modules": ["M01", "M05"],
+      "upgraded_modules": [
+        "M01",
+        "M05"
+      ],
       "made_by": "Self-made in chamber (U0/U1) + DMLS metal 3D print / CNC (PX-1)",
       "unlock_gate": "K-INCHAMBER-CAL measured + M-A2 consolidation + U0-SELF-PHASE-INSERT",
-      "badges": ["simulated", "decision", "open"],
+      "badges": [
+        "simulated",
+        "decision",
+        "open"
+      ],
       "camera": "chamber_panels",
       "cut_suggestion": 100,
       "what_leaves": "Bare M1 wafer surface (or 1 mm air wafer) and uncalibrated passive Pinna facets.",
@@ -179,13 +329,27 @@
       "subtitle": "Card 2A FPGA + Card 2B 6-layer 5.8 GHz SIW toroidal Heart PCB in HDR140, plus automated bucket carousel & load-cell feet",
       "model": "desktop",
       "module_states": {
-        "M01": "R1.5", "M02": "R1", "M03": "R1.5", "M04": "R1",
-        "M05": "R1.5", "M06": "R2", "M07": "R1", "M08": "R2_feet"
+        "M01": "R1.5",
+        "M02": "R1",
+        "M03": "R1.5",
+        "M04": "R1",
+        "M05": "R1.5",
+        "M06": "R2",
+        "M07": "R1",
+        "M08": "R2_feet"
       },
-      "upgraded_modules": ["M03", "M06", "M08"],
+      "upgraded_modules": [
+        "M03",
+        "M06",
+        "M08"
+      ],
       "made_by": "6-layer Rogers RO4003C RF PCB + FPGA mezzanine + self-made acoustic guides + CNC/SLS carousel",
       "unlock_gate": "S-VOL1 liquid-host pass + NanoVNA 5.8 GHz SIW ring Q > 150 + FPGA < 5 µs Mind",
-      "badges": ["derived", "decision", "open"],
+      "badges": [
+        "derived",
+        "decision",
+        "open"
+      ],
       "camera": "plinth_core",
       "cut_suggestion": 42,
       "what_leaves": "Empty HDR140 compute bay, single-species open bucket, and unweighed elastomer feet.",
@@ -200,13 +364,26 @@
       "subtitle": "Optical backbone laid beside copper power inside the existing Rev S spine & R = 28.5 mm rolling loop",
       "model": "desktop",
       "module_states": {
-        "M01": "R1.5", "M02": "R2", "M03": "R1.5", "M04": "R1",
-        "M05": "R1.5", "M06": "R2", "M07": "R1", "M08": "R2"
+        "M01": "R1.5",
+        "M02": "R2",
+        "M03": "R1.5",
+        "M04": "R1",
+        "M05": "R1.5",
+        "M06": "R2",
+        "M07": "R1",
+        "M08": "R2"
       },
-      "upgraded_modules": ["M02", "M08"],
+      "upgraded_modules": [
+        "M02",
+        "M08"
+      ],
       "made_by": "COTS 80 µm G.657/MCF/PCF fiber + DMLS/CNC optical ferrule trays",
       "unlock_gate": "M02 link budget (#133: 5.19 dB margin, 0.049 ns skew) + first M05 panel > 150 Mbps",
-      "badges": ["derived", "decision", "open"],
+      "badges": [
+        "derived",
+        "decision",
+        "open"
+      ],
       "camera": "fiber_spine",
       "cut_suggestion": 58,
       "what_leaves": "Empty HDR142–HDR160 reserved keep-out channel; copper FFC narrows to power-only duty.",
@@ -221,13 +398,25 @@
       "subtitle": "Six passive rear panels swap for sleek obsidian-sapphire volumetric light projectors inside the glass bore",
       "model": "desktop",
       "module_states": {
-        "M01": "R1.5", "M02": "R2", "M03": "R1.5", "M04": "R1",
-        "M05": "R2", "M06": "R2", "M07": "R1", "M08": "R2"
+        "M01": "R1.5",
+        "M02": "R2",
+        "M03": "R1.5",
+        "M04": "R1",
+        "M05": "R2",
+        "M06": "R2",
+        "M07": "R1",
+        "M08": "R2"
       },
-      "upgraded_modules": ["M05"],
+      "upgraded_modules": [
+        "M05"
+      ],
       "made_by": "Nano-imprint TiO2 metasurfaces (S-META-MASTER) + COTS SLMs + self-made optical mounts",
       "unlock_gate": "U2-TIO2-META (2× LightRead Fisher rank) + S-VOL1 single-shot lock test",
-      "badges": ["documented", "decision", "open"],
+      "badges": [
+        "documented",
+        "decision",
+        "open"
+      ],
       "camera": "chamber_panels",
       "cut_suggestion": 100,
       "what_leaves": "Six passive matte-black Pinna acoustic baffle panels.",
@@ -242,13 +431,24 @@
       "subtitle": "Empty plinth memory bay fills with an angle-multiplexed volume-grating crystal that doubles as a passive PCM",
       "model": "desktop",
       "module_states": {
-        "M01": "R1.5", "M02": "R2", "M03": "R1.5", "M04": "R2",
-        "M05": "R2", "M06": "R2", "M07": "R1", "M08": "R2"
+        "M01": "R1.5",
+        "M02": "R2",
+        "M03": "R1.5",
+        "M04": "R2",
+        "M05": "R2",
+        "M06": "R2",
+        "M07": "R1",
+        "M08": "R2"
       },
-      "upgraded_modules": ["M04"],
+      "upgraded_modules": [
+        "M04"
+      ],
       "made_by": "COTS Fe:LiNbO3 crystal & micro-optics + DMLS Ti kinematic flexure mount",
       "unlock_gate": "K-1 round-trip recall passes trap verification + 10 µm equation storage threshold",
-      "badges": ["documented", "open"],
+      "badges": [
+        "documented",
+        "open"
+      ],
       "camera": "plinth_core",
       "cut_suggestion": 42,
       "what_leaves": "Empty reserved HDR141 plinth rear-right bay (host/flash digital storage only).",
@@ -263,13 +463,25 @@
       "subtitle": "Plinth front bay upgrades to a luminous golden-ratio toroidal optical Heart optically linked to a contractive Sb2S3/SiN Mind & FPGA Verifier",
       "model": "desktop",
       "module_states": {
-        "M01": "R1.5", "M02": "R2", "M03": "R2", "M04": "R2",
-        "M05": "R2", "M06": "R2", "M07": "R1", "M08": "R2"
+        "M01": "R1.5",
+        "M02": "R2",
+        "M03": "R2",
+        "M04": "R2",
+        "M05": "R2",
+        "M06": "R2",
+        "M07": "R1",
+        "M08": "R2"
       },
-      "upgraded_modules": ["M03"],
+      "upgraded_modules": [
+        "M03"
+      ],
       "made_by": "Laser-glazed φ-annular fused-silica/PMMA torus + foundry Sb2S3/SiN PIC + DMLS Cu cold plate + FPGA Verifier",
       "unlock_gate": "INS-49 Exp C4 end-to-end wall-clock/DC-Joule parity + U3-WAVE-BRAIN (cos ≥ 0.90, settle ≤ 5 µs)",
-      "badges": ["documented", "decision", "open"],
+      "badges": [
+        "documented",
+        "decision",
+        "open"
+      ],
       "camera": "plinth_core",
       "cut_suggestion": 42,
       "what_leaves": "Card 2B 5.8 GHz RF Heart PCB (the compact deterministic FPGA Spinal Verifier stays permanently).",
@@ -284,13 +496,26 @@
       "subtitle": "High-authority boundary cartridges + lightweight DMLS head truss & <50 mK Ti deck inside the continuous Rev S shell",
       "model": "desktop",
       "module_states": {
-        "M01": "R2", "M02": "R2", "M03": "R2", "M04": "R2",
-        "M05": "R2", "M06": "R2", "M07": "R2", "M08": "R2"
+        "M01": "R2",
+        "M02": "R2",
+        "M03": "R2",
+        "M04": "R2",
+        "M05": "R2",
+        "M06": "R2",
+        "M07": "R2",
+        "M08": "R2"
       },
-      "upgraded_modules": ["M01", "M07"],
+      "upgraded_modules": [
+        "M01",
+        "M07"
+      ],
       "made_by": "DMLS metal 3D printing (AlSi10Mg/Ti) + COTS 18-ch laminae / opto-addressed tiles",
       "unlock_gate": "M-REV-G-36PORT (< 2% parasitic wells, < 3 W switching) + < 50 mK floor thermal split",
-      "badges": ["simulated", "decision", "open"],
+      "badges": [
+        "simulated",
+        "decision",
+        "open"
+      ],
       "camera": "chamber_panels",
       "cut_suggestion": 72,
       "what_leaves": "6-port Ø16 PZT laminae, heavy solid head drum, and passive melamine thermal baffle (the sculpted Rev S outer shell remains seamless).",
@@ -305,13 +530,32 @@
       "subtitle": "Perfected feed & wave confinement retire the top glass cylinder and entire lift mechanism — slimming the rear into one cantilevered optical C-spine",
       "model": "desktop",
       "module_states": {
-        "M01": "R3", "M02": "R3", "M03": "R3", "M04": "R3",
-        "M05": "R3", "M06": "R3", "M07": "R3", "M08": "R3"
+        "M01": "R3",
+        "M02": "R3",
+        "M03": "R3",
+        "M04": "R3",
+        "M05": "R3",
+        "M06": "R3",
+        "M07": "R3",
+        "M08": "R3"
       },
-      "upgraded_modules": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08"],
+      "upgraded_modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
       "made_by": "Monolithic ceramic-titanium C-spine + laser-written glass waveguides + foundry X-1 phoxonic plates & high-Q Hopf toroids",
       "unlock_gate": "Perfected open-air feed & confinement + Doors D2/D3 + U3 optical core parity",
-      "badges": ["claim", "derived", "open"],
+      "badges": [
+        "claim",
+        "derived",
+        "open"
+      ],
       "camera": "iso",
       "cut_suggestion": 100,
       "what_leaves": "Top glass enclosure cylinder, lift servo, twin ball screws, linear rails, corner lift towers, moving FFC/fiber loops, and every discrete wire.",
@@ -326,13 +570,25 @@
       "subtitle": "The exact T8 ceramic-titanium open-alcove architecture scaled cleanly to a Ø920 mm / 550 mm work alcove with 62 flush tri-field apertures & 8.2 MJ quench",
       "model": "ultimate_barrel",
       "module_states": {
-        "M01": "R3-Barrel", "M02": "R3-Barrel", "M03": "R3-Barrel", "M04": "R3-Barrel",
-        "M05": "R3-Barrel", "M06": "R3-Barrel", "M07": "R3-Barrel", "M08": "R3-Barrel"
+        "M01": "R3-Barrel",
+        "M02": "R3-Barrel",
+        "M03": "R3-Barrel",
+        "M04": "R3-Barrel",
+        "M05": "R3-Barrel",
+        "M06": "R3-Barrel",
+        "M07": "R3-Barrel",
+        "M08": "R3-Barrel"
       },
-      "upgraded_modules": ["M07"],
+      "upgraded_modules": [
+        "M07"
+      ],
       "made_by": "Scaled monolithic ceramic-titanium C-monolith + self-replicated flush tri-field & optical modules",
       "unlock_gate": "U7-ASYMPTOTIC-CELL (BOUNDS.md floors + FINAL_CHAMBER.md bounds + open-alcove confinement)",
-      "badges": ["claim", "derived", "open"],
+      "badges": [
+        "claim",
+        "derived",
+        "open"
+      ],
       "camera": "barrel_iso",
       "cut_suggestion": 100,
       "what_leaves": "Ø240 mm benchtop work envelope.",
@@ -344,27 +600,68 @@
     "M01": {
       "R1.5": [],
       "R2": [
-        "pzt-patch-", "m1-pzt-patch-", "bridge-driver-", "series-inductor-",
-        "tap-network-", "ad7380-", "rp2350b-lamina-mcu"
+        "pzt-patch-",
+        "m1-pzt-patch-",
+        "bridge-driver-",
+        "series-inductor-",
+        "tap-network-",
+        "ad7380-",
+        "rp2350b-lamina-mcu"
       ],
       "R3": [
-        "chamber-glass-cylinder", "glass-landing-gasket", "glass-bleed-contact",
-        "pzt-patch-", "m1-pzt-patch-", "bridge-driver-", "series-inductor-",
-        "tap-network-", "ad7380-", "rp2350b-lamina-mcu", "haptic-lamina-pcb",
-        "m1-haptic-lamina-pcb", "moth-scale-backing-absorber", "m1-moth-scale-backing-absorber",
-        "c0-reference-piezo", "m1-c0-reference-piezo", "radiating-plate", "m1-wafer",
-        "reflector-annulus", "m1-reflector-annulus", "back-cover", "m1-back-cover",
-        "lamina-standoff-", "m1-lamina-standoff-", "bleed-edge-contact", "m1-bleed-edge-contact",
-        "cartridge-frame", "m1-cartridge-frame", "wiper-lip", "m1-wiper-lip",
-        "rim-o-ring", "m1-rim-o-ring", "mid-plane-rim-ring", "rim-ring-tower-lug",
-        "rim-cam-knob-", "rim-kinematic-ball-", "m1-lift-plug-"
+        "chamber-glass-cylinder",
+        "glass-landing-gasket",
+        "glass-bleed-contact",
+        "pzt-patch-",
+        "m1-pzt-patch-",
+        "bridge-driver-",
+        "series-inductor-",
+        "tap-network-",
+        "ad7380-",
+        "rp2350b-lamina-mcu",
+        "haptic-lamina-pcb",
+        "m1-haptic-lamina-pcb",
+        "moth-scale-backing-absorber",
+        "m1-moth-scale-backing-absorber",
+        "c0-reference-piezo",
+        "m1-c0-reference-piezo",
+        "radiating-plate",
+        "m1-wafer",
+        "reflector-annulus",
+        "m1-reflector-annulus",
+        "back-cover",
+        "m1-back-cover",
+        "lamina-standoff-",
+        "m1-lamina-standoff-",
+        "bleed-edge-contact",
+        "m1-bleed-edge-contact",
+        "cartridge-frame",
+        "m1-cartridge-frame",
+        "wiper-lip",
+        "m1-wiper-lip",
+        "rim-o-ring",
+        "m1-rim-o-ring",
+        "mid-plane-rim-ring",
+        "rim-ring-tower-lug",
+        "rim-cam-knob-",
+        "rim-kinematic-ball-",
+        "m1-lift-plug-",
+        "bore-plug-skirt",
+        "plug-o-ring-",
+        "stack-3-spider-arm-",
+        "stack-3-hanger-"
       ]
     },
     "M02": {
       "R2": [],
       "R3": [
-        "umbilical-", "spring-contact-", "rim-pogo-block", "m1-rim-contact-pads",
-        "stack-1-bus-block", "master-xin-sync-clock-block", "modular-base-backplane-pcb",
+        "umbilical-",
+        "spring-contact-",
+        "rim-pogo-block",
+        "m1-rim-contact-pads",
+        "stack-1-bus-block",
+        "master-xin-sync-clock-block",
+        "modular-base-backplane-pcb",
         "pcb-standoff-"
       ]
     },
@@ -372,8 +669,11 @@
       "R1.5": [],
       "R2": [],
       "R3": [
-        "swappable-compute-card", "compute-slot-socket", "compute-card-standoff-",
-        "compute-card-processor", "driver-copper-heatsink"
+        "swappable-compute-card",
+        "compute-slot-socket",
+        "compute-card-standoff-",
+        "compute-card-processor",
+        "driver-copper-heatsink"
       ]
     },
     "M04": {
@@ -381,30 +681,348 @@
       "R3": []
     },
     "M05": {
-      "R1.5": ["rear-pinna-step-"],
-      "R2": ["rear-panel-", "rear-pinna-step-"],
-      "R3": ["rear-panel-", "rear-pinna-step-", "bucket-panel-"]
+      "R1.5": [
+        "rear-pinna-step-"
+      ],
+      "R2": [
+        "rear-panel-",
+        "rear-pinna-step-"
+      ],
+      "R3": [
+        "rear-panel-",
+        "rear-pinna-step-",
+        "bucket-panel-",
+        "chamber-air-sensor-",
+        "chamber-humidity-sensor"
+      ]
     },
     "M06": {
       "R2": [],
-      "R3": ["stack-1-filldrain-tube", "stack-1-dry-break-coupling"]
+      "R3": [
+        "stack-1-filldrain-tube",
+        "stack-1-dry-break-coupling",
+        "stack-3-bubble-vent",
+        "bucket-led-ring"
+      ]
     },
     "M07": {
-      "R2": ["head-drum", "base-thermal-baffle", "baffle-radiation-shield"],
+      "R2": [
+        "head-drum",
+        "base-thermal-baffle",
+        "baffle-radiation-shield"
+      ],
       "R3": [
-        "corner-piece-", "corner-frame-", "ball-screw-", "ball-nut-", "nut-arm-",
-        "lift-rail-", "lift-carriage-", "brushless-servo", "servo-shaft", "servo-pulley",
-        "sync-pulley-", "drive-pulley-", "sync-belt-", "drive-belt-", "slot-brush-seal-",
-        "screw-top-bearing-", "screw-bottom-bearing-", "centre-spine", "glass-carrier-ring",
-        "head-down-stop-", "head-drum", "head-shell", "head-top-cap", "exhaust-louvre-",
-        "upper-deck-plate", "base-thermal-baffle", "baffle-radiation-shield",
-        "isolation-foot-", "rear-riser-partition"
+        "corner-piece-",
+        "corner-frame-",
+        "ball-screw-",
+        "ball-nut-",
+        "nut-arm-",
+        "lift-rail-",
+        "lift-carriage-",
+        "brushless-servo",
+        "servo-shaft",
+        "servo-pulley",
+        "sync-pulley-",
+        "drive-pulley-",
+        "sync-belt-",
+        "drive-belt-",
+        "slot-brush-seal-",
+        "screw-top-bearing-",
+        "screw-bottom-bearing-",
+        "centre-spine",
+        "glass-carrier-ring",
+        "head-down-stop-",
+        "head-drum",
+        "head-shell",
+        "head-top-cap",
+        "exhaust-louvre-",
+        "upper-deck-plate",
+        "base-thermal-baffle",
+        "baffle-radiation-shield",
+        "isolation-foot-",
+        "rear-riser-partition"
       ]
     },
     "M08": {
       "R2_feet": [],
       "R2": [],
-      "R3": ["head-down-interlock-switch", "interlock-plunger", "bucket-view-camera"]
+      "R3": [
+        "head-down-interlock-switch",
+        "interlock-plunger",
+        "bucket-view-camera"
+      ]
+    }
+  },
+  "complexity": {
+    "stages": {
+      "T0": {
+        "parts": 380,
+        "moving": 126,
+        "wired": 168
+      },
+      "T1": {
+        "parts": 356,
+        "moving": 100,
+        "wired": 168
+      },
+      "T2": {
+        "parts": 366,
+        "moving": 100,
+        "wired": 171
+      },
+      "T3": {
+        "parts": 372,
+        "moving": 103,
+        "wired": 171
+      },
+      "T4": {
+        "parts": 373,
+        "moving": 104,
+        "wired": 171
+      },
+      "T5": {
+        "parts": 376,
+        "moving": 104,
+        "wired": 171
+      },
+      "T6": {
+        "parts": 379,
+        "moving": 104,
+        "wired": 169
+      },
+      "T7": {
+        "parts": 265,
+        "moving": 67,
+        "wired": 58
+      },
+      "T8": {
+        "parts": 70,
+        "moving": 0,
+        "wired": 6
+      },
+      "T9": {
+        "parts": 34,
+        "moving": 0,
+        "wired": 1
+      }
+    },
+    "modules": {
+      "M01": {
+        "R1": {
+          "parts": 187,
+          "moving": 63,
+          "wired": 123
+        },
+        "R1.5": {
+          "parts": 189,
+          "moving": 63,
+          "wired": 123
+        },
+        "R2": {
+          "parts": 76,
+          "moving": 26,
+          "wired": 12
+        },
+        "R3": {
+          "parts": 16,
+          "moving": 0,
+          "wired": 0
+        },
+        "T9": {
+          "parts": 6,
+          "moving": 0,
+          "wired": 0
+        }
+      },
+      "M02": {
+        "R1": {
+          "parts": 41,
+          "moving": 6,
+          "wired": 33
+        },
+        "R1.5": {
+          "parts": 41,
+          "moving": 6,
+          "wired": 33
+        },
+        "R2": {
+          "parts": 46,
+          "moving": 8,
+          "wired": 33
+        },
+        "R3": {
+          "parts": 10,
+          "moving": 0,
+          "wired": 3
+        },
+        "T9": {
+          "parts": 3,
+          "moving": 0,
+          "wired": 0
+        }
+      },
+      "M03": {
+        "R1": {
+          "parts": 9,
+          "moving": 0,
+          "wired": 6
+        },
+        "R1.5": {
+          "parts": 13,
+          "moving": 0,
+          "wired": 9
+        },
+        "R2": {
+          "parts": 16,
+          "moving": 0,
+          "wired": 7
+        },
+        "R3": {
+          "parts": 6,
+          "moving": 0,
+          "wired": 3
+        },
+        "T9": {
+          "parts": 6,
+          "moving": 0,
+          "wired": 1
+        }
+      },
+      "M04": {
+        "R1": {
+          "parts": 0,
+          "moving": 0,
+          "wired": 0
+        },
+        "R1.5": {
+          "parts": 0,
+          "moving": 0,
+          "wired": 0
+        },
+        "R2": {
+          "parts": 3,
+          "moving": 0,
+          "wired": 0
+        },
+        "R3": {
+          "parts": 2,
+          "moving": 0,
+          "wired": 0
+        },
+        "T9": {
+          "parts": 2,
+          "moving": 0,
+          "wired": 0
+        }
+      },
+      "M05": {
+        "R1": {
+          "parts": 47,
+          "moving": 41,
+          "wired": 3
+        },
+        "R1.5": {
+          "parts": 21,
+          "moving": 15,
+          "wired": 3
+        },
+        "R2": {
+          "parts": 22,
+          "moving": 16,
+          "wired": 3
+        },
+        "R3": {
+          "parts": 4,
+          "moving": 0,
+          "wired": 0
+        },
+        "T9": {
+          "parts": 4,
+          "moving": 0,
+          "wired": 0
+        }
+      },
+      "M06": {
+        "R1": {
+          "parts": 10,
+          "moving": 1,
+          "wired": 1
+        },
+        "R1.5": {
+          "parts": 10,
+          "moving": 1,
+          "wired": 1
+        },
+        "R2": {
+          "parts": 15,
+          "moving": 1,
+          "wired": 1
+        },
+        "R3": {
+          "parts": 8,
+          "moving": 0,
+          "wired": 0
+        },
+        "T9": {
+          "parts": 3,
+          "moving": 0,
+          "wired": 0
+        }
+      },
+      "M07": {
+        "R1": {
+          "parts": 83,
+          "moving": 15,
+          "wired": 0
+        },
+        "R1.5": {
+          "parts": 83,
+          "moving": 15,
+          "wired": 0
+        },
+        "R2": {
+          "parts": 82,
+          "moving": 15,
+          "wired": 0
+        },
+        "R3": {
+          "parts": 22,
+          "moving": 0,
+          "wired": 0
+        },
+        "T9": {
+          "parts": 8,
+          "moving": 0,
+          "wired": 0
+        }
+      },
+      "M08": {
+        "R1": {
+          "parts": 3,
+          "moving": 0,
+          "wired": 2
+        },
+        "R1.5": {
+          "parts": 3,
+          "moving": 0,
+          "wired": 2
+        },
+        "R2": {
+          "parts": 5,
+          "moving": 1,
+          "wired": 2
+        },
+        "R3": {
+          "parts": 2,
+          "moving": 0,
+          "wired": 0
+        },
+        "T9": {
+          "parts": 2,
+          "moving": 0,
+          "wired": 0
+        }
+      }
     }
   }
 }

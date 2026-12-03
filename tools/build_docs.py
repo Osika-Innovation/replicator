@@ -199,6 +199,13 @@ def build():
                 raw = raw.replace('<!-- SOURCE_TABLE -->', '\n\n'.join(blocks))
             md = markdown.Markdown(extensions=['tables', 'fenced_code', 'toc', 'sane_lists'])
             body = md.convert(raw)
+            if 'class="cad-mini"' in body:
+                base = './' if '/' not in d['url'] else '../'
+                mini_loader = ''
+                if 'type="importmap"' not in body:
+                    mini_loader += '<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>\n'
+                mini_loader += f'<script type="module" src="{base}assets/cad-mini.js"></script>\n'
+                body = body + '\n' + mini_loader
             output = shell(d['title'], d['summary'], body + connections(d), d['url'], d['source'], md.toc)
             write('text/' + d['id'] + '.md', agent_text(raw, d['url']))
         else:

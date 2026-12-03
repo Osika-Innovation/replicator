@@ -442,6 +442,71 @@ def build_ultimate_barrel(src_root: Path):
     print(f"  ultimate_barrel: {len(out_parts)} parts, {len(idx)//3:,} tris, {(OUT/'ultimate_barrel.bin').stat().st_size//1024} kB bin")
 
 
+def compute_complexity_metrics():
+    """Compute exact subtractive complexity metrics (discrete parts, moving parts, wired joints)
+    for every timeline stage T0-T9 and every module M01-M08 across rungs, writing them into timeline.json."""
+    tl_path = OUT / 'timeline.json'
+    desk = json.loads((OUT / 'desktop.json').read_text())
+    upg = json.loads((OUT / 'upgrades.json').read_text())
+    bar = json.loads((OUT / 'ultimate_barrel.json').read_text())
+    tl = json.loads(tl_path.read_text())
+    rep = tl['replace_rules']
+
+    def active_desktop(mod_states, mod_filter=None):
+        out = []
+        for p in desk['parts']:
+            if p.get('keepout'):
+                continue
+            m = p['module']
+            if mod_filter and m != mod_filter:
+                continue
+            cur = mod_states.get(m, 'R1')
+            if any(pref in p['id'] for pref in rep.get(m, {}).get(cur, [])):
+                continue
+            out.append(p)
+        for p in upg['parts']:
+            m = p['module']
+            if mod_filter and m != mod_filter:
+                continue
+            cur = mod_states.get(m, 'R1')
+            if p['rung'] == cur or (p['rung'] == 'R2_feet' and cur == 'R2'):
+                out.append(p)
+        return out
+
+    def summarize(plist):
+        # Exclude purely decorative touchscreen UI graphic tiles from mechanical/electrical part counts
+        mech = [p for p in plist if 'screen-ui-' not in p['id']]
+        n_total = len(mech)
+        n_moving = sum(1 for p in mech if p.get('moving'))
+        n_wired = sum(1 for p in mech if p.get('process') == 'pcb_elec' or any(k in p['id'] for k in ('umbilical', 'spring-contact', 'pogo', 'bus-block', 'rim-contact', 'wire')))
+        return {'parts': n_total, 'moving': n_moving, 'wired': n_wired}
+
+    stage_stats = {}
+    for st in tl['stages']:
+        if st.get('model') == 'ultimate_barrel':
+            plist = bar['parts']
+        else:
+            plist = active_desktop(st['module_states'])
+        stage_stats[st['id']] = summarize(plist)
+
+    mod_stats = {}
+    for mod in [f'M0{i}' for i in range(1, 9)]:
+        rungs = {}
+        for r in ('R1', 'R1.5', 'R2', 'R3'):
+            rungs[r] = summarize(active_desktop({mod: r}, mod_filter=mod))
+        rungs['T9'] = summarize([p for p in bar['parts'] if p['module'] == mod])
+        mod_stats[mod] = rungs
+
+    tl['complexity'] = {'stages': stage_stats, 'modules': mod_stats}
+    tl_path.write_text(json.dumps(tl, indent=2, ensure_ascii=False) + '\n')
+    print('  complexity reduction (parts / moving / wired):')
+    for sid, st in stage_stats.items():
+        print(f'    {sid}: {st["parts"]:3d} parts | {st["moving"]:3d} moving | {st["wired"]:3d} wired/elec')
+    print('  per-module R1 -> R3 -> T9:')
+    for mod, rm in mod_stats.items():
+        print(f'    {mod}: R1={rm["R1"]["parts"]} ({rm["R1"]["moving"]} mov) -> R2={rm["R2"]["parts"]} -> R3={rm["R3"]["parts"]} ({rm["R3"]["moving"]} mov) -> T9={rm["T9"]["parts"]} ({rm["T9"]["moving"]} mov)')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--from', dest='source', type=Path, default=DEFAULT)
@@ -451,6 +516,7 @@ def main():
     build_desktop(src)
     build_upgrades(src)
     build_ultimate_barrel(src)
+    compute_complexity_metrics()
 
 
 if __name__ == '__main__':
