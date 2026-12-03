@@ -566,8 +566,8 @@
       "id": "T9",
       "index": 9,
       "short": "T9 · Ultimate Scale-Up",
-      "title": "Ultimate Open-Alcove D-Arch Monolith (Ø920 mm Asymptotic Scale-Up)",
-      "subtitle": "The exact iconic Rev S / T8 full-width D-arch silhouette scaled cleanly to a 1.81 m floor-standing monolith with Ø920 mm / 550 mm open work alcove, 62 flush apertures & Dual-Organ Core",
+      "title": "Ultimate Biomimetic & Crystalline D-Arch Monolith (Ø920 mm Scale-Up)",
+      "subtitle": "Scaled iconic Rev S / T8 full-width D-arch refined with 51.83° α-quartz facets, Wolff's-law flank flutes & vascular optics, Inverse-Cochlea X-1 spirals, braided Torrent-Guasp Heart & faceted Diamond Mind",
       "model": "ultimate_barrel",
       "module_states": {
         "M01": "R3-Barrel",
@@ -582,7 +582,7 @@
       "upgraded_modules": [
         "M07"
       ],
-      "made_by": "Scaled monolithic porcelain-titanium D-arch + self-replicated flush tri-field & Dual-Organ optical core",
+      "made_by": "Scaled biomimetic porcelain-titanium D-arch + crystalline phoxonic, P-1 opal & Dual-Organ optical core",
       "unlock_gate": "U7-ASYMPTOTIC-CELL (BOUNDS.md floors + FINAL_CHAMBER.md bounds + Gates G1–G5)",
       "badges": [
         "claim",
@@ -591,9 +591,9 @@
       ],
       "camera": "barrel_iso",
       "cut_suggestion": 100,
-      "what_leaves": "Ø240 mm benchtop work envelope.",
-      "what_arrives": "Identical iconic Rev S → T8 full-width flat-backed D-arch architecture scaled cleanly to floor-standing stature (1,060 × 1,115 × 1,806 mm, Ø920 mm active aperture, 550.0 mm open reach-in work gap, zero lift, zero top glass wall): (M07) monolithic porcelain D-arch cradle, chamfered upper crown, twin vertical satin-titanium cheek flutes, angled front console wedge, and 45 L (>39 L / 8.2 MJ) plinth quench water annulus; (M01) Ø900 mm satin-quartz X-1 phoxonic end plates with 2×19 flush golden-spiral tri-field rings; (M05) curved obsidian-sapphire rear alcove with 7 titanium mullions & 24 flush tri-field apertures (62 total, leaving 214° open); (M02) 10 kV copper L2 recapture torus + centered 16-ch monolithic optical spine bus; (M03) centered Dual-Organ Compute Core (Ø150 mm CVD-diamond Geodesic Mind inside concentric R = 155 mm sapphire Toroidal Heart Ring + symmetrical Master Light Engine + Permanent FPGA Verifier Blade); (M04) symmetrical 8 cm³ Fe:LiNbO3 petabit keeper vault; (M06) lower translucent optical-quartz CPA reclaim cylinder + sorting core + flush front release drawer; (M08) 4 symmetrical brushed-titanium 1 mg balance feet (test S1).",
-      "video_beat": "Camera pulls back smoothly as the iconic T8 desktop D-arch scales directly into its 1.81 m floor-standing twin — keeping the exact same monolithic porcelain-titanium form and twin-zone rhythm — before a clean cutaway reveals the centered Dual-Organ Diamond Geodesic Mind + Toroidal Heart Ring, symmetrical 8 cm³ crystal vault & light engine, 10 kV copper torus, and 45 L quench water annulus."
+      "what_leaves": "Ø240 mm benchtop work envelope and flat appliance bevels.",
+      "what_arrives": "Biomimetic and crystalline refinement of the exact Rev S → T8 full-width flat-backed D-arch architecture at floor-standing stature (1,060 × 1,115 × 1,806 mm, Ø920 mm active aperture, 550.0 mm open reach-in work gap, zero lift, zero top glass wall): (M07) monolithic porcelain D-arch sculpted with two-step 51.83° (arccos(1/φ)) α-quartz crown/plinth facets, carved Wolff's-law trabecular flank coves, flush curved panoramic obsidian visor (zero protruding box), and 45 L (>39 L / 8.2 MJ) plinth quench water annulus; (M01) Ø900 mm X-1 phoxonic end plates with Inverse-Cochlea 8:13 Fibonacci spiral guide ribs, 2×19 flush tri-field apertures ringed in P-1 iridescent colloidal opal collars, backed by Ø880 mm four-layer Holographic EM Plates; (M05) curved deep-sapphire rear alcove with 7 mullions, hexagonal crystal bezels, P-1 opal Huygens bands & 24 flush apertures (62 total, 214° open); (M02) 10 kV copper L2 torus, centered 16-ch fused-silica spine & luminous optical vascular nerve channels; (M03) centered Dual-Organ Compute Core — transparent Ø150 mm CVD-diamond icosahedral Geodesic Mind (30 gold ribs, 12 pentagonal SAW pads, inner harmonic crystal prism) suspended inside a concentric R = 155 mm Torrent-Guasp braided double-helix sapphire Toroidal Heart Ring + 12 hexagonal crystal EML prisms, finned Master Light Engine & finned Permanent FPGA Verifier Blade; (M04) 8 cm³ faceted hexagonal Fe:LiNbO3 crystal keeper vault; (M06) lower optical-quartz vessel housing a 12-flute hyperbolic α-quartz vortex funnel, counter-wound helical titanium vanes, 6 hexagonal crystal return prisms, burnished rose-copper 1:3 DOOR rings & flush curved release drawer; (M08) 4 symmetrical 1 mg balance feet + 24 dragonfly-inspired compound SMI ommatidia lenses.",
+      "video_beat": "Camera pulls back as the iconic T8 desktop D-arch scales smoothly into its 1.81 m biomimetic-crystalline twin — showcasing the 51.83° α-quartz crown, carved Wolff's-law flank ribs, curved panoramic visor, Inverse-Cochlea X-1 spiral work plates and 12-flute hyperbolic quartz reclaim core — before opening cleanly into the braided Torrent-Guasp Toroidal Heart, transparent icosahedral Diamond Mind and hexagonal amber Fe:LiNbO3 crystal vault."
     }
   ],
   "replace_rules": {
@@ -801,7 +801,7 @@
         "wired": 6
       },
       "T9": {
-        "parts": 44,
+        "parts": 55,
         "moving": 0,
         "wired": 1
       }
@@ -829,7 +829,7 @@
           "wired": 0
         },
         "T9": {
-          "parts": 11,
+          "parts": 13,
           "moving": 0,
           "wired": 0
         }
@@ -856,7 +856,7 @@
           "wired": 3
         },
         "T9": {
-          "parts": 3,
+          "parts": 4,
           "moving": 0,
           "wired": 0
         }
@@ -937,7 +937,7 @@
           "wired": 0
         },
         "T9": {
-          "parts": 4,
+          "parts": 5,
           "moving": 0,
           "wired": 0
         }
@@ -964,7 +964,7 @@
           "wired": 0
         },
         "T9": {
-          "parts": 7,
+          "parts": 8,
           "moving": 0,
           "wired": 0
         }
@@ -991,7 +991,7 @@
           "wired": 0
         },
         "T9": {
-          "parts": 9,
+          "parts": 14,
           "moving": 0,
           "wired": 0
         }
@@ -1018,7 +1018,7 @@
           "wired": 0
         },
         "T9": {
-          "parts": 2,
+          "parts": 3,
           "moving": 0,
           "wired": 0
         }

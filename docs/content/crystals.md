@@ -159,5 +159,5 @@ Until then, no phoxonic work touches the Desktop Replicator.
 - [Optics](optics.html): the laser ring, light locking and the size ladder for optical traps.
 - [Materials and modes](materials.html): quartz, periodic tables and the fabrication route.
 - [Proven in the lab](evidence.html): the outside papers for the pieces above.
-- [3D CAD evolution timeline](cad-3d.html): inspect PX-1 (T1), P-1 metasurfaces (T4), K-1 crystal vault (T5) and X-1 phoxonic plates (T8–T9) inside the machine geometry.
+- [3D CAD evolution timeline](cad-3d.html?stage=T9): inspect PX-1 (T1), P-1 iridescent opal filters (T4 &amp; T9), faceted hexagonal K-1 Fe:LiNbO₃ prisms (T5 &amp; T9), α-quartz crystal facets &amp; return prisms, CVD-diamond geodesic Mind, and Inverse-Cochlea X-1 phoxonic plates (T8–T9) inside the machine geometry.
 - [Subsystems and interfaces](subsystems.html#s03-mid-plane-interface): the sealed cassette whose seal the echo test checks.
