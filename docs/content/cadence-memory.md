@@ -196,14 +196,59 @@ The first is the harder test and is the current position: the memory and speed t
 
 ## Long-term direction: the substrate ladder
 
-The equations stay fixed while the hardware changes. Each rung is meant to use less electrical power than the one before.
+The equations stay fixed while the hardware changes, and each step separates functional regimes instead of forcing one cavity at one bias to do incompatible jobs (`INS-52`). Each rung is meant to cut latency and wall-plug power while keeping the digital spinal reflex and exact verifier (`Card 2A`) permanently in place.
 
-| Rung | Mechanism | Evidence |
+| Rung | Hardware & organs | Evidence |
 |---|---|---|
-| 1 · Workstation trainer | Full-precision training with GPU kernels | Simulated; in use |
-| 2 · Prototype compute card | Sparse 8-bit network on a microcontroller or optional FPGA | Design decision; sparse target not yet evidenced |
-| 3 · Optical cavity with phase-change store | Laser cavities as the nonlinearity; a rewritable hologram as the weights | Component physics documented; composed loop Open |
-| 4 · Wave media | Passive wave networks with excitable soft-matter wave substrates | Research hypothesis |
+| **1 · Workstation trainer & `Card 1` MCU** | Full-precision MLX training; sparse 8-bit `Prime-Edge` on RP2350B (`< {{c:cadence_brain.cadence_sparse_max_kb}} kB`) | Simulated; sparse solid-FEM accuracy target not yet met |
+| **1.5 · `Card 2A` FPGA + `Card 2B` RF SIW Heart PCB** | Dual-port BRAM Mind + permanent reflex/verifier on FPGA, paired with a 6-layer `5.8 GHz` Rogers `RO4003C` coupled-resonator torus Heart PCB inside `HDR140` | Substrate and SIW physics Documented; RF geometry Derived; board build and NanoVNA bring-up Open |
+| **2 · `Card 3` hybrid optical core (`T5`–`T6`)** | Master coherent seed-laser rail + contractive `Sb₂S₃`/`SiN` Optical Mind + `12`-laser planar φ-annulus Optical Heart + `M04` `K-1` `Fe:LiNbO₃` store and passive phase-conjugate mirror (`E → E*`) | Component physics Documented; 5-bit optical twin Simulated (`#123`); composed loop Open |
+| **3 · `Card 4` high-Q planar (`T8`) & diamond geodesic (`T9`)** | Desktop `T8`: nested planar high-Q optical toroids in `HDR140`. Ultimate Barrel `T9`: Toroidal Optical Heart Ring encircling a CVD-diamond acousto-optic geodesic Mind (`M` SAW × `N` waveguides = `M·N` couplings) | Material bounds Documented; geometry Derived; shell integration Claim / Open (gated on five bench checks) |
+| **4 · Excitable soft-matter wave media** | Passive wave networks and excitable soft-matter wave substrates settling to fixed points without clocked logic | Research hypothesis (Open) |
+
+<a id="rf-heart-pcb-card-2b"></a>
+
+### Prototyping the Heart on a multilayer RF coupled-resonator PCB (`Card 2B`, Design decision; Open)
+
+Before paying for custom optics, the fastest, lowest-cost way to put a real physical wave **Heart** inside the Desktop Replicator is a **6-layer `5.8 GHz` hybrid RF substrate-integrated-waveguide (SIW) PCB** (`54 × 140 × 1.6 mm`, total height under `14 mm` with shield can, fitting cleanly inside the `58 × 150 × 22.5 mm` `HDR140` plinth bay).
+
+- **Why `5.8 GHz` on Rogers `RO4003C` (Derived).** At `5.8 GHz`, frequency separation from the `160 kHz` piezo bridges exceeds `36,000×`, and the guided wavelength in `RO4003C` (`ε_r = 3.55`, `tan δ = 0.0027`) shrinks to `λ_g ≈ 27.4 mm` (`λ_g/2 ≈ 13.7 mm`), giving split-ring resonators about `8.8 mm` wide. Twelve coupled resonators therefore fit on one card and can be characterised completely on a standard `6.3 GHz` NanoVNA.
+- **Building a true non-planar torus on a flat board.** A 12-node toroidal Tonnetz (`INS-54`) is non-planar and would require messy crossovers on a single layer. The 6-layer hybrid stack puts **6 resonators on L1 (`RO4003C`)** and **6 resonators on L3 (`RO4003C`)**, coupled vertically through precision broadside aperture slots in **L2 (internal RF ground)** above an unbroken **L4 shield ground** and **L5–L6 FR-4** digital bias/SPI layers. Every node connects symmetrically (`W = Wᵀ`) to its toroidal neighbours.
+- **Isolation, speed and full mode addressability.** Stitched SIW ground-via fences (pitch under `2.5 mm`) and a nickel-silver RF shield can deliver over `60 dB` isolation from the piezo drivers and an unloaded `Q_u ≈ 150–300` (`τ ≈ 8–16 ns`, full coherent settling under `150 ns` — over `30,000×` faster than a `10 ms` acoustic frame). Varactor diodes (`SMV123x`) under `Card 2A` FPGA DAC control tune each node's frequency and coupling, while Schottky or SiGe marginal-oscillator cells tune the Hopf bifurcation threshold (`μ`) and return amplitude and phase to the FPGA. Because every one of the 12 modes is directly tuned and read, `Card 2B` achieves high programmability (`Axis 4 ≈ 0.5–1.0`) within a `≤ 2.0 W` thermal envelope.
+- **Grounded afferent interoception (`INS-51`).** The FPGA continuously feeds live `{{c:haptic_pzt.adc_fallback_mpn}}` echo mismatch, air-temperature drift and ring-lock slip into the varactor biases so the RF torus stays grounded to the physical chamber. In solid-FEM benchmarks (`INS-51`), an ungrounded torus degraded tracking (`0.210` to `0.282` NRMSE), whereas a grounded Heart + Mind beat every single-organ baseline (`0.195` overall, `0.258` across `22.9 %` sensor blackouts, `0.9562` early-cliff AUROC).
+- **Bring-up ladder (`Round-26`, Open).** `R26.1 (FILTER)`: NanoVNA confirms `5.8 GHz` comb, `Q_u ≥ 150` and `> 60 dB` isolation at `160 kHz`. `R26.2 (MEMORY)`: verify winding persistence across a `200 ms` sensor blackout. `R26.3 (ERROR_CORRECTION)`: hold phase lock within `5°` under `±1 K` plinth warming. `R26.4 (FIXED_POINT)`: match the digital twin at `≥ 0.90` parity and `> 0.90` early-cliff AUROC.
+
+<a id="toroidal-or-spherical-optical-chamber"></a>
+
+### Toroidal or spherical optical chamber? A two-axis verdict (Derived & Design decision; Rung 3 Open)
+
+Choosing between a **toroidal** and a **spherical/geodesic** optical compute chamber is not an either/or contest — topology, chirality physics and the programme's compute-optimisation study (`Optimizing Compute`) resolve it cleanly along two axes: **across functional organs** and **across hardware rungs**.
+
+| Property | Toroid / planar φ-annulus (`χ = 0`) | Geodesic spherical shell (`χ = 2`, `GP(f,0)`) | Architectural consequence |
+|---|---|---|---|
+| **Euler curvature** (`P − H₇ = 6χ`, Derived) | `0` forced curvature defects: flat 6-regular hexagonal / 12-node Tonnetz lattice | `12` pentagonal curvature defects: isotropic 12-port spherical 5-design | Torus fits uniform periodic phase clocks; geodesic fits isotropic 3D bulk inference |
+| **Loops (`π₁`, Documented)** | Non-contractible winding cycles (`π₁ = ℤ²`) | Simply connected (`π₁ = 0`); every loop contracts | **Toroid owns the Heart** (persistent winding/phase context); **Geodesic owns the Mind** (strictly contractive bulk inference) |
+| **Wave-active surface & mode count** | 1D loop on a 3D ring (`Bekenstein fraction ~10⁻⁵⁰`; 12-port `Axis 4 ~10⁻³`) | Full 2D wave-active closed surface maximizing usable modes per volume | Toroid is simpler at Rung 1.5–2; **Geodesic wins asymptotically at Rung 3** |
+| **Degeneracy & birefringence** | Clean planar TE/TM TIR; printed photopolymer resin rings are limited to `Q ≈ 10–100` (depth `~10` passes) | Bare spheres are degenerate; textured or internal split-and-mix shells break degeneracy. Single-handed chiral `srs` gyroids leak `|ξ| = 0.004–0.021`, whereas **achiral or mirror-paired double-gyroids** drop `|ξ| < 10⁻¹²` (Simulated) | Outer symmetry must pair with internal texture, and any Rung 3 geodesic shell must be **achiral or mirror-paired double-gyroid**, never single-handed chiral `srs` |
+| **Mechanical envelope** | Planar `3.5 mm` φ-annulus (`R_out = 23 mm`, `R_in = 14.2 mm`) fits inside Rev S `HDR140` (`22.5 mm` tall) | `Ø140–160 mm` 3D shell cannot fit `HDR140`, but fits easily inside the Ultimate Barrel `T9` plinth (`Ø1,240 × 550 mm`) | Packaging reinforces the rung progression |
+
+- **At Rung 2 (`Card 3`, Desktop `HDR140`):** The **planar φ-annulus** (`R_in = R_out / φ`, `24` paired outer/inner Gaussian bulb taps supporting outer and inner toroidal whispering-gallery modes plus a central 12-beam interference pocket) serves as the compact **Optical Heart** beside a flat `Sb₂S₃`/`SiN` **Optical Mind** and the `M04` `K-1` photorefractive phase-conjugate mirror.
+- **At Rung 3 (`Card 4`, Ultimate Barrel `T9`):** Inside the `550 mm`-tall barrel plinth, the architecture graduates to a **dual-organ core**: a **Toroidal High-Q Optical Heart Ring** encircling a **CVD synthetic-diamond acousto-optic geodesic Mind** (`UV 225 nm–THz` transparency, intrinsic `Q > 10⁹`). `M` gigahertz surface-acoustic-wave (SAW) transducers write dynamic photoelastic strain gratings (`Δn = −½ n³ p_eff ε`) while `N` optical waveguides propagate light across them — yielding **`M · N` programmable optical couplings from only `M + N` boundary transducers** (`Axis 4` target `~10⁻¹`). This unifies **"sound writes, light reads"** across both the build chamber and the computer itself (`Claim` / `Open`).
+
+<a id="four-optical-compute-regimes-and-the-four-piece-program"></a>
+
+### Four optical compute regimes and the four-piece program (Design decision & Open)
+
+Optical computing spans four distinct physical regimes. Keeping them strictly labelled prevents conflating proven linear photonics with open complexity-theory questions:
+
+| Regime | Physical mechanism | Role in Replicator | Current evidence & honest boundary |
+|---|---|---|---|
+| **I · Classical photonic** | Linear waveguide matrix multiplication, passive diffraction, `SiN` contractive loopback (`ρ(I − ωK) < 1`), `Sb₂S₃` weights | **Optical Mind (`Card 3`):** fast contractive spatial inference and chord recall | Component physics Documented (`R129`, `R134`, `R243`); 5-bit optical twin Simulated (`#123`); composed card Open |
+| **II · Analog regenerative** | Coupled marginal oscillators near Hopf/lasing threshold (`HAPTIC` diodes, three-wave mixing, varactor/Schottky RF rings) | **Heart (`Card 2B` RF & `Card 3` φ-annulus):** persistent phase context, blackout continuity, cliff anticipation | RF physics Documented; 12-laser optical bench gated before Gate 6 on free-field target coupling (`TARGET_REACHES_FREE_FIELD`) and per-port correction-stream FIFO (Open) |
+| **III · Coherent wave interference** | High-Q multimode constructive/destructive phase interference across amplitude and phase | **Ultimate Mind (`Card 4` `T9`):** parallel inverse scattering and holographic search | Claim / Open; requires diamond geodesic Gates `G1`–`G5` below |
+| **IV · Single coherent settle** | Hypothesised adiabatic ground-state settling of hard combinatorial constraints in one coherent relaxation | **Research horizon only — never assumed in any Replicator budget** | **Strictly Open.** Blocked by two unproved theorems: (1) adiabatic multimode ground-state reachability past the 1-RSB clustering barrier on hard high-nullity instances, and (2) bounded-`Q` projection (how finite cavity ringdown limits usable depth). This programme neither assumes P ≠ NP nor claims P = NP |
+
+Every hard control or planning query therefore runs through a **four-piece operating program (`A / B / C / D`)**: **Piece A** compiles `.holo` geometry and `LMQ8` calibration digitally; **Piece B** executes fast contractive linear/field settling (Regime I Mind); **Piece C** supplies regenerative toroidal context and basin-escape nudges (Regime II Heart); and **Piece D** (the permanent FPGA verifier) enforces exact safety, stress, parity and `measured | inferred` checks before actuation.
 
 ### Rung 3: light does the sum
 
@@ -216,12 +261,24 @@ A network needs a linear step and a bend. Without the bend, many layers act like
 **Known limits.**
 
 - *Precision and wear.* Four to eight bits of analogue precision, the rewrite limit and the recall law above.
-- *Depth, not width.* Each pass through the cavity loses light. The steps that finish before the signal sinks into noise are set by the cavity's quality factor Q, how long it rings. An earlier project note reports Q of 10 to 100 for a printed resin cavity and a usable depth near ten steps (Claim; no record stored). The number of programs a cavity could be set to is far larger and must not be quoted as depth.
-- *Settling fights sensitivity.* The network must shrink disturbances on every pass. The laser is run at switch-on because it is most sensitive there, and a very sensitive system shrinks disturbances least. Whether one operating point does both is Open. `INS-52` therefore adopts an explicit architectural separation (Design decision / Open): rather than forcing one cavity operating point to satisfy conflicting objectives, separate **operating regimes** or functional subsystems across sensitive near-threshold acquisition/sampling, strictly contractive inference, non-volatile persistent memory (`Fe:LiNbO₃`/`Sb₂S₃`), and verified output, and test the split in the digital twin before building hardware.
+- *Depth, not width.* Each pass through the cavity loses light. The steps that finish before the signal sinks into noise are set by the cavity's quality factor Q, how long it rings. An earlier project note reports Q of 10 to 100 for a printed photopolymer cavity and a usable depth near ten steps (Claim; no record stored). The number of programs a cavity could be set to is far larger and must not be quoted as depth.
+- *Settling fights sensitivity.* The network must shrink disturbances on every pass. The laser is run at switch-on because it is most sensitive there, and a very sensitive system shrinks disturbances least. Whether one operating point does both is Open. `INS-52` therefore adopts an explicit architectural separation (Design decision / Open): rather than forcing one cavity operating point to satisfy conflicting objectives, separate **operating regimes** or functional subsystems across sensitive near-threshold acquisition/sampling (Heart), strictly contractive inference (Mind), non-volatile persistent memory (`Fe:LiNbO₃`/`Sb₂S₃` Store/PCM), and verified output (permanent digital Verifier), and test the split in the digital twin before building hardware.
 
 Until rewritable phase-change stores pass an endurance test, all training stays on a workstation and every result is checked outside the optical loop (Design decision).
 
-**The link between plate and store (Open).** One multimode fibre with a 1 mm core could carry about 480,000 spots of 500 nm light, enough for a whole plate pattern (Derived: (π × core width × numerical aperture of 0.22 ÷ wavelength)² ÷ 4). A hologram recorded through the fibre undoes its fixed scramble. The weak point is drift when the fibre bends or warms.
+**The link between plate and store (Open).** One multimode fibre with a 1 mm core could carry about 480,000 spots of 500 nm light, enough for a whole plate pattern (Derived: (π × core width × numerical aperture of 0.22 ÷ wavelength)² ÷ 4). A hologram recorded through the fibre undoes its fixed scramble. The weak point is thermal and bend drift (`43.8 rad/(m·K)` in standard single-mode fibre), which is why Desktop `M02` carries hologram pages digitally over its 12-fibre `80 µm` ribbon (`10–120 Gbit/s`) while keeping volumetric cure light local to the head (`M05`) and reserving free-space `1310 nm` axial beams for Rung 3.
+
+### Five pre-registered gates for the diamond geodesic core (Open)
+
+Before the `T9` CVD-diamond acousto-optic geodesic Mind can leave research status, it must clear five pre-registered bench measurements:
+
+| Gate | Required measurement | Status |
+|---|---|---|
+| **G1 · Cavity Q** | Unloaded optical `Q > 10⁶` in a machined/textured synthetic-diamond shell | Open |
+| **G2 · `M · N` photoelastic coupling** | GHz SAW-to-optical modulation contrast (`Δn = −½ n³ p_eff ε`) with `M · N` independently resolvable cross-couplings | Open |
+| **G3 · Polarisation purity** | Achiral or mirror-paired double-gyroid birefringence leakage `|ξ| < 10⁻⁴` on the bench (toward `< 10⁻¹²` ideal) | Open |
+| **G4 · Coherent wall-plug stability** | Sustained multi-pass phase coherence without thermal runaway under full `J_wall` metering | Open |
+| **G5 · Production parity** | Beat a matched FPGA/GPU baseline on `PRODUCTION_PASS` including all six hidden-resource rows on an unseen physical inverse-scattering task | Open |
 
 ### Rung 4: the medium settles itself
 

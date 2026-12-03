@@ -92,9 +92,9 @@
             "claim",
             "derived"
           ],
-          "title": "Target (no cables)",
-          "short": "12-beam free-space axial relay through the 8×100 mm spine duct + inductive hard-stop power couplers.",
-          "text": "Cable-free routing: 12 collimated 1310 nm beams (w0 = 0.54 mm, 8 mm pitch) run straight up the 8×100 mm spine duct slot, laser-written fused-silica waveguides distribute light in plinth and head, and inductive couplers inside the 240.00 mm hard stops deliver 8 W while seated (supercap bridges the 2.5 s lift). Zero electrical cables."
+          "title": "Target (no cables, no lift)",
+          "short": "Uninterrupted monolithic fused-silica optical spine bus inside the cantilevered C-spine.",
+          "text": "Once perfected feed and confinement retire the top enclosure and lift mechanism (T8–T9), a continuous laser-written fused-silica waveguide spine connects the plinth toroidal optical core and crystal vault straight into the upper halo and rear active metasurface alcove. Zero moving joints and zero electrical cables."
         }
       ]
     },
@@ -131,17 +131,17 @@
             "decision",
             "documented"
           ],
-          "title": "Next",
-          "short": "A phase-change (Sb₂S₃) photonic tensor co-processor feeding the fibre bundles.",
-          "text": "A hybrid photonic tensor co-processor built on antimony-sulphide phase-change material feeds the fibre bundles. The parts are reported by others (R129†, R134†). The way they connect to this machine is a design decision."
+          "title": "Next (RF Heart R1.5 → Planar φ-Annular Optical Core R2)",
+          "short": "Card 2A FPGA + Card 2B 5.8 GHz RF SIW toroidal Heart PCB (T2) → 12-port Planar φ-Annular Toroidal Optical Chamber + Sb₂S₃/SiN Mind (T6).",
+          "text": "Split by dynamical regime inside HDR140 (INS-52): Rung 1.5 introduces a deterministic FPGA Mind & Verifier alongside a 6-layer Rogers RO4003C 5.8 GHz 12-node RF toroidal Heart PCB; Rung 2 upgrades to a 12-port golden-ratio Planar φ-Annular Toroidal Optical Chamber (Regime II Heart) optically coupled to an Sb₂S₃/SiN photonic tensor crossbar (Regime I Mind, R129†, R134†), WDM light engine and permanent FPGA verifier."
         },
         {
           "badges": [
             "claim"
           ],
           "title": "Target",
-          "short": "An all-optical toroidal wave computer, with the digital twin as its reference.",
-          "text": "An all-optical, toroidal wave-compute core, checked against the digital twin."
+          "short": "Nested Clifford/Hopf high-Q optical toroidal chamber + permanent FPGA Verifier.",
+          "text": "Sculpted golden-ratio nested Clifford/Hopf high-Q optical toroidal compute chamber coupled to the 8 cm³ crystal vault and checked by the permanent deterministic digital verifier."
         }
       ]
     },
@@ -302,18 +302,18 @@
           "badges": [
             "decision"
           ],
-          "title": "Next",
-          "short": "A freestanding machine with the same bays, scaled by diameter and height.",
-          "text": "A freestanding machine with the same eight bays, scaled by diameter and height."
+          "title": "Next (internal DMLS)",
+          "short": "Internal DMLS AlSi10Mg head truss & <50 mK Ti thermal baffle inside the continuous Rev S shell.",
+          "text": "Metal-3D-printed topology-optimized head truss and conformal Ti <50 mK thermal baffle installed cleanly inside the unchanged matte-white Rev S outer shell."
         },
         {
           "badges": [
-            "derived",
+            "claim",
             "open"
           ],
-          "title": "Target",
-          "short": "The Ultimate barrel, built on the same bay layout.",
-          "text": "The Ultimate barrel on the same bay layout. The scaling rule is derived. The machine is open."
+          "title": "Target (open alcove, no lift)",
+          "short": "Monolithic cantilevered ceramic C-spine — top glass cylinder and lift mechanism retired (T8 → T9).",
+          "text": "Perfected feed and field confinement remove the outer top glass cylinder and the entire servo/ball-screw lift mechanism, slimming the rear tower into a single cantilevered porcelain-ceramic and satin-titanium optical C-spine over an open reach-in work alcove (scaled cleanly from Ø240 mm at T8 to Ø920 mm at T9)."
         }
       ]
     },
