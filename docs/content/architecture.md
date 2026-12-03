@@ -388,6 +388,161 @@ A module can be replaced because what crosses each interface is fixed. Every mod
 
 Exact fields, limits and open points, the compute card socket and the mechanical datums are in the [interface control matrix](subsystems.html#interface-control-matrix). The file formats are explained in [Compute, sensing and control](compute-control.html#one-contract-files-verbs-and-the-machine-interface).
 
+<a id="end-state-compute-and-light-architecture"></a>
+
+## End-state compute, light engine, holographic store and volumetric projector
+
+When the machine graduates from prototype microcontrollers (`Card 1`) through the FPGA + RF Heart (`Card 2A/2B`) to the optical cores (`Card 3` and `Card 4`), **three cavities stay physically separate** — the build chamber, the wave compute core (`M03`), and the holographic crystal vault (`M04`) — while **one permanent digital spinal verifier (`Card 2A` / verifier blade)** enforces safety, exact discrete checks and the `measured | inferred` firewall at every rung (*Design decision*; Rungs 2–3 *Open*).
+
+<div class="diagram">
+<svg viewBox="0 0 920 650" role="group" aria-labelledby="ec-title ec-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="ec-title">End-state Replicator compute, coherent light engine, holographic store and build-chamber architecture</title>
+<desc id="ec-desc">Top row shows the shared master clock and coherent light engine feeding the plinth cavities below. Inside the plinth, the M04 holographic crystal store and passive phase-conjugate mirror couple to the M03 split wave compute core containing a toroidal Heart, a contractive or geodesic Mind, and a permanent digital spinal reflex and Piece-D verifier. Below the plinth, the M02 zero-cable spine relays digital frames and optical telemetry to the separate build chamber containing the M01 acoustic array, M05 volumetric projector, M08 boundary sensing ring and M06 neutral matter store.</desc>
+<defs>
+<marker id="ec-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#186b60"/></marker>
+<marker id="ec-arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8f6d10"/></marker>
+<marker id="ec-arrow-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#7a4f9a"/></marker>
+<marker id="ec-arrow-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#a8323a"/></marker>
+</defs>
+
+<!-- Row 1: Clock and Light Engine -->
+<a href="compute-control.html#clock-and-timing" aria-label="Master clock and frame sync">
+<rect x="24" y="14" width="424" height="58" rx="8" fill="#e2ede5" stroke="#186b60" stroke-width="1.5"/>
+</a>
+<a href="optics.html" aria-label="Master coherent light engine">
+<rect x="472" y="14" width="424" height="58" rx="8" fill="#fdf6e3" stroke="#8f6d10" stroke-width="1.5"/>
+</a>
+
+<!-- Row 2: Plinth container -->
+<rect x="24" y="96" width="872" height="252" rx="10" fill="#f7faf8" stroke="#186b60" stroke-width="1.5"/>
+<a href="crystals.html" aria-label="M04 Holographic store and passive phase-conjugate mirror">
+<rect x="38" y="124" width="234" height="208" rx="8" fill="#f4eff9" stroke="#7a4f9a" stroke-width="1.5"/>
+</a>
+<rect x="296" y="124" width="586" height="208" rx="8" fill="#f2f5ef" stroke="#186b60" stroke-width="1.5"/>
+<a href="cadence-memory.html#rf-heart-pcb-card-2b" aria-label="Heart toroidal context">
+<rect x="310" y="138" width="272" height="100" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.5"/>
+</a>
+<a href="cadence-memory.html#toroidal-or-spherical-optical-chamber" aria-label="Mind contractive and geodesic inference">
+<rect x="598" y="138" width="270" height="100" rx="8" fill="#eef4fb" stroke="#2b5fa8" stroke-width="1.5"/>
+</a>
+<a href="compute-control.html#compute-card" aria-label="Permanent spinal reflex and Piece-D verifier">
+<rect x="310" y="258" width="558" height="62" rx="8" fill="#fdeeee" stroke="#a8323a" stroke-width="1.5"/>
+</a>
+
+<!-- Row 3: M02 Zero-cable spine -->
+<a href="upgrades.html#m02" aria-label="M02 Zero-cable spine and power transfer">
+<rect x="56" y="378" width="808" height="54" rx="8" fill="#e2ede5" stroke="#186b60" stroke-width="1.5"/>
+</a>
+
+<!-- Row 4: Build chamber container -->
+<rect x="24" y="462" width="872" height="174" rx="10" fill="#f7faf8" stroke="#186b60" stroke-width="1.5"/>
+<g fill="#f2f5ef" stroke="#186b60" stroke-width="1.5">
+<a href="acoustics.html" aria-label="M01 Acoustic array"><rect x="38" y="492" width="200" height="130" rx="8"/></a>
+<a href="optics.html" aria-label="M05 Volumetric projector"><rect x="252" y="492" width="200" height="130" rx="8"/></a>
+<a href="compute-control.html#receive-reading-each-disc-while-it-drives" aria-label="M08 Boundary sensing"><rect x="466" y="492" width="200" height="130" rx="8"/></a>
+<a href="matter-loop.html" aria-label="M06 Neutral matter store"><rect x="680" y="492" width="200" height="130" rx="8"/></a>
+</g>
+
+<!-- Connectors -->
+<g fill="none" stroke-width="1.8">
+<path d="M236 72 V96" stroke="#186b60" marker-end="url(#ec-arrow)"/>
+<path d="M684 72 V96" stroke="#8f6d10" marker-end="url(#ec-arrow-amber)"/>
+<path d="M272 184 H310" stroke="#7a4f9a" marker-end="url(#ec-arrow-purple)"/>
+<path d="M310 198 H272" stroke="#7a4f9a" marker-end="url(#ec-arrow-purple)"/>
+<path d="M582 188 H598" stroke="#186b60"/>
+<path d="M446 238 V258" stroke="#a8323a" marker-end="url(#ec-arrow-red)"/>
+<path d="M733 238 V258" stroke="#a8323a" marker-end="url(#ec-arrow-red)"/>
+<path d="M490 320 V378" stroke="#186b60" marker-end="url(#ec-arrow)"/>
+<path d="M690 378 V320" stroke="#186b60" marker-end="url(#ec-arrow)"/>
+<path d="M138 432 V492" stroke="#186b60" marker-end="url(#ec-arrow)"/>
+<path d="M352 432 V492" stroke="#8f6d10" marker-end="url(#ec-arrow-amber)"/>
+<path d="M566 492 V432" stroke="#186b60" marker-end="url(#ec-arrow)"/>
+<path d="M452 556 H466" stroke="#186b60"/>
+<path d="M238 556 H252" stroke="#8f6d10"/>
+<path d="M666 556 H680" stroke="#186b60"/>
+</g>
+
+<!-- Text labels -->
+<g pointer-events="none" fill="#173630" font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="236" y="36" font-size="13.5" font-weight="700">MASTER CLOCK &amp; FRAME SYNC</text>
+<text x="236" y="55" font-size="11.5">{{c:clock_and_bus.xin_hz|mhz}} MHz / {{c:clock_and_bus.sys_clk_hz|mhz}} MHz · skew ≤ {{c:clock_and_bus.sync_skew_max_ns}} ns · optical comb</text>
+<text x="684" y="36" font-size="13.5" font-weight="700" fill="#705208">MASTER COHERENT LIGHT ENGINE</text>
+<text x="684" y="55" font-size="11.5" fill="#705208">Stabilised 532 / 650 / 1310 nm seed lasers · feeds M04 &amp; M03</text>
+
+<text x="460" y="115" font-size="12" font-weight="700" letter-spacing="0.4">PLINTH CAVITIES · HOLOGRAPHIC VAULT (M04) &amp; SPLIT WAVE COMPUTE CORE (M03)</text>
+
+<text x="155" y="148" font-size="13.5" font-weight="700" fill="#5b347a">M04 · Holographic Store</text>
+<text x="155" y="166" font-size="12" font-weight="600" fill="#5b347a">&amp; Passive PCM</text>
+<text x="155" y="190" font-size="11.5">HDR141 (K-1) → T9: 8 cm³ vault</text>
+<text x="155" y="210" font-size="11.5">Fe:LiNbO₃ / Sb₂S₃ crystal</text>
+<text x="155" y="230" font-size="11.5">Stores .holo &amp; chord pages</text>
+<text x="155" y="252" font-size="11.5">Phase-conjugate mirror (E → E*)</text>
+<text x="155" y="272" font-size="11.5">cancels slow optical drift</text>
+<text x="155" y="314" font-size="11" font-weight="600" fill="#7a4f9a">Recall tagged: inferred</text>
+
+<text x="446" y="159" font-size="13" font-weight="700" fill="#92400e">HEART · Toroidal Context (χ = 0)</text>
+<text x="446" y="178" font-size="11.3">R1.5: 6-layer 5.8 GHz RF SIW PCB</text>
+<text x="446" y="195" font-size="11.3">R2: 12-laser planar φ-annulus</text>
+<text x="446" y="212" font-size="11.3">R3: High-Q toroidal optical ring</text>
+<text x="446" y="229" font-size="10.8" fill="#92400e">Grounded by afferent sensors (INS-51)</text>
+
+<text x="733" y="159" font-size="13" font-weight="700" fill="#1e4985">MIND · Contractive / Geodesic</text>
+<text x="733" y="178" font-size="11.3">R1.5: FPGA BRAM Cadence (q &lt; 1)</text>
+<text x="733" y="195" font-size="11.3">R2: Sb₂S₃ crossbar + 1.2 ns SiN</text>
+<text x="733" y="212" font-size="11.3">R3 (T9): CVD-diamond geodesic</text>
+<text x="733" y="229" font-size="10.8" fill="#1e4985">M SAW × N waveguides = M·N (Open)</text>
+
+<text x="589" y="278" font-size="12.5" font-weight="700" fill="#8b2028">PERMANENT SPINAL REFLEX &amp; PIECE-D VERIFIER (FPGA / ASIC — NEVER DELETED)</text>
+<text x="589" y="296" font-size="11.2" fill="#6b1d23">Tempo-1 &lt; 1 ms interlocks · &lt; {{c:desktop_geometry.plate_bending_stress_limit_mpa}} MPa glass CBF · exact F₂/parity check · measured | inferred firewall</text>
+<text x="589" y="312" font-size="10.8" fill="#6b1d23">Routes grounded interoception to Heart and fresh LMQ8 calibration to Mind</text>
+
+<text x="415" y="366" font-size="10.5" fill="#186b60">Verified .fcode + SLM pages ↓</text>
+<text x="772" y="366" font-size="10.5" fill="#186b60">↑ measured telemetry</text>
+
+<text x="460" y="400" font-size="13" font-weight="700">M02 · ZERO-CABLE SPINE &amp; POWER TRANSFER</text>
+<text x="460" y="420" font-size="11.2">R1: Copper → R2: 12-fibre 80 µm digital ribbon (avoids 43.8 rad/(m·K) phase drift) → R3: 12 axial 1310 nm beams + inductive power</text>
+
+<text x="460" y="482" font-size="12" font-weight="700" letter-spacing="0.4">BUILD CHAMBER — SEPARATE CAVITY (SOUND PUSHES · LIGHT SENSES &amp; LOCKS)</text>
+
+<text x="138" y="514" font-size="13" font-weight="700">M01 · Acoustic Array</text>
+<text x="138" y="535" font-size="11.3">Sound writes matter (force)</text>
+<text x="138" y="554" font-size="11.3">{{c:desktop_geometry.ports_per_plate}}+{{c:desktop_geometry.ports_per_plate}} Ø{{c:desktop_geometry.pzt_diameter_mm}}×{{c:desktop_geometry.pzt_thickness_mm}} mm PZT-8</text>
+<text x="138" y="573" font-size="11.3">Undrilled Ø{{c:desktop_geometry.wafer_diameter_mm}} mm wafers</text>
+<text x="138" y="596" font-size="11" fill="#186b60">T9: 62 tri-field pods</text>
+
+<text x="352" y="514" font-size="13" font-weight="700" fill="#705208">M05 · Volumetric Projector</text>
+<text x="352" y="535" font-size="11.3">Light locks (AND-gating)</text>
+<text x="352" y="554" font-size="11.3">Head-mounted cure source</text>
+<text x="352" y="573" font-size="11.3">6 flat SLM + TiO₂ panels</text>
+<text x="352" y="596" font-size="11" fill="#8f6d10">Single-shot 3D cure (Open)</text>
+
+<text x="566" y="514" font-size="13" font-weight="700">M08 · Boundary Sensing</text>
+<text x="566" y="535" font-size="11.3">Reads without disturbing</text>
+<text x="566" y="554" font-size="11.3">{{c:haptic_pzt.adc_fallback_mpn}} HAPTIC echoes</text>
+<text x="566" y="573" font-size="11.3">{{c:mosquito_smi.total_ommatidia}} SMI {{c:mosquito_smi.laser_wavelength_nm}} nm + temp</text>
+<text x="566" y="596" font-size="11" font-weight="600" fill="#186b60">Output tagged: measured</text>
+
+<text x="780" y="514" font-size="13" font-weight="700">M06 · Neutral Store</text>
+<text x="780" y="535" font-size="11.3">Neutral matter only</text>
+<text x="780" y="554" font-size="11.3">Coaxial bucket / carousel</text>
+<text x="780" y="573" font-size="11.3">Charge ≤ {{c:electrostatics_and_matter_loop.max_bead_charge_pc}} pC bleed</text>
+<text x="780" y="596" font-size="11" fill="#186b60">ADD · REMOVE · LISTEN</text>
+</g>
+</svg>
+</div>
+
+**What happens when you turn the machine on (closed-loop sequence):**
+
+1. **Interlocks and clock lock (under `1 ms`).** The hardware safety switch confirms the head is seated on its {{c:desktop_geometry.gap_mm}} mm hard stops, the cassette is dry (flood gate reflection at least `0.50`), and the shared {{c:clock_and_bus.xin_hz|mhz}} MHz / {{c:clock_and_bus.sys_clk_hz|mhz}} MHz time base is locked.
+2. **Coherent light engine and phase-conjugate reference.** In optical rungs (`T5`+), the stabilised seed lasers warm to lock, the `M04` `K-1` crystal establishes its passive phase-conjugate reference (`E → E*`) to cancel slow drift, and the Heart ramps smoothly from damped bias to its grounded operating point.
+3. **Empty-chamber calibration (`LISTEN` → `LMQ8`).** `M01` pings at `−60 dB`, `M08` reads the 78 reciprocal source pairs, optical beams and air temperature, and the permanent verifier refreshes `LMQ8` while grounding the Heart's bias to the real chamber (`INS-51`).
+4. **Object recall (`M04` → `HLEQ`).** The target object's chamber-independent `.holo` equation is recalled (from flash in Rung 1/1.5 or optically from `M04` in Rung 2/3) and formatted as an `inferred` goal bias.
+5. **Coupled Heart–Mind settle.** The toroidal Heart contributes persistent phase context and early-cliff awareness while the contractive Mind settles (`< 5 µs` FPGA, `< 150 ns` RF Heart, or nanoseconds photonically) to a candidate acoustic chord and volumetric hologram.
+6. **Permanent verifier gate (`Piece D`).** The FPGA/ASIC verifier enforces the {{c:desktop_geometry.plate_bending_stress_limit_mpa}} MPa glass stress bound, {{c:haptic_pzt.bridge_rail_v}} V rail ceiling, empty-volume collision check and exact discrete invariants before anything reaches the drivers.
+7. **Multi-field write and echo-match stop.** Verified `.fcode` frames and digital SLM pages cross `M02` to `M01` (acoustic positioning) and `M05` (head-mounted curing light locked in multi-field AND-gating). `M08` listens continuously and stops the write when the `measured` echo matches the `.holo` read form.
+
+See [Compute, sensing and control](compute-control.html#compute-card) for the full card ladder and honesty scorecard, [Cadence, memory and wave compute](cadence-memory.html#toroidal-or-spherical-optical-chamber) for the RF Heart PCB, Toroid-vs-Geodesic analysis and four optical regimes, and [The long-term machine](ultimate-replicator.html) for the `T9` dual-organ barrel plinth.
+
 ## What has been deleted
 
 Removed parts are logged, each with the finding that removed it, in [Subsystems and interfaces](subsystems.html#deleted-parts-and-retired-baselines). Earlier machine baselines are in [Desktop Replicator](desktop-replicator.html#what-this-design-replaced).

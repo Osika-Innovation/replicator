@@ -643,7 +643,7 @@ async function start(el) {
     if (activeModel === 'desktop') {
       const sw = el2('div', null, { class: 'cad-rung-switch' });
       sw.append(el2('span', 'Preview rung:', { class: 'cad-meta' }));
-      const opts = id === 'M01' || id === 'M05' ? ['R1', 'R1.5', 'R2', 'R3'] : ['R1', 'R2', 'R3'];
+      const opts = ['M01', 'M03', 'M05'].includes(id) ? ['R1', 'R1.5', 'R2', 'R3'] : ['R1', 'R2', 'R3'];
       for (const r of opts) {
         const rb = el2('button', r, { type: 'button', class: 'cad-seg', 'aria-pressed': String(modStates[id] === r) });
         rb.addEventListener('click', async () => {
@@ -690,6 +690,18 @@ async function start(el) {
   }
 
   function applyState(moveCam = false) {
+    const noLift = activeModel === 'ultimate_barrel' || modStates.M07 === 'R3';
+    if (noLift) {
+      liftTarget = 0;
+      liftInput.value = '0';
+      liftInput.disabled = true;
+      liftLabel.style.opacity = '0.45';
+      liftLabel.title = 'Open-alcove stage — top enclosure and lift mechanism retired';
+    } else {
+      liftInput.disabled = false;
+      liftLabel.style.opacity = '1';
+      liftLabel.title = 'Raise the moving Rev S head stage (0–265 mm)';
+    }
     updatePills();
     renderStageBanner();
     updateClip();

@@ -251,17 +251,40 @@ The link is serial, with a design range of {{c:clock_and_bus.spinal_bus_mbps_ran
 
 ### Compute card
 
-The backplane has one M.2 socket behind a side hatch. The card runs Prime, the pattern network in [Cadence, memory and wave compute](cadence-memory.html). A different card changes speed and power but not the software above it.
+The backplane has one M.2 Key-E socket behind a side hatch, paired with the adjacent `HDR140` compute bay (`58 × 150 × 22.5 mm`) inside the plinth. The card stack runs Prime, the pattern network in [Cadence, memory and wave compute](cadence-memory.html). Swapping the compute substrate changes speed, topology and power without breaking the `.holo`, `HLEQ`, `LMQ8` or `.fcode` contracts above it.
 
-| Card | Status | Network storage | Settle time |
-|---|---|---|---|
-| 1 · RP2350B microcontroller | Default | Sparse 8-bit weights, under {{c:cadence_brain.cadence_sparse_max_kb}} kB of {{c:cadence_brain.rp2350_sram_total_kb}} kB memory. It fits, but accuracy at that size is disputed | Target {{c:cadence_brain.rp2350_settle_target_ms_range|range}} ms (Design target). Instruction counts give 4.4 to 6.1 ms (Derived) |
-| 2 · FPGA module | Optional | The same network in block memory | Microseconds as a design target; not modelled |
-| 3 · Optical core | Reserved | Analogue weights in an optical medium | Set by light travel time; long-term research |
+| Card / Stage | Status | Organs & substrate | Enclosure & thermal budget | Settle time |
+|---|---|---|---|---|
+| **1 · RP2350B microcontroller** (`T0`) | Default | Sparse 8-bit `Prime-Edge` weights under {{c:cadence_brain.cadence_sparse_max_kb}} kB of {{c:cadence_brain.rp2350_sram_total_kb}} kB SRAM; accuracy at 5–10 % sparsity on solid-FEM echoes is disputed | M.2 slot (`~0.5 W`; `17.0 W` machine total) | Target {{c:cadence_brain.rp2350_settle_target_ms_range|range}} ms (Design target); `4.4–6.1 ms` from instruction counts (Derived) |
+| **2A · FPGA mezzanine** (`R1.5`+) | Permanent spinal upgrade (Design decision; Open) | Full or sparse `Cadence` Mind in dual-port block RAM, multi-tone lock-in DSP, `150 MHz` ring lock, Control Barrier Function safety filter and exact verifier | M.2 slot (`≤ 3.0 W`; stays installed alongside Cards 2B, 3 and 4) | Under `5 µs` design target (Open) |
+| **2B · 6-layer `5.8 GHz` RF SIW Torus Heart PCB** (`R1.5`) | Prototype wave Heart (Design decision; RF physics Derived; board Open) | 12 coupled split-ring resonators (`6` on L1 + `6` on L3 via L2 broadside aperture slots in Rogers `RO4003C`) forming a genus-1 torus with varactor weights, Schottky/SiGe threshold cells and grounded afferent bias | `HDR140` bay (`54 × 140 × 14 mm` incl. RF shield can, `≤ 2.0 W`; `Card 2A + 2B ≤ 5.0 W`, `22.5 W` machine cap) | Under `150 ns` coherent RF settle (`Q_u ≈ 150–300`, `τ ≈ 8–16 ns`; Derived) |
+| **3 · Hybrid optical core** (`T5`–`T6`, `M03` R2) | Split photonic core (Component physics Documented; composed loop Open) | Master coherent seed-laser rail + **Optical Mind** (`Sb₂S₃` photonic crossbar + `1.2 ns` `SiN` contractive loopback) + **Optical Heart** (`12`-laser planar φ-annulus), bridged to `M04` `K-1` `Fe:LiNbO₃` store & passive phase-conjugate mirror (`E → E*`) | `HDR140` (`58 × 150 × 22.5 mm`) + `HDR141` (`42 × 60 × 22.5 mm`) with micro-channel cold plate; `Card 2A` retained | `1.2–20 ns` optical settle; under `5 µs` digital verification (Open) |
+| **4 · High-Q optical / diamond geodesic core** (`T8` / `T9`, `M03` R3) | Long-term horizon (`Claim` / `Open`) | Desktop `T8`: high-Q nested planar optical toroids + dense `Sb₂S₃` Mind inside `HDR140`. Ultimate Barrel `T9` (`Ø1,240 × 550 mm` plinth): **Toroidal Optical Heart Ring** encircling a **CVD-diamond acousto-optic geodesic Mind** (`M` SAW × `N` waveguides = `M·N` couplings) | Desktop `HDR140` (`22.5 mm` cap) or Ultimate Barrel `T9` plinth (`550 mm` tall); permanent digital verifier retained | Picoseconds to nanoseconds wave settle (Open; gated on five bench checks) |
 
-Card 1's firmware passes 452 workstation checks and uses 59.5 kB of the 60 kB static memory on the target chip. It also stops the drive if the empty-chamber echo shows a flooded cassette (Simulated). Card 3 is module M03's Rung 3; see the [upgrade map](upgrades.html#m03).
+Card 1's firmware passes 452 workstation checks and uses 59.5 kB of the {{c:cadence_brain.cadence_sparse_max_kb}} kB static memory budget on the target chip. It also stops the drive if the empty-chamber echo shows a flooded cassette (Simulated). Cards 2A–4 follow module `M03`'s upgrade path; see the [upgrade map](upgrades.html#m03), the [end-state compute & light architecture](architecture.html#end-state-compute-and-light-architecture) and the [3D CAD timeline](cad-3d.html).
 
-Card 2 is justified only by a need for faster reflexes, wider converters or a large modulator interface. Tests of the sparse network for Card 1 are in the [Cadence guide](cadence-memory.html#in-the-desktop-replicator).
+#### Why the digital spinal reflex and exact verifier stay permanent (Design decision)
+
+Analogue wave hardware — whether an RF board (`Card 2B`), a planar photonic core (`Card 3`) or a diamond geodesic cavity (`Card 4`) — never deletes the digital spinal controller (`Card 2A` or a later low-power verifier blade). Three duties stay permanently digital:
+
+1. **Inviolable Tempo-1 reflexes (under `1 ms`).** Head-up safety switch, cassette-flood latch, temperature-ring freeze and the Control Barrier Function enforcing the {{c:desktop_geometry.plate_bending_stress_limit_mpa}} MPa glass bending limit cannot depend on a 4-to-8-bit analogue settle.
+2. **The `measured | inferred` firewall.** Any chord or state emerging from a wave cavity is tagged `inferred` until the verifier checks its safety margins and the chamber sensors (`{{c:haptic_pzt.adc_fallback_mpn}}` echoes and `SMI` beams) return a `measured` confirmation.
+3. **Exact discrete verification.** Continuous analogue substrates excel at fast parallel relaxation but cannot guarantee zero-error algebraic or parity invariants on their own; every wave proposal passes through an exact digital check (`Piece D` in [Cadence, memory and wave compute](cadence-memory.html#four-optical-compute-regimes-and-the-four-piece-program)) before reaching the bridge drivers.
+
+#### Scoring compute honestly: four axes, three energy denominators and six hidden resources (Design decision)
+
+Raw peak operations per second and geometric cavity mode counts routinely flatter prototype wave hardware. Every compute card in this programme is therefore scored on four axes adopted from the programme's compute-optimisation study:
+
+| Axis | What it measures | Why it stops inflated claims |
+|---|---|---|
+| **1 · Volumetric rate (`Os`)** | Verified useful operations per unit volume per second | Penalises fragile benchtop optics that fill a table for a tiny problem |
+| **2 · Efficiency across three denominators (`Os / J`)** | Reported separately per **wall-plug joule (`J_wall`)**, **carrier injection joule (`J_inject`)**, and **irreversible dissipation (`J_irrev`)** | Never lets laser or cavity dissipation masquerade as wall-plug power; `J_wall` governs the machine's `17.0 W` / `22.5 W` thermal ceiling |
+| **3 · Bekenstein fraction** | Usable independent states divided by the cavity's physical surface-area information bound | Explains why a 1D waveguide ring sits near `10⁻⁵⁰` while a 2D wave-active geodesic surface scales much further |
+| **4 · Five-clause programmability** | Fraction of cavity modes that can actually be **prepared, coupled, kept coherent, committed and read out** | Separates raw mode ceilings from real addressability: a 12-port optical toroid addresses `~10⁻³` of its modes; `Card 2B` addresses `0.5–1.0` of its 12 RF modes; a diamond `M` SAW × `N` waveguide geodesic targets `~10⁻¹` |
+
+No card may claim a speedup without also publishing a **six-row hidden-resource audit**: (1) host pre-compilation, (2) calibration sweeps after thermal drift, (3) DAC/ADC/modulator conversion power, (4) cooling and thermal stabilisation (`INS-15`), (5) verification and analog retry tax, and (6) external fabrication seeds. Bring-up progresses through a strict five-tier ladder: **`FILTER` → `MEMORY` → `ERROR_CORRECTION` → `FIXED_POINT` → `PRODUCTION_PASS`**. Clearing the first four tiers earns a **`MECHANISM_PASS`** (the physics works); only beating the digital baseline on `J_wall`, accuracy and latency with all six hidden rows included earns a **`PRODUCTION_PASS`** and authorizes replacing the incumbent card.
+
+Card 2A is justified immediately by faster reflexes, dense block-RAM accuracy on solid-FEM echoes, and driving `Card 2B` or optical modulators. Tests of the sparse network for Card 1 are in the [Cadence guide](cadence-memory.html#in-the-desktop-replicator).
 
 ## Long-term direction
 
