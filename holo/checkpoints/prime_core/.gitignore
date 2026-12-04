@@ -1,0 +1,4 @@
+*.safetensors
+*.npz
+*.log
+.gpu_job.lock

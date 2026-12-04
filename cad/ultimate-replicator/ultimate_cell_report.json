@@ -1,0 +1,158 @@
+{
+ "ports": {
+  "value": {
+   "count": 11,
+   "adjacent_axis_angle_deg": 63.435
+  },
+  "limit": "11 ports, 63.435 deg",
+  "pass": true,
+  "note": ""
+ },
+ "optic_aperture_for_voxel_m": {
+  "value": 0.0496,
+  "limit": 0.06,
+  "pass": true,
+  "note": "largest aperture any field point needs from its best port"
+ },
+ "ray_elevation_deg": {
+  "value": {
+   "best_port_min": 31.5,
+   "any_port_min": 24.6
+  },
+  "limit": ">= 25 from the best port",
+  "pass": true,
+  "note": ""
+ },
+ "ray_clearance_over_vessel_rim_m": {
+  "value": 0.0198,
+  "limit": ">= 0.005",
+  "pass": true,
+  "note": ""
+ },
+ "specular_reflection": {
+  "value": {
+   "incidence_deg": [
+    47.4,
+    65.4
+   ],
+   "p_polarised_max": 0.0188,
+   "s_polarised_max": 0.1596,
+   "leaves_through_open_top": true
+  },
+  "limit": "visor closed during a write",
+  "pass": true,
+  "note": "every reflected ray rises at its own incidence angle and no structure stands above the rim; a watt-class projector reflected at 0.1-10 % exceeds eye-safe levels, so the opening carries a filter visor while light is on"
+ },
+ "side_face_immersion_m": {
+  "value": 0.0075,
+  "limit": ">= 0.005",
+  "pass": true,
+  "note": ""
+ },
+ "side_face_spacing_m": {
+  "value": 0.1527,
+  "limit": ">= 0.020",
+  "pass": true,
+  "note": ""
+ },
+ "acoustic_reach": {
+  "value": {
+   "side": {
+    "path_m": 0.223,
+    "f_max_mhz": 15.8,
+    "half_wavelength_um": 47.0
+   },
+   "base": {
+    "path_m": 0.33,
+    "f_max_mhz": 12.9,
+    "half_wavelength_um": 57.2
+   }
+  },
+  "limit": "half wavelength <= 100 um in clear water",
+  "pass": true,
+  "note": "clear water; a 30-50 % suspension absorbs and scatters more and is not modelled"
+ },
+ "sound_cannot_carry_the_voxel": {
+  "value": {
+   "voxel_um": 10.0,
+   "best_half_wavelength_um": 47.0
+  },
+  "limit": "informational",
+  "pass": true,
+  "note": "the voxel is set by light; sound gathers and levels"
+ },
+ "guide_rod_to_side_face_m": {
+  "value": 0.0665,
+  "limit": ">= 0.010",
+  "pass": true,
+  "note": ""
+ },
+ "pedestal_to_vessel_wall_m": {
+  "value": 0.05,
+  "limit": ">= 0.020",
+  "pass": true,
+  "note": ""
+ },
+ "pedestal_to_guide_rods_m": {
+  "value": 0.029,
+  "limit": ">= 0.010",
+  "pass": true,
+  "note": ""
+ },
+ "field_inside_pedestal_m": {
+  "value": 0.01,
+  "limit": ">= 0.005",
+  "pass": true,
+  "note": ""
+ },
+ "object_through_opening_m": {
+  "value": 0.2118,
+  "limit": ">= 0.050",
+  "pass": true,
+  "note": ""
+ },
+ "object_stands_above_rim_ring_m": {
+  "value": 0.0664,
+  "limit": "> 0",
+  "pass": true,
+  "note": "pedestal parked at the vessel rim"
+ },
+ "base_port_above_base_node_m": {
+  "value": 0.02,
+  "limit": ">= 0.010",
+  "pass": true,
+  "note": ""
+ },
+ "vessel_inside_lower_ring_m": {
+  "value": 0.2322,
+  "limit": ">= 0.100",
+  "pass": true,
+  "note": ""
+ },
+ "quantities": {
+  "bath_litres": 45.7,
+  "bath_kg": 54.9,
+  "vessel_glass_kg": 7.1,
+  "frame_struts": 25,
+  "strut_length_m": 0.5257,
+  "frame_kg": 6.2,
+  "opening_across_m": 0.894,
+  "opening_inradius_m": 0.362,
+  "envelope_m": [
+   0.964,
+   1.069
+  ],
+  "object_max_m": [
+   0.3,
+   0.3
+  ],
+  "pedestal_travel_m": 0.3,
+  "layers_at_voxel": 30000
+ },
+ "all_pass": true,
+ "exports": {
+  "renders/ultimate_cell_iso.png": "ok",
+  "renders/ultimate_cell_top.png": "ok",
+  "renders/ultimate_cell_iso_open.png": "ok"
+ }
+}

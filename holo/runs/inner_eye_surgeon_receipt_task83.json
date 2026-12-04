@@ -1,0 +1,1088 @@
+{
+ "receipt": "inner_eye_surgeon",
+ "task": 83,
+ "status": "SIMULATED",
+ "generated_utc": "2026-11-22T16:40:09+00:00",
+ "base_weights": {
+  "file": "inner_eye_weights.npz",
+  "sha256": "70e17ca8e2a38e7cd169fc073b78a0dde9b379d6fc7aea9c368ed538a7a82190",
+  "alpha": 0.5,
+  "steps": 8
+ },
+ "sets": {
+  "gate": {
+   "families": [
+    "compliant_flexure",
+    "acoustic_phase_shim",
+    "dovetail_interlock",
+    "icosahedral_sym"
+   ],
+   "seed0": 5000,
+   "objects": 256
+  },
+  "audit": {
+   "families": [
+    "compliant_flexure",
+    "acoustic_phase_shim",
+    "dovetail_interlock",
+    "icosahedral_sym"
+   ],
+   "seed0": 20000,
+   "objects": 256
+  },
+  "note": "edits are selected on held-out families (gate seeds); audit seeds are scored once at the end"
+ },
+ "gate_rule": {
+  "primary": "listen_iou_mean",
+  "min_gain": 0.003,
+  "tolerance": 0.003,
+  "higher_is_better": [
+   "listen_iou_mean",
+   "listen_iou_min",
+   "masked_hidden_iou",
+   "iou_32_steps",
+   "packet_cosine"
+  ],
+  "lower_is_better": [
+   "echo_residual"
+  ]
+ },
+ "seconds_per_candidate_evaluation": 5.01,
+ "spec_budget_seconds": 2.0,
+ "ratchet": {
+  "commits": [
+   "finetune_listen_denoise_200_steps"
+  ],
+  "monotonic": true,
+  "history": [
+   {
+    "name": "base",
+    "round": 0,
+    "listen_iou_mean": 0.5930693654303276,
+    "listen_iou_min": 0.5520791975270022,
+    "masked_hidden_iou": 0.39043272544277374,
+    "iou_32_steps": 0.6863104369127484,
+    "packet_cosine": 0.8823228702388569,
+    "echo_residual": 0.2984089346188235
+   },
+   {
+    "name": "finetune_listen_denoise_200_steps",
+    "round": 1,
+    "listen_iou_mean": 0.5996162280640088,
+    "listen_iou_min": 0.5605761556342677,
+    "masked_hidden_iou": 0.39427367458843726,
+    "iou_32_steps": 0.6943330331253534,
+    "packet_cosine": 0.8858408243063116,
+    "echo_residual": 0.2997668087921073
+   }
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "diagnosis": {
+     "listen_iou_per_family": {
+      "acoustic_phase_shim": 0.6810363167669958,
+      "compliant_flexure": 0.6807804774804233,
+      "dovetail_interlock": 0.6165784439817124,
+      "icosahedral_sym": 0.39388222349217905
+     },
+     "weakest_family": "icosahedral_sym",
+     "singular_spectra": {
+      "inp": {
+       "largest": 22.89554214477539,
+       "smallest": 0.6660293936729431,
+       "condition": 34.37617492675781,
+       "effective_rank": 19.109233856201172
+      },
+      "rec1": {
+       "largest": 10.450181007385254,
+       "smallest": 0.5702978372573853,
+       "condition": 18.32407569885254,
+       "effective_rank": 22.98684310913086
+      },
+      "rec2": {
+       "largest": 9.449556350708008,
+       "smallest": 1.0278244018554688,
+       "condition": 9.193745613098145,
+       "effective_rank": 27.311809539794922
+      }
+     },
+     "dead_channels": 0,
+     "saturated_channels": 6,
+     "kernel_mirror_asymmetry": {
+      "rec1": 0.47181233763694763,
+      "rec2": 0.6827818751335144
+     },
+     "mirror_equivariance_defect_masked_task": 0.10574005544185638
+    },
+    "candidates": [
+     {
+      "name": "spectral_cap_rec1_0.9",
+      "commit_allowed": false,
+      "gain": -0.0034408116784465648,
+      "reasons": [
+       "listen_iou_mean -0.0034 < +0.003",
+       "iou_32_steps regressed -0.0139",
+       "packet_cosine regressed -0.0037"
+      ],
+      "listen_iou_mean": 0.5896285537518811,
+      "listen_iou_min": 0.5511857752845979,
+      "masked_hidden_iou": 0.3904241207777941,
+      "iou_32_steps": 0.6724263048771313,
+      "packet_cosine": 0.8786216349486579,
+      "echo_residual": 0.2837645577630831,
+      "seconds": 4.94
+     },
+     {
+      "name": "spectral_cap_rec1_0.75",
+      "commit_allowed": false,
+      "gain": -0.023510103510151592,
+      "reasons": [
+       "listen_iou_mean -0.0235 < +0.003",
+       "listen_iou_min regressed -0.0201",
+       "masked_hidden_iou regressed -0.0160",
+       "iou_32_steps regressed -0.0443",
+       "packet_cosine regressed -0.0197"
+      ],
+      "listen_iou_mean": 0.569559261920176,
+      "listen_iou_min": 0.5320102245795462,
+      "masked_hidden_iou": 0.37447683307708735,
+      "iou_32_steps": 0.6420400088765277,
+      "packet_cosine": 0.8625867843691207,
+      "echo_residual": 0.2803493047154601,
+      "seconds": 4.65
+     },
+     {
+      "name": "spectral_cap_rec2_0.9",
+      "commit_allowed": false,
+      "gain": -0.0003643293652609847,
+      "reasons": [
+       "listen_iou_mean -0.0004 < +0.003"
+      ],
+      "listen_iou_mean": 0.5927050360650666,
+      "listen_iou_min": 0.5527075360442728,
+      "masked_hidden_iou": 0.390194554793434,
+      "iou_32_steps": 0.6865721454133153,
+      "packet_cosine": 0.8814053940752151,
+      "echo_residual": 0.29775347057600554,
+      "seconds": 5.01
+     },
+     {
+      "name": "spectral_cap_rec2_0.75",
+      "commit_allowed": false,
+      "gain": -0.0015645188226739437,
+      "reasons": [
+       "listen_iou_mean -0.0016 < +0.003",
+       "packet_cosine regressed -0.0042"
+      ],
+      "listen_iou_mean": 0.5915048466076537,
+      "listen_iou_min": 0.5520034142716761,
+      "masked_hidden_iou": 0.38911441569508565,
+      "iou_32_steps": 0.6863888797627362,
+      "packet_cosine": 0.8781501053882556,
+      "echo_residual": 0.29442542111405573,
+      "seconds": 5.19
+     },
+     {
+      "name": "spectral_floor_rec1_0.05",
+      "commit_allowed": false,
+      "gain": 0.0,
+      "reasons": [
+       "listen_iou_mean +0.0000 < +0.003"
+      ],
+      "listen_iou_mean": 0.5930693654303276,
+      "listen_iou_min": 0.5520791975270022,
+      "masked_hidden_iou": 0.39043272544277374,
+      "iou_32_steps": 0.6863104369127484,
+      "packet_cosine": 0.8823228702388569,
+      "echo_residual": 0.2984089346188235,
+      "seconds": 4.36
+     },
+     {
+      "name": "spectral_floor_rec2_0.05",
+      "commit_allowed": false,
+      "gain": 0.0,
+      "reasons": [
+       "listen_iou_mean +0.0000 < +0.003"
+      ],
+      "listen_iou_mean": 0.5930693654303276,
+      "listen_iou_min": 0.5520791975270022,
+      "masked_hidden_iou": 0.39043272544277374,
+      "iou_32_steps": 0.6863104369127484,
+      "packet_cosine": 0.8823228702388569,
+      "echo_residual": 0.2984089346188235,
+      "seconds": 4.98
+     },
+     {
+      "name": "mirror_symmetrise_0.25",
+      "commit_allowed": false,
+      "gain": -0.0018887335130960414,
+      "reasons": [
+       "listen_iou_mean -0.0019 < +0.003",
+       "masked_hidden_iou regressed -0.0072",
+       "iou_32_steps regressed -0.0032",
+       "packet_cosine regressed -0.0058",
+       "echo_residual regressed +0.0073"
+      ],
+      "listen_iou_mean": 0.5911806319172316,
+      "listen_iou_min": 0.5506435777607781,
+      "masked_hidden_iou": 0.38327539392617554,
+      "iou_32_steps": 0.6831512575042693,
+      "packet_cosine": 0.8765141971743539,
+      "echo_residual": 0.30568583555100737,
+      "seconds": 5.29
+     },
+     {
+      "name": "mirror_symmetrise_1",
+      "commit_allowed": false,
+      "gain": -0.02487725673864205,
+      "reasons": [
+       "listen_iou_mean -0.0249 < +0.003",
+       "listen_iou_min regressed -0.0260",
+       "masked_hidden_iou regressed -0.0344",
+       "iou_32_steps regressed -0.0308",
+       "packet_cosine regressed -0.0258"
+      ],
+      "listen_iou_mean": 0.5681921086916856,
+      "listen_iou_min": 0.5260610911794582,
+      "masked_hidden_iou": 0.3560509337762896,
+      "iou_32_steps": 0.6555066314635107,
+      "packet_cosine": 0.8565482123792089,
+      "echo_residual": 0.29902193737371435,
+      "seconds": 5.05
+     },
+     {
+      "name": "prune_0.1",
+      "commit_allowed": false,
+      "gain": 0.0005359197196499466,
+      "reasons": [
+       "listen_iou_mean +0.0005 < +0.003"
+      ],
+      "listen_iou_mean": 0.5936052851499776,
+      "listen_iou_min": 0.5530209563466696,
+      "masked_hidden_iou": 0.3906220490875315,
+      "iou_32_steps": 0.6870892873912184,
+      "packet_cosine": 0.8828762827660529,
+      "echo_residual": 0.2977726426809473,
+      "seconds": 4.77
+     },
+     {
+      "name": "prune_0.3",
+      "commit_allowed": false,
+      "gain": -0.006369348423599153,
+      "reasons": [
+       "listen_iou_mean -0.0064 < +0.003",
+       "listen_iou_min regressed -0.0075",
+       "masked_hidden_iou regressed -0.0031",
+       "packet_cosine regressed -0.0053"
+      ],
+      "listen_iou_mean": 0.5867000170067285,
+      "listen_iou_min": 0.5445983107876985,
+      "masked_hidden_iou": 0.3873797764804472,
+      "iou_32_steps": 0.68501729506997,
+      "packet_cosine": 0.8769765577598744,
+      "echo_residual": 0.28678809133513283,
+      "seconds": 5.06
+     },
+     {
+      "name": "output_bias_-0.4",
+      "commit_allowed": false,
+      "gain": -0.01770585538605729,
+      "reasons": [
+       "listen_iou_mean -0.0177 < +0.003",
+       "listen_iou_min regressed -0.0183",
+       "masked_hidden_iou regressed -0.1544",
+       "packet_cosine regressed -0.0123"
+      ],
+      "listen_iou_mean": 0.5753635100442703,
+      "listen_iou_min": 0.5337479182993533,
+      "masked_hidden_iou": 0.23598998515202513,
+      "iou_32_steps": 0.6940642613232109,
+      "packet_cosine": 0.8700571561981324,
+      "echo_residual": 0.3000929316557342,
+      "seconds": 5.09
+     },
+     {
+      "name": "output_bias_-0.2",
+      "commit_allowed": false,
+      "gain": -0.006755756331892293,
+      "reasons": [
+       "listen_iou_mean -0.0068 < +0.003",
+       "listen_iou_min regressed -0.0096",
+       "masked_hidden_iou regressed -0.0640",
+       "packet_cosine regressed -0.0053"
+      ],
+      "listen_iou_mean": 0.5863136090984353,
+      "listen_iou_min": 0.5424726597904452,
+      "masked_hidden_iou": 0.3264533937624339,
+      "iou_32_steps": 0.6909868943664628,
+      "packet_cosine": 0.8770416793948835,
+      "echo_residual": 0.29453640656041435,
+      "seconds": 4.62
+     },
+     {
+      "name": "output_bias_+0.2",
+      "commit_allowed": false,
+      "gain": -0.004813528122896926,
+      "reasons": [
+       "listen_iou_mean -0.0048 < +0.003",
+       "listen_iou_min regressed -0.0051",
+       "masked_hidden_iou regressed -0.0234",
+       "iou_32_steps regressed -0.0041",
+       "packet_cosine regressed -0.0035"
+      ],
+      "listen_iou_mean": 0.5882558373074307,
+      "listen_iou_min": 0.5469305617485506,
+      "masked_hidden_iou": 0.36701438228538774,
+      "iou_32_steps": 0.6822116980994267,
+      "packet_cosine": 0.8787913660209216,
+      "echo_residual": 0.27791831534550643,
+      "seconds": 5.13
+     },
+     {
+      "name": "output_bias_+0.4",
+      "commit_allowed": false,
+      "gain": -0.010452441502837417,
+      "reasons": [
+       "listen_iou_mean -0.0105 < +0.003",
+       "listen_iou_min regressed -0.0104",
+       "masked_hidden_iou regressed -0.0725",
+       "iou_32_steps regressed -0.0133",
+       "packet_cosine regressed -0.0086"
+      ],
+      "listen_iou_mean": 0.5826169239274902,
+      "listen_iou_min": 0.5417077864647312,
+      "masked_hidden_iou": 0.31795967859979407,
+      "iou_32_steps": 0.6730319711158261,
+      "packet_cosine": 0.8736822815985676,
+      "echo_residual": 0.2850931581463017,
+      "seconds": 5.26
+     },
+     {
+      "name": "global_gain_0.5",
+      "commit_allowed": false,
+      "gain": -0.021761023488259257,
+      "reasons": [
+       "listen_iou_mean -0.0218 < +0.003",
+       "listen_iou_min regressed -0.0101",
+       "masked_hidden_iou regressed -0.0742",
+       "iou_32_steps regressed -0.0699",
+       "packet_cosine regressed -0.0119",
+       "echo_residual regressed +0.0075"
+      ],
+      "listen_iou_mean": 0.5713083419420684,
+      "listen_iou_min": 0.542004497823046,
+      "masked_hidden_iou": 0.3162485158798583,
+      "iou_32_steps": 0.6164155523527206,
+      "packet_cosine": 0.8704296444299234,
+      "echo_residual": 0.305890523127659,
+      "seconds": 4.97
+     },
+     {
+      "name": "global_gain_1.5",
+      "commit_allowed": false,
+      "gain": -0.009394090253408649,
+      "reasons": [
+       "listen_iou_mean -0.0094 < +0.003",
+       "listen_iou_min regressed -0.0163",
+       "masked_hidden_iou regressed -0.1766",
+       "packet_cosine regressed -0.0084"
+      ],
+      "listen_iou_mean": 0.583675275176919,
+      "listen_iou_min": 0.5357935866445457,
+      "masked_hidden_iou": 0.21382496202210105,
+      "iou_32_steps": 0.6919701320914444,
+      "packet_cosine": 0.8738834632005777,
+      "echo_residual": 0.2798709456690764,
+      "seconds": 5.44
+     },
+     {
+      "name": "settle_alpha_0.35_steps_8",
+      "commit_allowed": false,
+      "gain": -0.007529530674810547,
+      "reasons": [
+       "listen_iou_mean -0.0075 < +0.003",
+       "listen_iou_min regressed -0.0065",
+       "masked_hidden_iou regressed -0.0235",
+       "packet_cosine regressed -0.0044"
+      ],
+      "listen_iou_mean": 0.5855398347555171,
+      "listen_iou_min": 0.5455394691968674,
+      "masked_hidden_iou": 0.3668874617194917,
+      "iou_32_steps": 0.6856823122839003,
+      "packet_cosine": 0.8779334613644627,
+      "echo_residual": 0.28858636040920255,
+      "seconds": 5.54
+     },
+     {
+      "name": "settle_alpha_0.65_steps_8",
+      "commit_allowed": false,
+      "gain": -0.06672072630433157,
+      "reasons": [
+       "listen_iou_mean -0.0667 < +0.003",
+       "listen_iou_min regressed -0.0461",
+       "masked_hidden_iou regressed -0.0263",
+       "iou_32_steps regressed -0.1831",
+       "packet_cosine regressed -0.0511",
+       "echo_residual regressed +0.0431"
+      ],
+      "listen_iou_mean": 0.526348639125996,
+      "listen_iou_min": 0.5059992617506021,
+      "masked_hidden_iou": 0.3641051877674739,
+      "iou_32_steps": 0.5031624627617977,
+      "packet_cosine": 0.8312620689039115,
+      "echo_residual": 0.3414775096328022,
+      "seconds": 5.17
+     },
+     {
+      "name": "settle_alpha_0.5_steps_6",
+      "commit_allowed": false,
+      "gain": -0.015392360263572047,
+      "reasons": [
+       "listen_iou_mean -0.0154 < +0.003",
+       "listen_iou_min regressed -0.0140",
+       "masked_hidden_iou regressed -0.0100",
+       "packet_cosine regressed -0.0089"
+      ],
+      "listen_iou_mean": 0.5776770051667556,
+      "listen_iou_min": 0.5381044731774187,
+      "masked_hidden_iou": 0.3803879495044939,
+      "iou_32_steps": 0.6868248706663383,
+      "packet_cosine": 0.8733866263633613,
+      "echo_residual": 0.2893704085811671,
+      "seconds": 4.0
+     },
+     {
+      "name": "settle_alpha_0.5_steps_10",
+      "commit_allowed": false,
+      "gain": -0.00023785860844138806,
+      "reasons": [
+       "listen_iou_mean -0.0002 < +0.003"
+      ],
+      "listen_iou_mean": 0.5928315068218862,
+      "listen_iou_min": 0.5539988678366228,
+      "masked_hidden_iou": 0.39206521076030154,
+      "iou_32_steps": 0.6863733364727835,
+      "packet_cosine": 0.8795740759756514,
+      "echo_residual": 0.26991638914538635,
+      "seconds": 6.24
+     },
+     {
+      "name": "settle_alpha_0.5_steps_12",
+      "commit_allowed": false,
+      "gain": -0.0017375343488211792,
+      "reasons": [
+       "listen_iou_mean -0.0017 < +0.003",
+       "packet_cosine regressed -0.0049"
+      ],
+      "listen_iou_mean": 0.5913318310815064,
+      "listen_iou_min": 0.5543865085793105,
+      "masked_hidden_iou": 0.3908619336111017,
+      "iou_32_steps": 0.6860841210381601,
+      "packet_cosine": 0.8774524534905375,
+      "echo_residual": 0.27619981102997854,
+      "seconds": 7.99
+     },
+     {
+      "name": "random_noise_0.05",
+      "commit_allowed": false,
+      "gain": -0.0012381900683499092,
+      "reasons": [
+       "listen_iou_mean -0.0012 < +0.003",
+       "masked_hidden_iou regressed -0.0054",
+       "iou_32_steps regressed -0.0072"
+      ],
+      "listen_iou_mean": 0.5918311753619777,
+      "listen_iou_min": 0.5532848333857523,
+      "masked_hidden_iou": 0.38501757215335797,
+      "iou_32_steps": 0.6790887838515927,
+      "packet_cosine": 0.8794163098202311,
+      "echo_residual": 0.29878801122140286,
+      "seconds": 5.06
+     },
+     {
+      "name": "finetune_listen_denoise_200_steps",
+      "commit_allowed": true,
+      "gain": 0.006546862633681205,
+      "reasons": [],
+      "listen_iou_mean": 0.5996162280640088,
+      "listen_iou_min": 0.5605761556342677,
+      "masked_hidden_iou": 0.39427367458843726,
+      "iou_32_steps": 0.6943330331253534,
+      "packet_cosine": 0.8858408243063116,
+      "echo_residual": 0.2997668087921073,
+      "seconds": 5.02
+     },
+     {
+      "name": "ie2_replay_finetune_with_refine_400_steps",
+      "commit_allowed": false,
+      "gain": -0.5845840883990985,
+      "reasons": [
+       "listen_iou_mean -0.5846 < +0.003",
+       "listen_iou_min regressed -0.5439",
+       "masked_hidden_iou regressed -0.3904",
+       "iou_32_steps regressed -0.6863",
+       "packet_cosine regressed -0.6984",
+       "echo_residual regressed +0.8181"
+      ],
+      "listen_iou_mean": 0.008485277031229104,
+      "listen_iou_min": 0.008227907737990071,
+      "masked_hidden_iou": 0.0,
+      "iou_32_steps": 0.0,
+      "packet_cosine": 0.18392348464228828,
+      "echo_residual": 1.1165496373125177,
+      "seconds": 4.61
+     }
+    ],
+    "committed": "finetune_listen_denoise_200_steps"
+   },
+   {
+    "round": 2,
+    "diagnosis": {
+     "listen_iou_per_family": {
+      "acoustic_phase_shim": 0.6938841199380504,
+      "compliant_flexure": 0.686751306460609,
+      "dovetail_interlock": 0.6219781620461954,
+      "icosahedral_sym": 0.3958513238111802
+     },
+     "weakest_family": "icosahedral_sym",
+     "singular_spectra": {
+      "inp": {
+       "largest": 23.017662048339844,
+       "smallest": 0.6795564889907837,
+       "condition": 33.8715934753418,
+       "effective_rank": 19.168514251708984
+      },
+      "rec1": {
+       "largest": 10.498377799987793,
+       "smallest": 0.5741161704063416,
+       "condition": 18.286155700683594,
+       "effective_rank": 23.04336166381836
+      },
+      "rec2": {
+       "largest": 9.354257583618164,
+       "smallest": 1.0516918897628784,
+       "condition": 8.894484519958496,
+       "effective_rank": 27.38300895690918
+      }
+     },
+     "dead_channels": 0,
+     "saturated_channels": 7,
+     "kernel_mirror_asymmetry": {
+      "rec1": 0.4739314317703247,
+      "rec2": 0.6843875050544739
+     },
+     "mirror_equivariance_defect_masked_task": 0.09559021145105362
+    },
+    "candidates": [
+     {
+      "name": "spectral_cap_rec1_0.9",
+      "commit_allowed": false,
+      "gain": -0.001076522485777831,
+      "reasons": [
+       "listen_iou_mean -0.0011 < +0.003",
+       "listen_iou_min regressed -0.0033"
+      ],
+      "listen_iou_mean": 0.598539705578231,
+      "listen_iou_min": 0.5573007567701818,
+      "masked_hidden_iou": 0.3937111198217288,
+      "iou_32_steps": 0.6958313129404199,
+      "packet_cosine": 0.8842791832750582,
+      "echo_residual": 0.28174217020184894,
+      "seconds": 4.63
+     },
+     {
+      "name": "spectral_cap_rec1_0.75",
+      "commit_allowed": false,
+      "gain": -0.009332820352227489,
+      "reasons": [
+       "listen_iou_mean -0.0093 < +0.003",
+       "listen_iou_min regressed -0.0149",
+       "masked_hidden_iou regressed -0.0113",
+       "iou_32_steps regressed -0.0075",
+       "packet_cosine regressed -0.0092"
+      ],
+      "listen_iou_mean": 0.5902834077117813,
+      "listen_iou_min": 0.545723943117481,
+      "masked_hidden_iou": 0.38297710802629625,
+      "iou_32_steps": 0.6868541101463801,
+      "packet_cosine": 0.8766851123554131,
+      "echo_residual": 0.27196472873308386,
+      "seconds": 5.04
+     },
+     {
+      "name": "spectral_cap_rec2_0.9",
+      "commit_allowed": false,
+      "gain": 0.00022072402685591186,
+      "reasons": [
+       "listen_iou_mean +0.0002 < +0.003"
+      ],
+      "listen_iou_mean": 0.5998369520908647,
+      "listen_iou_min": 0.5603434377620563,
+      "masked_hidden_iou": 0.39423758922155183,
+      "iou_32_steps": 0.6947729511381393,
+      "packet_cosine": 0.8844279507507249,
+      "echo_residual": 0.2980547185430458,
+      "seconds": 5.01
+     },
+     {
+      "name": "spectral_cap_rec2_0.75",
+      "commit_allowed": false,
+      "gain": -0.0013458456636663563,
+      "reasons": [
+       "listen_iou_mean -0.0013 < +0.003",
+       "packet_cosine regressed -0.0055"
+      ],
+      "listen_iou_mean": 0.5982703824003425,
+      "listen_iou_min": 0.5595942358421272,
+      "masked_hidden_iou": 0.3929429412611096,
+      "iou_32_steps": 0.6940545931704013,
+      "packet_cosine": 0.8803788803076719,
+      "echo_residual": 0.2914049937861057,
+      "seconds": 5.02
+     },
+     {
+      "name": "spectral_floor_rec1_0.05",
+      "commit_allowed": false,
+      "gain": 0.0,
+      "reasons": [
+       "listen_iou_mean +0.0000 < +0.003"
+      ],
+      "listen_iou_mean": 0.5996162280640088,
+      "listen_iou_min": 0.5605761556342677,
+      "masked_hidden_iou": 0.39427367458843726,
+      "iou_32_steps": 0.6943330331253534,
+      "packet_cosine": 0.8858408243063116,
+      "echo_residual": 0.2997668087921073,
+      "seconds": 4.64
+     },
+     {
+      "name": "spectral_floor_rec2_0.05",
+      "commit_allowed": false,
+      "gain": 0.0,
+      "reasons": [
+       "listen_iou_mean +0.0000 < +0.003"
+      ],
+      "listen_iou_mean": 0.5996162280640088,
+      "listen_iou_min": 0.5605761556342677,
+      "masked_hidden_iou": 0.39427367458843726,
+      "iou_32_steps": 0.6943330331253534,
+      "packet_cosine": 0.8858408243063116,
+      "echo_residual": 0.2997668087921073,
+      "seconds": 4.91
+     },
+     {
+      "name": "mirror_symmetrise_0.25",
+      "commit_allowed": false,
+      "gain": -0.0030976660382655563,
+      "reasons": [
+       "listen_iou_mean -0.0031 < +0.003",
+       "masked_hidden_iou regressed -0.0060",
+       "iou_32_steps regressed -0.0051",
+       "packet_cosine regressed -0.0075",
+       "echo_residual regressed +0.0038"
+      ],
+      "listen_iou_mean": 0.5965185620257433,
+      "listen_iou_min": 0.5579890214916967,
+      "masked_hidden_iou": 0.3882766945676447,
+      "iou_32_steps": 0.6892780396571933,
+      "packet_cosine": 0.8783762239925524,
+      "echo_residual": 0.303603610416206,
+      "seconds": 4.72
+     },
+     {
+      "name": "mirror_symmetrise_1",
+      "commit_allowed": false,
+      "gain": -0.022381171561750013,
+      "reasons": [
+       "listen_iou_mean -0.0224 < +0.003",
+       "listen_iou_min regressed -0.0221",
+       "masked_hidden_iou regressed -0.0325",
+       "iou_32_steps regressed -0.0244",
+       "packet_cosine regressed -0.0273"
+      ],
+      "listen_iou_mean": 0.5772350565022588,
+      "listen_iou_min": 0.5384804595256371,
+      "masked_hidden_iou": 0.36180566697073946,
+      "iou_32_steps": 0.6698923111918196,
+      "packet_cosine": 0.8585768060376274,
+      "echo_residual": 0.2971887717772907,
+      "seconds": 4.79
+     },
+     {
+      "name": "prune_0.1",
+      "commit_allowed": false,
+      "gain": 0.0005441844225173575,
+      "reasons": [
+       "listen_iou_mean +0.0005 < +0.003"
+      ],
+      "listen_iou_mean": 0.6001604124865262,
+      "listen_iou_min": 0.5612782390260128,
+      "masked_hidden_iou": 0.3937203553642349,
+      "iou_32_steps": 0.6961235215609529,
+      "packet_cosine": 0.8846357458780014,
+      "echo_residual": 0.30079628166808464,
+      "seconds": 4.76
+     },
+     {
+      "name": "prune_0.3",
+      "commit_allowed": false,
+      "gain": -0.0036648880811781526,
+      "reasons": [
+       "listen_iou_mean -0.0037 < +0.003",
+       "listen_iou_min regressed -0.0042"
+      ],
+      "listen_iou_mean": 0.5959513399828307,
+      "listen_iou_min": 0.556345192319085,
+      "masked_hidden_iou": 0.39160334205990655,
+      "iou_32_steps": 0.6951082004082906,
+      "packet_cosine": 0.8834424456898541,
+      "echo_residual": 0.2852938313783869,
+      "seconds": 4.67
+     },
+     {
+      "name": "output_bias_-0.4",
+      "commit_allowed": false,
+      "gain": -0.025052649870764054,
+      "reasons": [
+       "listen_iou_mean -0.0251 < +0.003",
+       "listen_iou_min regressed -0.0211",
+       "masked_hidden_iou regressed -0.1574",
+       "packet_cosine regressed -0.0157",
+       "echo_residual regressed +0.0031"
+      ],
+      "listen_iou_mean": 0.5745635781932448,
+      "listen_iou_min": 0.5394791665779555,
+      "masked_hidden_iou": 0.23690326558653071,
+      "iou_32_steps": 0.7009785756820692,
+      "packet_cosine": 0.8701098858258676,
+      "echo_residual": 0.30284134051086303,
+      "seconds": 4.76
+     },
+     {
+      "name": "output_bias_-0.2",
+      "commit_allowed": false,
+      "gain": -0.008808540197057124,
+      "reasons": [
+       "listen_iou_mean -0.0088 < +0.003",
+       "listen_iou_min regressed -0.0096",
+       "masked_hidden_iou regressed -0.0683",
+       "packet_cosine regressed -0.0061"
+      ],
+      "listen_iou_mean": 0.5908076878669517,
+      "listen_iou_min": 0.5509359466293362,
+      "masked_hidden_iou": 0.3260176341161341,
+      "iou_32_steps": 0.6978704866925473,
+      "packet_cosine": 0.8797702995528566,
+      "echo_residual": 0.29194445697717775,
+      "seconds": 5.11
+     },
+     {
+      "name": "output_bias_+0.2",
+      "commit_allowed": false,
+      "gain": -0.0035740913552243514,
+      "reasons": [
+       "listen_iou_mean -0.0036 < +0.003",
+       "listen_iou_min regressed -0.0048",
+       "masked_hidden_iou regressed -0.0205",
+       "iou_32_steps regressed -0.0033",
+       "packet_cosine regressed -0.0033"
+      ],
+      "listen_iou_mean": 0.5960421367087845,
+      "listen_iou_min": 0.5557670913687484,
+      "masked_hidden_iou": 0.3737466458204238,
+      "iou_32_steps": 0.6909997612616074,
+      "packet_cosine": 0.8825679418299628,
+      "echo_residual": 0.2804882982753863,
+      "seconds": 5.26
+     },
+     {
+      "name": "output_bias_+0.4",
+      "commit_allowed": false,
+      "gain": -0.010052538803985045,
+      "reasons": [
+       "listen_iou_mean -0.0101 < +0.003",
+       "listen_iou_min regressed -0.0097",
+       "masked_hidden_iou regressed -0.0696",
+       "iou_32_steps regressed -0.0095",
+       "packet_cosine regressed -0.0090"
+      ],
+      "listen_iou_mean": 0.5895636892600238,
+      "listen_iou_min": 0.5508544420889828,
+      "masked_hidden_iou": 0.32464975670623675,
+      "iou_32_steps": 0.6848081127353951,
+      "packet_cosine": 0.8768546893465418,
+      "echo_residual": 0.28424516357327273,
+      "seconds": 4.51
+     },
+     {
+      "name": "global_gain_0.5",
+      "commit_allowed": false,
+      "gain": -0.01825964529770796,
+      "reasons": [
+       "listen_iou_mean -0.0183 < +0.003",
+       "listen_iou_min regressed -0.0116",
+       "masked_hidden_iou regressed -0.0759",
+       "iou_32_steps regressed -0.0504",
+       "packet_cosine regressed -0.0120",
+       "echo_residual regressed +0.0058"
+      ],
+      "listen_iou_mean": 0.5813565827663009,
+      "listen_iou_min": 0.5490174003688184,
+      "masked_hidden_iou": 0.31832568717171816,
+      "iou_32_steps": 0.643968565580181,
+      "packet_cosine": 0.8738005901543975,
+      "echo_residual": 0.30555463342344213,
+      "seconds": 4.91
+     },
+     {
+      "name": "global_gain_1.5",
+      "commit_allowed": false,
+      "gain": -0.013128842699424603,
+      "reasons": [
+       "listen_iou_mean -0.0131 < +0.003",
+       "listen_iou_min regressed -0.0208",
+       "masked_hidden_iou regressed -0.1885",
+       "packet_cosine regressed -0.0089"
+      ],
+      "listen_iou_mean": 0.5864873853645842,
+      "listen_iou_min": 0.5398144772527685,
+      "masked_hidden_iou": 0.20574538397743253,
+      "iou_32_steps": 0.6965101424019512,
+      "packet_cosine": 0.8769087906005554,
+      "echo_residual": 0.27591826890496113,
+      "seconds": 5.22
+     },
+     {
+      "name": "settle_alpha_0.35_steps_8",
+      "commit_allowed": false,
+      "gain": -0.010116902809459982,
+      "reasons": [
+       "listen_iou_mean -0.0101 < +0.003",
+       "listen_iou_min regressed -0.0104",
+       "masked_hidden_iou regressed -0.0205",
+       "packet_cosine regressed -0.0060"
+      ],
+      "listen_iou_mean": 0.5894993252545488,
+      "listen_iou_min": 0.5502246466886083,
+      "masked_hidden_iou": 0.3738060039763743,
+      "iou_32_steps": 0.6953150239586414,
+      "packet_cosine": 0.8798081364098765,
+      "echo_residual": 0.2836533636401441,
+      "seconds": 5.03
+     },
+     {
+      "name": "settle_alpha_0.65_steps_8",
+      "commit_allowed": false,
+      "gain": -0.04481846795668343,
+      "reasons": [
+       "listen_iou_mean -0.0448 < +0.003",
+       "listen_iou_min regressed -0.0382",
+       "masked_hidden_iou regressed -0.0311",
+       "iou_32_steps regressed -0.1288",
+       "packet_cosine regressed -0.0358",
+       "echo_residual regressed +0.0202"
+      ],
+      "listen_iou_mean": 0.5547977601073254,
+      "listen_iou_min": 0.522358249414286,
+      "masked_hidden_iou": 0.3631329391849989,
+      "iou_32_steps": 0.565521228091339,
+      "packet_cosine": 0.8500334934040209,
+      "echo_residual": 0.31997043805178343,
+      "seconds": 4.79
+     },
+     {
+      "name": "settle_alpha_0.5_steps_6",
+      "commit_allowed": false,
+      "gain": -0.01827692594243069,
+      "reasons": [
+       "listen_iou_mean -0.0183 < +0.003",
+       "listen_iou_min regressed -0.0180",
+       "masked_hidden_iou regressed -0.0085",
+       "packet_cosine regressed -0.0093"
+      ],
+      "listen_iou_mean": 0.5813393021215781,
+      "listen_iou_min": 0.5425664807838139,
+      "masked_hidden_iou": 0.385763313559488,
+      "iou_32_steps": 0.6949097634051408,
+      "packet_cosine": 0.8765166780989856,
+      "echo_residual": 0.2887761803931897,
+      "seconds": 4.02
+     },
+     {
+      "name": "settle_alpha_0.5_steps_10",
+      "commit_allowed": false,
+      "gain": -0.0015591173015320203,
+      "reasons": [
+       "listen_iou_mean -0.0016 < +0.003",
+       "listen_iou_min regressed -0.0030",
+       "packet_cosine regressed -0.0037"
+      ],
+      "listen_iou_mean": 0.5980571107624768,
+      "listen_iou_min": 0.5575265856071329,
+      "masked_hidden_iou": 0.3966461368849903,
+      "iou_32_steps": 0.694716952647318,
+      "packet_cosine": 0.8821089709291859,
+      "echo_residual": 0.27228119601495515,
+      "seconds": 6.46
+     },
+     {
+      "name": "settle_alpha_0.5_steps_12",
+      "commit_allowed": false,
+      "gain": -0.0030970718141792863,
+      "reasons": [
+       "listen_iou_mean -0.0031 < +0.003",
+       "packet_cosine regressed -0.0045"
+      ],
+      "listen_iou_mean": 0.5965191562498295,
+      "listen_iou_min": 0.5587166187421837,
+      "masked_hidden_iou": 0.39552903902890424,
+      "iou_32_steps": 0.6945584506821972,
+      "packet_cosine": 0.881356329943261,
+      "echo_residual": 0.27306479312987586,
+      "seconds": 6.66
+     },
+     {
+      "name": "random_noise_0.05",
+      "commit_allowed": false,
+      "gain": -0.0005900532942973991,
+      "reasons": [
+       "listen_iou_mean -0.0006 < +0.003"
+      ],
+      "listen_iou_mean": 0.5990261747697114,
+      "listen_iou_min": 0.5604810566525484,
+      "masked_hidden_iou": 0.3934250647249677,
+      "iou_32_steps": 0.6955473400052923,
+      "packet_cosine": 0.8870639384125054,
+      "echo_residual": 0.3004793713278036,
+      "seconds": 5.19
+     }
+    ],
+    "committed": null
+   }
+  ]
+ },
+ "controls": [
+  {
+   "name": "random_noise_0.05",
+   "commit_allowed": false,
+   "gain": -0.0012381900683499092,
+   "reasons": [
+    "listen_iou_mean -0.0012 < +0.003",
+    "masked_hidden_iou regressed -0.0054",
+    "iou_32_steps regressed -0.0072"
+   ],
+   "listen_iou_mean": 0.5918311753619777,
+   "listen_iou_min": 0.5532848333857523,
+   "masked_hidden_iou": 0.38501757215335797,
+   "iou_32_steps": 0.6790887838515927,
+   "packet_cosine": 0.8794163098202311,
+   "echo_residual": 0.29878801122140286,
+   "seconds": 5.06,
+   "round": 1
+  },
+  {
+   "name": "ie2_replay_finetune_with_refine_400_steps",
+   "commit_allowed": false,
+   "gain": -0.5845840883990985,
+   "reasons": [
+    "listen_iou_mean -0.5846 < +0.003",
+    "listen_iou_min regressed -0.5439",
+    "masked_hidden_iou regressed -0.3904",
+    "iou_32_steps regressed -0.6863",
+    "packet_cosine regressed -0.6984",
+    "echo_residual regressed +0.8181"
+   ],
+   "listen_iou_mean": 0.008485277031229104,
+   "listen_iou_min": 0.008227907737990071,
+   "masked_hidden_iou": 0.0,
+   "iou_32_steps": 0.0,
+   "packet_cosine": 0.18392348464228828,
+   "echo_residual": 1.1165496373125177,
+   "seconds": 4.61,
+   "round": 1
+  },
+  {
+   "name": "random_noise_0.05",
+   "commit_allowed": false,
+   "gain": -0.0005900532942973991,
+   "reasons": [
+    "listen_iou_mean -0.0006 < +0.003"
+   ],
+   "listen_iou_mean": 0.5990261747697114,
+   "listen_iou_min": 0.5604810566525484,
+   "masked_hidden_iou": 0.3934250647249677,
+   "iou_32_steps": 0.6955473400052923,
+   "packet_cosine": 0.8870639384125054,
+   "echo_residual": 0.3004793713278036,
+   "seconds": 5.19,
+   "round": 2
+  }
+ ],
+ "candidates_total": 46,
+ "candidates_passing_gate": 1,
+ "audit": {
+  "base": {
+   "listen_iou_mean": 0.5991146785347766,
+   "listen_iou_min": 0.5594992721840908,
+   "masked_hidden_iou": 0.39828808103905544,
+   "iou_32_steps": 0.6851216616490704,
+   "packet_cosine": 0.88244080880783,
+   "echo_residual": 0.29539621152046186
+  },
+  "final": {
+   "listen_iou_mean": 0.6053826437780477,
+   "listen_iou_min": 0.5661105892785918,
+   "masked_hidden_iou": 0.4029103965047464,
+   "iou_32_steps": 0.6950961028443543,
+   "packet_cosine": 0.8842986981640649,
+   "echo_residual": 0.2966850950242212
+  },
+  "verdict_on_audit": {
+   "commit": true,
+   "gain": 0.006267965243271112,
+   "reasons": []
+  },
+  "listen_iou_per_chamber": {
+   "base": {
+    "air_plus_0K": 0.6398387652318884,
+    "air_plus_0.3K": 0.5980059981883504,
+    "air_plus_1K": 0.5594992721840908
+   },
+   "final": {
+    "air_plus_0K": 0.6457435436206012,
+    "air_plus_0.3K": 0.6042937984349503,
+    "air_plus_1K": 0.5661105892785918
+   }
+  },
+  "listen_iou_per_family": {
+   "base": {
+    "acoustic_phase_shim": 0.6705960360276623,
+    "compliant_flexure": 0.6962002574580145,
+    "dovetail_interlock": 0.643935187763396,
+    "icosahedral_sym": 0.38572723289003347
+   },
+   "final": {
+    "acoustic_phase_shim": 0.6846779515886631,
+    "compliant_flexure": 0.700406683828942,
+    "dovetail_interlock": 0.6483296203287914,
+    "icosahedral_sym": 0.3881163193657943
+   }
+  }
+ },
+ "result_weights": {
+  "file": "inner_eye_weights_surgeon.npz",
+  "alpha": 0.5,
+  "steps": 8,
+  "note": "weights of record (inner_eye_weights.npz) are not changed by this run"
+ },
+ "limits": [
+  "edits come from fixed rules, not from a model inspecting itself",
+  "selection happens on the held-out families; a fifth family was not tested",
+  "no lift / charge / parasitic-well collar: the model reads, it does not drive",
+  "one run, one seed",
+  "same physics limits as holo/inner_eye.py"
+ ],
+ "seconds": 674.0,
+ "note": "diagnosis field stability_drop_8_to_32_steps removed from this receipt: it compared all objects at 8 steps with the first 128 at 32 steps (not like for like); the code now uses the same 128. The gate metric iou_32_steps was unaffected (same objects for base and candidate)."
+}

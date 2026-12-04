@@ -1,0 +1,527 @@
+{
+ "receipt": "inner_eye_functional",
+ "task": 92,
+ "insight": "INS-41",
+ "status": "SIMULATED",
+ "generated_utc": "2026-11-24T11:26:00+00:00",
+ "model": {
+  "name": "Prime",
+  "based_on": "Cadence (library)",
+  "cadence_pin": {
+   "distribution": "cadence-net",
+   "version": "0.11.0",
+   "license": "MIT",
+   "forbidden": "0.101.0 (GPL-3.0)",
+   "installed": true,
+   "installed_version": "0.11.0",
+   "installed_license": "MIT License :: OSI Approved :: MIT License",
+   "ok": true
+  },
+  "weights": "inner_eye_weights.npz",
+  "weights_sha256": "70e17ca8e2a38e7cd169fc073b78a0dde9b379d6fc7aea9c368ed538a7a82190",
+  "parameters": 66401,
+  "settle_steps": 8,
+  "training": "backpropagation through the settle (no equilibrium propagation in this file)"
+ },
+ "render": {
+  "method": "Retrieve (nearest seen-family program by function) -> Differentiable Refine (Levenberg-Marquardt on program arguments, verifier-gated)",
+  "functional_receipt": "procedural_worlds_functional_receipt.json",
+  "summary": {
+   "goals": 96,
+   "unit": "RMS over the target's functions of (function - target) / library standard deviation; a missing function counts as 3",
+   "mean": {
+    "error_library_mean": 1.0160292940464346,
+    "error_random_start": 1.3417133142915636,
+    "error_random_start_refined": 0.6990322978230923,
+    "error_retrieved": 0.3587181881604886,
+    "error_gradient_refined": 0.34727189709724104,
+    "error_refined": 0.30847352946422596,
+    "retrieved_error_4": 0.250629324361007,
+    "program_refine_error_4": 0.19531371002502743,
+    "voxel_refine_error_4": 0.2617404002005495
+   },
+   "per_family": {
+    "acoustic_phase_shim": {
+     "error_library_mean": 0.32321539144029415,
+     "error_random_start": 0.841561036890286,
+     "error_random_start_refined": 0.28123695916106545,
+     "error_retrieved": 0.09931584534449922,
+     "error_gradient_refined": 0.08989854440436633,
+     "error_refined": 0.06486298281136983,
+     "retrieved_error_4": 0.09931584534449922,
+     "program_refine_error_4": 0.06486298281136983,
+     "voxel_refine_error_4": 0.09747509272284656
+    },
+    "compliant_flexure": {
+     "error_library_mean": 0.795615911318023,
+     "error_random_start": 1.142288603982908,
+     "error_random_start_refined": 0.5520827892995258,
+     "error_retrieved": 0.18475128068218624,
+     "error_gradient_refined": 0.17459174983629897,
+     "error_refined": 0.10275626673926658,
+     "retrieved_error_4": 0.18475128068218624,
+     "program_refine_error_4": 0.10275626673926658,
+     "voxel_refine_error_4": 0.23264540320737667
+    },
+    "dovetail_interlock": {
+     "error_library_mean": 1.7577747404089372,
+     "error_random_start": 1.954798421192928,
+     "error_random_start_refined": 1.4383770426975662,
+     "error_retrieved": 1.039484984651123,
+     "error_gradient_refined": 1.0307146119352242,
+     "error_refined": 1.0192519398202606,
+     "retrieved_error_4": 0.6071295294531964,
+     "program_refine_error_4": 0.5666126620634666,
+     "voxel_refine_error_4": 0.6073807234731858
+    },
+    "icosahedral_sym": {
+     "error_library_mean": 1.1875111330184842,
+     "error_random_start": 1.4282051951001318,
+     "error_random_start_refined": 0.5244324001342124,
+     "error_retrieved": 0.11132064196414605,
+     "error_gradient_refined": 0.09388268221307487,
+     "error_refined": 0.047022928486006775,
+     "retrieved_error_4": 0.11132064196414605,
+     "program_refine_error_4": 0.047022928486006775,
+     "voxel_refine_error_4": 0.109460381398789
+    }
+   },
+   "per_function": {
+    "focal_gain_up_db": {
+     "goals": 96,
+     "scale": 4.201135499783672,
+     "abs_error_retrieved": 0.5872134087300559,
+     "abs_error_refined": 0.2965058153682129,
+     "refined_lacks_function_share": 0.0
+    },
+    "focal_gain_down_db": {
+     "goals": 96,
+     "scale": 3.85007703742325,
+     "abs_error_retrieved": 0.46646353781331723,
+     "abs_error_refined": 0.22821913375377756,
+     "refined_lacks_function_share": 0.0
+    },
+    "log10_stiffness_xy": {
+     "goals": 96,
+     "scale": 1.0627641990069951,
+     "abs_error_retrieved": 0.2545544648768305,
+     "abs_error_refined": 0.20409901497375613,
+     "refined_lacks_function_share": 0.0
+    },
+    "log10_stiffness_yx": {
+     "goals": 96,
+     "scale": 1.0528565176254823,
+     "abs_error_retrieved": 0.31001262167686855,
+     "abs_error_refined": 0.27306783275690455,
+     "refined_lacks_function_share": 0.0
+    },
+    "clearance_mm": {
+     "goals": 24,
+     "scale": 0.0891856197813711,
+     "abs_error_retrieved": 0.15443538397460135,
+     "abs_error_refined": 0.1530923951497067,
+     "refined_lacks_function_share": 0.08333333333333333
+    }
+   },
+   "gradient_steps_improve_on_retrieval_share": 0.16666666666666666,
+   "refine_improves_on_retrieval_share": 0.9166666666666666,
+   "refine_never_worse_than_retrieval": true,
+   "retrieved_family_counts": {
+    "box_csg": 15,
+    "cone_prism": 2,
+    "helix_thread": 7,
+    "mirror_csg": 19,
+    "peg_array": 13,
+    "sphere_cluster": 7,
+    "spur_gear": 27,
+    "torus_ring": 6
+   },
+   "programs_valid": true,
+   "program_bytes_max": 47,
+   "mean_gradient_steps_kept": 0.3333333333333333,
+   "mean_steps_kept": 3.6041666666666665,
+   "mean_verifier_calls": 77.0,
+   "seconds_per_refine": 2.8220552653074265
+  },
+  "function_scale": {
+   "focal_gain_up_db": 4.201135499783672,
+   "focal_gain_down_db": 3.85007703742325,
+   "log10_stiffness_xy": 1.0627641990069951,
+   "log10_stiffness_yx": 1.0528565176254823,
+   "clearance_mm": 0.0891856197813711
+  }
+ },
+ "listen": {
+  "air_plus_0.3K": {
+   "chamber_seen_in_training": false,
+   "refined_program_objects": {
+    "objects": 96,
+    "object_goal_error_4": {
+     "mean": 0.19531371002502743,
+     "median": 0.08431939532129411
+    },
+    "prime": {
+     "iou": {
+      "mean": 0.5730087433096065,
+      "median": 0.6123298822743591
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 0.7672176835430456,
+      "median": 0.6675581557398305
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 0.8504629003934543,
+      "median": 0.7486760293654324
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 2.026895069828032,
+      "focal_gain_down_db": 1.7445496003752545,
+      "log10_stiffness_xy": 0.7295351856365628,
+      "log10_stiffness_yx": 0.9540288352654396
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.5596508424061748,
+      "compliant_flexure": 0.5871661663236237,
+      "dovetail_interlock": 0.6064760366389175,
+      "icosahedral_sym": 0.5387419278697098
+     }
+    },
+    "ridge_672": {
+     "iou": {
+      "mean": 0.379385937279703,
+      "median": 0.4094804524783124
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 1.2057081382372792,
+      "median": 1.0415575035854219
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 1.2762174869332212,
+      "median": 1.2019269555184637
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 3.519049336266844,
+      "focal_gain_down_db": 2.956361108945424,
+      "log10_stiffness_xy": 1.1298742985925385,
+      "log10_stiffness_yx": 1.4772451959159445
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.41857293897867703,
+      "compliant_flexure": 0.35368214200162446,
+      "dovetail_interlock": 0.4354342263333044,
+      "icosahedral_sym": 0.3098544418052061
+     }
+    },
+    "projected_gradient": {
+     "iou": {
+      "mean": 0.45182621884684354,
+      "median": 0.471328125
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 1.1996508119047378,
+      "median": 1.0450184244933214
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 1.2183660268214302,
+      "median": 1.153617743555937
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 2.5144128387784845,
+      "focal_gain_down_db": 2.110132028272408,
+      "log10_stiffness_xy": 1.1328988250432044,
+      "log10_stiffness_yx": 1.7936872889294608
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.46844041384776186,
+      "compliant_flexure": 0.41831067414606665,
+      "dovetail_interlock": 0.5070645882468517,
+      "icosahedral_sym": 0.4134891991466938
+     }
+    },
+    "prime_beats_both_baselines": {
+     "iou": true,
+     "function_vs_object": true
+    }
+   },
+   "held_out_truth_objects": {
+    "objects": 96,
+    "object_goal_error_4": {
+     "mean": 3.734891624468502e-16,
+     "median": 3.6182219169333695e-16
+    },
+    "prime": {
+     "iou": {
+      "mean": 0.5778827091696717,
+      "median": 0.6267028377376166
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 0.8753418907626367,
+      "median": 0.7492168877930603
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 0.8753418907626366,
+      "median": 0.7492168877930602
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 2.1632763117416722,
+      "focal_gain_down_db": 1.9979535645250952,
+      "log10_stiffness_xy": 0.7871323963179654,
+      "log10_stiffness_yx": 1.1039265476070481
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.6549241550828085,
+      "compliant_flexure": 0.6644098930164929,
+      "dovetail_interlock": 0.6547426035088345,
+      "icosahedral_sym": 0.33745418507055086
+     }
+    },
+    "ridge_672": {
+     "iou": {
+      "mean": 0.42462307907381386,
+      "median": 0.46580231362840063
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 1.2621809632198426,
+      "median": 1.1149808163380563
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 1.2621809632198426,
+      "median": 1.114980816338056
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 3.4202505963823455,
+      "focal_gain_down_db": 3.063723602104852,
+      "log10_stiffness_xy": 1.1286933065941378,
+      "log10_stiffness_yx": 1.4693957099152695
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.4796259150879516,
+      "compliant_flexure": 0.4793705587434484,
+      "dovetail_interlock": 0.4473087933296796,
+      "icosahedral_sym": 0.2921870491341757
+     }
+    },
+    "projected_gradient": {
+     "iou": {
+      "mean": 0.5125583450271393,
+      "median": 0.5445537251044996
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 1.2003223486971393,
+      "median": 1.2768400758219869
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 1.2003223486971393,
+      "median": 1.2768400758219869
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 2.0612651326128817,
+      "focal_gain_down_db": 1.956395875408828,
+      "log10_stiffness_xy": 1.0474659680423006,
+      "log10_stiffness_yx": 1.748530905879105
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.6045726151380101,
+      "compliant_flexure": 0.5959089045202807,
+      "dovetail_interlock": 0.5076635940709995,
+      "icosahedral_sym": 0.3420882663792666
+     }
+    },
+    "prime_beats_both_baselines": {
+     "iou": true,
+     "function_vs_object": true
+    }
+   }
+  },
+  "air_plus_1K": {
+   "chamber_seen_in_training": true,
+   "refined_program_objects": {
+    "objects": 96,
+    "object_goal_error_4": {
+     "mean": 0.19531371002502743,
+     "median": 0.08431939532129411
+    },
+    "prime": {
+     "iou": {
+      "mean": 0.5526288932087392,
+      "median": 0.5892147671978929
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 0.8490917240788541,
+      "median": 0.8053305268890899
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 0.9281501220245157,
+      "median": 0.9007693238356598
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 2.4821067517810964,
+      "focal_gain_down_db": 1.9961387990181603,
+      "log10_stiffness_xy": 0.885123462005716,
+      "log10_stiffness_yx": 0.9104057158882193
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.5752553803649397,
+      "compliant_flexure": 0.5514404639254488,
+      "dovetail_interlock": 0.6112373060978172,
+      "icosahedral_sym": 0.4725824224467514
+     }
+    },
+    "ridge_672": {
+     "iou": {
+      "mean": 0.3520933904738765,
+      "median": 0.38788919413919415
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 1.193918963183146,
+      "median": 1.0610511992163456
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 1.241583622464611,
+      "median": 1.1307496220335738
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 2.864499527334386,
+      "focal_gain_down_db": 2.6934428246463944,
+      "log10_stiffness_xy": 1.3222284378321518,
+      "log10_stiffness_yx": 1.4085305534164025
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.38638361810403116,
+      "compliant_flexure": 0.3223626929966585,
+      "dovetail_interlock": 0.4368649748149143,
+      "icosahedral_sym": 0.26276227597990204
+     }
+    },
+    "projected_gradient": {
+     "iou": {
+      "mean": 0.3586529370241907,
+      "median": 0.36851709565885515
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 1.5878878404341588,
+      "median": 1.8270386461676855
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 1.6254249673498322,
+      "median": 1.8412002191454324
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 1.945731202319536,
+      "focal_gain_down_db": 1.662915951529264,
+      "log10_stiffness_xy": 2.2364293231279517,
+      "log10_stiffness_yx": 2.0866957760239195
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.3573331343159367,
+      "compliant_flexure": 0.35776842515359536,
+      "dovetail_interlock": 0.4196612886387698,
+      "icosahedral_sym": 0.2998488999884608
+     }
+    },
+    "prime_beats_both_baselines": {
+     "iou": true,
+     "function_vs_object": true
+    }
+   },
+   "held_out_truth_objects": {
+    "objects": 96,
+    "object_goal_error_4": {
+     "mean": 3.734891624468502e-16,
+     "median": 3.6182219169333695e-16
+    },
+    "prime": {
+     "iou": {
+      "mean": 0.5330232232323725,
+      "median": 0.5701687603096054
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 0.929205909516653,
+      "median": 0.8520788676349813
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 0.9292059095166528,
+      "median": 0.8520788676349812
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 2.5938904853627887,
+      "focal_gain_down_db": 2.0056642585600835,
+      "log10_stiffness_xy": 0.7415006418983712,
+      "log10_stiffness_yx": 1.2146770319928766
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.645932322814422,
+      "compliant_flexure": 0.5909612722208889,
+      "dovetail_interlock": 0.5708194103750674,
+      "icosahedral_sym": 0.3243798875191117
+     }
+    },
+    "ridge_672": {
+     "iou": {
+      "mean": 0.3569102006567901,
+      "median": 0.3837067367977185
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 1.3695897737095424,
+      "median": 1.417066717577355
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 1.3695897737095424,
+      "median": 1.417066717577355
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 3.2363727973183676,
+      "focal_gain_down_db": 3.250614816942768,
+      "log10_stiffness_xy": 1.4304584649138092,
+      "log10_stiffness_yx": 1.6794581913807114
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.4311516237671998,
+      "compliant_flexure": 0.3655872804579497,
+      "dovetail_interlock": 0.3503890797704848,
+      "icosahedral_sym": 0.280512818631526
+     }
+    },
+    "projected_gradient": {
+     "iou": {
+      "mean": 0.3716624799198139,
+      "median": 0.36257680816280513
+     },
+     "function_error_vs_the_object_4": {
+      "mean": 1.6324578694159015,
+      "median": 1.830844232888956
+     },
+     "function_error_vs_the_goal_4": {
+      "mean": 1.6324578694159015,
+      "median": 1.830844232888956
+     },
+     "per_function_abs_error_vs_the_object": {
+      "focal_gain_up_db": 1.909264625455647,
+      "focal_gain_down_db": 1.632081807794064,
+      "log10_stiffness_xy": 2.3437834211821706,
+      "log10_stiffness_yx": 2.0043030515028577
+     },
+     "iou_per_goal_family": {
+      "acoustic_phase_shim": 0.4329882901585784,
+      "compliant_flexure": 0.40308750385321,
+      "dovetail_interlock": 0.3574165091382265,
+      "icosahedral_sym": 0.2931576165292408
+     }
+    },
+    "prime_beats_both_baselines": {
+     "iou": true,
+     "function_vs_object": true
+    }
+   }
+  }
+ },
+ "units": "function errors: RMS over focal gain up / down and stiffness xy / yx of the difference in library standard deviations; clearance is not readable from occupancy and is left out of the LISTEN columns",
+ "limits": [
+  "one seed; the goals are 96 held-out objects",
+  "LISTEN returns occupancy: the two halves of a dovetail and their clearance are not separated (INS-33)",
+  "function of a read-back is computed on its binary voxels with the same verifiers, so verifier limits apply twice",
+  "same physics limits as the #75 receipt (first-Born voxels, true-field adapter)",
+  "baseline thresholds are tuned on seen-family objects; Prime uses 0.5"
+ ],
+ "seconds": 833.3
+}

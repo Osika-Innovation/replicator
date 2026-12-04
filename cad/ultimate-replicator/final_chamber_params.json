@@ -1,0 +1,36 @@
+{
+ "screen_radius": 0.5,
+ "strut_d": 0.035,
+ "panel_thickness": 0.006,
+ "port_pod_d": 0.1,
+ "port_pod_len": 0.18,
+ "port_protrusion": 0.06,
+ "work_radius": 0.2,
+ "plinth_radius": 0.62,
+ "plinth_height": 0.55,
+ "portal_r_in": 0.06,
+ "portal_ratio": 3.0,
+ "portal_turns": 400,
+ "dump_annulus_r": [
+  0.48,
+  0.56
+ ],
+ "dump_annulus_h": 0.15,
+ "dump_cp": 4186.0,
+ "dump_max_rise_k": 50.0,
+ "loop_energy_j": 5300000.0,
+ "loop_bus_kv": 10.0,
+ "loop_cycle_s": 60.0,
+ "bus_copper_mm2": 25.0,
+ "keeper_cm3": 8.0,
+ "keeper_bits_per_cm3": 1000000000000.0,
+ "mesoscale_equation_bits": 640000000000.0,
+ "bin_drawer": [
+  0.35,
+  0.35,
+  0.18
+ ],
+ "plinth_shell": 0.005,
+ "crown_clearance_min": 0.05,
+ "mass_budget_kg": 300.0
+}
