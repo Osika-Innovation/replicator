@@ -1,0 +1,287 @@
+{
+  "blinded_rhs_trials": [
+    {
+      "rhs_commitment_sha256": "09002ca2e5a301502e5fc847149bbc715cd517a014abd2fbf4a4c4d9059e644b",
+      "rhs_vector_normalized": [
+        0.475306,
+        0.524694
+      ],
+      "trial_id": "spiral3_rhs_00"
+    },
+    {
+      "rhs_commitment_sha256": "af0a02c49bf091bdab3960df71f03c49b3400417b9dd38ec80519bc5a0bc52eb",
+      "rhs_vector_normalized": [
+        0.222354,
+        0.777646
+      ],
+      "trial_id": "spiral3_rhs_01"
+    },
+    {
+      "rhs_commitment_sha256": "182bca3b3428ebfb0bb75580b97cbcd41300e8801ec9903d7f244a33ef1cee3b",
+      "rhs_vector_normalized": [
+        0.274633,
+        0.725367
+      ],
+      "trial_id": "spiral3_rhs_02"
+    },
+    {
+      "rhs_commitment_sha256": "7bfe033de7bf6509ffb40e2eb21b8b75a283c983f321c6e64d5bf05ccf8ab693",
+      "rhs_vector_normalized": [
+        0.215278,
+        0.784722
+      ],
+      "trial_id": "spiral3_rhs_03"
+    },
+    {
+      "rhs_commitment_sha256": "f047c4574d1a27627bc1e5d507d9bf08ae948281082b7447f7f2d37872e78f00",
+      "rhs_vector_normalized": [
+        0.65593,
+        0.34407
+      ],
+      "trial_id": "spiral3_rhs_04"
+    },
+    {
+      "rhs_commitment_sha256": "f04ed163bb1fb8f401b300edfa6ef2582884a3f052abc1f61220ad4b4bb087ff",
+      "rhs_vector_normalized": [
+        0.343552,
+        0.656448
+      ],
+      "trial_id": "spiral3_rhs_05"
+    }
+  ],
+  "blinding_protocol": {
+    "adjoint_provenance_tags_required": [
+      "PHYSICAL_PASSIVE_RECIPROCAL",
+      "NATIVE_2F_CONJUGATE_APPROX",
+      "DIGITAL_HOST_ADJOINT"
+    ],
+    "configure_operator_before_rhs_unseal": true,
+    "frozen_calibration_required": true,
+    "report_all_four_arms": [
+      "arm_A_naive_direct_feedback_bounded_safe",
+      "arm_B_digital_normal_hpd_forward_adjoint",
+      "arm_C_preconditioned_primal_dual_linear_kappa",
+      "arm_D_native_2f_widely_linear_conjugate_adjoint"
+    ]
+  },
+  "compressed_operator_Q_2x2": [
+    [
+      0.72,
+      0.24
+    ],
+    [
+      0.28,
+      0.76
+    ]
+  ],
+  "contour_radius": 0.36,
+  "hardware_safety_envelope": {
+    "gp16_guard": "ARMED",
+    "max_regen_loop_gain": 0.85,
+    "no_unsafe_regenerative_gain": true,
+    "require_fifo_over_sum_zero": true,
+    "require_l11_clip_max_zero": true
+  },
+  "job_id": "job_spiral3_pot_contour_resolvent_v1",
+  "origin_agent": "antigravity-bill-ted",
+  "origin_task": "#429",
+  "packet_commitment_sha256": "5a7a1e3aba2ec23436666e67642a3cbb7d12d34785c491fce4651358d5433ade",
+  "quadrature_nodes_upper_half": [
+    {
+      "A_z_imag": [
+        [
+          0.137766,
+          0.0
+        ],
+        [
+          0.0,
+          0.137766
+        ]
+      ],
+      "A_z_real": [
+        [
+          0.612597,
+          -0.24
+        ],
+        [
+          -0.28,
+          0.572597
+        ]
+      ],
+      "H_z_imag": [
+        [
+          0.0,
+          -0.005511
+        ],
+        [
+          0.005511,
+          0.0
+        ]
+      ],
+      "H_z_real": [
+        [
+          0.472654,
+          -0.30735
+        ],
+        [
+          -0.30735,
+          0.404446
+        ]
+      ],
+      "abs_z": 1.339699,
+      "kappa_A_z": 2.4053,
+      "kappa_H_z": 5.7853,
+      "node_idx": 0,
+      "z_im": 0.137766,
+      "z_re": 1.332597
+    },
+    {
+      "A_z_imag": [
+        [
+          0.332597,
+          0.0
+        ],
+        [
+          0.0,
+          0.332597
+        ]
+      ],
+      "A_z_real": [
+        [
+          0.417766,
+          -0.24
+        ],
+        [
+          -0.28,
+          0.377766
+        ]
+      ],
+      "H_z_imag": [
+        [
+          0.0,
+          -0.013304
+        ],
+        [
+          0.013304,
+          0.0
+        ]
+      ],
+      "H_z_real": [
+        [
+          0.363549,
+          -0.206038
+        ],
+        [
+          -0.206038,
+          0.310928
+        ]
+      ],
+      "abs_z": 1.185383,
+      "kappa_A_z": 2.0553,
+      "kappa_H_z": 4.2244,
+      "node_idx": 1,
+      "z_im": 0.332597,
+      "z_re": 1.137766
+    },
+    {
+      "A_z_imag": [
+        [
+          0.332597,
+          0.0
+        ],
+        [
+          0.0,
+          0.332597
+        ]
+      ],
+      "A_z_real": [
+        [
+          0.142234,
+          -0.24
+        ],
+        [
+          -0.28,
+          0.102234
+        ]
+      ],
+      "H_z_imag": [
+        [
+          0.0,
+          -0.013304
+        ],
+        [
+          0.013304,
+          0.0
+        ]
+      ],
+      "H_z_real": [
+        [
+          0.209251,
+          -0.062762
+        ],
+        [
+          -0.062762,
+          0.178672
+        ]
+      ],
+      "abs_z": 0.924158,
+      "kappa_A_z": 1.4249,
+      "kappa_H_z": 2.0304,
+      "node_idx": 2,
+      "z_im": 0.332597,
+      "z_re": 0.862234
+    },
+    {
+      "A_z_imag": [
+        [
+          0.137766,
+          0.0
+        ],
+        [
+          0.0,
+          0.137766
+        ]
+      ],
+      "A_z_real": [
+        [
+          -0.052597,
+          -0.24
+        ],
+        [
+          -0.28,
+          -0.092597
+        ]
+      ],
+      "H_z_imag": [
+        [
+          0.0,
+          -0.005511
+        ],
+        [
+          0.005511,
+          0.0
+        ]
+      ],
+      "H_z_real": [
+        [
+          0.100146,
+          0.03855
+        ],
+        [
+          0.03855,
+          0.085154
+        ]
+      ],
+      "abs_z": 0.681474,
+      "kappa_A_z": 1.5801,
+      "kappa_H_z": 2.4967,
+      "node_idx": 3,
+      "z_im": 0.137766,
+      "z_re": 0.667403
+    }
+  ],
+  "schema": "prime.spiral3_pot_contour_resolvent_job/v1",
+  "status": "DISPATCHED_AWAITING_POT_CHRONOS_X_LIVE_RETURN",
+  "target_hardware": "POT_CHRONOS_X",
+  "usb_hardware_touched_by_prime": false
+}

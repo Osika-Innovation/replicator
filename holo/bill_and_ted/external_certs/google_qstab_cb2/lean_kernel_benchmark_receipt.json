@@ -1,0 +1,56 @@
+{
+  "axioms_verified": {
+    "all_13_theorems_checked": true,
+    "axioms_found": [
+      "propext",
+      "Quot.sound"
+    ],
+    "zero_classical_choice": true,
+    "zero_sorry": true
+  },
+  "discovery_cost": {
+    "domination_lemmas_lean_s": 0.478,
+    "python_sign_grid_scan_s": 0.015
+  },
+  "hoisting_only_ablation": {
+    "cell0_hoisting_ratio": 1.4244,
+    "degree26_v_obligations_checked": 100,
+    "kernel_wall_s": 512.716,
+    "measured_cell0_compressed_6_v_s": 37.722,
+    "measured_cell0_hoisted_all10_v_s": 64.824,
+    "measured_cell0_unmodified_s": 45.508,
+    "note": "Exact Lean 4 v4.31.0 measurement on ci0 (hoisted-all-10 vs unmodified vs compressed-6) scaled to 10-cell total; demonstrates why Lean 4 call-by-name WHNF limits pure let-hoisting while symbolic elimination of 40/100 obligations delivers real wall-time savings."
+  },
+  "lean_version": "leanprover/lean4:v4.31.0",
+  "prime_hoisted_plus_symbolic_domination": {
+    "degree13_dom_leaf_checks_added": 40,
+    "degree26_v_obligations_checked": 60,
+    "degree26_v_obligations_eliminated": 40,
+    "kernel_wall_s": 270.768,
+    "lean_file": "holo/bill_and_ted/lean/SpiralIIIExternalProofCompression.lean",
+    "olean_bytes": 557344,
+    "total_theorems": 13
+  },
+  "schema": "prime.google_qstab_cb2_lean_kernel_benchmark/v1",
+  "unmodified_google_baseline": {
+    "cert_lean_bytes": 24824,
+    "cert_lean_lines": 660,
+    "cert_olean_bytes": 310944,
+    "defs_compile_s": 1.61,
+    "degree26_v_obligations_checked": 100,
+    "kernel_wall_s": 359.94,
+    "per_cell_wall_s": [
+      45.508,
+      34.09,
+      35.591,
+      31.302,
+      39.956,
+      28.449,
+      31.364,
+      44.256,
+      34.243,
+      35.181
+    ],
+    "total_theorems": 120
+  }
+}

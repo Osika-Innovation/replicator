@@ -1,0 +1,160 @@
+{
+  "schema": "prime.capability_evidence_registry_ext/v2.0.6",
+  "base_registry_file": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+  "base_registry_sha256_locked": "13e2b6b4fc11092312d7b977d715069b7eed05993a7fca1cb5ab92f2deac86bf",
+  "edition_patch": "2.0.6",
+  "latest_hub_tasks": [
+    428,
+    429
+  ],
+  "chronos9_updates_to_core_caps": [
+    {
+      "capability_id": "CAP-06",
+      "chronos9_update_note": "9F-2 conjugation-critical phase-quadrature task (N=12 randomized): C_pumped=12/12 (Cohen_d=12.78) vs E_pump_off=9/12 (Cohen_d=0.59), proving native 2f conjugation necessity beyond mere TV tightening."
+    },
+    {
+      "capability_id": "CAP-07",
+      "chronos9_update_note": "9F-1 fresh N=12 BT7 reporting both binary & continuous for E_pump_off: C=12/12 (TV=0.02802, RelL2=0.04346) vs E_pump_off=12/12 (TV=0.04259, RelL2=0.10098) vs D=6/12 vs F=3/12; Chronos VIII blinded vs post-unblind receipts preserved separately."
+    },
+    {
+      "capability_id": "CAP-08",
+      "chronos9_update_note": "9A factorized 3-SAT (8/8 cubic vs 7/8 pairwise) + Potts C5 (5/5, 243 states, K4 UNSAT 0 false pos) + 9H honest equal-residual (0.32) 5-phase cost accounting (Run 2: Abel 880 ops / 240 ms vs EML 1584 ops / 320 ms, proving single-shot non-universality)."
+    },
+    {
+      "capability_id": "CAP-15",
+      "chronos9_update_note": "Chronos IX confirms Tier-1B passive LC + Schottky mixer ($34.00, Re(Z)>=0, PROPOSED_UNBUILT) is top priority for factorized 3-body mixing above Tier-0's 0.6032 mV s2*s3 bleed; Tier-1 ($18.00) remains safe first solder step."
+    },
+    {
+      "capability_id": "CAP-16",
+      "chronos9_update_note": "Reinforces negative boundaries: (1) parametric 2f squeezing cuts I-var (161.97->51.61 mV^2) while leaving input_referred_snr_db unchanged (24.79 dB); (2) rho=0.5 Fourier smoothing flips global optimum vs rho=1.0 (verified on live POT); (3) preserves Chronos VIII 0.95959 / 0.95544 = STORED_DIGITAL_REPLAY provenance."
+    }
+  ],
+  "n_extended_capabilities": 3,
+  "extended_capabilities_v2_0_6": [
+    {
+      "capability_id": "CAP-17",
+      "name": "Factorized Nonlinear Oscillator Computer, Harmonic Continuation (E_rho), Noise-Aware Charts & 1-Shot Physical Boundary Nulls",
+      "mathematical_definition": "Theta(n)-mode cubic 3-SAT & 3f Potts phase-coupled oscillators, Bonami-Beckner E_rho continuation, pre-noise GF(2) degree-1 charts, and 1-shot COMB / deadzone REGEN Quiet-vs-Screaming consistency nulls",
+      "implementation_location": "holo/bill_and_ted/spiral_iii_dual_field_engine.py; holo/pot_hardware_lab/chronos9_factorized_and_threebody_live.py; holo/pot_hardware_lab/probe_simplest_principle_live.py",
+      "applicable_theorem": "PotChronosIXProjectBreaker.{factorized_phase_space_exponential_dof_cut,three_sat_cubic_clause_exact_expansion,fourier_smoothing_can_flip_global_optimum_witness,snr_invariance_under_uniform_linear_amplification,noise_aware_degree_reduction_improves_retention}; SpiralIIIDualFieldAndFilter.q_stability_finite_counterexample_does_not_fix_real_supremum",
+      "experimental_receipt": "receipt_chronos9_factorized_threebody_v1.json (e2109483); receipt_chronos9_harmonic_noise_charts_v1.json (dd8fb733); receipt_simplest_principle_probe_v1.json (22e3bbf7); spiral_iii_429_receipt.json (beefed91)",
+      "hardware_substrate": "CPU_M5, POT_CHRONOS_IX (800 shots + 97-shot live probe, v2.7, fifo=0)",
+      "evidence_classifications": [
+        "FORMALLY PROVED",
+        "IMPLEMENTED",
+        "SIMULATED",
+        "MEASURED",
+        "LIVE INTEGRATED"
+      ],
+      "current_limitations": "Tier-0 3-body mixing (0.1029 mV) sits below s2*s3 bleed (0.6032 mV) until Tier-1B Schottky mixer is built; E_rho flips optimum without final E(1) verify; unfiltered broadband REGEN Probe A is non-repeatable; CPU DSATUR/CDCL remain faster on small n.",
+      "reproduction_procedure": "python3 -m holo.bill_and_ted.spiral_iii_dual_field_lab",
+      "independent_review_status": "PENDING_CROSS_VENDOR_REVIEW",
+      "eight_axis_status": {
+        "mathematical_correctness": "PROVED_LEAN4",
+        "software_implementation": "CANONICAL_RUNTIME",
+        "numerical_validation": "VERIFIED_DUAL_RUN",
+        "physical_implementation": "LIVE_HARDWARE_MEASURED",
+        "live_integration": "LIVE_COMPONENT_ONLY",
+        "independent_reproduction": "INTERNAL_PILOT_ONLY",
+        "resource_advantage": "NOISE_BUDGET_AND_DOF_ONLY",
+        "generalization": "STRUCTURED_FAMILY_ONLY"
+      }
+    },
+    {
+      "capability_id": "CAP-18",
+      "name": "Dual-Field Shifted-Resolvent Contour Computer ((zI - Q)^{-1} b) & Stability/Necessity Contracts",
+      "mathematical_definition": "Compares 7 shifted-resolvent dynamics (Direct vs Normal-Eq kappa^2 vs Coupled Primal-Dual linear kappa vs Chebyshev vs Widely-Linear), exact circular rational filter f_K(lambda)=1/(1-((lambda-1)/r)^K), Jordan (z-lam)^{-m} matrix error bounds, and direct-vs-contour solver selector",
+      "implementation_location": "holo/bill_and_ted/spiral_iii_dual_field_engine.py; holo/bill_and_ted/compositional_computer.py (pass_audit_dual_field_stability, pass_select_stationary_solver); holo/pot_hardware_lab/chronos9_attribution_contour_shortening_live.py",
+      "applicable_theorem": "SpiralIIIDualFieldAndFilter.{normal_equation_squares_condition_number,primal_dual_saddle_preserves_linear_conditioning,direct_feedback_instability_governed_by_abs_z_not_re_z,discrete_step_and_delay_destroy_unconditional_hpd_stability,oblique_stationary_projector_differs_from_orthogonal_projection,exact_circular_rational_filter_identity,non_normal_jordan_amplifies_resolvent_beyond_scalar_gap}",
+      "experimental_receipt": "receipt_chronos9_attribution_contour_shortening_v1.json (98ac08ba); spiral_iii_429_receipt.json (beefed91); job_spiral3_pot_contour_resolvent_v1.json (DISPATCHED)",
+      "hardware_substrate": "CPU_M5, POT_CHRONOS_IX (M=8 -> 4 unique live HPD solves, Mk2 TV=0.05569, Cyc3 TV=0.11421)",
+      "evidence_classifications": [
+        "FORMALLY PROVED",
+        "IMPLEMENTED",
+        "SIMULATED",
+        "MEASURED",
+        "LIVE INTEGRATED"
+      ],
+      "current_limitations": "Ideal H_z > 0 is NOT unconditional physical stability (fails under eta >= 2/lmax, delay tau >= pi/(2 lmax), or mismatch ||Delta|| >= sigma_min); direct constrained solve beats contour on single-class ergodic chains; Chronos IX adjoint was computed digitally on host.",
+      "reproduction_procedure": "python3 -m holo.prime_v2.runtime spiral3 stability_audit",
+      "independent_review_status": "PENDING_CROSS_VENDOR_REVIEW",
+      "eight_axis_status": {
+        "mathematical_correctness": "PROVED_LEAN4",
+        "software_implementation": "CANONICAL_RUNTIME",
+        "numerical_validation": "VERIFIED_DUAL_RUN",
+        "physical_implementation": "LIVE_HARDWARE_MEASURED",
+        "live_integration": "LIVE_COMPONENT_ONLY",
+        "independent_reproduction": "INTERNAL_PILOT_ONLY",
+        "resource_advantage": "INTERIOR_CLUSTER_OR_MULTI_TONE_ONLY",
+        "generalization": "STRUCTURED_FAMILY_ONLY"
+      }
+    },
+    {
+      "capability_id": "CAP-19",
+      "name": "Real External Lean 4 Symbolic Proof Compression (Google QStab/Cert C-B2) & EML Gen XXI Harmonic Contour Compiler",
+      "mathematical_definition": "Symbolic domination factorization (10000+R1)J(R1)-(10000+R0)J(R0)=(R1-R0)(K0-(R1+R0)C) + convex auto-J0 positivity eliminating 40/100 real degree-26 V-obligations in unmodified google-research/symmetric-q-stability-lean ClosureCert0..9.lean, plus EML Gen XXI Objects #37-#42 & ISA v2.2",
+      "implementation_location": "holo/bill_and_ted/lean/SpiralIIIExternalProofCompression.lean; holo/bill_and_ted/spiral_iii_dual_field_engine.py; holo/rsi_prime/v5_coherent_settling/harmonic_noise_contour_compiler.py",
+      "applicable_theorem": "SpiralIIIDualFieldAndFilter.{real_google_cb2_v_domination_symbolic_theorem,real_google_cb2_auto_j0_positivity}; PrimeSpiralIII.GoogleCB2Compression.{google_cb2_domination_left,google_cb2_domination_right,vpolyHoisted_eq_google_Vpoly,compressed_cell0..9}; HarmonicNoiseStableContour H1-H12",
+      "experimental_receipt": "holo/bill_and_ted/external_certs/google_qstab_cb2/lean_kernel_benchmark_receipt.json; spiral_iii_429_receipt.json (beefed91); harmonic_noise_contour_receipt.json (1561244d)",
+      "hardware_substrate": "CPU_M5 (Lean 4 v4.31.0 real kernel), GPU_M5_MLX (EML #428 parity 6.413e-7)",
+      "evidence_classifications": [
+        "FORMALLY PROVED",
+        "IMPLEMENTED",
+        "MEASURED",
+        "INDEPENDENTLY VERIFIED"
+      ],
+      "current_limitations": "Center trapezoid t2=[-6,6] crosses zero of K0-(R1+R0)*C so 60/100 degree-26 checks remain required; Lean 4 call-by-name WHNF makes pure let-hoisting slower (45.5s -> 64.8s on ci0), isolating all 1.33x (359.94s -> 270.77s) real kernel speedup to genuine symbolic obligation elimination.",
+      "reproduction_procedure": "elan run leanprover/lean4:v4.31.0 lean holo/bill_and_ted/lean/SpiralIIIExternalProofCompression.lean",
+      "independent_review_status": "PENDING_CROSS_VENDOR_REVIEW",
+      "eight_axis_status": {
+        "mathematical_correctness": "PROVED_LEAN4",
+        "software_implementation": "CANONICAL_RUNTIME",
+        "numerical_validation": "VERIFIED_DUAL_RUN",
+        "physical_implementation": "DIGITAL_ONLY",
+        "live_integration": "LIVE_COMPONENT_ONLY",
+        "independent_reproduction": "REAL_LEAN4_KERNEL_CHECKED",
+        "resource_advantage": "SINGLE_SHOT_K1_WIN_1P33X",
+        "generalization": "PARAMETRIC_CERT_FAMILY"
+      }
+    }
+  ],
+  "cross_session_v2_0_6_receipts": {
+    "eml_gen21_428": {
+      "science_sha256": "1561244d46e7b7752e02055bc1f328867769fef2671ce342c2217e03dc351bfc",
+      "lean_totals": {
+        "modules": 21,
+        "public_theorems": 456,
+        "total_theorems": 908,
+        "decls": 1311,
+        "loc": 18402,
+        "sorry": 0
+      },
+      "pot_job": "coordination/physical_jobs/job_eml21_pot_shifted_resolvent_contour_v1.json"
+    },
+    "pot_chronos9": {
+      "live_shots": 800,
+      "fifo_over_sum": 0,
+      "l11_clip_max": 0,
+      "patch_sha256": "d25eedd44ef09a52ccce116a77a1b68b7fede89266b1b8db5f0997e62101039d",
+      "lean_theorems": 6
+    },
+    "pot_simplest_principle_probe": {
+      "receipt": "holo/pot_hardware_lab/receipt_simplest_principle_probe_v1.json",
+      "science_sha256": "22e3bbf7fc8ad4ee644778d327ddbbb9c25cd922a0a8fda104c6a86168342c0c",
+      "live_shots": 97,
+      "comb_repeat_rel_err": 0.00828,
+      "bipartite_vs_1defect_rel_dist": 0.866,
+      "c1_null_contrast_x": 13.64,
+      "c2_regen_scream_over_quiet_x": 76.49
+    },
+    "prime_spiral_iii_429": {
+      "receipt": "holo/runs/bill_and_ted/spiral_iii_429_receipt.json",
+      "science_sha256": "beefed914f7765827c967b57db9fc50182819f7f806661cd02bb48e49478d2e0",
+      "prime_lean_theorems_total": 123,
+      "google_cb2_unmodified_s": 359.94,
+      "google_cb2_compressed_s": 270.768,
+      "google_cb2_eliminated_obligations": "40/100"
+    }
+  },
+  "ext_registry_sha256": "bd25be916210071fa6ccf0c6c2dda83a613451baf282fc45736cb436f109330c"
+}

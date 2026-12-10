@@ -1587,6 +1587,67 @@ class PrimeComputeGraph:
         self.pass_log.append(rec)
         return rec
 
+    def pass_audit_dual_field_stability(
+        self,
+        *,
+        z_shift: complex,
+        rho_q: float = 1.0,
+        kappa_az: float = 10.0,
+        loop_delay_s: float = 0.0,
+        lmax_h: float = 1.0,
+    ) -> Dict[str, Any]:
+        """Audit shifted-resolvent stability (#429) using exact |z| > rho(Q), kappa^2 vs primal-dual, & delay margin."""
+        abs_z = abs(z_shift)
+        rho_direct = float(rho_q / max(1e-12, abs_z))
+        direct_stable = rho_direct < 1.0
+        tau_crit = math.pi / max(1e-12, 2.0 * lmax_h)
+        delay_safe = loop_delay_s < tau_crit
+        if direct_stable and delay_safe:
+            rec_dyn = "DIRECT_FEEDBACK"
+        elif kappa_az > 15.0:
+            rec_dyn = "PRIMAL_DUAL_SADDLE_OR_CHEBY_HPD"
+        else:
+            rec_dyn = "PRECONDITIONED_NORMAL_EQ_HPD"
+        rec = {
+            "pass": "audit_dual_field_stability",
+            "z_re": round(float(z_shift.real), 6),
+            "z_im": round(float(z_shift.imag), 6),
+            "abs_z": round(float(abs_z), 6),
+            "rho_Q_over_z": round(rho_direct, 6),
+            "direct_feedback_stable": direct_stable,
+            "kappa_az": round(float(kappa_az), 4),
+            "kappa_normal_eq_squared": round(float(kappa_az ** 2), 2),
+            "delay_margin_safe": delay_safe,
+            "unconditional_physical_stability_claimed": False,
+            "recommended_dynamics": rec_dyn,
+            "lean_ref": "SpiralIIIDualFieldAndFilter.direct_feedback_instability_governed_by_abs_z_not_re_z",
+        }
+        self.pass_log.append(rec)
+        return rec
+
+    def pass_select_stationary_solver(
+        self,
+        *,
+        is_ergodic_single_class: bool,
+        is_periodic_or_multi_cluster: bool,
+        hankel_rank: int,
+        state_dim: int,
+        has_parallel_analog_resolvent: bool,
+    ) -> Dict[str, Any]:
+        """Select cheapest exact stationary/spectral solver (#429) — never force Riesz contour on ergodic chains."""
+        from holo.bill_and_ted.spiral_iii_dual_field_engine import select_stationary_solver_policy
+
+        pol = select_stationary_solver_policy(
+            is_ergodic_single_class=is_ergodic_single_class,
+            is_periodic_or_multi_cluster=is_periodic_or_multi_cluster,
+            hankel_rank=hankel_rank,
+            state_dim=state_dim,
+            has_parallel_analog_resolvent=has_parallel_analog_resolvent,
+        )
+        rec = {"pass": "select_stationary_solver", **pol}
+        self.pass_log.append(rec)
+        return rec
+
 
 def run_unified_compute_graph_demo_and_framework_audit() -> Dict[str, Any]:
     """Execute end-to-end `PrimeComputeGraph` lifecycle and compare honestly vs XLA/MLIR/TVM/PyTorch FX/CasADi."""

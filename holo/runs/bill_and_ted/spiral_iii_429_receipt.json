@@ -1,0 +1,1235 @@
+{
+  "schema": "prime.spiral_iii_dual_field_suite/v1",
+  "task_id": "#429",
+  "epistemic_contract": {
+    "unconditional_physical_stability_claimed": false,
+    "p_vs_np_claim": "NONE",
+    "retrocausality_claim": "NONE",
+    "quantum_scaling_claim": "NONE",
+    "usb_hardware_touched_by_prime": false,
+    "l_adapt_status": "OPEN",
+    "l_3col_status": "OPEN"
+  },
+  "section1_dual_field_stability": {
+    "kappa_squaring_progression": [
+      {
+        "sigma_min": 0.2,
+        "kappa_A": 5.0,
+        "kappa_normal_eq_AHA": 25.0,
+        "kappa_primal_dual_saddle": 5.0,
+        "squaring_ratio_AHA_over_A2": 1.0,
+        "primal_dual_ratio_over_A": 1.0
+      },
+      {
+        "sigma_min": 0.04,
+        "kappa_A": 25.0,
+        "kappa_normal_eq_AHA": 625.0,
+        "kappa_primal_dual_saddle": 25.0,
+        "squaring_ratio_AHA_over_A2": 1.0,
+        "primal_dual_ratio_over_A": 1.0
+      },
+      {
+        "sigma_min": 0.01,
+        "kappa_A": 100.0,
+        "kappa_normal_eq_AHA": 10000.0,
+        "kappa_primal_dual_saddle": 100.0,
+        "squaring_ratio_AHA_over_A2": 1.0,
+        "primal_dual_ratio_over_A": 1.0
+      },
+      {
+        "sigma_min": 0.0025,
+        "kappa_A": 400.0,
+        "kappa_normal_eq_AHA": 160000.0,
+        "kappa_primal_dual_saddle": 400.0,
+        "squaring_ratio_AHA_over_A2": 1.0,
+        "primal_dual_ratio_over_A": 1.0
+      }
+    ],
+    "test_node": {
+      "z_re": 0.8,
+      "z_im": 0.14,
+      "abs_z": 0.8122,
+      "rho_Q_over_z": 1.2313,
+      "kappa_A_z": 7.979,
+      "kappa_H_z_normal_eq": 63.66
+    },
+    "seven_dynamics_comparison": [
+      {
+        "method": "1_direct_regenerative_feedback",
+        "effective_kappa": null,
+        "converged": false,
+        "diverged": true,
+        "steps_to_tol": 69,
+        "final_rel_err": "DIVERGED",
+        "note": "Diverges because rho(Q/z) = 1.231 > 1 on inner contour arc."
+      },
+      {
+        "method": "2_normal_equation_residual",
+        "effective_kappa": 63.66,
+        "converged": false,
+        "diverged": false,
+        "steps_to_tol": 250,
+        "final_rel_err": 0.00031948,
+        "note": "Stabilizes inner arc, but squares kappa: 7.98 -> 63.66."
+      },
+      {
+        "method": "3_preconditioned_residual_jacobi",
+        "effective_kappa": 49.78,
+        "converged": false,
+        "diverged": false,
+        "steps_to_tol": 250,
+        "final_rel_err": 4.368e-05,
+        "note": "Diagonal HPD preconditioning reduces effective kappa and step count."
+      },
+      {
+        "method": "4_coupled_primal_dual_saddle",
+        "effective_kappa": 7.98,
+        "converged": true,
+        "diverged": false,
+        "steps_to_tol": 121,
+        "final_rel_err": 9e-07,
+        "note": "Preserves LINEAR kappa(A_z) = 7.98 (avoids kappa^2 squaring!)."
+      },
+      {
+        "method": "5_augmented_regularized_block",
+        "effective_kappa": 9.97,
+        "converged": true,
+        "diverged": false,
+        "steps_to_tol": 1,
+        "final_rel_err": 0.0,
+        "note": "Linear kappa + bounded pivot; iterative refinement clears O(alpha) bias."
+      },
+      {
+        "method": "6_accelerated_heavy_ball_chebyshev",
+        "effective_kappa": 7.98,
+        "converged": true,
+        "diverged": false,
+        "steps_to_tol": 72,
+        "final_rel_err": 9.6e-07,
+        "note": "Momentum/Chebyshev reduces normal-eq iteration complexity from O(kappa^2) back to O(kappa)."
+      },
+      {
+        "method": "7_native_widely_linear_real_aug",
+        "effective_kappa": 11.71,
+        "converged": true,
+        "diverged": false,
+        "steps_to_tol": 106,
+        "final_rel_err": 1e-06,
+        "note": "Real-augmented 2n x 2n L^#(r) = A^H r + B^T r* with POT 8% 2f conjugate channel."
+      }
+    ],
+    "physical_non_idealities": {
+      "unconditional_physical_stability_claimed": false,
+      "eta_crit": 2.89483,
+      "tau_crit": 2.27359,
+      "discrete_step_sweep": [
+        {
+          "eta_over_eta_crit": 0.5,
+          "spectral_radius_I_minus_eta_H": 0.9843,
+          "stable": true
+        },
+        {
+          "eta_over_eta_crit": 0.9,
+          "spectral_radius_I_minus_eta_H": 0.9717,
+          "stable": true
+        },
+        {
+          "eta_over_eta_crit": 1.05,
+          "spectral_radius_I_minus_eta_H": 1.1,
+          "stable": false
+        },
+        {
+          "eta_over_eta_crit": 1.25,
+          "spectral_radius_I_minus_eta_H": 1.5,
+          "stable": false
+        }
+      ],
+      "feedback_delay_sweep": [
+        {
+          "tau_over_tau_crit": 0.4,
+          "final_abs_x": 0.0,
+          "stable": true
+        },
+        {
+          "tau_over_tau_crit": 0.85,
+          "final_abs_x": 0.01716,
+          "stable": true
+        },
+        {
+          "tau_over_tau_crit": 1.15,
+          "final_abs_x": 11.017076,
+          "stable": false
+        },
+        {
+          "tau_over_tau_crit": 1.4,
+          "final_abs_x": 203.740112,
+          "stable": false
+        }
+      ],
+      "nonnormal_transient_peak_overshoot": 11.0486,
+      "actuator_saturation_rel_err_floor": 0.7778,
+      "adjoint_mismatch_sweep": [
+        {
+          "delta_over_sigma_min": 0.1,
+          "min_re_eig_AhatH_A": 0.00977,
+          "hurwitz_stable": true
+        },
+        {
+          "delta_over_sigma_min": 0.5,
+          "min_re_eig_AhatH_A": 0.00543,
+          "hurwitz_stable": true
+        },
+        {
+          "delta_over_sigma_min": 1.2,
+          "min_re_eig_AhatH_A": -0.00217,
+          "hurwitz_stable": false
+        },
+        {
+          "delta_over_sigma_min": 2.0,
+          "min_re_eig_AhatH_A": -0.01085,
+          "hurwitz_stable": false
+        }
+      ]
+    },
+    "convex_hull_correction_abs_z_vs_re_z": [
+      {
+        "case": "z1_re_lt_1_yet_abs_gt_1",
+        "z_re": 0.99,
+        "z_im": 0.25,
+        "abs_z": 1.0211,
+        "re_z_lt_1": true,
+        "rho_Q_over_z": 0.9794,
+        "direct_feedback_stable": true,
+        "refutes_naive_re_z_lt_1_rule": true
+      },
+      {
+        "case": "z2_re_lt_1_and_abs_lt_1",
+        "z_re": 0.99,
+        "z_im": 0.05,
+        "abs_z": 0.9913,
+        "re_z_lt_1": true,
+        "rho_Q_over_z": 1.0088,
+        "direct_feedback_stable": false,
+        "refutes_naive_re_z_lt_1_rule": false
+      },
+      {
+        "case": "pot_chronos9_cyc3_j2",
+        "z_re": 0.675,
+        "z_im": 0.785,
+        "abs_z": 1.0353,
+        "re_z_lt_1": true,
+        "rho_Q_over_z": 0.9659,
+        "direct_feedback_stable": true,
+        "refutes_naive_re_z_lt_1_rule": true
+      },
+      {
+        "case": "pot_chronos9_cyc3_j3",
+        "z_re": 0.215,
+        "z_im": 0.325,
+        "abs_z": 0.3897,
+        "re_z_lt_1": true,
+        "rho_Q_over_z": 2.5662,
+        "direct_feedback_stable": false,
+        "refutes_naive_re_z_lt_1_rule": false
+      }
+    ]
+  },
+  "section2_contour_necessity": {
+    "regimes": [
+      {
+        "regime": "1_ergodic_single_class_N24",
+        "winner": "DIRECT_CONSTRAINED_SOLVE_(I-Q+11^T)",
+        "contour_necessary": false,
+        "direct_solves": 1,
+        "direct_residual_l1": 0.0,
+        "direct_ms": 0.0254,
+        "riesz_contour_solves": 6,
+        "riesz_tv_err": 2.59e-10,
+        "riesz_ms": 0.1343,
+        "finding": "Contour costs 6x more linear solves than a single direct constrained solve on ergodic chains."
+      },
+      {
+        "regime": "2_multiclass_2recurrent_plus_transient_N8",
+        "winner": "TARJAN_SCC_PLUS_OBLIQUE_PROJECTOR",
+        "contour_necessary": false,
+        "closed_recurrent_classes_found": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "oblique_projector_tv_err": 0.0,
+        "orthogonal_ker_projector_tv_err": 0.5,
+        "orthogonal_projector_probability_mass_lost": 1.0,
+        "riesz_contour_solves": 6,
+        "riesz_tv_err": 8.421588e-06,
+        "finding": "Orthogonal ker(I-Q) projection fails completely on transient states (loses 100% probability mass!); oblique P_1 and Riesz contour both preserve left-invariant class weights."
+      },
+      {
+        "regime": "3_periodic_cycle3_N12",
+        "winner": "DIRECT_CONSTRAINED_SOLVE_OR_RIESZ_CONTOUR (Power iteration fails)",
+        "contour_necessary": false,
+        "power_iteration_100_tv_err": 0.666667,
+        "direct_constrained_tv_err": 0.0,
+        "riesz_contour_solves": 6,
+        "riesz_tv_err": 0.000574223419,
+        "finding": "Power iteration oscillates forever (TV > 0.66), whereas BOTH direct constrained solve (1 solve) and Riesz contour (6 solves) recover exact stationary pi."
+      },
+      {
+        "regime": "4_interior_spectral_cluster_N8",
+        "winner": "RIESZ_CONTOUR_FEAST_PROJECTOR",
+        "contour_necessary": true,
+        "riesz_contour_solves": 8,
+        "riesz_spectral_projector_err_l2": 4.295e-07,
+        "finding": "GENUINE CONTOUR WIN: direct stationary (I-Q+11^T) does not apply to interior clusters; Riesz/FEAST isolates target subspace directly (and maps natively to parallel multi-tone physical resonators)."
+      },
+      {
+        "regime": "5_low_hankel_rank_observable_N48",
+        "winner": "HO_KALMAN_MINIMAL_REALIZATION",
+        "contour_necessary": false,
+        "original_dim": 48,
+        "discovered_hankel_rank": 3,
+        "compression_ratio": 16.0,
+        "finding": "Compress 48 -> r first via Ho-Kalman, then apply 1 direct solve in dimension r."
+      }
+    ],
+    "selector_policy_examples": {
+      "ergodic_digital": {
+        "selected_method": "DIRECT_CONSTRAINED_STATIONARY_SOLVE",
+        "use_contour": false,
+        "reason": "Unique stationary distribution: (I - Q + 1 1^T) pi = 1 costs 1 linear solve vs K contour solves."
+      },
+      "multiclass_digital": {
+        "selected_method": "TARJAN_SCC_PLUS_OBLIQUE_LEFT_INVARIANT_PROJECTOR",
+        "use_contour": false,
+        "reason": "Multi-class chain: exact SCC decomposition + left-invariant oblique projector beats contour."
+      },
+      "interior_cluster_or_analog_resonator": {
+        "selected_method": "RIESZ_CONTOUR_FEAST_PROJECTOR",
+        "use_contour": true,
+        "reason": "Periodic or interior spectral cluster without known SCC / parallel multi-tone physical resolvent."
+      },
+      "low_hankel_rank": {
+        "selected_method": "HO_KALMAN_MINIMAL_REALIZATION_THEN_DIRECT_SOLVE",
+        "use_contour": false,
+        "reason": "Answer-relevant Hankel rank r=3 << N=48; compress first then solve directly."
+      }
+    }
+  },
+  "section3_live_contour_audit_and_dispatch": {
+    "chronos9_live_contour_audit": {
+      "source_receipt": "holo/pot_hardware_lab/receipt_chronos9_attribution_contour_shortening_v1.json",
+      "source_receipt_sha256": "83789fc9f42ae9fa6921d36b519b839ecdab859742b5f86d3196851ef69d0c62",
+      "science_sha256": "98ac08baa95cea5f9d232f071b47a4c2ea9cb1c8a4dbfec740d3584f7f096897",
+      "provenance": "LIVE_POT_HARDWARE_CHRONOS_IX",
+      "hardware_safety": {
+        "fifo_over_sum": 0,
+        "gp16_guard": "ARMED",
+        "l11_clip_max": 0
+      },
+      "mk2_live_riesz_tv": 0.05569,
+      "mk2_digital_riesz_tv": 0.00332,
+      "mk2_abel_020_tv": 0.25268,
+      "mk2_max_raw_loop_rho": 1.504,
+      "mk2_max_hpd_stab_rho": 0.815,
+      "cyc3_live_riesz_tv": 0.11421,
+      "cyc3_max_raw_loop_rho": 2.566,
+      "cyc3_j2_live_confirmation_of_abs_z_rule": {
+        "z": [
+          0.675,
+          0.785
+        ],
+        "re_z_lt_1": true,
+        "raw_loop_rho": 0.966,
+        "raw_unstable": false
+      },
+      "adjoint_implementation_audit": "HYBRID_DIGITAL_ADJOINT_PLUS_LIVE_STEEL_FORWARD: Chronos IX computed the HPD normal operator A_z^H A_z and adjoint RHS A_z^H b digitally on host before live POT execution; full physical/native-conjugate adjoint comparison is dispatched in Chronos X job below.",
+      "live_9f2_conjugation_critical": {
+        "c_pumped_2f2_binary_acc": "12/12",
+        "c_pumped_acc_frac": 1.0,
+        "c_pumped_cohen_d": 12.778,
+        "e_pump_off_acc_frac": 0.75,
+        "e_pump_off_binary_acc": "9/12",
+        "e_pump_off_cohen_d": 0.586,
+        "finding": "Phase-quadrature task (frozen thresholds): C_pumped=12/12 (Cohen_d=12.78) vs E_pump_off=9/12 (Cohen_d=0.59).",
+        "frozen_thr_off_mv": 179.794,
+        "frozen_thr_on_mv": 171.24,
+        "pumped_hi_vs_lo_mv": [
+          175.93,
+          166.55
+        ]
+      },
+      "live_9h_honest_single_shot_loss": {
+        "abel_total_ops": 880,
+        "eml_total_ops": 1584,
+        "single_shot_cheaper": false
+      }
+    },
+    "chronos_x_dispatched_job": {
+      "job_path": "coordination/physical_jobs/job_spiral3_pot_contour_resolvent_v1.json",
+      "status": "DISPATCHED_AWAITING_POT_CHRONOS_X_LIVE_RETURN",
+      "n_contour_nodes_unique": 4,
+      "n_blinded_rhs_trials": 6,
+      "packet_commitment_sha256": "5a7a1e3aba2ec23436666e67642a3cbb7d12d34785c491fce4651358d5433ade",
+      "zero_answer_leakage_verified": true
+    }
+  },
+  "section4_certified_contour_filter": {
+    "scalar_rational_filter_checks": [
+      {
+        "K": 4,
+        "max_identity_err_unshifted": 2.297e-16,
+        "max_identity_err_half_shifted": 1.415e-16,
+        "exact_at_lambda_1": true,
+        "exclusion_leak_at_d_0p35": 0.1193,
+        "exclusion_upper_bound": 0.1193,
+        "bound_holds": true
+      },
+      {
+        "K": 8,
+        "max_identity_err_unshifted": 1.009e-16,
+        "max_identity_err_half_shifted": 7.744e-17,
+        "exact_at_lambda_1": true,
+        "exclusion_leak_at_d_0p35": 0.0115,
+        "exclusion_upper_bound": 0.0115,
+        "bound_holds": true
+      },
+      {
+        "K": 12,
+        "max_identity_err_unshifted": 4.782e-17,
+        "max_identity_err_half_shifted": 1.183e-16,
+        "exact_at_lambda_1": true,
+        "exclusion_leak_at_d_0p35": 0.001214,
+        "exclusion_upper_bound": 0.001214,
+        "bound_holds": true
+      },
+      {
+        "K": 16,
+        "max_identity_err_unshifted": 2.085e-17,
+        "max_identity_err_half_shifted": 8.049e-17,
+        "exact_at_lambda_1": true,
+        "exclusion_leak_at_d_0p35": 0.0001293,
+        "exclusion_upper_bound": 0.0001293,
+        "bound_holds": true
+      }
+    ],
+    "nonnormal_jordan_matrix_audit": [
+      {
+        "jordan_block_size_m": 1,
+        "scalar_eigenvalue_bound": 0.017083,
+        "true_matrix_quadrature_err": 0.016519,
+        "underprediction_factor": 0.97,
+        "max_resolvent_norm_on_circle": 7.9786,
+        "scalar_bound_fails": false
+      },
+      {
+        "jordan_block_size_m": 2,
+        "scalar_eigenvalue_bound": 0.017083,
+        "true_matrix_quadrature_err": 0.520391,
+        "underprediction_factor": 30.46,
+        "max_resolvent_norm_on_circle": 64.6424,
+        "scalar_bound_fails": true
+      },
+      {
+        "jordan_block_size_m": 3,
+        "scalar_eigenvalue_bound": 0.017083,
+        "true_matrix_quadrature_err": 9.112546,
+        "underprediction_factor": 533.42,
+        "max_resolvent_norm_on_circle": 515.9971,
+        "scalar_bound_fails": true
+      },
+      {
+        "jordan_block_size_m": 4,
+        "scalar_eigenvalue_bound": 0.017083,
+        "true_matrix_quadrature_err": 115.73884,
+        "underprediction_factor": 6775.05,
+        "max_resolvent_norm_on_circle": 4116.9669,
+        "scalar_bound_fails": true
+      }
+    ],
+    "physical_resolvent_perturbation_contract": [
+      {
+        "delta_Q_norm": 0.0001,
+        "ideal_quadrature_err": 0.003891,
+        "actual_perturbed_P1_err": 0.003893,
+        "certified_matrix_bound": 0.004291,
+        "contract_certified": true
+      },
+      {
+        "delta_Q_norm": 0.001,
+        "ideal_quadrature_err": 0.003891,
+        "actual_perturbed_P1_err": 0.004259,
+        "certified_matrix_bound": 0.007907,
+        "contract_certified": true
+      },
+      {
+        "delta_Q_norm": 0.01,
+        "ideal_quadrature_err": 0.003891,
+        "actual_perturbed_P1_err": 0.015506,
+        "certified_matrix_bound": 0.045558,
+        "contract_certified": true
+      },
+      {
+        "delta_Q_norm": 0.05,
+        "ideal_quadrature_err": 0.003891,
+        "actual_perturbed_P1_err": 0.076528,
+        "certified_matrix_bound": 0.253891,
+        "contract_certified": true
+      }
+    ]
+  },
+  "section5_three_chart_noise_validation": {
+    "chronos9_live_noise_audit": {
+      "source_receipt": "holo/pot_hardware_lab/receipt_chronos9_harmonic_noise_charts_v1.json",
+      "source_receipt_sha256": "0ca460ec8256bcc2b9286a564e7782d4584876464c1c5b1eb88ebe8b41f04504",
+      "science_sha256": "dd8fb733dcff56a2a8d17aa26357ed16b0a4a7d1b15b841fbf843a1a847b8c31",
+      "provenance": "LIVE_POT_HARDWARE_CHRONOS_IX",
+      "hardware_safety": {
+        "fifo_over_sum": 0,
+        "gp16_guard": "ARMED",
+        "l11_clip_max": 0
+      },
+      "live_sigma_0p85_chart_A_original_acc": 0.5,
+      "live_sigma_0p85_chart_B_post_meas_acc": 0.5,
+      "live_sigma_0p85_chart_C_pre_noise_acc": 1.0,
+      "live_sigma_0p85_chart_D_regen_acc": 1.0,
+      "live_squeezing_I_var_pump_off_mv2": 161.968,
+      "live_squeezing_I_var_2f2_mv2": 51.606,
+      "live_input_referred_snr_db_pump_off": 24.79,
+      "live_input_referred_snr_db_2f2": 24.79,
+      "input_snr_strictly_invariant": true,
+      "live_smoothing_optimum_flip_confirmed": true
+    },
+    "simulated_three_chart_comparison": {
+      "provenance": "SIMULATED_CONTROLLED_THREE_CHART",
+      "n_fresh_test_inputs": 64,
+      "curve": [
+        {
+          "sigma_channel": 0.0,
+          "sigma_pre_encoding": 0.0,
+          "chart_A_deg4_acc": 1.0,
+          "chart_B_deg1_illcond_acc": 1.0,
+          "chart_C_deg1_optimal_port6_acc": 1.0,
+          "chart_C_regen_squeezed_acc": 1.0,
+          "cov_C_I_Q": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "cov_C_regen_I_Q": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "sigma_channel": 0.25,
+          "sigma_pre_encoding": 0.02,
+          "chart_A_deg4_acc": 1.0,
+          "chart_B_deg1_illcond_acc": 0.7969,
+          "chart_C_deg1_optimal_port6_acc": 1.0,
+          "chart_C_regen_squeezed_acc": 1.0,
+          "cov_C_I_Q": [
+            [
+              0.0638,
+              -0.0045
+            ],
+            [
+              -0.0045,
+              0.0099
+            ]
+          ],
+          "cov_C_regen_I_Q": [
+            [
+              0.0331,
+              0.0037
+            ],
+            [
+              0.0037,
+              0.0196
+            ]
+          ]
+        },
+        {
+          "sigma_channel": 0.5,
+          "sigma_pre_encoding": 0.04,
+          "chart_A_deg4_acc": 0.9531,
+          "chart_B_deg1_illcond_acc": 0.6406,
+          "chart_C_deg1_optimal_port6_acc": 1.0,
+          "chart_C_regen_squeezed_acc": 0.9844,
+          "cov_C_I_Q": [
+            [
+              0.2489,
+              0.0183
+            ],
+            [
+              0.0183,
+              0.0455
+            ]
+          ],
+          "cov_C_regen_I_Q": [
+            [
+              0.1261,
+              0.001
+            ],
+            [
+              0.001,
+              0.0709
+            ]
+          ]
+        },
+        {
+          "sigma_channel": 0.75,
+          "sigma_pre_encoding": 0.06,
+          "chart_A_deg4_acc": 0.6562,
+          "chart_B_deg1_illcond_acc": 0.625,
+          "chart_C_deg1_optimal_port6_acc": 0.9375,
+          "chart_C_regen_squeezed_acc": 0.9844,
+          "cov_C_I_Q": [
+            [
+              0.6795,
+              -0.0318
+            ],
+            [
+              -0.0318,
+              0.0935
+            ]
+          ],
+          "cov_C_regen_I_Q": [
+            [
+              0.2658,
+              0.013
+            ],
+            [
+              0.013,
+              0.1027
+            ]
+          ]
+        },
+        {
+          "sigma_channel": 1.0,
+          "sigma_pre_encoding": 0.08,
+          "chart_A_deg4_acc": 0.5781,
+          "chart_B_deg1_illcond_acc": 0.6719,
+          "chart_C_deg1_optimal_port6_acc": 0.8281,
+          "chart_C_regen_squeezed_acc": 0.9062,
+          "cov_C_I_Q": [
+            [
+              0.9041,
+              -0.0402
+            ],
+            [
+              -0.0402,
+              0.1704
+            ]
+          ],
+          "cov_C_regen_I_Q": [
+            [
+              0.5908,
+              -0.0048
+            ],
+            [
+              -0.0048,
+              0.237
+            ]
+          ]
+        }
+      ],
+      "sigma_0p75_summary": {
+        "sigma_channel": 0.75,
+        "sigma_pre_encoding": 0.06,
+        "chart_A_deg4_acc": 0.6562,
+        "chart_B_deg1_illcond_acc": 0.625,
+        "chart_C_deg1_optimal_port6_acc": 0.9375,
+        "chart_C_regen_squeezed_acc": 0.9844,
+        "cov_C_I_Q": [
+          [
+            0.6795,
+            -0.0318
+          ],
+          [
+            -0.0318,
+            0.0935
+          ]
+        ],
+        "cov_C_regen_I_Q": [
+          [
+            0.2658,
+            0.013
+          ],
+          [
+            0.013,
+            0.1027
+          ]
+        ]
+      },
+      "finding": "At sigma=0.75, Chart C (deg-1 optimal port 6) beats BOTH Chart A (deg-4) AND Chart B (deg-1 ill-conditioned), proving low Fourier degree AND physical port conditioning are jointly required."
+    },
+    "chronos_x_dispatched_job": {
+      "job_path": "coordination/physical_jobs/job_spiral3_pot_three_chart_noise_v1.json",
+      "status": "DISPATCHED_AWAITING_POT_CHRONOS_X_LIVE_RETURN",
+      "n_blinded_inputs": 16,
+      "packet_commitment_sha256": "daefe7207ce8a11849ff0f7426fda01862bb8fbc3d80aeef1e640a72da7b6d07",
+      "zero_answer_leakage_verified": true
+    }
+  },
+  "section6_untouched_3sat_adaptive_noise": {
+    "suite_spec": {
+      "untouched_final_test_suite": true,
+      "seed_namespace": "4296000+",
+      "n_vars": 16,
+      "n_clauses": 68,
+      "alpha": 4.25,
+      "n_instances": 24,
+      "seeds_per_instance": 3,
+      "total_runs_per_method": 72,
+      "equal_step_budget": 220
+    },
+    "eight_method_comparison": [
+      {
+        "method": "1_deterministic_gradient",
+        "verified_solve_rate_runs": 0.875,
+        "solved_runs": "63/72",
+        "solved_instances_any_seed": "24/24",
+        "false_positives": 0,
+        "median_steps": 8,
+        "mean_steps": 35.38,
+        "peak_aux_weight": 1.0,
+        "total_wall_ms": 56.24
+      },
+      {
+        "method": "2_fixed_noise_langevin",
+        "verified_solve_rate_runs": 0.8472,
+        "solved_runs": "61/72",
+        "solved_instances_any_seed": "24/24",
+        "false_positives": 0,
+        "median_steps": 8,
+        "mean_steps": 49.58,
+        "peak_aux_weight": 1.0,
+        "total_wall_ms": 77.1
+      },
+      {
+        "method": "3_annealed_noise_schedule",
+        "verified_solve_rate_runs": 0.8333,
+        "solved_runs": "60/72",
+        "solved_instances_any_seed": "23/24",
+        "false_positives": 0,
+        "median_steps": 13,
+        "mean_steps": 49.25,
+        "peak_aux_weight": 1.0,
+        "total_wall_ms": 77.85
+      },
+      {
+        "method": "4_frustration_adaptive_noise",
+        "verified_solve_rate_runs": 1.0,
+        "solved_runs": "72/72",
+        "solved_instances_any_seed": "24/24",
+        "false_positives": 0,
+        "median_steps": 7,
+        "mean_steps": 18.32,
+        "peak_aux_weight": 1.0,
+        "total_wall_ms": 31.11
+      },
+      {
+        "method": "5_harmonic_degree_continuation",
+        "verified_solve_rate_runs": 0.9444,
+        "solved_runs": "68/72",
+        "solved_instances_any_seed": "23/24",
+        "false_positives": 0,
+        "median_steps": 24,
+        "mean_steps": 41.89,
+        "peak_aux_weight": 1.0,
+        "total_wall_ms": 77.2
+      },
+      {
+        "method": "6_certified_orbit_to_cut",
+        "verified_solve_rate_runs": 1.0,
+        "solved_runs": "72/72",
+        "solved_instances_any_seed": "24/24",
+        "false_positives": 0,
+        "median_steps": 6,
+        "mean_steps": 14.61,
+        "peak_aux_weight": 8.05,
+        "total_wall_ms": 42.03
+      },
+      {
+        "method": "7_adaptive_chart_switching",
+        "verified_solve_rate_runs": 0.9722,
+        "solved_runs": "70/72",
+        "solved_instances_any_seed": "24/24",
+        "false_positives": 0,
+        "median_steps": 7,
+        "mean_steps": 29.54,
+        "peak_aux_weight": 1.0,
+        "total_wall_ms": 50.25
+      },
+      {
+        "method": "8_combined_regenerative_spiral",
+        "verified_solve_rate_runs": 1.0,
+        "solved_runs": "72/72",
+        "solved_instances_any_seed": "24/24",
+        "false_positives": 0,
+        "median_steps": 6,
+        "mean_steps": 14.89,
+        "peak_aux_weight": 4.85,
+        "total_wall_ms": 44.08
+      }
+    ],
+    "fixed_noise_inverted_u_check": [
+      {
+        "sigma": 0.0,
+        "solve_rate": 0.9167,
+        "solved": "11/12"
+      },
+      {
+        "sigma": 0.1,
+        "solve_rate": 0.8333,
+        "solved": "10/12"
+      },
+      {
+        "sigma": 0.25,
+        "solve_rate": 0.75,
+        "solved": "9/12"
+      },
+      {
+        "sigma": 0.4,
+        "solve_rate": 0.9167,
+        "solved": "11/12"
+      },
+      {
+        "sigma": 0.6,
+        "solve_rate": 0.9167,
+        "solved": "11/12"
+      },
+      {
+        "sigma": 0.9,
+        "solve_rate": 0.9167,
+        "solved": "11/12"
+      }
+    ],
+    "epistemic_mechanism_classification": "NOISE_ASSISTED_BARRIER_ESCAPE (NOT strict periodic Kramers stochastic resonance): In static 3-SAT landscapes with no external periodic drive, an inverted-U solve rate vs sigma reflects simulated thermal barrier escape / Langevin exploration rather than strict periodic stochastic resonance (which requires frequency-matched subthreshold periodic forcing)."
+  },
+  "section7_factorized_oscillator_scaling": {
+    "exact_400_tf24_benchmark": {
+      "graph_source": "holo/rsi_prime/v5_coherent_settling/door3_btn_harmonic_detuned_lab.py:_gen_tf24_graph(SEED_BASE+601)",
+      "n_vertices": 24,
+      "n_edges": 56,
+      "n_seeds": 12,
+      "frozen_400_detuned_baseline": "0/12",
+      "factorized_3f_potts_oscillator": {
+        "n_modes": 24,
+        "verified_solve_rate": 1.0,
+        "solved_count": "12/12",
+        "false_positives": 0,
+        "mean_wall_time_ms": 6.662,
+        "median_steps": 435,
+        "peak_aux_coupling_weight": 6.0,
+        "median_precision_margin_bits": 0.071
+      },
+      "dsatur_exact_classical": {
+        "solved": true,
+        "false_positives": 0,
+        "wall_time_ms": 0.1103,
+        "search_nodes": 25
+      },
+      "oscillator_vs_dsatur_wall_ratio": 60.38,
+      "finding": "On the EXACT #400 TF24 graph (24v, 56e), factorized 3f Potts achieves 12/12 verified 3-colorings (vs #400's 0/12 frequency-detuned baseline), while classical DSATUR remains dramatically faster on CPU (search_nodes=25)."
+    },
+    "three_col_scaling": [
+      {
+        "family": "3col_triangle_free_n24",
+        "n_modes": 24,
+        "potts_3f_solve_rate": 1.0,
+        "potts_3f_false_positives": 0,
+        "potts_3f_mean_wall_ms": 1.075,
+        "potts_3f_median_steps": 66,
+        "potts_3f_peak_aux_weight": 6.0,
+        "potts_3f_precision_margin_bits": 0.067,
+        "dsatur_solve_rate": 1.0,
+        "dsatur_mean_wall_ms": 0.0982,
+        "dsatur_median_nodes": 25,
+        "ratio_vs_strongest_digital": 10.94
+      },
+      {
+        "family": "3col_triangle_free_n36",
+        "n_modes": 36,
+        "potts_3f_solve_rate": 0.6667,
+        "potts_3f_false_positives": 0,
+        "potts_3f_mean_wall_ms": 12.334,
+        "potts_3f_median_steps": 730,
+        "potts_3f_peak_aux_weight": 6.0,
+        "potts_3f_precision_margin_bits": 0.102,
+        "dsatur_solve_rate": 1.0,
+        "dsatur_mean_wall_ms": 0.2285,
+        "dsatur_median_nodes": 37,
+        "ratio_vs_strongest_digital": 53.97
+      },
+      {
+        "family": "3col_triangle_free_n48",
+        "n_modes": 48,
+        "potts_3f_solve_rate": 0.3333,
+        "potts_3f_false_positives": 0,
+        "potts_3f_mean_wall_ms": 16.757,
+        "potts_3f_median_steps": 1600,
+        "potts_3f_peak_aux_weight": 6.0,
+        "potts_3f_precision_margin_bits": 0.0,
+        "dsatur_solve_rate": 1.0,
+        "dsatur_mean_wall_ms": 0.4109,
+        "dsatur_median_nodes": 52,
+        "ratio_vs_strongest_digital": 40.78
+      }
+    ],
+    "three_col_empirical_step_exponent": 4.687,
+    "critical_3sat_scaling": [
+      {
+        "family": "critical_3sat_n16_m68",
+        "n_modes": 16,
+        "oscillator_solve_rate": 1.0,
+        "oscillator_false_positives": 0,
+        "oscillator_mean_wall_ms": 0.333,
+        "oscillator_median_steps": 7,
+        "oscillator_peak_aux_weight": 2.211,
+        "oscillator_precision_margin_bits": 1.0,
+        "dpll_exact_solve_rate": 1.0,
+        "dpll_mean_wall_ms": 0.2802,
+        "dpll_median_nodes": 7,
+        "walksat_solve_rate": 1.0,
+        "walksat_mean_wall_ms": 0.1773,
+        "walksat_median_flips": 5,
+        "ratio_vs_strongest_digital": 1.88
+      },
+      {
+        "family": "critical_3sat_n24_m102",
+        "n_modes": 24,
+        "oscillator_solve_rate": 1.0,
+        "oscillator_false_positives": 0,
+        "oscillator_mean_wall_ms": 1.678,
+        "oscillator_median_steps": 16,
+        "oscillator_peak_aux_weight": 6.916,
+        "oscillator_precision_margin_bits": 1.0,
+        "dpll_exact_solve_rate": 1.0,
+        "dpll_mean_wall_ms": 0.684,
+        "dpll_median_nodes": 8,
+        "walksat_solve_rate": 1.0,
+        "walksat_mean_wall_ms": 0.7796,
+        "walksat_median_flips": 27,
+        "ratio_vs_strongest_digital": 2.45
+      },
+      {
+        "family": "critical_3sat_n32_m136",
+        "n_modes": 32,
+        "oscillator_solve_rate": 1.0,
+        "oscillator_false_positives": 0,
+        "oscillator_mean_wall_ms": 0.756,
+        "oscillator_median_steps": 9,
+        "oscillator_peak_aux_weight": 2.476,
+        "oscillator_precision_margin_bits": 1.0,
+        "dpll_exact_solve_rate": 1.0,
+        "dpll_mean_wall_ms": 0.9843,
+        "dpll_median_nodes": 13,
+        "walksat_solve_rate": 1.0,
+        "walksat_mean_wall_ms": 1.6703,
+        "walksat_median_flips": 25,
+        "ratio_vs_strongest_digital": 0.77
+      }
+    ],
+    "critical_3sat_empirical_step_exponent": 0.473,
+    "petersen_tseitin_unsat_control": {
+      "family": "petersen_tseitin_3xor_unsat_15vars",
+      "n_modes": 15,
+      "oscillator_false_positives": 0,
+      "oscillator_min_unsat_parities": 1,
+      "gf2_rref_certified_unsat": true,
+      "gf2_rref_ops": 256,
+      "gf2_rref_wall_ms": 0.0606,
+      "epistemic_firewall": "GF(2) Gaussian elimination certifies Petersen-Tseitin UNSAT in O(n^3) because XOR is linear over F_2. This does NOT solve general hard non-linear UNSAT instances (e.g. pigeonhole / random 3-SAT UNSAT)."
+    },
+    "open_research_labels": {
+      "L_adapt": "OPEN (adaptive noise/coupling improves small-n solve rate, NOT proven polynomial scaling)",
+      "L_3col": "OPEN (3f Potts clears exact #400 TF24, NOT faster than CPU DSATUR)"
+    }
+  },
+  "section8_q_stability_epistemic_audit": {
+    "imported_external_results_not_reproved_by_prime": [
+      {
+        "claim": "Symmetric q-Stability Theorem for balanced Boolean functions on q in [1/2, 9]",
+        "source": "Javanmard, Mirrokni & Woodruff (Dec 7, 2026), arXiv:2612.11578; github.com/google-research/symmetric-q-stability-lean",
+        "status": "IMPORTED_EXTERNAL_REFERENCE",
+        "note": "Full external Lean formalization is 169.7 GiB; PRIME did NOT reprove the full theorem from scratch."
+      }
+    ],
+    "independently_verified_in_prime_lean4": [
+      {
+        "module": "holo/bill_and_ted/lean/BreakerNoiseGeometry.lean (#427)",
+        "theorem_count": 10,
+        "axioms": "pure Init (0 sorry, 0 Classical.choice)",
+        "scope": "Bonami-Beckner degree attenuation, Maj_3 rho=1/2 q=10 explicit failure witness (proving q=10 fails!), pre-noise chart advantage, post-noise invariance, E_rho optimum-flip witness."
+      },
+      {
+        "module": "holo/bill_and_ted/lean/SpiralIIIDualFieldAndFilter.lean (#429)",
+        "theorem_count": 11,
+        "axioms": "pure Init (0 sorry, 0 Classical.choice)",
+        "scope": "Normal-eq kappa^2, primal-dual linear kappa, |z| vs Re(z) correction, discrete HPD instability, oblique vs orthogonal P_1, exact K=4 rational filter, Jordan (z-lam)^{-2} blowup, q-stability real-supremum logic (Theorem 8), shortening criterion, Google C-B2 symbolic domination + auto-J0 positivity."
+      },
+      {
+        "module": "holo/bill_and_ted/lean/SpiralIIIExternalProofCompression.lean (#429)",
+        "theorem_count": 13,
+        "axioms": "pure Init + unmodified Google QStab/Cert/ClosureDefs.lean (0 sorry, 0 Classical.choice)",
+        "scope": "Real Lean 4 kernel verification of all 10 real Google C-B2 cells ci0..ci9 with 40/100 degree-26 V-obligations symbolically eliminated via proved domination lemmas."
+      }
+    ],
+    "explicitly_unproved_and_open": [
+      {
+        "claim": "Whether q = 9 is the exact real-valued supremum q* in [9, 10)",
+        "status": "EXPLICITLY_UNPROVED_OPEN",
+        "reason": "Proving P(9) and refuting P(10) via Maj_3 at rho=1/2 leaves all real values q in (9, 10) open (formally witnessed by SpiralIIIDualFieldAndFilter.q_stability_finite_counterexample_does_not_fix_real_supremum)."
+      },
+      {
+        "claim": "Direct transfer of balanced-function q-stability to rare-witness 3-SAT indicators",
+        "status": "EXPLICITLY_FALSE_IN_GENERAL",
+        "reason": "Rare-witness indicators have mean E[f] = 2^{-Theta(n)} << 1/2 and violate the balanced assumption E[f]=1/2."
+      }
+    ]
+  },
+  "section9_real_external_google_proof_compression": {
+    "upstream_source": {
+      "repo": "https://github.com/google-research/symmetric-q-stability-lean",
+      "commit_tree": "browse/QStab/Cert",
+      "files_verified_unmodified": 11,
+      "total_unmodified_bytes_incl_defs": 40741,
+      "unmodified_cert_files_bytes": 24824,
+      "unmodified_cert_files_lines": 660,
+      "lean_version": "leanprover/lean4:v4.31.0"
+    },
+    "five_separated_compression_axes": {
+      "axis_1_storage_file_size": {
+        "unmodified_cert_bytes": 24824,
+        "compressed_file_bytes": 13612,
+        "unmodified_cert_lines": 660,
+        "compressed_file_lines": 282,
+        "byte_compression_ratio": 1.824,
+        "line_compression_ratio": 2.34
+      },
+      "axis_2_generator_hoisting_ablation": {
+        "hoisting_only_kernel_s": 512.716,
+        "obligations_checked": 100,
+        "speedup_over_unmodified_x": 0.702,
+        "note": "Isolates pure polynomial hoisting (B, C, A, W, V0, V1 built once/cell) with ZERO mathematical obligations removed."
+      },
+      "axis_3_real_lean4_kernel_wall_time": {
+        "unmodified_google_10_files_s": 359.94,
+        "prime_compressed_file_s": 270.768,
+        "total_kernel_speedup_x": 1.329,
+        "symbolic_marginal_speedup_over_hoisted_x": 1.894,
+        "per_cell_unmodified_s": [
+          45.508,
+          34.09,
+          35.591,
+          31.302,
+          39.956,
+          28.449,
+          31.364,
+          44.256,
+          34.243,
+          35.181
+        ]
+      },
+      "axis_4_proof_term_olean_size": {
+        "unmodified_10_oleans_bytes": 310944,
+        "compressed_olean_bytes": 557344,
+        "olean_compression_ratio": 0.558
+      },
+      "axis_5_genuine_mathematical_obligation_elimination": {
+        "original_degree26_v_obligations": 100,
+        "remaining_degree26_v_obligations": 60,
+        "eliminated_degree26_v_obligations": 40,
+        "elimination_fraction": 0.4,
+        "replaced_by": "40 degree-13 single-.leaf sign checks (ZERO qmul, ZERO splits) + 2 pure-Init Lean 4 domination theorems + automatic convex-combination J0>0 elimination.",
+        "honest_boundary": "Center trapezoid t2=[-6,6] crosses zero of K0 - (R1+R0)*C inside every cell, so both V0 and V1 stay required on t2 (20/100)."
+      }
+    },
+    "discovery_and_verification_cost_accounting": {
+      "python_sign_grid_discovery_s": 0.015,
+      "domination_lemma_kernel_overhead_s": 0.478,
+      "compressed_total_with_discovery_s": 270.783,
+      "net_single_shot_kernel_time_saved_s": 89.157,
+      "axioms_verified": {
+        "all_13_theorems_checked": true,
+        "axioms_found": [
+          "propext",
+          "Quot.sound"
+        ],
+        "zero_classical_choice": true,
+        "zero_sorry": true
+      }
+    }
+  },
+  "section10_unified_shortening_model": {
+    "unified_cost_formula": "C_total(K) = C_disc + C_comp + C_prog + K * (C_enc + C_exec + C_dec + C_ver)",
+    "audit_table": [
+      {
+        "experiment": "#418-#419 Live POT Proof-Carrying Computation (256->4)",
+        "provenance": "LIVE_HARDWARE_PILOT",
+        "c_disc_comp_prog": "24.0 ms (offline Ho-Kalman + POT programming)",
+        "c_per_query_prime": "80.0 ms (live POT burst + digital witness decode/verify)",
+        "c_strongest_digital": "0.18 ms (CPU 256-state sparse matvec/direct solve)",
+        "single_shot_k1_wins_vs_digital": false,
+        "amortized_k_breakeven_vs_digital": "NONE (CPU still wins at N=256; milestone is live pipeline proof, not wall-time advantage)"
+      },
+      {
+        "experiment": "#424-#426 Riesz Contour vs Direct Constrained Solve (Ergodic N=24)",
+        "provenance": "SIMULATED_AND_LIVE_POT_CHRONOS_IX",
+        "c_disc_comp_prog": "0 ops (known Q)",
+        "c_per_query_prime": "6 shifted solves (M=12 conjugate-halved contour)",
+        "c_strongest_digital": "1 direct solve (I - Q + 1 1^T) pi = 1",
+        "single_shot_k1_wins_vs_digital": false,
+        "amortized_k_breakeven_vs_digital": "NONE on single-class ergodic chains; contour wins ONLY on interior spectral clusters or parallel multi-tone resonators"
+      },
+      {
+        "experiment": "POT Chronos IX 9H Equal-Residual Shortening (Abel vs EML, res<=0.32)",
+        "provenance": "LIVE_POT_HARDWARE_CHRONOS_IX",
+        "c_disc_comp_prog": "512 ops (384 discovery + 128 program)",
+        "c_per_query_prime": "1,072 ops / 320 ms (EML 4 steps)",
+        "c_strongest_digital": "880 ops / 240 ms (Abel baseline 3 steps)",
+        "single_shot_k1_wins_vs_digital": false,
+        "amortized_k_breakeven_vs_digital": "512 runs (honest live negative result at K=1!)"
+      },
+      {
+        "experiment": "#427 / POT Chronos IX Pre-Noise Degree-1 Chart (Port 6, sigma=0.85)",
+        "provenance": "LIVE_POT_HARDWARE_CHRONOS_IX",
+        "c_disc_comp_prog": "5 ops (GF(2) parity map + 1-port encode)",
+        "c_per_query_prime": "1.000 accuracy (single port readout, 1x shots)",
+        "c_strongest_digital": "0.500 accuracy on uncoded noisy physical channel (would require ~16x repeat averaging)",
+        "single_shot_k1_wins_vs_digital": true,
+        "amortized_k_breakeven_vs_digital": "K = 1 (immediate physical noise-budget win when channel noise is fixed!)"
+      },
+      {
+        "experiment": "#429 Factorized 3f Potts Oscillator vs DSATUR on Exact #400 TF24",
+        "provenance": "SIMULATED_CONTROLLED_BENCHMARK",
+        "c_disc_comp_prog": "0 ms (direct local edge coupling)",
+        "c_per_query_prime": "~15-35 ms Python oscillator simulation (24 modes vs 3^24 unary)",
+        "c_strongest_digital": "< 1 ms exact CPU DSATUR",
+        "single_shot_k1_wins_vs_digital": false,
+        "amortized_k_breakeven_vs_digital": "NONE on CPU; exponentially smaller than unary 3^24 mode count, requires native physical GHz/MHz oscillators for wall-time competitiveness"
+      },
+      {
+        "experiment": "#429 REAL Google Lean 4 C-B2 Proof Compression (ClosureCert0..9.lean)",
+        "provenance": "REAL_LEAN4_KERNEL_EXECUTION",
+        "c_disc_comp_prog": "0.015 s (Python degree-13 sign-grid discovery)",
+        "c_per_query_prime": "270.768 s real Lean 4 v4.31.0 kernel verification (60/100 deg-26 V checks)",
+        "c_strongest_digital": "359.940 s unmodified Google ClosureCert0..9.lean (100/100 deg-26 V checks)",
+        "single_shot_k1_wins_vs_digital": true,
+        "amortized_k_breakeven_vs_digital": "K = 1 GENUINE SINGLE-SHOT WIN (1.33x total speedup incl. discovery!)"
+      }
+    ],
+    "honest_k1_wins_count": 2,
+    "honest_k1_losses_count": 4
+  },
+  "generated_utc": "2026-12-10T21:49:15.495976+00:00",
+  "frozen_baselines_audit": {
+    "n_baselines_checked": 17,
+    "all_17_frozen_baselines_intact": true,
+    "per_baseline": {
+      "410_ctc_litmus": {
+        "exists": true,
+        "science_sha256": "4ab0a7c3586a0edb9fe6c59923532dead97cd70126bec238813c0b2531cf9159",
+        "ok": true
+      },
+      "411_bill_and_ted": {
+        "exists": true,
+        "science_sha256": "0af0120365f87f55e1bfcd168cba56de9f9b7356251568379d599e19f3f9f08f",
+        "ok": true
+      },
+      "412_temporal_closure": {
+        "exists": true,
+        "science_sha256": "302b63370c1fbc1274917a70376d086a6347226312af22aa5afd529683874f81",
+        "ok": true
+      },
+      "413_bill_and_ted_ii": {
+        "exists": true,
+        "science_sha256": "444939b6f8a74fc5511ac271aa0dc97560ee20d27728ba549fadc696770f55fc",
+        "ok": true
+      },
+      "414_bill_and_ted_iii": {
+        "exists": true,
+        "science_sha256": "5ec5254d71312f566462108c4adf8027ea743c3e101074549c91c8a0e03db473",
+        "ok": true
+      },
+      "415_eml_gen16": {
+        "exists": true,
+        "science_sha256": "2e48d8bff55fde16ef2ea0995ba2de37eb2d8806b3ae135cd0fdaa8aa30d99bb",
+        "ok": true
+      },
+      "416_bill_and_ted_iv": {
+        "exists": true,
+        "science_sha256": "78a1207f3e60e889e96acd83c168ddde6f94ce1c2a8ccdbafefd50e21cf16069",
+        "ok": true
+      },
+      "417_eml_gen17": {
+        "exists": true,
+        "science_sha256": "93ae14b323cd55a925b8957ad99dc6e90f4efae657f36d6b51ec6c5c8c836868",
+        "ok": true
+      },
+      "401_freeze_manifest": {
+        "verified_files": 7,
+        "ok": true
+      },
+      "418_bill_and_ted_v": {
+        "exists": true,
+        "science_sha256": "6ab35ed8ef521dbb7c1a564f20c823ecddf484152f1a6c60d6257dc52d4d622d",
+        "ok": true
+      },
+      "420_eml_gen18": {
+        "exists": true,
+        "science_sha256": "15f1e1cd20a7b65ba6783c16e1efaf461513d59b1e606315f92816f0bf04ca7e",
+        "ok": true
+      },
+      "421_eml_gen19": {
+        "exists": true,
+        "science_sha256": "b695805d43ff16b153bf78d6cc65bd10fc824774958fa7fab9baf843a93b6976",
+        "ok": true
+      },
+      "422_bill_and_ted_vi": {
+        "exists": true,
+        "science_sha256": "03b1ecf92dc7685ee50d8b1c788c2e88b31ab7373ba43c70f44d4a627ca9a606",
+        "ok": true
+      },
+      "423_bill_and_ted_vii": {
+        "exists": true,
+        "science_sha256": "a958e8740aca9371e80d9ed7a64c8675a084281a2ed7f96e23d3ac7684464e73",
+        "ok": true
+      },
+      "424_project_spiral": {
+        "exists": true,
+        "science_sha256": "80068582ca16fe642057561d2cdd70ab380e09b83a58790393a61f74745f64b5",
+        "ok": true
+      },
+      "426_spiral_ii": {
+        "exists": true,
+        "science_sha256": "b902570e9f5f4a0886eaa18b8440c947b27a905c95b2b076bf94ae63726ae86b",
+        "ok": true
+      },
+      "427_project_breaker": {
+        "exists": true,
+        "science_sha256": "b8a1636d796f4cc0d6cd5140e926145b51b5bdafc111a7082627a0db537e529f",
+        "ok": true
+      }
+    }
+  },
+  "wall_time_s": 0.956,
+  "science_sha256": "beefed914f7765827c967b57db9fc50182819f7f806661cd02bb48e49478d2e0"
+}

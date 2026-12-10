@@ -1,0 +1,71 @@
+{
+  "source_repo": "https://github.com/google-research/symmetric-q-stability-lean",
+  "files": {
+    "ClosureDefs.lean": {
+      "bytes": 15917,
+      "lines": 298,
+      "sha256": "cf7670c4f4d262becb8079c4e3967fe8422ad8488bdd5577427b2fb4f0850d36",
+      "git_blob_sha": "b7dcfb9761076ebd8e2f42ea07b95982b264f308"
+    },
+    "ClosureCert0.lean": {
+      "bytes": 2576,
+      "lines": 66,
+      "sha256": "25b9e5c4f9719485469a463ca12914f5142331d4821345b65ffd04ca32b409b6",
+      "git_blob_sha": "cc9fee2d98f632f4e6a340319ddcfaa1f5b0dbed"
+    },
+    "ClosureCert1.lean": {
+      "bytes": 2468,
+      "lines": 66,
+      "sha256": "6b9c091797410ca08c6af5f4254ace3e8e820f666d18502a319c0bea5ae3a24b",
+      "git_blob_sha": "b918c134690ab3e278244c351717cc9d34853786"
+    },
+    "ClosureCert2.lean": {
+      "bytes": 2444,
+      "lines": 66,
+      "sha256": "2e363bf282c67323d3a819b13a93b90e46e0917e2585d81bc033dbea78f727d5",
+      "git_blob_sha": "82d714a76132b24f7c827a4f695268192c466e26"
+    },
+    "ClosureCert3.lean": {
+      "bytes": 2456,
+      "lines": 66,
+      "sha256": "cad1f16ac9f5ded08b7458c59bc4510a715511cd0998f38921bdd2a54eabebbc",
+      "git_blob_sha": "b904867c08eef0f96c82f17271996b4de1d87d5f"
+    },
+    "ClosureCert4.lean": {
+      "bytes": 2456,
+      "lines": 66,
+      "sha256": "479638b35e055e008a84f0762de25c2c5688b235d4edcb34175276076f9317cf",
+      "git_blob_sha": "fedd76256f2871ff3a06d46dc25fd5ab019c6c1c"
+    },
+    "ClosureCert5.lean": {
+      "bytes": 2468,
+      "lines": 66,
+      "sha256": "434a92df728418db844a1eac1620b2befbff5666aa0d0988c5308587d5c9a474",
+      "git_blob_sha": "c055ee003b12b0388df9f9652b9407325f199c24"
+    },
+    "ClosureCert6.lean": {
+      "bytes": 2492,
+      "lines": 66,
+      "sha256": "214ea455f17e1322ec93abcfbcea55c14437d441df3c6cd748cb05634085e294",
+      "git_blob_sha": "723b4e238c0b2281e5446176f70305483fa59bf7"
+    },
+    "ClosureCert7.lean": {
+      "bytes": 2480,
+      "lines": 66,
+      "sha256": "38ec6411eea2ba05267665845a8227ac7d4bef372d1e136450a401855170aba0",
+      "git_blob_sha": "2bc0a58484476d10213ee1204395c628c23fb54a"
+    },
+    "ClosureCert8.lean": {
+      "bytes": 2492,
+      "lines": 66,
+      "sha256": "afbc15963d0229d327133937080d2350b2c91dff77502b5fd8daf3262e27276d",
+      "git_blob_sha": "891ea9d502b881337ca19a424267e7e78cee76e7"
+    },
+    "ClosureCert9.lean": {
+      "bytes": 2492,
+      "lines": 66,
+      "sha256": "ccf14184a02b24b84111596ad41d01e361eb1718892d1b151f01a72c4af4e995",
+      "git_blob_sha": "37bf3792d883405d238fb82b3f589dc010b02864"
+    }
+  }
+}

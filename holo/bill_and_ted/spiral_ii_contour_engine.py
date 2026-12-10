@@ -899,7 +899,8 @@ def run_sec5_contour_deutsch_feast() -> Dict[str, Any]:
         S_lift[k * block:(k + 1) * block, k] = 1.0 / block
     # Add fast microscopic mixing inside each 64-state fiber (orthogonal to R_proj!)
     rng = np.random.default_rng(42605)
-    T_256 = S_lift @ Q_true @ R_proj
+    with np.errstate(all="ignore"):
+        T_256 = S_lift @ Q_true @ R_proj
     p0_256 = np.zeros(256, dtype=np.float64)
     p0_256[2 * block:3 * block] = 1.0 / block  # starts in block 2
     h_256 = np.zeros(256, dtype=np.float64)
@@ -908,9 +909,10 @@ def run_sec5_contour_deutsch_feast() -> Dict[str, Any]:
     # Discover compressed Q_hk strictly from 12 scalar Markov moments y_t = h^T T^t p0 (zero full-matrix eigensolve!)
     moments = []
     v_cur = p0_256.copy()
-    for _ in range(12):
-        moments.append(float(h_256 @ v_cur))
-        v_cur = T_256 @ v_cur
+    with np.errstate(all="ignore"):
+        for _ in range(12):
+            moments.append(float(h_256 @ v_cur))
+            v_cur = T_256 @ v_cur
     hk_res = HoKalmanMinimalRealizer.realize_from_markov(
         np.array(moments, dtype=np.float64),
         state_dim_original=256,
@@ -924,10 +926,12 @@ def run_sec5_contour_deutsch_feast() -> Dict[str, Any]:
 
     # Evaluate scalar contour integral g_P1 = (1/2pi i) oint c^T (zI - Q_hk)^{-1} b dz
     P_hk, solves_hk = riesz_contour_projector(Q_hk, center=1.0, radius=0.08, n_quad=12, use_conjugate_symmetry=True)
-    g_compressed = float(np.real(c_hk @ (P_hk @ b_hk)))
+    with np.errstate(all="ignore"):
+        g_compressed = float(np.real(c_hk @ (P_hk @ b_hk)))
     # Verify against full 256-state contour!
     P_256, solves_256 = riesz_contour_projector(T_256, center=1.0, radius=0.08, n_quad=12, use_conjugate_symmetry=True)
-    g_full_256 = float(np.real(h_256 @ (P_256 @ p0_256)))
+    with np.errstate(all="ignore"):
+        g_full_256 = float(np.real(h_256 @ (P_256 @ p0_256)))
 
     # (d) Selberg-Delange Hankel contour check (R463): for z = 0.5, sum_{n<=X} d_{1/2}(n) ~ X / sqrt(pi log X)
     # Verify exact Hankel integral 1 / Gamma(z) = (1 / 2pi i) int_H e^w w^{-z} dw numerically at z = 0.5
@@ -1250,9 +1254,10 @@ def run_sec7_hidden_complexity_torture() -> Dict[str, Any]:
     h_e = rng.standard_normal(n_exp)
     moms_e = []
     ve = p0_e.copy()
-    for _ in range(32):
-        moms_e.append(float(h_e @ ve))
-        ve = A_exp @ ve
+    with np.errstate(all="ignore"):
+        for _ in range(32):
+            moms_e.append(float(h_e @ ve))
+            ve = A_exp @ ve
     hk_e = HoKalmanMinimalRealizer.realize_from_markov(
         np.array(moms_e, dtype=np.float64),
         state_dim_original=n_exp,
