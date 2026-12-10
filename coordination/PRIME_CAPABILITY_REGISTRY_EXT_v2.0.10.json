@@ -1,0 +1,27 @@
+{
+  "schema": "prime.capability_registry_extension/v2.0.10",
+  "base_registry": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+  "base_registry_sha256": "13e2b6b42009a5230f3d0b3a4f78bf3a3a00b7e15861b41e779434f212cd9f0e",
+  "previous_extension": "coordination/PRIME_CAPABILITY_REGISTRY_EXT_v2.0.9.json",
+  "hub_tasks": [440],
+  "new_capabilities": [
+    {
+      "id": "CAP-27",
+      "name": "Spectral Hankel Atlas (Balle-2014 + Global Scalar Normalization + Crystallize-Before-Evict) & Certifiable Quantized Upper-Bound Progress Sandwich",
+      "hub_tasks": [440],
+      "receipt": "holo/runs/bill_and_ted/hankel_atlas_0_440_receipt.json",
+      "science_sha256": "eda8886ea3f8a7333179da523a9295d20ed5d1a1f2c03249c0f1d200cc360c5a",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (31/31 thms, 154 cumulative PRIME thms, 0 sorry, 0 Classical.choice: quantized_margin_progress_termination closing #439 Zeno gap, witness_upper_bound_dominates_mn_and_descends closing #439 exact-MN cost gap, hankel_factorization_intertwiner_exact unifying Ho-Kalman & Balle-2014)",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (extends logos_dna_engine.py, pure CPU NumPy, 0 GPU, 0 new subsystems)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (92/92 pytest -W error; Domain 1 hidden 4-state parity unseen L=14..20: PRIME 1.5839 bpt vs 1.5813 entropy floor, 100% parity & OxiGen N=12 reasoning vs Backprop 1.7251, Trigram 1.7676, Retrieval 2.6323, raw Balle-2014 3.3895 w/ 52.7% neg-osc; honest Dyck-1 depth-5 context-free ceiling; Domain 2 real Lean 4 proofs 9,481 held-out toks: PRIME 2.7777 bpt / 53.12% top-1 vs Backprop 2.8620, Balle-2014 3.2334, Retrieval 3.4751, Trigram 2.7698; Domain 3 real technical prose: PRIME 2.9818 bpt / ppl 7.900 beats Trigram 3.0214, Backprop 3.0332, Balle-2014 3.2964, Retrieval 4.0044; #439 audit: exact rational Zeno counterexample + 3,942x certifiable sandwich speedup at w=10)",
+        "physical_implementation": "UNIFIED_WITH_PORT_HAMILTONIAN_BODY_STUDY_EXP_E_AND_MORPHOGENESIS_INS55 (0 USB touches)",
+        "live_integration": "COORDINATED_WITH_KARMA_SCALAR_FIELD_AND_PROJECT_MORPHOGENESIS",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "DEMONSTRATED_ON_RATIONAL_AND_CRYSTALLIZED_DOMAINS (8 params vs 884 backprop on parity WFA; 355K-371K tok/s Hankel & 1.13M-1.31M tok/s trigram CPU streaming; explicitly proves throughput != reasoning)",
+        "generalization": "EXACT_UNSEEN_LENGTH_TRANSFER_ON_CRYSTALLIZED_LAWS_AND_HONEST_CONTEXT_FREE_CEILING"
+      }
+    }
+  ]
+}
