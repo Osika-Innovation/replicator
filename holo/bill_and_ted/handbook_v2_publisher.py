@@ -47,6 +47,7 @@ RECEIPT_431_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "logos_dna_semiosis
 RECEIPT_434_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "invariant_dna_0_434_receipt.json"
 RECEIPT_436_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "depth_law_0_436_receipt.json"
 RECEIPT_439_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "port_hamiltonian_dna_0_439_receipt.json"
+RECEIPT_440_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "hankel_atlas_0_440_receipt.json"
 
 OUT_HTML = PUB_DIR / "index.html"
 OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
@@ -695,14 +696,14 @@ def build_handbook_html(
 <div class="layout">
   <aside class="no-print">
     <div class="brand">PRIME Handbook 2.0</div>
-    <div class="ver">Release v2.0.9 · 2026-12-11 · #401–#439</div>
+    <div class="ver">Release v2.0.10 · 2026-12-11 · #401–#440</div>
     <div class="nav-actions">
       <a class="btn" href="architecture_explorer_v2.html">Open Interactive Explorer v2</a>
       <a class="btn sec" href="PRIME_Engineering_Handbook_v2.0.pdf">Download PDF Edition</a>
       <a class="btn sec" href="#live-registry">Jump to Capability Registry</a>
       <a class="btn sec" href="#changelog">Versioned Changelog</a>
     </div>
-    <div style="font-size:0.72rem;text-transform:uppercase;color:var(--muted);margin:8px 0 4px;font-weight:700;">25-Section Contents</div>
+    <div style="font-size:0.72rem;text-transform:uppercase;color:var(--muted);margin:8px 0 4px;font-weight:700;">26-Section Contents</div>
     {toc_links}
   </aside>
   <main>
@@ -793,8 +794,9 @@ def build_registry_driven_explorer_html(
     rec434: Optional[Dict[str, Any]] = None,
     rec436: Optional[Dict[str, Any]] = None,
     rec439: Optional[Dict[str, Any]] = None,
+    rec440: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#439."""
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#440."""
     reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
     r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
     r424_json = json.dumps(rec424 or {}, separators=(",", ":"), ensure_ascii=True)
@@ -805,12 +807,13 @@ def build_registry_driven_explorer_html(
     r434_json = json.dumps(rec434 or {}, separators=(",", ":"), ensure_ascii=True)
     r436_json = json.dumps(rec436 or {}, separators=(",", ":"), ensure_ascii=True)
     r439_json = json.dumps(rec439 or {}, separators=(",", ":"), ensure_ascii=True)
+    r440_json = json.dumps(rec440 or {}, separators=(",", ":"), ensure_ascii=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#439)</title>
+<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#440)</title>
 <style>
   :root {{
     --bg:#070b12; --panel:#0f1624; --panel2:#151f33; --border:#23324e;
@@ -858,14 +861,14 @@ def build_registry_driven_explorer_html(
 <div class="wrap">
   <header>
     <div>
-      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#439)</span></h1>
-      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+10 × 8-axis single source) · Live POT Chronos VI–IX &amp; Steel of Theseus · EML #428–#435 · DNA, Depth-Law &amp; Port-Hamiltonian (#431–#439) · <a href="index.html">Back to Handbook 2.0</a></div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#440)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+11 × 8-axis single source) · Live POT Chronos VI–IX &amp; Steel of Theseus · EML #428–#435 · DNA, Port-Hamiltonian &amp; Hankel Atlas (#431–#440) · <a href="index.html">Back to Handbook 2.0</a></div>
     </div>
     <div class="mono" id="hdr-sha"></div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+10×8)</button>
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+11×8)</button>
     <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Ledger</button>
     <button class="tab-btn" data-t="isa">3. PRIME ISA &amp; Scheduler</button>
     <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H)</button>
@@ -876,6 +879,7 @@ def build_registry_driven_explorer_html(
     <button class="tab-btn" data-t="dna">9. Mathematical DNA, Theseus &amp; Blind Invariants (#431/#434)</button>
     <button class="tab-btn" data-t="depth">10. Depth-Law &amp; Valiant Holographic DNA (#436)</button>
     <button class="tab-btn" data-t="port">11. Port-Hamiltonian, Redheffer ★ &amp; Progress Φ (#439)</button>
+    <button class="tab-btn" data-t="hankel">12. Spectral Hankel Atlas &amp; #439 Audit (#440)</button>
   </div>
 
   <div id="pane-reg" class="pane active">
@@ -1089,6 +1093,28 @@ def build_registry_driven_explorer_html(
       </div>
     </div>
   </div>
+  <div id="pane-hankel" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Domain 1: Structured Symbolic Sequences (Unseen L = 14..20 Parity WFA, OxiGen N = 12 &amp; Dyck-1 Ceiling)</h2>
+        <div id="hankel-d1-table"></div>
+      </div>
+      <div class="card">
+        <h2>Domains 2 &amp; 3: Real Frozen Lean 4 Proofs (9,481 Test Toks) &amp; Technical Prose (2,111 Test Toks) — CPU-Only</h2>
+        <div id="hankel-d23-table"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Honest Audit of #439 Progress Theorem: Zeno Counterexample &amp; Certifiable Sandwich (rank(H<sub>sub</sub>) ≤ MN ≤ U<sub>cert</sub>)</h2>
+        <div id="hankel-audit-table"></div>
+      </div>
+      <div class="card">
+        <h2>Scalar-Field + Morphogenesis (INS-55) + Balle-2014 Unification &amp; Lean 4 Ledger (31/31, 154 Cumulative)</h2>
+        <div id="hankel-synth-table"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1102,13 +1128,14 @@ const R431 = {r431_json};
 const R434 = {r434_json};
 const R436 = {r436_json};
 const R439 = {r439_json};
+const R440 = {r440_json};
 
 document.getElementById("hdr-sha").textContent =
   "reg=" + REGISTRY.registry_sha256.slice(0, 8) +
-  (R431.science_sha256 ? " | #431=" + R431.science_sha256.slice(0, 8) : "") +
   (R434.science_sha256 ? " | #434=" + R434.science_sha256.slice(0, 8) : "") +
   (R436.science_sha256 ? " | #436=" + R436.science_sha256.slice(0, 8) : "") +
-  (R439.science_sha256 ? " | #439=" + R439.science_sha256.slice(0, 8) : "");
+  (R439.science_sha256 ? " | #439=" + R439.science_sha256.slice(0, 8) : "") +
+  (R440.science_sha256 ? " | #440=" + R440.science_sha256.slice(0, 8) : "");
 
 document.querySelectorAll(".tab-btn").forEach(b => {{
   b.onclick = () => {{
@@ -1703,6 +1730,48 @@ if (R439 && R439.experiment_1_stokes_dirac_redheffer_replicator) {{
     `<tr><td>#437 Project Logos CAT-MODA Sync</td><td class="mono">13 pure-Init thms · T=50 saddle 2.95e-13 vs 9.91e8 · 10<sup>18</sup> warp</td><td class="good">SYNCED</td></tr>` +
     `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--muted);margin-top:8px;">dual_run=${{R439.dual_run_bit_identical}} · sha=${{R439.science_sha256.slice(0, 12)}} · P_vs_NP=${{R439.epistemic_contract.p_vs_np_claim}} · 0 USB touches · 0 new subsystems.</p>`;
 }}
+
+if (R440 && R440.domain_1_structured_symbolic) {{
+  const d1 = R440.domain_1_structured_symbolic;
+  const t1a = d1.task_1a_hidden_4state_parity_wfa_unseen_L14_to_20;
+  const t1b = d1.task_1b_oxigen_unseen_length_N8_to_N12_reasoning;
+  const t1c = d1.task_1c_nonrational_dyck1_honest_ceiling;
+  document.getElementById("hankel-d1-table").innerHTML =
+    `<table><thead><tr><th>Model (Entropy Floor=${{t1a.true_entropy_floor_bits}} bpt)</th><th>bpt / PPL</th><th>Params</th><th>Unseen L≥10 Parity</th></tr></thead><tbody>` +
+    `<tr><td><strong>PRIME Spectral Hankel + CBE</strong></td><td class="good">${{t1a.prime_hankel_atlas_cbe.bits_per_tok}} / ${{t1a.prime_hankel_atlas_cbe.perplexity}}</td><td class="good">${{t1a.prime_hankel_atlas_cbe.n_params}}</td><td class="good">${{(t1a.prime_hankel_atlas_cbe.unseen_L10plus_parity_reasoning_acc*100).toFixed(1)}}%</td></tr>` +
+    `<tr><td>Small CPU Backprop MLP</td><td class="mono">${{t1a.small_cpu_backprop_lm.bits_per_tok}} / ${{t1a.small_cpu_backprop_lm.perplexity}}</td><td class="mono">${{t1a.small_cpu_backprop_lm.n_params_or_entries}}</td><td class="warn">ctx-3 blind</td></tr>` +
+    `<tr><td>Backoff Trigram</td><td class="mono">${{t1a.backoff_ngram.bits_per_tok}} / ${{t1a.backoff_ngram.perplexity}}</td><td class="mono">${{t1a.backoff_ngram.n_params_or_entries}}</td><td class="warn">${{(t1a.backoff_ngram.unseen_L10plus_parity_reasoning_acc*100).toFixed(1)}}%</td></tr>` +
+    `<tr><td>Prefix-Suffix Retrieval</td><td class="mono">${{t1a.prefix_suffix_retrieval.bits_per_tok}} / ${{t1a.prefix_suffix_retrieval.perplexity}}</td><td class="mono">${{t1a.prefix_suffix_retrieval.n_params_or_entries}}</td><td class="warn">lookup only</td></tr>` +
+    `<tr><td>Balle-2014 Raw WFA (rank 4)</td><td class="bad">${{t1a.balle2014_spectral_wfa.bits_per_tok}} / ${{t1a.balle2014_spectral_wfa.perplexity}}</td><td class="mono">${{t1a.balle2014_spectral_wfa.n_params}}</td><td class="warn">${{(t1a.balle2014_spectral_wfa.unseen_L10plus_parity_reasoning_acc*100).toFixed(1)}}% (${{(t1a.balle2014_spectral_wfa.neg_prob_oscillation_rate*100).toFixed(1)}}% neg-osc)</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">OxiGen N=8→N=12 unseen exact reasoning: <strong>${{(t1b.unseen_N12_exact_reasoning_acc*100).toFixed(0)}}%</strong> (z=[${{t1b.prime_crystallized_charge_vector.join(",")}}]) · Honest Dyck-1 context-free ceiling: rank-4 WFA fails unseen depth 5 (${{t1c.score_balanced_depth5}} vs ${{t1c.score_unbalanced_depth5}}).</p>`;
+
+  const d2 = R440.domain_2_real_lean4_proofs;
+  const d3 = R440.domain_3_real_natural_language;
+  document.getElementById("hankel-d23-table").innerHTML =
+    `<table><thead><tr><th>CPU Baseline</th><th>Lean 4 Proofs bpt / top-1</th><th>Tech Prose bpt / top-1</th><th>Neg-Osc / Notes</th></tr></thead><tbody>` +
+    `<tr><td><strong>PRIME Hankel + 1 Global Scalar</strong></td><td class="good">${{d2.prime_hankel_atlas_cbe.bits_per_tok}} / ${{(d2.prime_hankel_atlas_cbe.top1_acc*100).toFixed(2)}}%</td><td class="good">${{d3.prime_hankel_atlas_cbe.bits_per_tok}} / ${{(d3.prime_hankel_atlas_cbe.top1_acc*100).toFixed(2)}}% (BEST)</td><td class="good">β=${{d2.prime_hankel_atlas_cbe.global_scalar_beta}} / ${{d3.prime_hankel_atlas_cbe.global_scalar_beta}} · 0% forget</td></tr>` +
+    `<tr><td>Backoff Trigram</td><td class="good">${{d2.backoff_ngram.bits_per_tok}} / ${{(d2.backoff_ngram.top1_acc*100).toFixed(2)}}%</td><td class="mono">${{d3.backoff_ngram.bits_per_tok}} / ${{(d3.backoff_ngram.top1_acc*100).toFixed(2)}}%</td><td class="mono">1.13–1.31M tok/s CPU</td></tr>` +
+    `<tr><td>Small CPU Backprop MLP</td><td class="mono">${{d2.small_cpu_backprop_lm.bits_per_tok}} / ${{(d2.small_cpu_backprop_lm.top1_acc*100).toFixed(2)}}%</td><td class="mono">${{d3.small_cpu_backprop_lm.bits_per_tok}} / ${{(d3.small_cpu_backprop_lm.top1_acc*100).toFixed(2)}}%</td><td class="mono">Adam CPU backprop</td></tr>` +
+    `<tr><td>Balle-2014 Raw WFA (rank 10)</td><td class="warn">${{d2.balle2014_spectral_wfa.bits_per_tok}} / ${{(d2.balle2014_spectral_wfa.top1_acc*100).toFixed(2)}}%</td><td class="warn">${{d3.balle2014_spectral_wfa.bits_per_tok}} / ${{(d3.balle2014_spectral_wfa.top1_acc*100).toFixed(2)}}%</td><td class="bad">${{(d2.balle2014_spectral_wfa.neg_prob_oscillation_rate*100).toFixed(1)}}% / ${{(d3.balle2014_spectral_wfa.neg_prob_oscillation_rate*100).toFixed(1)}}% neg-osc!</td></tr>` +
+    `<tr><td>Prefix-Suffix Retrieval</td><td class="bad">${{d2.prefix_suffix_retrieval.bits_per_tok}} / ${{(d2.prefix_suffix_retrieval.top1_acc*100).toFixed(2)}}%</td><td class="bad">${{d3.prefix_suffix_retrieval.bits_per_tok}} / ${{(d3.prefix_suffix_retrieval.top1_acc*100).toFixed(2)}}%</td><td class="mono">63K / 23K entries</td></tr>` +
+    `</tbody></table><p class="warn" style="font-size:0.73rem;margin-top:8px;">Parzival Audit: Streaming at 355K–1.31M tok/s on CPU proves ZERO reasoning by itself (raw Balle WFA trails n-grams &amp; backprop on open text until stabilized by global normalization or symbolic crystallization). Test UNK frac disclosed: Lean ${{(d2.test_unk_fraction*100).toFixed(1)}}%, Prose ${{(d3.test_unk_fraction*100).toFixed(1)}}%.</p>`;
+
+  const a4 = R440.part_4_audit_of_439_progress_and_certifiable_bounds;
+  const rowsS = a4.defect_2_exact_mn_intractability_fixed_by_sandwich.width_scaling_table;
+  document.getElementById("hankel-audit-table").innerHTML =
+    `<table><thead><tr><th>Width w</th><th>Exact MN O(4<sup>w</sup>)</th><th>Certifiable Ops</th><th>Reduction</th><th>LB ≤ MN ≤ U<sub>cert</sub></th><th>ΔU (≥1)</th></tr></thead><tbody>` +
+    rowsS.map(r => `<tr><td class="mono">w=${{r.cut_width_w}}</td><td class="warn">${{r.exact_mn_bruteforce_entries_4pow_w.toLocaleString()}}</td><td class="good">${{r.cert_ops_poly}}</td><td class="good">${{r.certification_work_reduction_x}}×</td><td class="good">${{r.sampled_hankel_lower_bound}} ≤ ${{r.true_mn_rank}} ≤ ${{r.certified_witness_upper_bound_U_after}}</td><td class="mono">-${{r.integer_descent_delta_U}}</td></tr>`).join("") +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--amber);margin-top:8px;">Defect 1 (#439 Zeno Gap): exact rational Φ<sub>k</sub>=1+2<sup>−k</sup> gives 100/100 ΔΦ&gt;0 yet fails to terminate → fixed by Lean Thm 23 (U<sub>k</sub>+k·δ<sub>min</sub>≤U<sub>0</sub>). Expander w=8: sampled Hankel LB=${{a4.defect_2_exact_mn_intractability_fixed_by_sandwich.expander_w8_sampled_hankel_lb_refutes_low_rank}} refutes low-rank collapse instantly.</p>`;
+
+  const la40 = R440.lean_audit;
+  document.getElementById("hankel-synth-table").innerHTML =
+    `<table><thead><tr><th>Unified Concept</th><th>Verified Bridge</th><th>Status</th></tr></thead><tbody>` +
+    `<tr><td>Ho–Kalman = Balle-2014 Spectral WFA</td><td class="mono">Lean Thm 25: P<sup>+</sup>(P A<sub>σ</sub> S)S<sup>+</sup> = A<sub>σ</sub></td><td class="good">PROVED (0 CHOICE)</td></tr>` +
+    `<tr><td>Karma Scalar Field (the_scalar_field.html §6)</td><td class="mono">Local law + 1 global scalar (6/6 aufbau vs 0/6 bare; β<sub>global</sub>)</td><td class="good">UNIFIED</td></tr>` +
+    `<tr><td>Project Morphogenesis &amp; PHS Body (INS-55)</td><td class="mono">10-param PHS 0.326 OOD &amp; 0% passivity fail vs 724-param MLP 1.926 (100% fail)</td><td class="good">SAME OPERATION</td></tr>` +
+    `<tr><td>Lean 4 Pure-Init Suite (v4.29.1 &amp; v4.31.0)</td><td class="mono">${{la40.theorem_count_checked}}/31 thms in LogosDnaSemiosisTheseus.lean (154 cumulative)</td><td class="good">0 SORRY · 0 CHOICE</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--muted);margin-top:8px;">dual_run=${{R440.dual_run_bit_identical}} · sha=${{R440.science_sha256.slice(0, 12)}} · CPU-only (0 GPU, 0 USB) · 92/92 pytest PASS.</p>`;
+}}
 </script>
 </body>
 </html>
@@ -1798,12 +1867,13 @@ def publish_handbook_v2() -> Dict[str, Any]:
     rec434 = json.loads(RECEIPT_434_PATH.read_text(encoding="utf-8")) if RECEIPT_434_PATH.exists() else {}
     rec436 = json.loads(RECEIPT_436_PATH.read_text(encoding="utf-8")) if RECEIPT_436_PATH.exists() else {}
     rec439 = json.loads(RECEIPT_439_PATH.read_text(encoding="utf-8")) if RECEIPT_439_PATH.exists() else {}
+    rec440 = json.loads(RECEIPT_440_PATH.read_text(encoding="utf-8")) if RECEIPT_440_PATH.exists() else {}
 
     handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
     OUT_HTML.write_text(handbook_html, encoding="utf-8")
 
     explorer_html = build_registry_driven_explorer_html(
-        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439
+        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440
     )
     OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
 
@@ -1836,8 +1906,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "schema": "prime.handbook_release_manifest/v2.0",
         "release_version": "2.0.0",
-        "edition_patch": "2.0.9",
-        "hub_task": 439,
+        "edition_patch": "2.0.10",
+        "hub_task": 440,
         "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
         "canonical_handbook_sha256": canonical_sha,
         "canonical_source_sync_verified": canonical_sha == mirror_sha,
@@ -1863,6 +1933,7 @@ def publish_handbook_v2() -> Dict[str, Any]:
         "receipt_434_sha256": rec434.get("science_sha256", ""),
         "receipt_436_sha256": rec436.get("science_sha256", ""),
         "receipt_439_sha256": rec439.get("science_sha256", ""),
+        "receipt_440_sha256": rec440.get("science_sha256", ""),
         "artifacts": {
             fp.name: {
                 "repo_rel_path": str(fp.relative_to(ROOT)),

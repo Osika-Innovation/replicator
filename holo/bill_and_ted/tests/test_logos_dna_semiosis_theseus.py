@@ -12,6 +12,7 @@ from holo.bill_and_ted.logos_dna_engine import (
     SubstrateIntertwiner,
     exact_rational_nullspace,
     run_depth_law_0,
+    run_hankel_atlas_0,
     run_invariant_dna_0,
     run_logos_dna_suite,
     run_port_hamiltonian_dna_0,
@@ -19,6 +20,7 @@ from holo.bill_and_ted.logos_dna_engine import (
 )
 from holo.bill_and_ted.logos_dna_lab import (
     DEPTH_RECEIPT_PATH,
+    HANKEL_RECEIPT_PATH,
     INVARIANT_RECEIPT_PATH,
     LEAN_PATH,
     PORT_RECEIPT_PATH,
@@ -32,7 +34,7 @@ def test_lean_dna_module_zero_sorry_zero_classical() -> None:
     audit = _check_lean_module()
     assert audit["verified"] is True
     assert audit["returncode"] == 0
-    assert audit["theorem_count_checked"] == 28
+    assert audit["theorem_count_checked"] == 31
     assert audit["zero_sorry"] is True
     assert audit["zero_classical_choice"] is True
     assert audit["zero_stderr_warnings"] is True
@@ -342,3 +344,43 @@ def test_port_hamiltonian_redheffer_six_substrates_and_progress() -> None:
     assert e3["regime_4_steiner_pair_er_anti_progress_control"]["rejected_by_progress_gate"] is True
     assert e3["regime_5_split_equality_w6_expander_wall"]["exact_mn_rank"] == 64
     assert e3["regime_5_split_equality_w6_expander_wall"]["honestly_abstained_no_false_progress"] is True
+
+
+def test_hankel_atlas_0_cpu_benchmark_and_439_audit() -> None:
+    assert HANKEL_RECEIPT_PATH.exists()
+    saved = json.loads(HANKEL_RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_hankel_atlas_0()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+    assert saved["lean_audit"]["theorem_count_checked"] == 31
+
+    d1 = live["domain_1_structured_symbolic"]
+    t1a = d1["task_1a_hidden_4state_parity_wfa_unseen_L14_to_20"]
+    assert t1a["prime_hankel_atlas_cbe"]["zero_train_contradictions"] is True
+    assert t1a["prime_hankel_atlas_cbe"]["unseen_L10plus_parity_reasoning_acc"] == 1.0
+    assert t1a["prime_hankel_atlas_cbe"]["bits_per_tok"] < t1a["backoff_ngram"]["bits_per_tok"]
+    assert t1a["prime_hankel_atlas_cbe"]["bits_per_tok"] < t1a["small_cpu_backprop_lm"]["bits_per_tok"]
+
+    t1b = d1["task_1b_oxigen_unseen_length_N8_to_N12_reasoning"]
+    assert t1b["unseen_N12_exact_reasoning_acc"] == 1.0
+
+    t1c = d1["task_1c_nonrational_dyck1_honest_ceiling"]
+    assert t1c["finite_rank_wfa_hits_context_free_ceiling"] is True
+
+    d2 = live["domain_2_real_lean4_proofs"]
+    assert d2["train_tokens"] > 1000 and d2["test_tokens"] > 500
+    assert d2["prime_hankel_atlas_cbe"]["bits_per_tok"] < d2["balle2014_spectral_wfa"]["bits_per_tok"]
+    assert d2["prime_hankel_atlas_cbe"]["bits_per_tok"] < d2["prefix_suffix_retrieval"]["bits_per_tok"]
+
+    d3 = live["domain_3_real_natural_language"]
+    assert d3["train_tokens"] > 1000 and d3["test_tokens"] > 300
+    assert d3["prime_hankel_atlas_cbe"]["bits_per_tok"] < d3["balle2014_spectral_wfa"]["bits_per_tok"]
+
+    a4 = live["part_4_audit_of_439_progress_and_certifiable_bounds"]
+    assert a4["defect_1_zeno_gap_in_439_audited"]["zeno_100steps_all_delta_positive"] is True
+    assert a4["defect_1_zeno_gap_in_439_audited"]["zeno_failed_to_terminate"] is True
+    rows = a4["defect_2_exact_mn_intractability_fixed_by_sandwich"]["width_scaling_table"]
+    assert len(rows) == 4
+    assert all(r["sandwich_exact_lb_eq_mn_eq_ub"] for r in rows)
+    assert rows[-1]["certification_work_reduction_x"] > 1000.0
+    assert a4["defect_2_exact_mn_intractability_fixed_by_sandwich"]["expander_w8_sampled_hankel_lb_refutes_low_rank"] == 16
