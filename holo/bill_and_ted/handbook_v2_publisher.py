@@ -26,7 +26,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from tools.cto_git import scan_privacy_violations
 
@@ -39,6 +39,7 @@ LIVE_419_RECEIPT_PATH = ROOT / "coordination" / "PRIME_INTEGRATION_RECEIPT_419_P
 CHANGELOG_PATH = ROOT / "coordination" / "HANDBOOK_2_0_CHANGELOG.md"
 RECEIPT_422_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "bill_and_ted_vi_422_receipt.json"
 RECEIPT_423_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "bill_and_ted_vii_423_receipt.json"
+RECEIPT_424_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "project_spiral_424_receipt.json"
 
 OUT_HTML = PUB_DIR / "index.html"
 OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
@@ -65,6 +66,7 @@ def _pretty_math(expr: str) -> str:
     s = expr.strip()
     # Handle structured commands first (recursive inner braces)
     s = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1)/(\2)", s)
+    s = re.sub(r"\\sqrt\{([^{}]+)\}", r"√\1", s)
     s = re.sub(r"\\overline\{([^{}]+)\}", r"conj(\1)", s)
     s = re.sub(r"\\tilde\{([^{}]+)\}", r"\1̃", s)
     s = re.sub(r"\\operatorname\{([^{}]+)\}", r"\1", s)
@@ -88,6 +90,9 @@ def _pretty_math(expr: str) -> str:
         (r"\Lambda", "Λ"),
         (r"\Delta", "Δ"),
         (r"\Omega", "Ω"),
+        (r"\Theta", "Θ"),
+        (r"\lfloor", "⌊"),
+        (r"\rfloor", "⌋"),
         (r"\lambda", "λ"),
         (r"\kappa", "κ"),
         (r"\theta", "θ"),
@@ -124,6 +129,7 @@ def _pretty_math(expr: str) -> str:
         (r"\ln", "ln"),
         (r"\to", "→"),
         (r"\|", "‖"),
+        (r"\;", "  "),
         (r"\,", " "),
         (r"^{-1}", "⁻¹"),
         (r"^{2}", "²"),
@@ -224,7 +230,9 @@ def markdown_to_html_with_toc(md_text: str) -> Tuple[str, List[Tuple[str, str]]]
             else:
                 raw_block = "\n".join(code_buf)
                 if code_lang == "mermaid":
-                    if "RP2350" in raw_block or "STEEL" in raw_block:
+                    if "SPIRAL" in raw_block:
+                        out.append(SVG_SPIRAL_DIAGRAM)
+                    elif "RP2350" in raw_block or "STEEL" in raw_block:
                         out.append(SVG_POT_ARCH_DIAGRAM)
                     else:
                         out.append(SVG_LIFECYCLE_DIAGRAM)
@@ -406,6 +414,64 @@ SVG_POT_ARCH_DIAGRAM = """
 </svg>
 """
 
+SVG_SPIRAL_DIAGRAM = """
+<svg viewBox="0 0 1120 270" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:12px;margin:14px 0;">
+  <defs>
+    <marker id="arr-sp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arr-sp-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+    </marker>
+  </defs>
+  <text x="20" y="26" fill="#38bdf8" font-size="13" font-weight="700" font-family="system-ui,sans-serif">PROJECT SPIRAL (#424) — UNITARY ROTATION / TRAPPED ORBIT VS. PRIME ADAPTIVE COMPUTATIONAL SPIRAL</text>
+  <g font-family="system-ui,sans-serif" font-size="11" fill="#e7eef8">
+    <!-- Left panel: Unitary Grover / Fixed Trapped Circle -->
+    <rect x="20" y="42" width="335" height="210" rx="10" fill="#131e33" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="34" y="64" font-weight="700" fill="#f43f5e">FIXED OPERATOR / UNITARY GROVER</text>
+    <circle cx="187" cy="146" r="64" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6,4"/>
+    <circle cx="187" cy="146" r="34" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3,3"/>
+    <circle cx="251" cy="146" r="5" fill="#f43f5e"/>
+    <text x="187" y="143" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="700">Constant Dim N=256</text>
+    <text x="187" y="158" text-anchor="middle" fill="#fde68a" font-size="9.5">Grover Overshoots (M=4 → 0.02)</text>
+    <text x="187" y="232" text-anchor="middle" fill="#9fb2cc" font-size="10">Fixed Trap Stagnates at Residual 0.50+</text>
+
+    <!-- Right panel: Contracting Adaptive Computational Spiral -->
+    <rect x="378" y="42" width="722" height="210" rx="10" fill="#131e33" stroke="#10b981" stroke-width="1.5"/>
+    <text x="394" y="64" font-weight="700" fill="#10b981">PRIME ADAPTIVE COMPUTATIONAL SPIRAL: x(k+1) = F_θ(x(k)),  θ(k+1) = G(θ(k), y(k))</text>
+
+    <!-- Contracting inward spiral curve on left half of right panel -->
+    <path d="M 525 148
+             C 525 84, 425 84, 425 148
+             C 425 204, 510 204, 510 152
+             C 510 108, 444 108, 444 150
+             C 444 182, 492 182, 492 150
+             C 492 128, 464 128, 464 148"
+          fill="none" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arr-sp-g)"/>
+    <circle cx="476" cy="148" r="7" fill="#10b981"/>
+    <text x="488" y="232" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="700">Monotone Attractor → Exact t=0 Witness</text>
+    <text x="422" y="96" fill="#9fb2cc" font-size="9">Rev 0 (N=256)</text>
+    <text x="518" y="106" fill="#a78bfa" font-size="9">Rev 1 (r=16)</text>
+    <text x="514" y="198" fill="#38bdf8" font-size="9">Rev 2 (Cut r=4)</text>
+
+    <!-- Revolution steps table/pipeline on right half -->
+    <rect x="595" y="78" width="486" height="28" rx="6" fill="#0f172a" stroke="#334155"/>
+    <text x="607" y="96" fill="#e2e8f0" font-size="10"><tspan font-weight="700" fill="#38bdf8">Rev 0→1:</tspan> Shor FFT / Ho-Kalman SVD collapses N=256 → r=16 (+12 dB SNR)</text>
+
+    <rect x="595" y="112" width="486" height="28" rx="6" fill="#0f172a" stroke="#334155"/>
+    <text x="607" y="130" fill="#e2e8f0" font-size="10"><tspan font-weight="700" fill="#a78bfa">Rev 1→2:</tspan> Orbit-to-Cut shatters trap (ρ(K): 1.0 → 0.0) &amp; MinReal r=16 → 4</text>
+
+    <rect x="595" y="146" width="486" height="28" rx="6" fill="#0f172a" stroke="#334155"/>
+    <text x="607" y="164" fill="#e2e8f0" font-size="10"><tspan font-weight="700" fill="#f59e0b">Rev 2→3:</tspan> 2-Mode WL Conjugation + YLC/Selective Damping (0 overshoot, res 0.018)</text>
+
+    <rect x="595" y="180" width="486" height="28" rx="6" fill="#0f172a" stroke="#10b981"/>
+    <text x="607" y="198" fill="#6ee7b7" font-size="10"><tspan font-weight="700">Rev 3→4:</tspan> Margin Decode + MCU External t=0 Verify (res 0.000, 0 hidden oracle)</text>
+
+    <text x="838" y="232" text-anchor="middle" fill="#cbd5e1" font-size="10">G0 → G3 Learning Shortens Mean Revolutions 4.50 → 1.375 (3.27×) · Expander Control: Honest Fallback</text>
+  </g>
+</svg>
+"""
+
 
 def build_handbook_html(
     md_text: str,
@@ -516,7 +582,7 @@ def build_handbook_html(
 <div class="layout">
   <aside class="no-print">
     <div class="brand">PRIME Handbook 2.0</div>
-    <div class="ver">Release v2.0.2 · 2026-12-10 · #401–#423</div>
+    <div class="ver">Release v2.0.3 · 2026-12-10 · #401–#424</div>
     <div class="nav-actions">
       <a class="btn" href="architecture_explorer_v2.html">Open Interactive Explorer v2</a>
       <a class="btn sec" href="PRIME_Engineering_Handbook_v2.0.pdf">Download PDF Edition</a>
@@ -606,10 +672,12 @@ renderLive419();
 def build_registry_driven_explorer_html(
     registry: Dict[str, Any],
     rec422: Dict[str, Any],
+    rec424: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json."""
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424 Spiral."""
     reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
     r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
+    r424_json = json.dumps(rec424 or {}, separators=(",", ":"), ensure_ascii=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -663,17 +731,18 @@ def build_registry_driven_explorer_html(
 <div class="wrap">
   <header>
     <div>
-      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#423)</span></h1>
-      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (8-axis single source) · Live POT #419 / Chronos VII · Minimal 5-Core/10-Macro ISA · <a href="index.html">Back to Handbook 2.0</a></div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#424)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (8-axis single source) · Live POT #419 / Chronos VII · Minimal ISA · Project Spiral (#424) · <a href="index.html">Back to Handbook 2.0</a></div>
     </div>
     <div class="mono" id="hdr-sha"></div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16 Caps × 8 Classes)</button>
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16 Caps × 8 Axes)</button>
     <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Pending Ledger</button>
     <button class="tab-btn" data-t="isa">3. PRIME ISA, 6-Stage Lifecycle &amp; Chronos-VI Scheduler</button>
     <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H) &amp; 5-Level Knowledge</button>
+    <button class="tab-btn" data-t="spiral">5. Project Spiral — Regenerative Amplification &amp; Adaptive Spiral (#424)</button>
   </div>
 
   <div id="pane-reg" class="pane active">
@@ -726,14 +795,40 @@ def build_registry_driven_explorer_html(
       <div id="k5-table"></div>
     </div>
   </div>
+
+  <div id="pane-spiral" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Interactive 7-Mechanism Convergence Trajectory (N = 64: Grover Overshoot vs. YLC &amp; Selective Gain)</h2>
+        <div id="spiral-toggles" style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;"></div>
+        <div id="spiral-chart"></div>
+      </div>
+      <div class="card">
+        <h2>Coupled Adaptive Spiral (x<sub>k+1</sub> = F<sub>θ<sub>k</sub></sub>(x<sub>k</sub>), θ<sub>k+1</sub> = G) vs. Trapped Fixed Operator</h2>
+        <div id="spiral-revs"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>6-Rung 10-Channel Project Spiral Benchmark Ladder (S1–S6)</h2>
+        <div id="spiral-rungs"></div>
+      </div>
+      <div class="card">
+        <h2>Observer Learning Shortens the Spiral (G0 → G3, 16 Held-Out + 4 OOD)</h2>
+        <div id="spiral-learning"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
 const REGISTRY = {reg_json};
 const R422 = {r422_json};
+const R424 = {r424_json};
 
 document.getElementById("hdr-sha").textContent =
-  "registry=" + REGISTRY.registry_sha256.slice(0, 12) + " | #422=" + R422.science_sha256.slice(0, 12);
+  "registry=" + REGISTRY.registry_sha256.slice(0, 12) + " | #422=" + R422.science_sha256.slice(0, 12) +
+  (R424.science_sha256 ? " | #424=" + R424.science_sha256.slice(0, 12) : "");
 
 document.querySelectorAll(".tab-btn").forEach(b => {{
   b.onclick = () => {{
@@ -859,6 +954,85 @@ document.getElementById("k5-table").innerHTML = `<table>
     <td class="${{l.ood_regression_ratio > 1.0 ? "warn" : "mono"}}">${{l.ood_regression_ratio}}×</td>
     <td class="good">${{l.false_positives}}</td>
   </tr>`).join("")}}</tbody></table>`;
+
+if (R424 && R424.sec2_seven_convergence_mechanisms) {{
+  const traces = R424.sec2_seven_convergence_mechanisms.traces_for_interactive_visualizer;
+  const seriesMeta = [
+    {{ key: "grover_m1", label: "Grover M=1 (overshoots r=12)", color: "#f43f5e", on: true }},
+    {{ key: "grover_m4_overshoot", label: "Grover Unknown M=4 (crashes)", color: "#fb923c", on: true }},
+    {{ key: "ylc_m1", label: "YLC Fixed-Point M=1 (R461)", color: "#38bdf8", on: true }},
+    {{ key: "ylc_m4", label: "YLC Fixed-Point M=4 (0 overshoot)", color: "#a78bfa", on: true }},
+    {{ key: "regen_m1_clean", label: "Regen Selective Gain (Clean)", color: "#10b981", on: true }},
+    {{ key: "regen_m1_noisy_barrier", label: "Regen Noise-Floor Collapse", color: "#94a3b8", on: true }},
+    {{ key: "hybrid_wl_m1", label: "Hybrid WL Conjugation+Damp", color: "#facc15", on: false }},
+  ];
+  function renderSpiralChart() {{
+    const tDiv = document.getElementById("spiral-toggles");
+    tDiv.innerHTML = seriesMeta.map((s, i) =>
+      `<button class="tab-btn ${{s.on ? "active" : ""}}" style="padding:3px 8px;font-size:0.71rem;border-color:${{s.on ? s.color : "#23324e"}};color:${{s.on ? s.color : "#93a7c4"}}" data-i="${{i}}">${{s.label}}</button>`
+    ).join("");
+    tDiv.querySelectorAll("button").forEach(b => {{
+      b.onclick = () => {{ const idx = Number(b.dataset.i); seriesMeta[idx].on = !seriesMeta[idx].on; renderSpiralChart(); }};
+    }});
+    const W = 680, H = 260, padL = 44, padR = 16, padT = 16, padB = 34;
+    const xOf = r => padL + (r / 12.0) * (W - padL - padR);
+    const yOf = p => H - padB - p * (H - padT - padB);
+    let grid = "";
+    for (let g = 0; g <= 4; g++) {{
+      const p = g * 0.25, y = yOf(p);
+      grid += `<line x1="${{padL}}" y1="${{y}}" x2="${{W - padR}}" y2="${{y}}" stroke="#1c2a44" stroke-width="1"/>`;
+      grid += `<text x="${{padL - 6}}" y="${{y + 4}}" text-anchor="end" fill="#8ea3c2" font-size="10">${{p.toFixed(2)}}</text>`;
+    }}
+    for (let r = 0; r <= 12; r += 2) {{
+      const x = xOf(r);
+      grid += `<text x="${{x}}" y="${{H - 12}}" text-anchor="middle" fill="#8ea3c2" font-size="10">r=${{r}}</text>`;
+    }}
+    let paths = "";
+    seriesMeta.filter(s => s.on).forEach(s => {{
+      const pts = (traces[s.key] || []).map(pt => `${{xOf(pt.round).toFixed(1)}},${{yOf(pt.marked_prob).toFixed(1)}}`).join(" ");
+      paths += `<polyline fill="none" stroke="${{s.color}}" stroke-width="2.2" points="${{pts}}"/>`;
+    }});
+    document.getElementById("spiral-chart").innerHTML =
+      `<svg viewBox="0 0 ${{W}} ${{H}}" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:10px;">${{grid}}${{paths}}</svg>`;
+  }}
+  renderSpiralChart();
+
+  const s4 = R424.sec4_adaptive_computational_spiral;
+  document.getElementById("spiral-revs").innerHTML =
+    `<p class="mono" style="color:var(--emerald)">${{s4.spiral_summary.effective_dim_contraction}} · Residual: ${{s4.spiral_summary.residual_contraction}}</p>` +
+    `<table><thead><tr><th>Rev</th><th>Eff Dim</th><th>WL Modes</th><th>ρ(K)</th><th>Residual</th><th>Exec+Adapt Ops</th></tr></thead><tbody>` +
+    s4.adaptive_spiral_revolutions.map(r => `<tr>
+      <td class="mono">${{r.rev}}</td><td class="mono"><strong>${{r.effective_dim}}</strong></td>
+      <td class="mono">${{r.physical_wl_modes}}</td><td class="mono">${{r.trap_rho_K}}</td>
+      <td class="${{r.solution_residual === 0 ? "good" : "mono"}}">${{r.solution_residual}}</td>
+      <td class="mono">${{(r.exec_ops + r.discovery_adapt_ops).toLocaleString()}}</td>
+    </tr>`).join("") +
+    `</tbody></table><p class="warn" style="font-size:0.78rem;margin-top:8px;">Negative Control (Incompressible Expander N=64): ${{s4.negative_control_incompressible_expander_N64.verdict}}</p>`;
+
+  const s6 = R424.sec6_benchmark_ladder_and_learning;
+  document.getElementById("spiral-rungs").innerHTML =
+    `<table><thead><tr><th>Rung</th><th>DOF</th><th>Settle (ms)</th><th>SNR (dB)</th><th>Outcome</th></tr></thead><tbody>` +
+    s6.rungs.map(r => `<tr>
+      <td class="mono"><strong>${{r.rung.split("_")[0]}}</strong></td>
+      <td class="mono">${{r.channels_10["2_independent_physical_dof"]}}</td>
+      <td class="mono">${{r.channels_10["7_settling_time_ms"]}}</td>
+      <td class="mono">${{r.channels_10["4_snr_db"]}}</td>
+      <td style="font-size:0.76rem;">${{r.spiral_outcome}}</td>
+    </tr>`).join("") + `</tbody></table>`;
+
+  const lrn = s6.observer_learning_shortening_G0_to_G3;
+  document.getElementById("spiral-learning").innerHTML =
+    `<p class="good">${{lrn.mean_revolutions_drop}}</p>` +
+    `<table><thead><tr><th>Gen</th><th>Mean Revs</th><th>Net Ops (incl Learn)</th><th>Struct Speedup</th><th>OOD Tax</th><th>FP</th></tr></thead><tbody>` +
+    lrn.generations.map(g => `<tr>
+      <td class="mono"><strong>${{g.generation}}</strong></td>
+      <td class="good">${{g.mean_revolutions_structured}}</td>
+      <td class="mono">${{g.total_ops_incl_upfront_learning.toLocaleString()}}</td>
+      <td class="good">${{g.structured_inference_speedup_x}}×</td>
+      <td class="${{g.ood_overhead_ratio > 1.0 ? "warn" : "mono"}}">${{g.ood_overhead_ratio}}×</td>
+      <td class="good">${{g.false_positives}}</td>
+    </tr>`).join("") + `</tbody></table>`;
+}}
 </script>
 </body>
 </html>
@@ -946,11 +1120,12 @@ def publish_handbook_v2() -> Dict[str, Any]:
     changelog_md = CHANGELOG_PATH.read_text(encoding="utf-8")
     rec422 = json.loads(RECEIPT_422_PATH.read_text(encoding="utf-8"))
     rec423 = json.loads(RECEIPT_423_PATH.read_text(encoding="utf-8")) if RECEIPT_423_PATH.exists() else {}
+    rec424 = json.loads(RECEIPT_424_PATH.read_text(encoding="utf-8")) if RECEIPT_424_PATH.exists() else {}
 
     handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
     OUT_HTML.write_text(handbook_html, encoding="utf-8")
 
-    explorer_html = build_registry_driven_explorer_html(registry, rec422)
+    explorer_html = build_registry_driven_explorer_html(registry, rec422, rec424)
     OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
 
     pdf_engine = _render_pdf_edition(OUT_HTML, OUT_PDF, md_text)
@@ -982,8 +1157,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "schema": "prime.handbook_release_manifest/v2.0",
         "release_version": "2.0.0",
-        "edition_patch": "2.0.2",
-        "hub_task": 423,
+        "edition_patch": "2.0.3",
+        "hub_task": 424,
         "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
         "canonical_handbook_sha256": canonical_sha,
         "canonical_source_sync_verified": canonical_sha == mirror_sha,
@@ -1001,6 +1176,7 @@ def publish_handbook_v2() -> Dict[str, Any]:
         "registry_sha256": registry["registry_sha256"],
         "receipt_422_sha256": rec422["science_sha256"],
         "receipt_423_sha256": rec423.get("science_sha256", ""),
+        "receipt_424_sha256": rec424.get("science_sha256", ""),
         "artifacts": {
             fp.name: {
                 "repo_rel_path": str(fp.relative_to(ROOT)),

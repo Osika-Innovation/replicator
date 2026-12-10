@@ -1,7 +1,7 @@
 # PRIME Engineering Handbook 2.0 — The Recursive Consistency Computer
 
-**Release:** `v2.0.2` (`2026-12-10`, Unified `#421 EML Gen XIX` + `#422 PRIME Bill & Ted VI` + `#423 PRIME Bill & Ted VII` + `POT Chronos VI–VII Live`; single canonical source of truth synced automatically to `papers/prime_handbook_v2/`; `PEER_REVIEW:pending` on `#412/#415/#417/#418/#420/#421/#422/#423`)
-**Canonical Governance:** [`../ENGINEERING_MANAGEMENT.md`](../ENGINEERING_MANAGEMENT.md) (CTO Canon) · [`PRIME_CAPABILITY_REGISTRY.json`](PRIME_CAPABILITY_REGISTRY.json) (`16` domains × **8 independent evidence axes**, single machine-readable source) · [`HANDBOOK_2_0_CHANGELOG.md`](HANDBOOK_2_0_CHANGELOG.md) · [`PRIME_BILL_TED_VII_SPEC.md`](PRIME_BILL_TED_VII_SPEC.md) · [`../holo/pot_hardware_lab/POT_CHRONOS_VII_REPORT.md`](../holo/pot_hardware_lab/POT_CHRONOS_VII_REPORT.md) · [`../holo/pot_hardware_lab/TIER1_TMUX1108_BUILD_PACKAGE.md`](../holo/pot_hardware_lab/TIER1_TMUX1108_BUILD_PACKAGE.md)
+**Release:** `v2.0.3` (`2026-12-10`, Unified `#421 EML Gen XIX` + `#422 PRIME Bill & Ted VI` + `#423 PRIME Bill & Ted VII` + `#424 PRIME Project Spiral` + `POT Chronos VI–VII Live`; single canonical source of truth synced automatically to `papers/prime_handbook_v2/`; `PEER_REVIEW:pending` on `#412/#415/#417/#418/#420/#421/#422/#423/#424`)
+**Canonical Governance:** [`../ENGINEERING_MANAGEMENT.md`](../ENGINEERING_MANAGEMENT.md) (CTO Canon) · [`PRIME_CAPABILITY_REGISTRY.json`](PRIME_CAPABILITY_REGISTRY.json) (`16` domains × **8 independent evidence axes**, single machine-readable source) · [`HANDBOOK_2_0_CHANGELOG.md`](HANDBOOK_2_0_CHANGELOG.md) · [`PRIME_BILL_TED_VII_SPEC.md`](PRIME_BILL_TED_VII_SPEC.md) · [`PRIME_PROJECT_SPIRAL_SPEC.md`](PRIME_PROJECT_SPIRAL_SPEC.md) · [`../holo/pot_hardware_lab/POT_CHRONOS_VII_REPORT.md`](../holo/pot_hardware_lab/POT_CHRONOS_VII_REPORT.md) · [`../holo/pot_hardware_lab/TIER1_TMUX1108_BUILD_PACKAGE.md`](../holo/pot_hardware_lab/TIER1_TMUX1108_BUILD_PACKAGE.md)
 **Interactive Artifacts & Live Web Publication:** [`../papers/prime_handbook_v2/index.html`](../papers/prime_handbook_v2/index.html) · [`../papers/prime_handbook_v2/PRIME_Engineering_Handbook_v2.0.pdf`](../papers/prime_handbook_v2/PRIME_Engineering_Handbook_v2.0.pdf) · [`../holo/bill_and_ted/prime_architecture_explorer.html`](../holo/bill_and_ted/prime_architecture_explorer.html) · [`../papers/prime_handbook_v2/architecture_explorer_v2.html`](../papers/prime_handbook_v2/architecture_explorer_v2.html) · **Published Web Edition (`Osika-Innovation/replicator`):** [`guides/prime-engineering-handbook.html`](https://osika-innovation.github.io/replicator/guides/prime-engineering-handbook.html) · [`text/prime-engineering-handbook.md`](https://osika-innovation.github.io/replicator/text/prime-engineering-handbook.md)
 **Epistemic Contract:** Every capability maintains **8 strictly separate evidence axes** (`mathematical_correctness`, `software_implementation`, `numerical_validation`, `physical_implementation`, `live_integration`, `independent_reproduction`, `resource_advantage`, `generalization`) in [`PRIME_CAPABILITY_REGISTRY.json`](PRIME_CAPABILITY_REGISTRY.json) (`BillAndTedVII` Thm 6: mathematical proof $\not\Rightarrow$ physical implementation; verified witness $\not\Rightarrow$ computational advantage; independent verifier $\not\Rightarrow$ independent hardware reproduction). Missing lemmas $\mathcal{L}_{\mathrm{adapt}}$ and $\mathcal{L}_{\mathrm{3col}}$, unconditional $\mathrm{P}$ vs $\mathrm{NP}$, general PSPACE / Deutsch-CTC hardware equivalence, `conjugation_is_general_inverse = False`, `coherence_equals_truth = False`, and physical retrocausality (`NONE`) remain **explicitly OPEN / UNCLAIMED**.
 
@@ -26,6 +26,7 @@ If you are a new AI session or engineer joining PRIME, POT, BATS, ZER, simulatio
    - `#421` EML Gen XIX (`PEER_REVIEW:pending`): [`../holo/rsi_prime/runs/compositional_physical_computation_receipt.json`](../holo/rsi_prime/runs/compositional_physical_computation_receipt.json) (`b695805d...`), [`../../karma-is-all-you-need/papers/lean/CompositionalPhysicalComputation.lean`](../../karma-is-all-you-need/papers/lean/CompositionalPhysicalComputation.lean) (`E1–E12`), [`physical_jobs/job_eml19_pot_wl_composition_v1.json`](physical_jobs/job_eml19_pot_wl_composition_v1.json) (`bb30a17d...`)
    - `#422` Bill & Ted VI (`PEER_REVIEW:pending`): [`../holo/runs/bill_and_ted/bill_and_ted_vi_422_receipt.json`](../holo/runs/bill_and_ted/bill_and_ted_vi_422_receipt.json) (`03b1ecf9...`), [`../holo/bill_and_ted/lean/BillAndTedVI.lean`](../holo/bill_and_ted/lean/BillAndTedVI.lean) (`10` thms)
    - `#423` Bill & Ted VII (`PEER_REVIEW:pending`): [`../holo/runs/bill_and_ted/bill_and_ted_vii_423_receipt.json`](../holo/runs/bill_and_ted/bill_and_ted_vii_423_receipt.json) (`a958e874...`), [`../holo/bill_and_ted/lean/BillAndTedVII.lean`](../holo/bill_and_ted/lean/BillAndTedVII.lean) (`10` thms), [`physical_jobs/job_bt7_frozen_config_multi_input_v1.json`](physical_jobs/job_bt7_frozen_config_multi_input_v1.json) (`N=16` frozen-config blinded job)
+   - `#424` Project Spiral (`PEER_REVIEW:pending`): [`../holo/runs/bill_and_ted/project_spiral_424_receipt.json`](../holo/runs/bill_and_ted/project_spiral_424_receipt.json) (`80068582...`), [`../holo/bill_and_ted/lean/ProjectSpiral.lean`](../holo/bill_and_ted/lean/ProjectSpiral.lean) (`10` thms), [`PRIME_PROJECT_SPIRAL_SPEC.md`](PRIME_PROJECT_SPIRAL_SPEC.md) (`R460/R461`)
 
 | Canonical Document / Ledger | Role |
 |---|---|
@@ -147,6 +148,23 @@ Ordinary stationary-distribution selection preserves invalid recurrent loops (**
   - **Jordan Obstruction (`E6`):** Defective `2×2` Jordan block at $\lambda=1$ is cleanly detected and rejected (`stationary_res_l1 = 1.0`, `semisimple_rejected_cleanly = True`).
   - **Measured-Operator Perturbation Bound (`E7`):** $\|\tilde{q}(\tilde{T})v - q(T)v\|_1 \le \sum_k |a_k| L_k(\Delta) + \|v\|_1 \sum_k |\delta a_k| \|T\|^k$ holds strictly across `N=256, 1024` (`actual = 0.00663 <= bound = 665.9`).
 
+### Section 6.1 — Project Spiral: Regenerative Amplitude Amplification & Causal Computational Spirals (`#424`, `R460–R461`)
+Rather than requiring literal backward-in-time signaling, **Project Spiral** ([`PRIME_PROJECT_SPIRAL_SPEC.md`](PRIME_PROJECT_SPIRAL_SPEC.md), `:v2 spiral`) models PRIME as a **causal coupled spiral through computational time**: $x_{k+1} = F_{\theta_k}(x_k),\; \theta_{k+1} = G(\theta_k, y_k)$ built directly atop `PrimeComputeGraph` and the Minimal 5-Core/10-Macro PRIME ISA:
+
+```mermaid
+flowchart LR
+    SPIRAL_0["Rev 0: N=256, res=0.996"] --> SPIRAL_1["Rev 1: Ho-Kalman/Shor r=16"]
+    SPIRAL_1 --> SPIRAL_2["Rev 2: Orbit-to-Cut r=4 (rho=0)"]
+    SPIRAL_2 --> SPIRAL_3["Rev 3: 2-Mode WL + YLC/Damped Attractor"]
+    SPIRAL_3 --> SPIRAL_4["Rev 4: Margin Decode + t=0 Verify (res=0)"]
+```
+
+- **Classical-Wave Grover vs. Quantum Scaling (`R460` Bhattacharya–Spreeuw PRL 2002, `ProjectSpiral` Thms 1–3):** Classical Fourier optics reproduces $O(\sqrt{N})$ coherent Grover round-trips **without entanglement**, at the exact price of $\Theta(N) = 2^n$ physical wave DOF vs $n = \log_2 N$ quantum qubits (`n < 2^n` proved for all `n`). Standard unitary Grover reflections conserve norm and **catastrophically overshoot** when target multiplicity $M$ is unknown (`N=64, M=4 -> 0.020` at `r=6`; `M=1 -> 0.024` at `r=12`).
+- **7-Mechanism Convergence Audit (`R461` Yoder–Low–Chuang PRL 2014, `ProjectSpiral` Thms 4–5):** YLC Chebyshev fixed-point phases eliminate overshoot across unknown $M$ (`M=1: 0.9692`, `M=4: 0.9995` at `r=12`). Non-unitary regenerative selective damping ($d < g$) creates a monotone stable attractor (`0.9999` clean), **but** collapses below `< 0.50` when the $1/\sqrt{N}$ seed falls below the thermal/ADC noise floor (`E_total <= N * E_noise`). Hybrid widely-linear conjugation + selective damping halves resonator count ($2$ modes $\leftrightarrow \mathbb{R}^4$) and locks dispersive phase (`coherence -> 1.0`).
+- **Microcontroller as Verifier (`ProjectSpiral` Thm 6):** The MCU configures $O(m)$ local couplings, monitors coarse observables, adapts $\theta_{k+1}$, and performs sovereign `t = 0` single-candidate verification (`174` ops vs `73,728` serial brute-force = `423.7×`, `hidden_exponential_oracle_present = False`); checking $2^n$ unstructured states serially strictly requires $\ge 2^n$ MCU ops.
+- **Adaptive Spiral Contraction, Grover–Shor–Deutsch Synthesis & Learning Shortening (`ProjectSpiral` Thms 7–10):** On the 256-state parity-gauge + trap problem, the coupled spiral shrinks dimension **`256 -> 16 -> 4 -> 2 WL -> 1`** and residual **`0.9961 -> 0.0000`** (`5,272` total ops incl. discovery vs trapped fixed dynamics at `0.596`), while honestly refusing compression on an incompressible `N=64` expander (`+1.83%` probe tax). Combining Shor-stage FFT (`256 -> r=16`), Deutsch Orbit-to-Cut (`16 -> 4`), and YLC/WL amplification demonstrates structured synthesis, and across `G0 -> G3` on 16 held-out structured instances + 4 OOD controls, observer learning shortens mean spiral revolutions **`4.50 -> 3.125 -> 2.00 -> 1.375` (`3.27×` shorter; `0` FP; honest `+2.67%..+6.00%` OOD probe tax)**.
+- **Deutsch-Equivalent Causal Criteria:** Purely causal regenerative spirals match exact Deutsch stationary states ($T(P p_0) = P p_0$, Thm 9) **without retrocausality** iff (1) non-witness traps are cut, (2) total discovery + compile + exec + verify cost beats full history, (3) convergence is non-overshooting above the $1/r$ noise floor, and (4) continuous GHz/THz cavities clear M5 latency crossover.
+
 ---
 
 ## 7. Answer-Relevant Minimal Realization
@@ -205,7 +223,7 @@ Fair re-audit of `#416`'s raw `11.61×` advantage (`#418` Exp 7) decomposes into
 
 ## 11. Canonical Runtime, 32 First-Class Objects, Minimal ISA & `PrimeComputeGraph` IR
 
-All unified capabilities run through [`../holo/prime_v2/runtime.py`](../holo/prime_v2/runtime.py) (`HybridPrimeRuntime`: `solve_sat`, `prove_batch_hybrid`, `solve_recursive_consistency`, `solve_unified_observer`, `solve_answer_universe`, `solve_bill_ted_vi`, `solve_bill_ted_vii`; CLI `:v2 [status|wave|sat|prove|rce|observer|minreal|isa|graph]`).
+All unified capabilities run through [`../holo/prime_v2/runtime.py`](../holo/prime_v2/runtime.py) (`HybridPrimeRuntime`: `solve_sat`, `prove_batch_hybrid`, `solve_recursive_consistency`, `solve_unified_observer`, `solve_answer_universe`, `solve_bill_ted_vi`, `solve_bill_ted_vii`, `solve_project_spiral`; CLI `:v2 [status|wave|sat|prove|rce|observer|minreal|isa|graph|spiral]`).
 
 ### First-Class Architectural Objects (`#1–#32`)
 - **Objects `#1–#12` (`#414` RCE):** `Problem`, `MathematicalChart`, `ObserverPatch`, `BoundaryRelation`, `TemporalSummary`, `Intertwiner`, `ForwardField`, `BackwardField`, `GaugeState`, `ConsistencyProjector`, `WitnessReconstruction`, `IndependentVerifier`.
@@ -360,9 +378,9 @@ Every compute experiment across Replicator declares: `mathematical_operator`, `p
 
 All Lean 4 theorems compile with **`0 sorry`** (standard axioms only):
 - **KARMA / EML Lean Suite (`19` modules, `432` public / `836` total theorems, `0 sorry`):** Modules `1–18` (`420` public) + **Module 19 [`CompositionalPhysicalComputation.lean`](../../karma-is-all-you-need/papers/lean/CompositionalPhysicalComputation.lean)** (`E1–E12`: associative `A21, B21`, Wirtinger contravariance, `AND` affine impossibility, `R^4 <-> C^2` DOF bijection, `q(T)/q(1)` idempotency & Jordan impossibility, measured-operator Lipschitz bound, time-varying vs state-dependent separation, Mycielski `0`-triangle obstruction, QBF Hankel full-rank wall, trial-independent blinding necessity, bounded OOD fallback safety).
-- **PRIME Bill & Ted Lean Suite (`67` Init-only theorems, `0 sorry`, `0 Classical.choice` in III–VII):** `PrimeCTCLitmus`, `BillAndTedTrajectory`, `BillAndTedII`, `BillAndTedIII`, `BillAndTedIV`, `BillAndTedV`, `BillAndTedVI` (`10` thms), and **`BillAndTedVII.lean`** (`10` thms on `v4.29.1` & `v4.31.0`: minimal algebra & conj necessity, margin-aware argmax preservation, adaptive precision tier soundness, fusion break-even + `K=1` counterexample, 10-component USB-removal lower bound, 8-axis registry non-implication, `PrimeComputeGraph` affine fusion soundness, frozen-config multi-input anti-hardcoding, immutable prereg defect recalibration, and total-cost Deutsch shortcut criterion).
+- **PRIME Bill & Ted + Spiral Lean Suite (`77` Init-only theorems, `0 sorry`, `0 Classical.choice` in III–VII & Spiral):** `PrimeCTCLitmus`, `BillAndTedTrajectory`, `BillAndTedII`, `BillAndTedIII`, `BillAndTedIV`, `BillAndTedV`, `BillAndTedVI` (`10` thms), `BillAndTedVII.lean` (`10` thms), and **`ProjectSpiral.lean`** (`10` thms on `v4.29.1` & `v4.31.0`: classical-wave Grover `2^n` DOF vs `n` qubits, exact reflection norm conservation, concrete `N=4` Grover overshoot witness, monotone selective-damping attractor, thermal/ADC `1/N` noise-floor barrier, MCU non-exponential-oracle bound, adaptive spiral trajectory shortening + incompressible control, Shor period-collapse DOF reduction, causal Deutsch fixed-point equivalence, and multi-generation learning spiral shortening).
 - **POT Hardware Lean Suite (`6` modules, `0 sorry` via Lean `v4.29.1`):** `PotFixedPointAndBoundary.lean`, `PotChronosTheory.lean`, `PotDeutschProjector.lean`, `PotChronosVConjugationAndConsistency.lean`, `PotChronosVINativeConjugate.lean` (`5` thms), and **`PotChronosVIICompositional.lean`** (`5` core theorems + corollaries: WL composition associativity, `Conj o Conj` C-linearity, consimilarity $-2\theta$ rotation, $\mathbb{C}$-linear reflection floor, `XOR` nonlinear barrier, and `L1/TV/Obs` norm hierarchy).
-- **Cross-Vendor Review:** `#412, #415, #417, #418, #420, #421, #422, #423` are explicitly flagged `--peer-review-required` (`PEER_REVIEW:pending` until independent `@kimi-redteam` sign-off via `hub.py review`).
+- **Cross-Vendor Review:** `#412, #415, #417, #418, #420, #421, #422, #423, #424` are explicitly flagged `--peer-review-required` (`PEER_REVIEW:pending` until independent `@kimi-redteam` sign-off via `hub.py review`).
 
 ---
 
@@ -374,14 +392,17 @@ Run all verification commands from the repository root (`replicator/`):
 # 1. Verify KARMA / EML 19-module Lean 4 corpus (432 public / 836 total thms, 0 sorry)
 (cd ../karma-is-all-you-need/papers/lean && lake build)
 
-# 2. Verify PRIME Bill & Ted VI & VII Lean 4 proofs (20 thms, 0 sorry, 0 Classical.choice)
+# 2. Verify PRIME Bill & Ted VI, VII & Project Spiral Lean 4 proofs (30 thms, 0 sorry, 0 Classical.choice)
 ~/.elan/toolchains/leanprover--lean4---v4.29.1/bin/lean holo/bill_and_ted/lean/BillAndTedVI.lean
 ~/.elan/toolchains/leanprover--lean4---v4.29.1/bin/lean holo/bill_and_ted/lean/BillAndTedVII.lean
+~/.elan/toolchains/leanprover--lean4---v4.29.1/bin/lean holo/bill_and_ted/lean/ProjectSpiral.lean
 
-# 3. Unblind & verify live POT #419 return + run Bill & Ted VII compositional computer lab
+# 3. Unblind & verify live POT #419 return + run Bill & Ted VII & Project Spiral labs
 python3 -m holo.bill_and_ted.physical_job_bridge --verify coordination/physical_jobs/return_bt5_pot_live_v1.json
 python3 -m holo.bill_and_ted.bill_and_ted_vii_lab
+python3 -m holo.bill_and_ted.project_spiral_lab
 python3 -m holo.prime_v2.runtime graph compute_graph
+python3 -m holo.prime_v2.runtime spiral adaptive_spiral
 
 # 4. Run EML Gen XIX deterministic lab + Bill & Ted VI lab (acquire gpu-lock for MLX GPU parity)
 python3 tools/hub.py gpu-lock --acquire --agent verifier

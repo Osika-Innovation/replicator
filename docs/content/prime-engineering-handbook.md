@@ -1,6 +1,6 @@
 # PRIME Engineering Handbook 2.0 — The Recursive Consistency Computer
 
-<div class="callout note"><strong>Release &amp; Epistemic Scope (v2.0.2, 2026-12-10).</strong> Consolidates the unified <strong>PRIME + EML Gen XV–XIX + Project Bill &amp; Ted I–VII + POT Chronos IV–VII / BATS / ZER</strong> architecture across all 32 first-class objects, minimal 5-core / 10-macro PRIME ISA, synchronized <strong>8-axis</strong> 16-domain capability registry, typed <code>PrimeComputeGraph</code> IR, and <code>604</code> live <code>POT Chronos VII</code> shots (<code>fifo_over = 0</code>, <code>clip = 0</code>). Missing lemmas <code>L_adapt</code> and <code>L_3col</code>, unconditional P vs NP, general PSPACE/Deutsch-CTC hardware equivalence, conjugation as a general inverse, and physical retrocausality remain <strong>explicitly Open / Unclaimed</strong>. External cross-vendor review (<code>INS-48</code>) is pending on <code>#412/#415/#417/#418/#420/#421/#422/#423</code>.</div>
+<div class="callout note"><strong>Release &amp; Epistemic Scope (v2.0.3, 2026-12-10).</strong> Consolidates the unified <strong>PRIME + EML Gen XV–XIX + Project Bill &amp; Ted I–VII + Project Spiral (#424) + POT Chronos IV–VII / BATS / ZER</strong> architecture across all 32 first-class objects, minimal 5-core / 10-macro PRIME ISA, synchronized <strong>8-axis</strong> 16-domain capability registry, typed <code>PrimeComputeGraph</code> IR, and <code>604</code> live <code>POT Chronos VII</code> shots (<code>fifo_over = 0</code>, <code>clip = 0</code>). Missing lemmas <code>L_adapt</code> and <code>L_3col</code>, unconditional P vs NP, general PSPACE/Deutsch-CTC hardware equivalence, conjugation as a general inverse, and physical retrocausality remain <strong>explicitly Open / Unclaimed</strong>. External cross-vendor review (<code>INS-48</code>) is pending on <code>#412/#415/#417/#418/#420/#421/#422/#423/#424</code>.</div>
 
 PRIME is a **verifier-gated, hardware-aware Recursive Consistency Computer**. Rather than training a single neural model or forcing an ill-suited analog medium to brute-force arbitrary search, PRIME operates on one geometric principle:
 
@@ -210,3 +210,40 @@ Evaluated **once** with frozen policies on strictly unseen out-of-distribution s
   - Downloadable PDF Edition (`34` pages): [papers/prime_handbook_v2/PRIME_Engineering_Handbook_v2.0.pdf](https://github.com/Osika-Innovation/replicator/blob/main/papers/prime_handbook_v2/PRIME_Engineering_Handbook_v2.0.pdf)
   - Standalone Rendered HTML &amp; Explorer v2: [papers/prime_handbook_v2/index.html](https://github.com/Osika-Innovation/replicator/blob/main/papers/prime_handbook_v2/index.html) · [papers/prime_handbook_v2/architecture_explorer_v2.html](https://github.com/Osika-Innovation/replicator/blob/main/papers/prime_handbook_v2/architecture_explorer_v2.html)
   - Reproducible Release Manifest &amp; Changelog: [papers/prime_handbook_v2/RELEASE_MANIFEST_v2.0.json](https://github.com/Osika-Innovation/replicator/blob/main/papers/prime_handbook_v2/RELEASE_MANIFEST_v2.0.json) · [coordination/HANDBOOK_2_0_CHANGELOG.md](https://github.com/Osika-Innovation/replicator/blob/main/coordination/HANDBOOK_2_0_CHANGELOG.md)
+
+---
+
+## 8. Project Spiral (`#424`) — Regenerative Amplitude Amplification &amp; Adaptive Consistency Spirals
+
+Instead of requiring literal backward-in-time propagation, **Project Spiral** models PRIME as a purely causal **coupled spiral through computational time** (`x_{k+1} = F_{theta_k}(x_k), theta_{k+1} = G(theta_k, y_k)`) built directly on `PrimeComputeGraph` and the Minimal 5-Core/10-Macro PRIME ISA (`:v2 spiral`):
+
+<figure>
+<svg viewBox="0 0 980 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project Spiral unitary rotation vs adaptive contracting spiral" style="width:100%;height:auto;background:#0e1b18;border:1px solid #28453d;border-radius:10px;">
+  <rect x="18" y="18" width="295" height="188" rx="8" fill="#1b1418" stroke="#e06c75"/>
+  <text x="165" y="40" text-anchor="middle" fill="#f7a8b0" font-size="11.5" font-weight="700">FIXED / UNITARY GROVER (N=256)</text>
+  <circle cx="165" cy="116" r="52" fill="none" stroke="#e06c75" stroke-width="2" stroke-dasharray="5,4"/>
+  <circle cx="165" cy="116" r="28" fill="none" stroke="#f5c97b" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <text x="165" y="113" text-anchor="middle" fill="#f7a8b0" font-size="9.5" font-weight="700">Overshoots on Unknown M=4</text>
+  <text x="165" y="127" text-anchor="middle" fill="#f5c97b" font-size="9">(0.020 at r=6; 0.024 at r=12)</text>
+  <text x="165" y="191" text-anchor="middle" fill="#9ccbc0" font-size="9.5">Fixed trap stagnates at residual &gt; 0.50</text>
+
+  <rect x="330" y="18" width="632" height="188" rx="8" fill="#10211d" stroke="#45b39d"/>
+  <text x="646" y="40" text-anchor="middle" fill="#7be0c8" font-size="11.5" font-weight="700">PRIME ADAPTIVE COMPUTATIONAL SPIRAL: x(k+1) = F_theta(x(k)), theta(k+1) = G(theta(k), y(k))</text>
+  <path d="M 465 122 C 465 68, 372 68, 372 122 C 372 170, 450 170, 450 124 C 450 88, 392 88, 392 122 C 392 148, 434 148, 434 122 C 434 106, 412 106, 412 122" fill="none" stroke="#7be0c8" stroke-width="2.2"/>
+  <circle cx="420" cy="122" r="6" fill="#45b39d"/>
+  <text x="420" y="191" text-anchor="middle" fill="#7be0c8" font-size="9.5" font-weight="700">256 -&gt; 16 -&gt; 4 -&gt; 2 WL -&gt; 1 (t=0)</text>
+
+  <text x="505" y="72" fill="#e6f7f2" font-size="10">Rev 0-&gt;1: Shor FFT / Ho-Kalman SVD collapses N=256 -&gt; r=16 (+12 dB SNR)</text>
+  <text x="505" y="96" fill="#e6f7f2" font-size="10">Rev 1-&gt;2: Orbit-to-Cut shatters trap (rho(K): 1.0 -&gt; 0.0) &amp; MinReal r=4</text>
+  <text x="505" y="120" fill="#e6f7f2" font-size="10">Rev 2-&gt;3: 2-Mode WL Conjugation + YLC/Selective Damping (0 overshoot)</text>
+  <text x="505" y="144" fill="#7be0c8" font-size="10">Rev 3-&gt;4: Margin Decode + MCU External t=0 Verify (0 hidden oracle)</text>
+  <text x="505" y="176" fill="#f5c97b" font-size="9.5">G0-&gt;G3 Learning shortens mean revolutions 4.50 -&gt; 1.375 (3.27x, 0 FP)</text>
+  <text x="505" y="192" fill="#9ccbc0" font-size="9.5">Expander Negative Control (N=64): honest refusal (+1.83% probe tax)</text>
+</svg>
+</figure>
+
+- **Classical-Wave Grover vs. Quantum Scaling (`R460` Bhattacharya–Spreeuw PRL 2002):** Classical Fourier optics achieves `O(sqrt(N))` coherent round-trips without entanglement, at the exact price of `Theta(N) = 2^n` independent physical wave modes vs `n = log2(N)` entangled qubits (`ProjectSpiral.lean` Thm 1: `n < 2^n` for all `n`).
+- **7-Mechanism Convergence Audit (`R461` Yoder–Low–Chuang PRL 2014):** On `N = 64`, standard Grover overshoots catastrophically (`0.024` at `r = 12` on `M = 1`; `0.020` at `r = 6` on unknown `M = 4`), whereas YLC fixed-point phases eliminate overshoot (`0.9692` on `M = 1`, `0.9995` on `M = 4` at `r = 12`). Regenerative selective damping creates a monotone stable attractor (`0.9999` clean), but collapses below `< 0.50` when the `1/sqrt(N)` seed drops below the cavity noise floor (`ProjectSpiral.lean` Thms 4–5).
+- **MCU as Verifier &amp; Zero Hidden Oracle (`ProjectSpiral.lean` Thm 6):** The MCU programs `O(m)` local couplings, monitors coarse observables, adapts `theta_{k+1}`, and verifies the single decoded candidate at `t = 0` (`174` MCU ops vs `73,728` serial brute-force = `423.7x`); serial checking of `2^n` unstructured states strictly requires `>= 2^n` MCU ops.
+- **6-Rung 10-Channel Ladder, Learning Shortening &amp; Deutsch-Equivalent Causal Criteria:** Across `S1–S6` (unstructured, unknown `M=4`, periodic trap, hidden period `N=256 -> r=16`, mixed `GF(2)` + 3-SAT, and incompressible expander + low-SNR negative control), observer learning (`G0 -> G3`, 16 held-out + 4 OOD controls, all learning costs billed) shortens mean spiral revolutions `4.50 -> 3.125 -> 2.00 -> 1.375` (`3.27x`, `0` FP, honest `+2.67%..+6.00%` OOD tax). Purely causal spirals reproduce exact Deutsch fixed points (`T(P p0) = P p0`, Thm 9) **without retrocausality** iff traps are excised, total compression cost beats full history, convergence clears the `1/r` noise floor, and continuous GHz/THz hardware clears M5 latency crossover.
+- **Project Spiral Artifacts (`#424`):** [coordination/PRIME_PROJECT_SPIRAL_SPEC.md](https://github.com/Osika-Innovation/replicator/blob/main/coordination/PRIME_PROJECT_SPIRAL_SPEC.md) · [holo/bill_and_ted/lean/ProjectSpiral.lean](https://github.com/Osika-Innovation/replicator/blob/main/holo/bill_and_ted/lean/ProjectSpiral.lean) (`10` Init-only theorems, `77` PRIME total) · [papers/prime_handbook_v2/architecture_explorer_v2.html](https://github.com/Osika-Innovation/replicator/blob/main/papers/prime_handbook_v2/architecture_explorer_v2.html) (Interactive Tab 5 Spiral Visualizer).
