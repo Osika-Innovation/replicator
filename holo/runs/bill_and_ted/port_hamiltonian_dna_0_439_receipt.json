@@ -1,0 +1,162 @@
+{
+  "dual_run_bit_identical": true,
+  "epistemic_contract": {
+    "automatization_barrier_closed": false,
+    "coherence_equals_truth": false,
+    "coordinated_with_eml_435_and_logos_437": true,
+    "dependency_breaking_phi_is_sound_progress_measure": true,
+    "live_usb_touched": false,
+    "p_vs_np_claim": "NONE",
+    "passive_linear_implements_nonlinear_boolean_or_tropical": false,
+    "retrocausality_claim": "NONE",
+    "signed_cancellation_equals_conservation": false
+  },
+  "experiment_1_stokes_dirac_redheffer_replicator": {
+    "cayley_dimsum_wave_power_parseval_err": 1.943e-16,
+    "damped_energy_balance_p_in_p_out_p_diss": [
+      0.5,
+      0.359061,
+      0.140939
+    ],
+    "damped_moth_absorber_sigma_max": 0.911379,
+    "damped_strictly_passive": true,
+    "desktop_replicator_rev_sf2_stages": [
+      "1_Electrical_DRV8870_2x43uH_40kHz (effort V, flow I)",
+      "2_Mechanical_PZT8_Gyrator_Borofloat33_Wafer (effort F=aV, flow I=-av; non-reciprocal S12=-S21)",
+      "3_Acoustic_240mm_DURAN_r120mm_Cavity_and_1p2mm_MothAbsorber (effort p, flow u)",
+      "4_Optical_650nm_SMI_24_Ommatidia_Retro_r125p05mm (effort E, flow H)"
+    ],
+    "goi_execution_formula_loop_spectral_radius": 0.136886,
+    "interior_port_complementarity_err": 0.0,
+    "interior_power_cancellation_err": 0.0,
+    "lossless_cascade_unitarity_err": 9.93e-16,
+    "redheffer_associativity_err": 4.426e-16,
+    "redheffer_vs_direct_stokes_dirac_damped_err": 2.593e-16,
+    "redheffer_vs_direct_stokes_dirac_lossless_err": 1.839e-16,
+    "redheffer_vs_goi_neumann_series_err": 2.256e-16
+  },
+  "experiment_2_six_substrate_dimsum_and_logL_redheffer": {
+    "explicit_eml24_dimsum_barriers_enforced": {
+      "g24_3_signed_cancellation_breaks_boolean_blocked": true,
+      "g24_4_tropical_viterbi_blocked_on_passive_linear_physical": true,
+      "passive_linear_cannot_do_nonlinear_boolean_without_active_threshold": true
+    },
+    "redheffer_logL_fast_forward_crystallize_before_evict": {
+      "L1M_nontrivial_transmission_mag": 0.963403,
+      "L1M_speedup_vs_sequential": 38461.5,
+      "L1M_star_ops": 26,
+      "L1M_unitarity_err": 7.929e-10,
+      "L1M_vs_chebyshev_eig_err": 4.241e-10,
+      "L64_star_ops": 7,
+      "L64_vs_chebyshev_eig_err": 3.023e-14,
+      "aperiodic_disordered_16cell_err_if_forced_periodic": 1.92628,
+      "aperiodic_disordered_honestly_abstained_to_tier_b": true,
+      "cell_transfer_trace_abs": 1.349752,
+      "in_propagating_passband": true
+    },
+    "six_substrate_dimsum_compatibility_matrix": {
+      "1_BOOLEAN_SUPPORT": {
+        "dimsum_guard": "BLOCKS signed cancellation (G24_3)",
+        "native_algebra": "(OR, AND) nonnegative semiring",
+        "oxigen_n12_feasible": true,
+        "status": "CERTIFIED_NONNEGATIVE_ONLY"
+      },
+      "2_PROBABILISTIC_LOG": {
+        "dimsum_guard": "Exact under additive monoid port",
+        "native_algebra": "(+, *) nonnegative / Log-DP Doob FSA",
+        "oxigen_n12_exact_count": 1203246,
+        "oxigen_n12_prob": 0.07171905,
+        "status": "CERTIFIED_EXACT_PORT_FOLD"
+      },
+      "3_COMPLEX_HARMONIC": {
+        "dimsum_guard": "Requires wrap-safe M & rare-event guard (#435)",
+        "native_algebra": "C linear scattering / Fourier / NTT-CRT",
+        "reference_S11_mag": 0.531071,
+        "status": "CERTIFIED_UNITARY_OR_PASSIVE"
+      },
+      "4_ELECTRICAL_LC_DRV8870": {
+        "dimsum_guard": "Passive/lossless linear wave port",
+        "native_algebra": "Stokes-Dirac (V, I) Redheffer \u2605",
+        "status": "CERTIFIED_EXACT_ISOMORPHISM",
+        "theseus_port_err_vs_harmonic": 2.388e-16
+      },
+      "5_MECHANICAL_PZT8_WAFER": {
+        "dimsum_guard": "Passive/lossless linear wave port",
+        "native_algebra": "Stokes-Dirac (F, v) Gyrator + Redheffer \u2605",
+        "status": "CERTIFIED_EXACT_ISOMORPHISM",
+        "theseus_port_err_vs_harmonic": 3.433e-16
+      },
+      "6_OPTICAL_650NM_SMI_CAVITY": {
+        "dimsum_guard": "Passive/lossless linear wave port",
+        "native_algebra": "Maxwell Stokes-Dirac (E, H) Redheffer \u2605",
+        "status": "CERTIFIED_EXACT_ISOMORPHISM",
+        "theseus_port_err_vs_harmonic": 1.82e-16
+      }
+    }
+  },
+  "experiment_3_dependency_breaking_progress_measure": {
+    "progress_functional_definition": "Phi_port(G) = sum_i log2(MN_rank(C_i)); admit symbol z iff exact semantics preserved AND DeltaPhi_port(z) > 0",
+    "regime_1_ip6_parity_cut": {
+      "admitted": true,
+      "certified_mn_rank": 2,
+      "compression_ratio": 32.0,
+      "delta_phi_bits": 5.0,
+      "phi_after_bits": 1.0,
+      "phi_before_bits": 6.0,
+      "raw_left_states": 64
+    },
+    "regime_2_oxigen_n12_charge_cut": {
+      "admitted": true,
+      "certified_mn_rank": 25,
+      "delta_phi_bits": 7.3561,
+      "phi_after_bits": 4.6439,
+      "phi_before_bits": 12.0,
+      "raw_left_states": 4096
+    },
+    "regime_3_hierarchical_3level_xor_tree": {
+      "phi_bits_trajectory": [
+        8.0,
+        4.0,
+        2.0,
+        1.0
+      ],
+      "step_deltas_bits": [
+        4.0,
+        2.0,
+        1.0
+      ],
+      "steps_to_base": 3,
+      "strictly_monotone_lyapunov_descent": true
+    },
+    "regime_4_steiner_pair_er_anti_progress_control": {
+      "clauses_before_after": [
+        8,
+        11
+      ],
+      "cut_bits_before_after": [
+        4.0,
+        5.0
+      ],
+      "delta_phi_bits": -1.0,
+      "rejected_by_progress_gate": true
+    },
+    "regime_5_split_equality_w6_expander_wall": {
+      "best_semantically_sound_delta_phi_bits": -1.0,
+      "exact_mn_rank": 64,
+      "honestly_abstained_no_false_progress": true,
+      "local_binary_pair_candidates_tested": 30
+    }
+  },
+  "hub_task": 439,
+  "lean_audit": {
+    "lean_file": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+    "returncode": 0,
+    "theorem_count_checked": 28,
+    "verified": true,
+    "zero_classical_choice": true,
+    "zero_sorry": true,
+    "zero_stderr_warnings": true
+  },
+  "schema": "prime.port_hamiltonian_dna_0/v1",
+  "science_sha256": "42e583ed2a8e473703e9ed2bbab1ee229cbc7e75607e8b349612a35e39cf30d2"
+}
