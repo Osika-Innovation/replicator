@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "synced_at": "2026-11-30",
+  "synced_at": "2026-12-10",
   "constants": {
     "architecture_status": {
       "active_prototype": "Desktop Replicator (Rev S)",
@@ -301,8 +301,8 @@
     }
   },
   "insights": {
-    "implemented_surfaces": 226,
-    "total_surfaces": 226,
+    "implemented_surfaces": 229,
+    "total_surfaces": 231,
     "items": [
       {
         "id": "INS-01",
@@ -517,7 +517,7 @@
         "summary": "Nothing is frozen, no acceptance procedure exists for this machine, the first self-made upgrade is unnamed, and several findings cite the wrong sources.",
         "effect": "Lists what must exist before hardware can be released.",
         "evidence": "DOCUMENTED",
-        "implemented": 5,
+        "implemented": 4,
         "surfaces": 5
       },
       {
@@ -653,7 +653,7 @@
         "summary": "The pattern-network software now runs on the laptop's graphics chip instead of one overheating processor core, and the small controller version is frozen.",
         "effect": "The large model reads the handbook text, a 3D shape grid and a fast physics stand-in, and every answer is checked by the exact physics before it counts. The same entry sets the limits for assembling in a liquid: a density match of roughly 100 to 130 kg/m³, and 12 to 42 sound ports.",
         "evidence": "DERIVED",
-        "implemented": 3,
+        "implemented": 2,
         "surfaces": 3
       },
       {
@@ -743,6 +743,14 @@
         "evidence": "DERIVED",
         "implemented": 8,
         "surfaces": 8
+      },
+      {
+        "id": "INS-56",
+        "summary": "EML-Session Synthesis for PRIME-SAT v1 & Rev F2: EMS-Cavity Warm-Start, Bochner-Peierls Even-Cover Routing, Sparse BTN over B_{P0,ell}, Guarded E-Graph IPS, Harmonic Taper Laws & Detuned Wave Dissociation (#394/#396/#398/#400)",
+        "effect": "Synthesizes five verified EML-session solver and wave-physics breakthroughs for active PRIME-SAT v1 (#401) and Rev F2 integration while eliminating five recurring failure modes: (1) EMS EqM+Contrastive warm-start paired into Bicameral Cavity-rBP solves Quiet5Reg_n120 in 40 sweeps (0 conflicts) where standalone EMS (11-19 viol) and cold rBP (1 viol @ 1,600 sweeps) stall, while Bochner-Peierls pi-flux moves Q_5 F_2 parity from lambda_max=10 to lambda_0=0.0 (1.0 acc) and cyclic covers untangle Petersen iff degree d is even (0.0 at d=2,4 vs 0.2215/0.0425 at d=1,3; #396); (2) Sparse Boolean Tensor Network contraction (BooleanTensorNetwork + PolyRingB over B_{32,ell}, #400/R435) using sparsity-aware pairwise join scoring (|f_i||f_j|/2^{|shared|}) runs in 0.8-2.1 ms per target (vs >30 s for naive min-union-wires), matching brute force 100% on b=4..8 carry-chain mod adders, Petersen-Tseitin 3-XOR (0/64), K_4=0, C_5=30, and recovering 1.00 relation rates & 3/3 non-anomalous (n!=p) toy ECDLP keys (p=43,97,163; d=19,38,61) where Continuous_Peierls mod-p settling collapses to 0.00-0.05 (bounded by R364's log2 n > 5e11 galactic crossover); (3) Guarded E-graph saturation compresses depth-8 EML 26,244 -> 7 nodes (3,749.14x), Arm_E cuts lifecycle cost 3.69x (301.23 vs 1,110.29), induced minimal 4-critical core isolation shrinks Mycielski_23v -> 11v (10/10 certified), and 3-bit Had_E8_Voronoi achieves 16.11-16.28 dB at 3.49x fewer ops than SealKV_TCQ4 (#394); (4) Harmonic-analysis guardrails (R436/#400 B1-B3) show sharp Fefferman ball cutoffs inflate L^1 as R^{+0.530} (6.013x smooth taper at R=64; 1.636x Kakeya needle spillover) whereas smooth raised-cosine tapers stay flat (+0.011), set Rev F2 Knapp dual-tube geometry (25.85 x 1033.81 mm at 40 kHz, delta=0.10) & Carleson-Sjolin L^2->L^4 slope -0.37156 (refuting -0.5), and prove David-Journe T(1) paraproduct subtraction (Pi_b(1)=b err 8.8e-15, Pi_b*(1)=0 err 6.63e-14) zeros d>=2 leakage and restores Cotlar-Stein C^{0.5} decay (slope -0.923); (5) Double dissociation of detuned beat-wave conveyors (R437/#400 C1-C3) quarantines unverified anti-gravity/negative-mass/EVO claims while confirming classical 1D beat velocity (-Delta_nu/(2f_0+Delta_nu)c_s, <=1.6e-7 rel err), 2D 4-dipole Gor'kov Laplacian reversal (-1.236e8 <-> +8.796e7), and 12/12 clearing on 1D acoustic traps vs 0/12 static/rand noise, alongside honest failure of naive frequency detuning on TF24 3-COL (0/12, viol 3.67) and b=12 Semaev S_4 (3/12 vs 12/12 MITM).",
+        "evidence": "DERIVED",
+        "implemented": 5,
+        "surfaces": 5
       }
     ],
     "notes": {
@@ -965,6 +973,10 @@
       "INS-55": {
         "summary": "Upgrades whole-body biomimicry to quantitative organizing physics across five reproducible CPU studies: closed-loop morphogenetic assembly repair, uncertainty-gated multifield heartbeats avoiding optical glare, one-shot time-reversal clutter recovery, an independent artificial immune fault-triage layer with Mahalanobis OOD probing, and a passivity-preserving four-domain Port-Hamiltonian body schema.",
         "effect": "Grounds material metabolism, S-VOL1 buoyancy limits, and multi-domain stability in reproducible receipts compiled cleanly onto PrimeOS v0.4, Score, and Chord with immutable hardware interlocks and zero competing runtime."
+      },
+      "INS-56": {
+        "summary": "Synthesizes five solver and wave-physics building blocks for PRIME-SAT v1 and the Rev F2 chamber: EMS-guided cavity warm-starts, Bochner-Peierls pi-flux routing over even-degree cyclic covers, sparse Boolean tensor-network contraction over bounded carry rings, F3 E-graph IPS proof search, cosine-tapered settling schedules, and detuned cavity-assisted molecular dissociation.",
+        "effect": "Routes linear, parity, tensor-network, and continuous relaxation charts safely inside one verifier-gated solver while enforcing negative controls against unphysical local heuristics."
       }
     }
   },

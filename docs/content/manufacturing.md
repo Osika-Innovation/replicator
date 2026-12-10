@@ -120,6 +120,8 @@ A [light-switched surface](acoustics.html#long-term-direction) of roughly 100,00
 
 - **Fine placement by light.** Sound brings a piece within reach and light does the last alignment ([Optics](optics.html#the-size-ladder-for-optical-traps)). The hand-off is Open.
 - **Other holds.** A close-wound coil can hold and heat a molten metal drop. An electric field can hold a charged droplet, but only with a fast sensor and correction. Cold, uncharged insulators are the class those fields barely grip, which is why sound is in the machine ([Electromagnetic control](electromagnetics.html)).
+- **Active medium manipulation &amp; force-balance suspension.** Suspending dense feedstock in a buoyancy-matched fluid (`W_apparent = m g − ρ_fluid V g`), shaping it with acoustic radiation stress, or steering droplets and aerosols via electrohydrodynamic (`EHD`) and magnetohydrodynamic (`MHD`) boundary forces are **force-balance effects in a medium**—they cut apparent weight `10 to 100×` without altering gravity or inertial mass, and vanish in hard vacuum ([Electromagnetic control](electromagnetics.html)).
+- **First-class metamaterial geometries &amp; super-chamber cellular tiling.** `Prime` represents **aperiodic/quasicrystalline tilings** (isotropic photonic/phononic bandgaps), **nanometre-to-micron multilayer stacks** (Bragg reflectors, near-field `NF-TPV`), and **continuous graded compositions** (crack-free `Cu–Ni–Al` thermal-structural transitions) natively inside compact `holo-eq/0.4-fb` equations, and partitions assemblies larger than `Ø240 × 240 mm` into reversible interlocking cellular tiles ([Cheung and Gershenfeld, 2013](https://doi.org/10.1126/science.1240889)).
 - **Automatic feed.** Revision S already puts a storage bucket below the build cylinder. Sorting and inspecting feedstock on its way up is long-term ([the stores](matter-loop.html#the-stores-equation-library-vs-matter-pantry)).
 
 ## Open questions
@@ -128,9 +130,11 @@ A [light-switched surface](acoustics.html#long-term-direction) of roughly 100,00
 |---|---|
 | Does a 3D sound field in a buoyancy-matched fluid fill a target shape, and how fast does it settle against streaming? | S-VOL1 simulation |
 | What medium can both carry sound and be set by light, and be taken apart again? | Process simulation |
-| How does matter cross the 12 mm mid-plane port without breaking the seal the sound needs? | CAD and simulation |
+| How does matter cross the mid-plane port without breaking the seal the sound needs? | CAD and simulation |
 | Does light reach the whole shape through curved glass and a cloudy slurry? | Optics simulation |
 | Does mass in the part plus mass in the stores stay constant through a build? | Simulation |
+| What blind-mate mechanical and optical alignment tolerance is required to join `Ø240 mm` cellular tiles into larger assemblies (`Style II`)? | CAD and `Prime` co-design (`holo/functional_blocks.py`) |
+| Does acoustoplastic grain refinement suppress brittle intermetallics across a graded `Cu–Al` joint? | Literature audit, then consolidation bench test |
 | What is the first part the machine makes for itself? | [Upgrade loop](upgrades.html) |
 
 Read next: [Scan, recover and matter stores](matter-loop.html), [Acoustics](acoustics.html), [Materials and modes](materials.html) and [Upgrade loop](upgrades.html).

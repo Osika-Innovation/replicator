@@ -10,7 +10,7 @@ For the Replicator the question is practical. A shaped elastic body spreads vibr
 
 <div class="cards">
 <a class="card" href="oph.html"><span class="eyebrow">01 / FRAMEWORK</span><h2>Observer Patch Holography</h2><p>Observers, shared boundaries and consistent records; the mathematical programme and its physical tests.</p></a>
-<a class="card" href="light-matter.html"><span class="eyebrow">02 / INTERPRETATION</span><h2>Light, fields and matter</h2><p>Walter Russell's organizing image, and the physical meaning of waves, fields and material structure.</p></a>
+<a class="card" href="light-matter.html"><span class="eyebrow">02 / FIELDS &amp; SPIN</span><h2>Quantum fields, spin, spinors and skyrmions</h2><p>The four spin rungs (0, ½, 1, 2), SU(2) spinors, fields vs. potentials, skyrmions/merons/hopfions, and the five-organ machine map.</p></a>
 <a class="card" href="periodic-table.html"><span class="eyebrow">03 / RESPONSE</span><h2>Periodic table and tones</h2><p>From atomic spectra to the frequency-dependent response a machine can use.</p></a>
 <a class="card" href="materials.html"><span class="eyebrow">04 / FABRICATION</span><h2>Crystals and materials</h2><p>Quartz, particle assembly and the route from an ordered pattern to a useful component.</p></a>
 </div>
