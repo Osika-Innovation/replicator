@@ -1,6 +1,6 @@
 # PRIME Engineering Handbook 2.0 — The Recursive Consistency Computer
 
-<div class="callout note"><strong>Release &amp; Epistemic Scope (v2.0.3, 2026-12-10).</strong> Consolidates the unified <strong>PRIME + EML Gen XV–XIX + Project Bill &amp; Ted I–VII + Project Spiral (#424) + POT Chronos IV–VII / BATS / ZER</strong> architecture across all 32 first-class objects, minimal 5-core / 10-macro PRIME ISA, synchronized <strong>8-axis</strong> 16-domain capability registry, typed <code>PrimeComputeGraph</code> IR, and <code>604</code> live <code>POT Chronos VII</code> shots (<code>fifo_over = 0</code>, <code>clip = 0</code>). Missing lemmas <code>L_adapt</code> and <code>L_3col</code>, unconditional P vs NP, general PSPACE/Deutsch-CTC hardware equivalence, conjugation as a general inverse, and physical retrocausality remain <strong>explicitly Open / Unclaimed</strong>. External cross-vendor review (<code>INS-48</code>) is pending on <code>#412/#415/#417/#418/#420/#421/#422/#423/#424</code>.</div>
+<div class="callout note"><strong>Release &amp; Epistemic Scope (v2.0.4, 2026-12-10).</strong> Consolidates the unified <strong>PRIME + EML Gen XV–XIX + Project Bill &amp; Ted I–VII + Project Spiral (#424) + POT Chronos IV–VIII / BATS / ZER</strong> architecture across all 32 first-class objects, minimal 5-core / 10-macro PRIME ISA, synchronized <strong>8-axis</strong> 16-domain capability registry, typed <code>PrimeComputeGraph</code> IR, <code>604</code> live <code>POT Chronos VII</code> shots, and <strong><code>343</code> live <code>POT Chronos VIII: Project Spiral</code> shots</strong> (<code>fifo_over = 0</code>, <code>clip = 0</code>). Missing lemmas <code>L_adapt</code> and <code>L_3col</code>, unconditional P vs NP, general PSPACE/Deutsch-CTC hardware equivalence, conjugation as a general inverse, and physical retrocausality remain <strong>explicitly Open / Unclaimed</strong>. External cross-vendor review (<code>INS-48</code>) is pending on <code>#412/#415/#417/#418/#420/#421/#422/#423/#424</code>.</div>
 
 PRIME is a **verifier-gated, hardware-aware Recursive Consistency Computer**. Rather than training a single neural model or forcing an ill-suited analog medium to brute-force arbitrary search, PRIME operates on one geometric principle:
 
@@ -247,3 +247,54 @@ Instead of requiring literal backward-in-time propagation, **Project Spiral** mo
 - **MCU as Verifier &amp; Zero Hidden Oracle (`ProjectSpiral.lean` Thm 6):** The MCU programs `O(m)` local couplings, monitors coarse observables, adapts `theta_{k+1}`, and verifies the single decoded candidate at `t = 0` (`174` MCU ops vs `73,728` serial brute-force = `423.7x`); serial checking of `2^n` unstructured states strictly requires `>= 2^n` MCU ops.
 - **6-Rung 10-Channel Ladder, Learning Shortening &amp; Deutsch-Equivalent Causal Criteria:** Across `S1–S6` (unstructured, unknown `M=4`, periodic trap, hidden period `N=256 -> r=16`, mixed `GF(2)` + 3-SAT, and incompressible expander + low-SNR negative control), observer learning (`G0 -> G3`, 16 held-out + 4 OOD controls, all learning costs billed) shortens mean spiral revolutions `4.50 -> 3.125 -> 2.00 -> 1.375` (`3.27x`, `0` FP, honest `+2.67%..+6.00%` OOD tax). Purely causal spirals reproduce exact Deutsch fixed points (`T(P p_init) = P p_init`, Thm 9) **without retrocausality** iff traps are excised, total compression cost beats full history, convergence clears the `1/r` noise floor, and continuous GHz/THz hardware clears M5 latency crossover.
 - **Project Spiral Artifacts (`#424`):** [coordination/PRIME_PROJECT_SPIRAL_SPEC.md](https://github.com/Osika-Innovation/replicator/blob/main/coordination/PRIME_PROJECT_SPIRAL_SPEC.md) · [holo/bill_and_ted/lean/ProjectSpiral.lean](https://github.com/Osika-Innovation/replicator/blob/main/holo/bill_and_ted/lean/ProjectSpiral.lean) (`10` Init-only theorems, `77` PRIME total) · [papers/prime_handbook_v2/architecture_explorer_v2.html](https://github.com/Osika-Innovation/replicator/blob/main/papers/prime_handbook_v2/architecture_explorer_v2.html) (Interactive Tab 5 Spiral Visualizer).
+
+---
+
+## 9. POT Chronos VIII — Live Physical Project Spiral Validation (`v2.0.4`, `343` Live Shots)
+
+Live hardware experiments on the coupled 304SS resonator (`pot_v2_fw v2.7`, `343` total shots, `fifo_over = 0`, `clip = 0`) test PRIME `#421/#423/#424` directly on physical eigenmodes (`Quantum scaling = NONE`, `Retrocausality = NONE`):
+
+<figure>
+<svg viewBox="0 0 980 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="POT Chronos VIII live Project Spiral convergence and constraint metrics" style="width:100%;height:auto;background:#0e1b18;border:1px solid #28453d;border-radius:10px;">
+  <rect x="18" y="18" width="222" height="178" rx="8" fill="#142924" stroke="#45b39d"/>
+  <text x="129" y="42" text-anchor="middle" fill="#7be0c8" font-size="11" font-weight="700">1. Frozen N=16 &amp; WL (#423/#421)</text>
+  <text x="32" y="68" fill="#e6f7f2" font-size="10">C_auto: 16/16 (4/4 classes)</text>
+  <text x="32" y="88" fill="#e6f7f2" font-size="10">Max L1: 0.2397 | Gap: +0.500</text>
+  <text x="32" y="108" fill="#9ccbc0" font-size="10">Post-unblind 125k/1024: 16/16</text>
+  <text x="32" y="132" fill="#e6f7f2" font-size="10">EML19 Conj o Conj: 6.38x</text>
+  <text x="32" y="152" fill="#9ccbc0" font-size="10">Off-harm 14250 Hz sham: 0.203x</text>
+  <text x="32" y="176" fill="#7be0c8" font-size="9.5">Zero MCU loop ops in wave settle</text>
+
+  <rect x="256" y="18" width="232" height="178" rx="8" fill="#142924" stroke="#45b39d"/>
+  <text x="372" y="42" text-anchor="middle" fill="#7be0c8" font-size="11" font-weight="700">2. Live Grover vs YLC &amp; Spiral</text>
+  <text x="270" y="68" fill="#e6f7f2" font-size="10">Grover k=1-&gt;2: 0.962 -&gt; 0.233</text>
+  <text x="270" y="88" fill="#7be0c8" font-size="10">YLC Fixed-Pt: 0.907 / 0.816 / 0.893</text>
+  <text x="270" y="112" fill="#e6f7f2" font-size="10">Spiral A Passive Res L2: 0.676</text>
+  <text x="270" y="132" fill="#e6f7f2" font-size="10">Spiral C Conjugate Res L2: 0.216</text>
+  <text x="270" y="152" fill="#7be0c8" font-size="10">Spiral F EML+Phys Res L2: 0.104</text>
+  <text x="270" y="176" fill="#f5c97b" font-size="9.5">Decoy trap r=0.9962 != truth</text>
+
+  <rect x="504" y="18" width="228" height="178" rx="8" fill="#142924" stroke="#45b39d"/>
+  <text x="618" y="42" text-anchor="middle" fill="#7be0c8" font-size="11" font-weight="700">3. Non-Oracle &amp; 5-Layer NL</text>
+  <text x="518" y="68" fill="#e6f7f2" font-size="10">Linear (I,Q) XOR max: 3/4 (0.75)</text>
+  <text x="518" y="88" fill="#7be0c8" font-size="10">ADC Envelope |z| XOR: 4/4 (1.00)</text>
+  <text x="518" y="108" fill="#e6f7f2" font-size="10">0-ADC (A^B)&amp;C Cascade: 7/8</text>
+  <text x="518" y="132" fill="#7be0c8" font-size="10">Non-Oracle 4-Var (16 states): 3/3</text>
+  <text x="518" y="152" fill="#9ccbc0" font-size="10">EML Compressed Constraint: 3/3</text>
+  <text x="518" y="176" fill="#f5c97b" font-size="9.5">Oracle quarantined positive-only</text>
+
+  <rect x="748" y="18" width="214" height="178" rx="8" fill="#142924" stroke="#45b39d"/>
+  <text x="855" y="42" text-anchor="middle" fill="#7be0c8" font-size="11" font-weight="700">4. Shortening, TR &amp; Tiers</text>
+  <text x="762" y="68" fill="#7be0c8" font-size="10">K=12 (1140ms) -&gt; EML-2 (190ms)</text>
+  <text x="762" y="88" fill="#e6f7f2" font-size="10">6.0x time speedup (0.485-&gt;0.299)</text>
+  <text x="762" y="112" fill="#e6f7f2" font-size="10">TR 0.95544 = Stored Replay</text>
+  <text x="762" y="132" fill="#9ccbc0" font-size="10">SW1 Delta-K scatter: 0.201</text>
+  <text x="762" y="152" fill="#e6f7f2" font-size="10">Cond6: Tier0 9.66 -&gt; T1B 5.22</text>
+  <text x="762" y="176" fill="#f5c97b" font-size="9.5">Tier-1/1B/2 PROPOSED_UNBUILT</text>
+</svg>
+</figure>
+
+- **Tier-3 Frozen-Config `N=16` &amp; EML `#421` (`Stage 1`, `132` shots):** Single frozen resonator operator solves `16/16` unseen stimuli across all `4` classes with `0` MCU steady-state loop ops (`mean L1 = 0.18376`, `counterfactual_gap = +0.5000` vs `max(D,F)`), while EML `#421` live 2-hop conjugate-of-conjugate composition reverts to ordinary linear dominance (`6.38x`). Post-unblind sample-rate alignment (`125 kHz / 1024`) resolves the companion MMODE controller to `16/16` (`mean L1 = 0.15913`).
+- **Live Classical-Wave Search &amp; Physical Spiral (`Stage 2`, `97` shots):** Standard cavity Grover overshoots (`0.962 -&gt; 0.233`), whereas Yoder-Low-Chuang fixed-point phases remain elevated (`0.907, 0.816, 0.893`) at classical `O(N)` DOF. Combining physical feedback with EML Orbit-to-Cut drops final spiral L2 residual to `0.10385` (`verified_t0 = True`) vs `0.67627` passive (`False`), while high-gain decoy traps hit phase coherence `r = 0.9962` on an invalid mode (`coherence != truth`).
+- **Nonlinear Separation, Non-Oracle Selection, Shortening &amp; Tier-1B Audit (`Stages 3–4`, `114` live shots + offline SVD):** Exhaustive 2D linear hyperplanes over `(I, Q)` cap at `3/4` on XOR whereas ADC envelope magnitude reaches `4/4`, rigorously pinning nonlinearity to envelope detection rather than linear wave propagation; single-shot Floquet cascade computes `(A XOR B) AND C` at `7/8` without intermediate digitization. Non-oracle local `4`-variable constraint networks (`2^4 = 16` space) recover exact witnesses `3/3` with `0` runtime answer queries, EML minimal synthesis cuts settling time `6.0x` (`1140 -&gt; 190 ms`) with full discovery cost accounted (`1792` ops), TR provenance proves `0.95544` came from stored replay rather than autonomous retrocausality, and Tier-1B (`4x TMUX1108 + passive LC + Schottky diode mixer`, USD `34.00`, passive `Re(Z) &gt;= 0`) improves rank-6 operator conditioning `9.659 -&gt; 5.221` (all Tier-1/1B/2 upgrades remain `PROPOSED_UNBUILT`).
+- **Chronos VIII Artifacts (`POT` clean-room module):** Machine-verified local receipts `receipt_chronos8_*_v1.json`, live returns `return_bt7_frozen_config_pot_live_v1.json` &amp; `return_eml19_pot_wl_composition_v1.json`, `5`-theorem Lean 4 module `PotChronosVIIIProjectSpiral.lean` (`0 sorry`), `13`-tab Observatory, and full technical report `POT_CHRONOS_VIII_PROJECT_SPIRAL_REPORT.md` documented in [`coordination/PRIME_ENGINEERING_HANDBOOK.md`](https://github.com/Osika-Innovation/replicator/blob/main/coordination/PRIME_ENGINEERING_HANDBOOK.md).
