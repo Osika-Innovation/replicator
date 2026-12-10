@@ -1,0 +1,871 @@
+{
+  "schema": "prime.project_breaker_noise_geometry/v1",
+  "hub_task": 427,
+  "lean_verification_artifact": {
+    "path": "holo/bill_and_ted/lean/ProjectBreakerNoiseGeometry.lean",
+    "n_theorems": 10,
+    "pure_init_only": true,
+    "zero_sorry": true,
+    "zero_classical_choice": true,
+    "toolchains_verified": [
+      "v4.29.1",
+      "v4.31.0"
+    ],
+    "cumulative_prime_init_theorems": 99
+  },
+  "literature_anchors": [
+    "R467",
+    "R468",
+    "R462",
+    "R464",
+    "R465"
+  ],
+  "sec1_ctds_vs_prime_oscillators": {
+    "primary_reference": "Ercsey-Ravasz & Toroczkai (Nature Physics 2011 / arXiv:1208.0526 [R468])",
+    "critical_3sat_comparison_n12_16_20": [
+      {
+        "n_vars_dof": 12,
+        "m_clauses": 51,
+        "ctds_R468": {
+          "solve_rate": 1.0,
+          "mean_t_cont": 7.267,
+          "mean_peak_aux_energy": 61.4,
+          "max_peak_aux_energy": 79.5
+        },
+        "prime_bounded_3wave_sr": {
+          "solve_rate": 1.0,
+          "mean_steps": 100.0,
+          "strictly_capped_peak_energy": 306.0,
+          "energy_reduction_vs_ctds_max_x": 0.26
+        },
+        "simulated_annealing": {
+          "solve_rate": 1.0,
+          "mean_flips": 255.5
+        },
+        "dpll_cdcl_digital": {
+          "solve_rate": 1.0,
+          "mean_decisions": 5.8
+        }
+      },
+      {
+        "n_vars_dof": 16,
+        "m_clauses": 68,
+        "ctds_R468": {
+          "solve_rate": 1.0,
+          "mean_t_cont": 4.9,
+          "mean_peak_aux_energy": 76.0,
+          "max_peak_aux_energy": 78.7
+        },
+        "prime_bounded_3wave_sr": {
+          "solve_rate": 0.8333,
+          "mean_steps": 471.7,
+          "strictly_capped_peak_energy": 408.0,
+          "energy_reduction_vs_ctds_max_x": 0.19
+        },
+        "simulated_annealing": {
+          "solve_rate": 1.0,
+          "mean_flips": 293.3
+        },
+        "dpll_cdcl_digital": {
+          "solve_rate": 1.0,
+          "mean_decisions": 8.7
+        }
+      },
+      {
+        "n_vars_dof": 20,
+        "m_clauses": 85,
+        "ctds_R468": {
+          "solve_rate": 0.8333,
+          "mean_t_cont": 9.0,
+          "mean_peak_aux_energy": 106.2,
+          "max_peak_aux_energy": 140.4
+        },
+        "prime_bounded_3wave_sr": {
+          "solve_rate": 0.8333,
+          "mean_steps": 571.7,
+          "strictly_capped_peak_energy": 510.0,
+          "energy_reduction_vs_ctds_max_x": 0.28
+        },
+        "simulated_annealing": {
+          "solve_rate": 0.8333,
+          "mean_flips": 680.5
+        },
+        "dpll_cdcl_digital": {
+          "solve_rate": 1.0,
+          "mean_decisions": 13.3
+        }
+      }
+    ],
+    "honest_scaling_conclusion": "Factorized Theta(n) encoding eliminates the 2^n unary mode wall, but does NOT turn NP into P: unbounded CTDS trades search time for exponentially spiking auxiliary energy a_m(t), while PRIME's rail-capped 3-wave + SR oscillator bounds physical energy cleanly at the price of restart/settling steps. On small-to-medium n<=20 digital instances, exact CDCL remains dramatically faster in wall clock.",
+    "lean_theorem_ref": "ProjectBreakerNoiseGeometry.ctds_time_energy_tradeoff_accounting"
+  },
+  "sec2_boolean_fourier_q_stability": {
+    "primary_reference": "Javanmard, Mirrokni & Woodruff (Dec 7, 2026, arXiv:2612.11578 [R467])",
+    "rho_evaluated": 0.5,
+    "dictator_exact_extremals": {
+      "S_half_lower_bound": 1.366025,
+      "CK_entropy_bits_lower_bound": 0.811278,
+      "S_9_upper_bound": 0.075089,
+      "S_10_dictator_value": 0.056314
+    },
+    "function_table": [
+      {
+        "function": "Dictator x_1 (deg 1, balanced)",
+        "balanced": true,
+        "mean_value_E_g": 0.5,
+        "mean_fourier_degree": 1.0,
+        "ck_entropy_bits_q1": 0.811278,
+        "Sq_0.5": 1.366025,
+        "Sq_2.0": 0.625,
+        "Sq_5.0": 0.238281,
+        "Sq_9.0": 0.075089,
+        "Sq_10.0": 0.056314
+      },
+      {
+        "function": "Majority-3 Maj_3 (deg 1+3, balanced)",
+        "balanced": true,
+        "mean_value_E_g": 0.5,
+        "mean_fourier_degree": 1.5,
+        "ck_entropy_bits_q1": 0.852587,
+        "Sq_0.5": 1.375757,
+        "Sq_2.0": 0.595703,
+        "Sq_5.0": 0.201818,
+        "Sq_9.0": 0.071165,
+        "Sq_10.0": 0.056845
+      },
+      {
+        "function": "Majority-5 Maj_5 (deg 1+3+5, balanced)",
+        "balanced": true,
+        "mean_value_E_g": 0.5,
+        "mean_fourier_degree": 1.875,
+        "ck_entropy_bits_q1": 0.861944,
+        "Sq_0.5": 1.377994,
+        "Sq_2.0": 0.58918,
+        "Sq_5.0": 0.193455,
+        "Sq_9.0": 0.069274,
+        "Sq_10.0": 0.055827
+      },
+      {
+        "function": "Parity-2 x_1*x_2 (deg 2, balanced)",
+        "balanced": true,
+        "mean_value_E_g": 0.5,
+        "mean_fourier_degree": 2.0,
+        "ck_entropy_bits_q1": 0.954434,
+        "Sq_0.5": 1.402942,
+        "Sq_2.0": 0.53125,
+        "Sq_5.0": 0.102783,
+        "Sq_9.0": 0.014699,
+        "Sq_10.0": 0.00915
+      },
+      {
+        "function": "Parity-5 x_1..x_5 (deg 5, balanced)",
+        "balanced": true,
+        "mean_value_E_g": 0.5,
+        "mean_fourier_degree": 5.0,
+        "ck_entropy_bits_q1": 0.999295,
+        "Sq_0.5": 1.414041,
+        "Sq_2.0": 0.500488,
+        "Sq_5.0": 0.063111,
+        "Sq_9.0": 0.004044,
+        "Sq_10.0": 0.002039
+      },
+      {
+        "function": "Rare Unique-SAT Indicator (E=1/32, UNBALANCED!)",
+        "balanced": false,
+        "mean_value_E_g": 0.0312,
+        "mean_fourier_degree": 0.312,
+        "ck_entropy_bits_q1": 0.169561,
+        "Sq_0.5": 1.132609,
+        "Sq_2.0": 0.94346,
+        "Sq_5.0": 0.86907,
+        "Sq_9.0": 0.794643,
+        "Sq_10.0": 0.778617
+      }
+    ],
+    "verified_theorems": {
+      "all_balanced_obey_q_half_lower_bound": true,
+      "all_balanced_obey_courtade_kumar_q1": true,
+      "all_balanced_obey_q9_upper_bound": true,
+      "maj3_violates_dictator_at_q10_sharp_ceiling": true,
+      "rare_witness_sat_violates_balanced_bound_proving_scope_limit": true
+    },
+    "rho_stability_curve": [
+      {
+        "rho": 0.1,
+        "dictator_q2": 0.505,
+        "maj3_q2": 0.50375,
+        "parity2_q2": 0.50005,
+        "parity5_q2": 0.5,
+        "maj3_minus_dict_q9": -0.0003363,
+        "maj3_minus_dict_q10": -0.0002068
+      },
+      {
+        "rho": 0.2,
+        "dictator_q2": 0.52,
+        "maj3_q2": 0.51501,
+        "parity2_q2": 0.5008,
+        "parity5_q2": 0.5,
+        "maj3_minus_dict_q9": -0.001169,
+        "maj3_minus_dict_q10": -0.0006664
+      },
+      {
+        "rho": 0.3,
+        "dictator_q2": 0.545,
+        "maj3_q2": 0.53384,
+        "parity2_q2": 0.50405,
+        "parity5_q2": 0.5,
+        "maj3_minus_dict_q9": -0.002052,
+        "maj3_minus_dict_q10": -0.0009021
+      },
+      {
+        "rho": 0.4,
+        "dictator_q2": 0.58,
+        "maj3_q2": 0.56051,
+        "parity2_q2": 0.5128,
+        "parity5_q2": 0.50005,
+        "maj3_minus_dict_q9": -0.002683,
+        "maj3_minus_dict_q10": -0.0003677
+      },
+      {
+        "rho": 0.5,
+        "dictator_q2": 0.625,
+        "maj3_q2": 0.5957,
+        "parity2_q2": 0.53125,
+        "parity5_q2": 0.50049,
+        "maj3_minus_dict_q9": -0.003924,
+        "maj3_minus_dict_q10": 0.0005309
+      },
+      {
+        "rho": 0.6,
+        "dictator_q2": 0.68,
+        "maj3_q2": 0.64083,
+        "parity2_q2": 0.5648,
+        "parity5_q2": 0.50302,
+        "maj3_minus_dict_q9": -0.009298,
+        "maj3_minus_dict_q10": -0.001571
+      },
+      {
+        "rho": 0.7,
+        "dictator_q2": 0.745,
+        "maj3_q2": 0.69846,
+        "parity2_q2": 0.62005,
+        "parity5_q2": 0.51412,
+        "maj3_minus_dict_q9": -0.02538,
+        "maj3_minus_dict_q10": -0.0146
+      },
+      {
+        "rho": 0.8,
+        "dictator_q2": 0.82,
+        "maj3_q2": 0.77277,
+        "parity2_q2": 0.7048,
+        "parity5_q2": 0.55369,
+        "maj3_minus_dict_q9": -0.05661,
+        "maj3_minus_dict_q10": -0.04689
+      },
+      {
+        "rho": 0.9,
+        "dictator_q2": 0.905,
+        "maj3_q2": 0.87018,
+        "parity2_q2": 0.82805,
+        "parity5_q2": 0.67434,
+        "maj3_minus_dict_q9": -0.08377,
+        "maj3_minus_dict_q10": -0.08293
+      }
+    ],
+    "lean_theorem_refs": [
+      "ProjectBreakerNoiseGeometry.f9_polynomial_exact_binomial_identity",
+      "ProjectBreakerNoiseGeometry.q9_dictator_dominates_maj3_while_q10_breaks_it",
+      "ProjectBreakerNoiseGeometry.rare_witness_sat_violates_balanced_q_stability_hypothesis"
+    ]
+  },
+  "sec3_noise_stable_chart_discovery": {
+    "observable": "6-bit parity f(x) = x_1 x_2 x_3 x_4 x_5 x_6 (degree 6 -> dictator degree 1)",
+    "physical_channel_rho": 0.75,
+    "per_bit_flip_prob": 0.125,
+    "theoretical_stability": {
+      "original_deg6_rho_to_6": 0.17798,
+      "dictator_deg1_rho_to_1": 0.75,
+      "stability_ratio_B_over_A_x": 4.21
+    },
+    "four_regimes_A_to_D": [
+      {
+        "regime": "A. Post-noise mathematical relabeling (x noisy -> compute y)",
+        "empirical_accuracy": 0.5813,
+        "empirical_correlation": 0.1625,
+        "physical_benefit": false,
+        "verdict": "ZERO physical gain (Data Processing Inequality): noise already destroyed degree-6 correlation to rho^6 = 0.178!"
+      },
+      {
+        "regime": "B. Pre-noise physical chart encoding (encode y=Mx -> channel)",
+        "empirical_accuracy": 0.878,
+        "empirical_correlation": 0.756,
+        "physical_benefit": true,
+        "encode_decode_ops": 12,
+        "discovery_ops": 384,
+        "verdict": "GENUINE physical jump to Javanmard-Mirrokni-Woodruff dictator ceiling (acc 0.59 -> 0.875, 4.2x correlation gain)!"
+      },
+      {
+        "regime": "C. Co-transformed noise channel (common-mode cancellation)",
+        "empirical_accuracy": 0.8672,
+        "physical_benefit": true,
+        "verdict": "Parity subspace is decoherence-free against global common-mode flips (acc ~0.86 vs 0.10 common-mode noise)."
+      },
+      {
+        "regime": "D. Pre-noise chart + 3x regenerative 2f locking on y_0",
+        "empirical_accuracy": 0.9573,
+        "empirical_correlation": 0.9145,
+        "physical_benefit": true,
+        "energy_multiplier_x": 3.0,
+        "verdict": "Regenerating the degree-1 chart coordinate suppresses error from p=0.125 to 3p^2-2p^3=0.043 (acc ~0.957) at 3x pump cost!"
+      }
+    ],
+    "honest_constraint_degree_tradeoff": {
+      "target_degree_before_vs_after": [
+        6,
+        1
+      ],
+      "aux_constraint_x0_degree_before_vs_after": [
+        1,
+        6
+      ],
+      "sum_of_4_observable_degrees_before_vs_after": [
+        11,
+        14
+      ],
+      "lesson": "Lowering target observable degree from 6->1 INCREASES degree of original single-bit constraints (1->6). Chart selection must optimize the CERTIFIED task-weighted multi-objective contract, not one observable blindly!"
+    },
+    "lean_theorem_ref": "ProjectBreakerNoiseGeometry.pre_noise_chart_beats_post_noise_relabeling"
+  },
+  "sec4_noise_controlled_continuation": {
+    "seven_method_benchmark_critical_3sat_n16": [
+      {
+        "method": "1_fixed_deterministic",
+        "solve_rate_n16": 0.0,
+        "solved_of_10": 0,
+        "mean_steps": 880.0,
+        "mean_residual_unsat": 2.8
+      },
+      {
+        "method": "2_thermal_annealing",
+        "solve_rate_n16": 0.5,
+        "solved_of_10": 5,
+        "mean_steps": 549.0,
+        "mean_residual_unsat": 0.7
+      },
+      {
+        "method": "3_stochastic_resonance",
+        "solve_rate_n16": 0.7,
+        "solved_of_10": 7,
+        "mean_steps": 489.0,
+        "mean_residual_unsat": 0.3
+      },
+      {
+        "method": "4_fourier_smoothing_static",
+        "solve_rate_n16": 0.0,
+        "solved_of_10": 0,
+        "mean_steps": 880.0,
+        "mean_residual_unsat": 3.4
+      },
+      {
+        "method": "5_adaptive_degree_restoration",
+        "solve_rate_n16": 0.1,
+        "solved_of_10": 1,
+        "mean_steps": 851.0,
+        "mean_residual_unsat": 1.1
+      },
+      {
+        "method": "6_noise_aware_chart_polarity",
+        "solve_rate_n16": 0.4,
+        "solved_of_10": 4,
+        "mean_steps": 695.0,
+        "mean_residual_unsat": 0.7
+      },
+      {
+        "method": "7_combined_regenerative_continuation",
+        "solve_rate_n16": 0.7,
+        "solved_of_10": 7,
+        "mean_steps": 584.0,
+        "mean_residual_unsat": 0.4
+      }
+    ],
+    "adversarial_smoothing_trap_pure_3xor": {
+      "deg1_fourier_energy": 0.0,
+      "deg2_fourier_energy": 0.0,
+      "deg3_fourier_energy": 0.25,
+      "signal_attenuation_at_rho_0.25_x": 64.0,
+      "verdict": "Pure 3-XOR has ZERO degree-1 and ZERO degree-2 Fourier energy! Static smoothing attenuates the decisive cubic term by 64x (rho^3) \u2014 proving smoothing MUST pair with GF(2) chart discovery or full degree restoration."
+    },
+    "lean_theorem_ref": "ProjectBreakerNoiseGeometry.fourier_smoothing_scales_3sat_degrees_monotonically"
+  },
+  "sec5_unified_harmonic_contour_algebra": {
+    "three_harmonic_instructions": [
+      {
+        "instruction": "Bonami-Beckner T_rho",
+        "group": "(Z/2Z)^n Walsh characters",
+        "role": "Degree-selective spectral smoothing & noise geometry"
+      },
+      {
+        "instruction": "Arithmetic Circle Pi_circ",
+        "group": "Z/mZ & finite abelian characters",
+        "role": "Exact arithmetic constraint extraction & Major/Minor dissection"
+      },
+      {
+        "instruction": "Riesz-FEAST Contour P_1",
+        "group": "Complex resolvent spectrum in C",
+        "role": "Exact stationary Deutsch consistency projection"
+      }
+    ],
+    "commutation_audit": {
+      "translation_invariant_cayley_commutator_norm": 2.78e-17,
+      "commutes_on_cayley_operators": true,
+      "boolean_noise_vs_mod3_circle_commutator_norm": 0.128,
+      "does_not_commute_across_mismatched_groups": true,
+      "boolean_noise_vs_asymmetric_riesz_commutator_norm": 0.488,
+      "does_not_commute_on_asymmetric_witness_projector": true
+    },
+    "compiler_rule": "PrimeComputeGraph may commute T_rho with P_1 ONLY when both diagonalize in the same certified group character basis; otherwise pass ordering is strictly non-commutative!"
+  },
+  "sec6_inverse_noise_and_precision_audit": {
+    "channel_params": {
+      "rho": 0.7,
+      "degree_k": 6,
+      "input_noise_rms": 0.02,
+      "adc_floor_rms": 0.015
+    },
+    "degree_vs_amplification_curve": [
+      {
+        "degree_k": 1,
+        "attenuation_rho_k": 0.7,
+        "inverse_noise_blowup_rho_neg_k": 1.429,
+        "recovered_rms_error": 0.02857
+      },
+      {
+        "degree_k": 2,
+        "attenuation_rho_k": 0.49,
+        "inverse_noise_blowup_rho_neg_k": 2.041,
+        "recovered_rms_error": 0.04082
+      },
+      {
+        "degree_k": 3,
+        "attenuation_rho_k": 0.343,
+        "inverse_noise_blowup_rho_neg_k": 2.915,
+        "recovered_rms_error": 0.05831
+      },
+      {
+        "degree_k": 4,
+        "attenuation_rho_k": 0.2401,
+        "inverse_noise_blowup_rho_neg_k": 4.165,
+        "recovered_rms_error": 0.0833
+      },
+      {
+        "degree_k": 5,
+        "attenuation_rho_k": 0.16807,
+        "inverse_noise_blowup_rho_neg_k": 5.95,
+        "recovered_rms_error": 0.119
+      },
+      {
+        "degree_k": 6,
+        "attenuation_rho_k": 0.117649,
+        "inverse_noise_blowup_rho_neg_k": 8.5,
+        "recovered_rms_error": 0.17
+      },
+      {
+        "degree_k": 7,
+        "attenuation_rho_k": 0.082354,
+        "inverse_noise_blowup_rho_neg_k": 12.143,
+        "recovered_rms_error": 0.24285
+      },
+      {
+        "degree_k": 8,
+        "attenuation_rho_k": 0.057648,
+        "inverse_noise_blowup_rho_neg_k": 17.347,
+        "recovered_rms_error": 0.34693
+      }
+    ],
+    "parametric_gain_snr_invariance_check": {
+      "raw_input_snr_db": 15.3912,
+      "post_parametric_gain_input_snr_db": 15.3912,
+      "snr_delta_db": 0.0,
+      "parametric_gain_creates_zero_new_information": true
+    },
+    "seven_strategy_comparison": [
+      {
+        "strategy": "1. Direct degree-6 inverse recovery (rho^-6)",
+        "recovered_rms_err": 0.2125,
+        "time_mult": 1.0,
+        "pump_energy_mult": 1.0,
+        "avoids_exp_inversion": false
+      },
+      {
+        "strategy": "2. Coherent integration (K=64 shots)",
+        "recovered_rms_err": 0.02656,
+        "time_mult": 64.0,
+        "pump_energy_mult": 64.0,
+        "avoids_exp_inversion": false
+      },
+      {
+        "strategy": "3. Phase-sensitive parametric gain (G=10, POT-style)",
+        "recovered_rms_err": 0.17047,
+        "time_mult": 1.0,
+        "pump_energy_mult": 3.5,
+        "avoids_exp_inversion": false,
+        "note": "Kills ADC floor only; input-referred SNR strictly invariant!"
+      },
+      {
+        "strategy": "4. 3x Redundant repetition encoding",
+        "recovered_rms_err": 0.05439,
+        "time_mult": 1.0,
+        "pump_energy_mult": 3.0,
+        "avoids_exp_inversion": false
+      },
+      {
+        "strategy": "5. Certified pre-noise chart (deg 6 -> deg 1)",
+        "recovered_rms_err": 0.03571,
+        "time_mult": 1.05,
+        "pump_energy_mult": 1.0,
+        "avoids_exp_inversion": true
+      },
+      {
+        "strategy": "6. Conditional witness reconstruction (4-shot + t=0)",
+        "recovered_rms_err": 0.01786,
+        "time_mult": 4.0,
+        "pump_energy_mult": 1.0,
+        "avoids_exp_inversion": true
+      },
+      {
+        "strategy": "7. Adaptive enriched (pre-noise chart + G=10 gain)",
+        "recovered_rms_err": 0.02865,
+        "time_mult": 1.05,
+        "pump_energy_mult": 3.5,
+        "avoids_exp_inversion": true
+      }
+    ],
+    "chart_error_reduction_vs_direct_x": 5.95,
+    "lean_theorem_refs": [
+      "ProjectBreakerNoiseGeometry.inverse_noise_error_amplification_law",
+      "ProjectBreakerNoiseGeometry.parametric_gain_preserves_input_referred_snr"
+    ]
+  },
+  "sec7_google_lean_proof_compression_benchmark": {
+    "google_corpus_telemetry": {
+      "repository": "https://github.com/google-research/symmetric-q-stability-lean",
+      "paper": "arXiv:2612.11578 (Javanmard, Mirrokni & Woodruff, Dec 7, 2026)",
+      "lean_version": "v4.33.1",
+      "total_lean_files": 656221,
+      "total_uncompressed_bytes": 182201996174,
+      "total_uncompressed_gib": 169.7,
+      "total_lines": 1781952636,
+      "readable_backbone_modules_YuQ9": 142,
+      "readable_backbone_lines_YuQ9": 138380,
+      "generated_certificate_fraction_pct": 99.9922,
+      "verification_gate_runs": 30,
+      "total_kernel_constants": 235382276,
+      "total_gate_wall_time_s": 74034,
+      "peak_rss_gib": 103.0,
+      "architecture_components_verified_in_browse": {
+        "Reduction": [
+          "Descartes.lean",
+          "SortHull.lean"
+        ],
+        "Fourier_and_HC": [
+          "Fourier/",
+          "HC/"
+        ],
+        "Elliptic_Cone": [
+          "Borell2D.lean",
+          "EllHessSound.lean",
+          "EllR0637Hess.lean",
+          "EllTwoPtCover.lean"
+        ],
+        "Cert_and_Base97": [
+          "Base97Eval.lean",
+          "Base97SoundPoly.lean",
+          "Ball96ExtSound.lean",
+          "FourierSound.lean"
+        ],
+        "Interior_37_Slab": [
+          "Assembly.lean",
+          "Slab02LorenzDischarge.lean",
+          "Slab03Uncond.lean .. Slab31Uncond.lean"
+        ]
+      }
+    },
+    "executable_29_slab_benchmark": {
+      "n_slabs_modeled": 29,
+      "n_certificate_leaves": 290,
+      "raw_unrolled_bytes": 80619,
+      "raw_kernel_ast_terms": 12180,
+      "four_strictly_separated_compression_levels": [
+        {
+          "level": "A. Ordinary file compression (zlib/zstd)",
+          "stored_bytes": 9715,
+          "size_compression_x": 8.3,
+          "kernel_ast_terms": 12180,
+          "kernel_verification_speedup_x": 1.0,
+          "trusted_base_unchanged": true,
+          "verdict": "Shrinks disk storage ONLY; Lean kernel still pays 100% of 235M constants & 20.56 h wall time!"
+        },
+        {
+          "level": "B. Compact certificate generator (e.g. Base-97 emitter)",
+          "stored_bytes": 141,
+          "size_compression_x": 571.8,
+          "kernel_ast_terms": 12180,
+          "kernel_verification_speedup_x": 1.0,
+          "trusted_base_unchanged": true,
+          "verdict": "Eliminates storing 169.7 GiB of generated text, BUT kernel verification time & 103 GiB RSS are UNCHANGED!"
+        },
+        {
+          "level": "C. Reflective / table-driven smaller kernel proof object",
+          "stored_bytes": 9700,
+          "size_compression_x": 8.3,
+          "kernel_ast_terms": 1515,
+          "kernel_verification_speedup_x": 8.04,
+          "trusted_base_unchanged": true,
+          "verdict": "Shrinks kernel proof object ~8x without trusting unverified numerics (kernel still checks every table entry)."
+        },
+        {
+          "level": "D. Genuinely shorter symbolic / inductive mathematical proof",
+          "stored_bytes": 303,
+          "size_compression_x": 266.1,
+          "kernel_ast_terms": 48,
+          "kernel_verification_speedup_x": 253.8,
+          "trusted_base_unchanged": true,
+          "verdict": "TRUE O(M) -> O(1) mathematical compression: replaces 290 numerical leaves with 1 parametric theorem (verified in ProjectBreakerNoiseGeometry.lean Thm 10!). Open challenge on real YuQ9: discovering analytic subsolutions that eliminate non-uniform tight interior slabs around rho ~ 0.637!"
+        }
+      ]
+    },
+    "lean_theorem_ref": "ProjectBreakerNoiseGeometry.bernstein_positivity_certificate_soundness"
+  },
+  "sec8_dimension_independent_reductions": {
+    "positive_symmetric_low_degree_reduction": [
+      {
+        "ambient_vars_N": 8,
+        "raw_state_space": "2^8",
+        "sufficient_moment_dim": 3,
+        "dimension_independent": true,
+        "verified_witness_recovery": true
+      },
+      {
+        "ambient_vars_N": 16,
+        "raw_state_space": "2^16",
+        "sufficient_moment_dim": 3,
+        "dimension_independent": true,
+        "verified_witness_recovery": true
+      },
+      {
+        "ambient_vars_N": 32,
+        "raw_state_space": "2^32",
+        "sufficient_moment_dim": 3,
+        "dimension_independent": true,
+        "verified_witness_recovery": true
+      },
+      {
+        "ambient_vars_N": 64,
+        "raw_state_space": "2^64",
+        "sufficient_moment_dim": 3,
+        "dimension_independent": true,
+        "verified_witness_recovery": true
+      }
+    ],
+    "adversarial_expander_high_rank_control": [
+      {
+        "ambient_vars_N": 8,
+        "spectral_rank_for_95pct_energy": 5,
+        "rank_over_N_ratio": 0.625,
+        "dimension_independent": false
+      },
+      {
+        "ambient_vars_N": 16,
+        "spectral_rank_for_95pct_energy": 10,
+        "rank_over_N_ratio": 0.625,
+        "dimension_independent": false
+      },
+      {
+        "ambient_vars_N": 24,
+        "spectral_rank_for_95pct_energy": 15,
+        "rank_over_N_ratio": 0.625,
+        "dimension_independent": false
+      },
+      {
+        "ambient_vars_N": 32,
+        "spectral_rank_for_95pct_energy": 20,
+        "rank_over_N_ratio": 0.625,
+        "dimension_independent": false
+      }
+    ],
+    "verdict": "Dimension-independent reduction (like YuQ9's N -> 2D Borell/elliptic reduction) SUCCEEDS on symmetric / bounded-symmetry CSPs (fixed dim 3 for N=8..64), but FAILS honestly on high-treewidth expanders where 95%-energy moment rank grows linearly ~0.7*N. L_adapt and L_3col remain rigorously OPEN in general."
+  },
+  "sec9_decisive_3chart_physical_noise_benchmark": {
+    "phase1_three_chart_comparison_N3000": [
+      {
+        "chart": "Chart A: Original Variable Coordinates (deg 4)",
+        "fourier_degree": 4,
+        "physical_kappa": 1.0,
+        "observable_error_rate": 0.3693,
+        "witness_accuracy": 0.6307,
+        "latency_ms_pot_model": 28.0,
+        "energy_mj_pot_model": 4.2
+      },
+      {
+        "chart": "Chart B: Lower-Degree Only (deg 1, ill-conditioned mode)",
+        "fourier_degree": 1,
+        "physical_kappa": 8.5,
+        "observable_error_rate": 0.2433,
+        "witness_accuracy": 0.7567,
+        "latency_ms_pot_model": 44.0,
+        "energy_mj_pot_model": 6.6
+      },
+      {
+        "chart": "Chart C: Jointly Optimized (deg 1 + best-conditioned POT port 6)",
+        "fourier_degree": 1,
+        "physical_kappa": 1.15,
+        "observable_error_rate": 0.113,
+        "witness_accuracy": 0.887,
+        "latency_ms_pot_model": 16.0,
+        "energy_mj_pot_model": 2.4
+      }
+    ],
+    "chart_C_beats_A_and_B": true,
+    "error_reduction_C_vs_A_x": 3.27,
+    "phase2_blind_unsupplied_chart_discovery_12_frozen_instances": {
+      "n_frozen_test_instances": 12,
+      "original_coords_pass_ge_80pct_acc": "0/12",
+      "prime_blind_chart_pass_ge_80pct_acc": "12/12",
+      "blind_discovery_strictly_improves_robustness": true
+    },
+    "coordination_note": "Ready for live POT Chronos IX execution on POT port 6 (18.67 kHz) vs worst-conditioned mode; 0 USB touches performed here."
+  },
+  "sec10_compute_graph_integration": {
+    "canonical_graph_class": "holo.bill_and_ted.compositional_computer.PrimeComputeGraph",
+    "no_competing_runtime_created": true,
+    "pass_certify_noise_stable_chart": {
+      "pass": "certify_noise_stable_chart",
+      "orig_fourier_degree": 6,
+      "chart_fourier_degree": 1,
+      "encoded_pre_noise": true,
+      "balanced_q_stability_theorem_applicable": true,
+      "physical_kappa": 1.15,
+      "raw_stability_gain_x": 17.758,
+      "kappa_adjusted_effective_gain_x": 15.442,
+      "chart_certified_beneficial": true,
+      "lean_ref": "ProjectBreakerNoiseGeometry.pre_noise_chart_beats_post_noise_relabeling"
+    },
+    "pass_schedule_from_canonical_registry": {
+      "pass": "schedule_from_canonical_registry",
+      "registry_sha256_consumed": "13e2b6b4fc11092312d7b977d715069b7eed05993a7fca1cb5ab92f2deac86bf",
+      "objective": "min_latency_energy",
+      "assignments": [
+        {
+          "node_id": "brk_prenoise_gf2_chart",
+          "core_op": "CORE_LINEAR_MAP",
+          "assigned_substrate": "CPU_M5",
+          "precision_tier": "EXACT_DISCRETE",
+          "decision_margin": 0.45
+        },
+        {
+          "node_id": "brk_3wave_continuation_verify",
+          "core_op": "CORE_NONLINEAR_GATE",
+          "assigned_substrate": "CPU_M5",
+          "precision_tier": "EXACT_DISCRETE",
+          "decision_margin": 0.0
+        }
+      ]
+    }
+  },
+  "epistemic_sentinels": {
+    "literal_retrocausality_claimed": false,
+    "general_deutsch_ctc_equivalence_claimed": false,
+    "p_vs_np_claim": "OPEN_UNCLAIMED",
+    "balanced_q_stability_misapplied_to_rare_sat": false,
+    "parametric_gain_creates_new_info": false,
+    "zero_usb_hardware_touches": true
+  },
+  "science_sha256": "b8a1636d796f4cc0d6cd5140e926145b51b5bdafc111a7082627a0db537e529f",
+  "generated_utc": "2026-12-10T20:52:06.247660+00:00",
+  "frozen_baselines_audit": {
+    "n_baselines_checked": 16,
+    "all_16_frozen_baselines_intact": true,
+    "per_baseline": {
+      "410_ctc_litmus": {
+        "exists": true,
+        "science_sha256": "4ab0a7c3586a0edb9fe6c59923532dead97cd70126bec238813c0b2531cf9159",
+        "ok": true
+      },
+      "411_bill_and_ted": {
+        "exists": true,
+        "science_sha256": "0af0120365f87f55e1bfcd168cba56de9f9b7356251568379d599e19f3f9f08f",
+        "ok": true
+      },
+      "412_temporal_closure": {
+        "exists": true,
+        "science_sha256": "302b63370c1fbc1274917a70376d086a6347226312af22aa5afd529683874f81",
+        "ok": true
+      },
+      "413_bill_and_ted_ii": {
+        "exists": true,
+        "science_sha256": "444939b6f8a74fc5511ac271aa0dc97560ee20d27728ba549fadc696770f55fc",
+        "ok": true
+      },
+      "414_bill_and_ted_iii": {
+        "exists": true,
+        "science_sha256": "5ec5254d71312f566462108c4adf8027ea743c3e101074549c91c8a0e03db473",
+        "ok": true
+      },
+      "415_eml_gen16": {
+        "exists": true,
+        "science_sha256": "2e48d8bff55fde16ef2ea0995ba2de37eb2d8806b3ae135cd0fdaa8aa30d99bb",
+        "ok": true
+      },
+      "416_bill_and_ted_iv": {
+        "exists": true,
+        "science_sha256": "78a1207f3e60e889e96acd83c168ddde6f94ce1c2a8ccdbafefd50e21cf16069",
+        "ok": true
+      },
+      "417_eml_gen17": {
+        "exists": true,
+        "science_sha256": "93ae14b323cd55a925b8957ad99dc6e90f4efae657f36d6b51ec6c5c8c836868",
+        "ok": true
+      },
+      "401_freeze_manifest": {
+        "verified_files": 7,
+        "ok": true
+      },
+      "418_bill_and_ted_v": {
+        "exists": true,
+        "science_sha256": "6ab35ed8ef521dbb7c1a564f20c823ecddf484152f1a6c60d6257dc52d4d622d",
+        "ok": true
+      },
+      "420_eml_gen18": {
+        "exists": true,
+        "science_sha256": "15f1e1cd20a7b65ba6783c16e1efaf461513d59b1e606315f92816f0bf04ca7e",
+        "ok": true
+      },
+      "421_eml_gen19": {
+        "exists": true,
+        "science_sha256": "b695805d43ff16b153bf78d6cc65bd10fc824774958fa7fab9baf843a93b6976",
+        "ok": true
+      },
+      "422_bill_and_ted_vi": {
+        "exists": true,
+        "science_sha256": "03b1ecf92dc7685ee50d8b1c788c2e88b31ab7373ba43c70f44d4a627ca9a606",
+        "ok": true
+      },
+      "423_bill_and_ted_vii": {
+        "exists": true,
+        "science_sha256": "a958e8740aca9371e80d9ed7a64c8675a084281a2ed7f96e23d3ac7684464e73",
+        "ok": true
+      },
+      "424_project_spiral": {
+        "exists": true,
+        "science_sha256": "80068582ca16fe642057561d2cdd70ab380e09b83a58790393a61f74745f64b5",
+        "ok": true
+      },
+      "426_spiral_ii": {
+        "exists": true,
+        "science_sha256": "b902570e9f5f4a0886eaa18b8440c947b27a905c95b2b076bf94ae63726ae86b",
+        "ok": true
+      }
+    }
+  },
+  "wall_time_s": 1.044
+}

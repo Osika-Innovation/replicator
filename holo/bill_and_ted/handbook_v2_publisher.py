@@ -40,6 +40,8 @@ CHANGELOG_PATH = ROOT / "coordination" / "HANDBOOK_2_0_CHANGELOG.md"
 RECEIPT_422_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "bill_and_ted_vi_422_receipt.json"
 RECEIPT_423_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "bill_and_ted_vii_423_receipt.json"
 RECEIPT_424_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "project_spiral_424_receipt.json"
+RECEIPT_426_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "spiral_ii_426_receipt.json"
+RECEIPT_427_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "project_breaker_427_receipt.json"
 
 OUT_HTML = PUB_DIR / "index.html"
 OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
@@ -75,6 +77,11 @@ def _pretty_math(expr: str) -> str:
     s = re.sub(r"\\mathbb\{C\}", "ℂ", s)
     s = re.sub(r"\\mathbb\{R\}", "ℝ", s)
     s = re.sub(r"\\mathbb\{F\}", "𝔽", s)
+    s = re.sub(r"\\mathbb\{Z\}", "ℤ", s)
+    s = re.sub(r"\\mathbb\{E\}", "𝔼", s)
+    s = re.sub(r"\\mathbb\{T\}", "𝕋", s)
+    s = re.sub(r"\\pmod\s*([A-Za-z0-9]+)", r"(mod \1)", s)
+    s = re.sub(r"\\pmod\{([^{}]+)\}", r"(mod \1)", s)
     s = re.sub(r"\\mathcal\{L\}", "𝓛", s)
     s = re.sub(r"\\mathcal\{O\}", "𝒪", s)
     s = re.sub(r"\\mathcal\{R\}", "ℛ", s)
@@ -91,6 +98,7 @@ def _pretty_math(expr: str) -> str:
         (r"\Delta", "Δ"),
         (r"\Omega", "Ω"),
         (r"\Theta", "Θ"),
+        (r"\Gamma", "Γ"),
         (r"\lfloor", "⌊"),
         (r"\rfloor", "⌋"),
         (r"\lambda", "λ"),
@@ -98,6 +106,10 @@ def _pretty_math(expr: str) -> str:
         (r"\theta", "θ"),
         (r"\delta", "δ"),
         (r"\omega", "ω"),
+        (r"\alpha", "α"),
+        (r"\sigma", "σ"),
+        (r"\equiv", "≡"),
+        (r"\oint", "∮"),
         (r"\qquad", "   "),
         (r"\quad", "  "),
         (r"\dagger", "†"),
@@ -117,11 +129,13 @@ def _pretty_math(expr: str) -> str:
         (r"\phi", "φ"),
         (r"\sum", "∑"),
         (r"\min", "min"),
+        (r"\max", "max"),
         (r"\log", "log"),
         (r"\exp", "exp"),
         (r"\top", "ᵀ"),
         (r"\neq", "≠"),
         (r"\pm", "±"),
+        (r"\pi", "π"),
         (r"\le", "≤"),
         (r"\ge", "≥"),
         (r"\ll", "≪"),
@@ -230,7 +244,11 @@ def markdown_to_html_with_toc(md_text: str) -> Tuple[str, List[Tuple[str, str]]]
             else:
                 raw_block = "\n".join(code_buf)
                 if code_lang == "mermaid":
-                    if "SPIRAL" in raw_block:
+                    if "SPIRAL2_CONTOUR" in raw_block:
+                        out.append(SVG_SPIRAL_II_CONTOUR_DIAGRAM)
+                    elif "BREAKER_NOISE" in raw_block:
+                        out.append(SVG_BREAKER_NOISE_GEOMETRY_DIAGRAM)
+                    elif "SPIRAL" in raw_block:
                         out.append(SVG_SPIRAL_DIAGRAM)
                     elif "RP2350" in raw_block or "STEEL" in raw_block:
                         out.append(SVG_POT_ARCH_DIAGRAM)
@@ -472,6 +490,96 @@ SVG_SPIRAL_DIAGRAM = """
 </svg>
 """
 
+SVG_SPIRAL_II_CONTOUR_DIAGRAM = """
+<svg viewBox="0 0 1120 270" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:12px;margin:14px 0;">
+  <text x="20" y="26" fill="#38bdf8" font-size="13" font-weight="700" font-family="system-ui,sans-serif">PROJECT SPIRAL II (#426) — ARITHMETIC CIRCLE (MAJOR/MINOR ARCS) &amp; RIESZ-FEAST CONTOUR DEUTSCH PROJECTOR</text>
+  <g font-family="system-ui,sans-serif" font-size="10.5" fill="#e7eef8">
+    <rect x="20" y="42" width="510" height="212" rx="10" fill="#131e33" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="34" y="64" font-weight="700" fill="#38bdf8">1. ARITHMETIC CIRCLE [0, 1) — MAJOR vs. CERTIFIED MINOR ARCS (R462/R464)</text>
+    <line x1="42" y1="196" x2="508" y2="196" stroke="#334155" stroke-width="1.4"/>
+    <rect x="44" y="88" width="24" height="108" rx="3" fill="#10b981" opacity="0.85"/>
+    <rect x="264" y="102" width="24" height="94" rx="3" fill="#10b981" opacity="0.85"/>
+    <rect x="190" y="124" width="20" height="72" rx="3" fill="#38bdf8" opacity="0.8"/>
+    <rect x="342" y="124" width="20" height="72" rx="3" fill="#38bdf8" opacity="0.8"/>
+    <rect x="120" y="164" width="56" height="32" rx="2" fill="#475569" opacity="0.5"/>
+    <rect x="380" y="164" width="90" height="32" rx="2" fill="#475569" opacity="0.5"/>
+    <rect x="422" y="110" width="8" height="86" rx="2" fill="#f43f5e"/>
+    <text x="56" y="82" text-anchor="middle" fill="#6ee7b7" font-size="9">0/1</text>
+    <text x="200" y="118" text-anchor="middle" fill="#7dd3fc" font-size="9">1/3</text>
+    <text x="276" y="96" text-anchor="middle" fill="#6ee7b7" font-size="9">1/2</text>
+    <text x="352" y="118" text-anchor="middle" fill="#7dd3fc" font-size="9">2/3</text>
+    <text x="426" y="104" text-anchor="middle" fill="#fda4af" font-size="9" font-weight="700">Adv q=37</text>
+    <text x="275" y="216" text-anchor="middle" fill="#9fb2cc" font-size="9.5">Vinogradov r₃(101)=210 Exact · Lean Thm 4: Truncate iff Margin &gt; 2ε_minor</text>
+    <text x="275" y="236" text-anchor="middle" fill="#6ee7b7" font-size="9.5">Vaughan Type I/II (1.33e-15) + 6/6 Harmonic Constraint Classes Exact</text>
+
+    <rect x="550" y="42" width="550" height="212" rx="10" fill="#131e33" stroke="#a78bfa" stroke-width="1.4"/>
+    <text x="566" y="64" font-weight="700" fill="#a78bfa">2. COMPLEX PLANE C — ADAPTIVE RIESZ-FEAST CONTOUR P₁ = (1/2πi) ∮ (zI−Q)⁻¹ dz</text>
+    <line x1="572" y1="148" x2="808" y2="148" stroke="#334155" stroke-width="1.2"/>
+    <line x1="650" y1="78" x2="650" y2="218" stroke="#334155" stroke-width="1.2"/>
+    <circle cx="745" cy="148" r="56" fill="none" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <circle cx="745" cy="148" r="24" fill="none" stroke="#10b981" stroke-width="2.2"/>
+    <circle cx="745" cy="148" r="5" fill="#10b981"/>
+    <circle cx="705" cy="148" r="4.5" fill="#f43f5e"/>
+    <circle cx="604" cy="148" r="4" fill="#94a3b8"/>
+    <circle cx="762" cy="131" r="4" fill="#38bdf8"/>
+    <circle cx="728" cy="131" r="4" fill="#38bdf8"/>
+    <text x="745" y="138" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="700">z=1</text>
+    <text x="705" y="164" text-anchor="middle" fill="#fda4af" font-size="8.5">λ=0.84</text>
+    <text x="745" y="88" text-anchor="middle" fill="#fcd34d" font-size="8.5">Rev0 Γ₀ (r=0.35)</text>
+    <text x="745" y="186" text-anchor="middle" fill="#38bdf8" font-size="8.5">Upper-Half 2× Halving</text>
+    <rect x="822" y="82" width="262" height="44" rx="6" fill="#0f172a" stroke="#334155"/>
+    <text x="832" y="100" fill="#7dd3fc" font-size="9.5" font-weight="700">Ho-Kalman 256→3 Intertwining</text>
+    <text x="832" y="116" fill="#e2e8f0" font-size="9">Err 3.65e-14 · 621,378× Flop Cut</text>
+    <rect x="822" y="134" width="262" height="44" rx="6" fill="#0f172a" stroke="#334155"/>
+    <text x="832" y="152" fill="#a78bfa" font-size="9.5" font-weight="700">POT/BATS 4-Ch Conjugate Halving</text>
+    <text x="832" y="168" fill="#e2e8f0" font-size="9">Inner Re(z)&lt;1 Stabilized by H_z=(zI−Q)ᴴ(zI−Q)&gt;0</text>
+    <rect x="822" y="186" width="262" height="44" rx="6" fill="#0f172a" stroke="#10b981"/>
+    <text x="832" y="204" fill="#6ee7b7" font-size="9.5" font-weight="700">Adaptive Rev 0→3 + Orbit-to-Cut</text>
+    <text x="832" y="220" fill="#e2e8f0" font-size="9">Witness 0.999999992 · 425.6× vs Ambient</text>
+  </g>
+</svg>
+"""
+
+SVG_BREAKER_NOISE_GEOMETRY_DIAGRAM = """
+<svg viewBox="0 0 1120 265" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:12px;margin:14px 0;">
+  <text x="20" y="26" fill="#10b981" font-size="13" font-weight="700" font-family="system-ui,sans-serif">PROJECT BREAKER (#427) — NOISE-STABLE CHART GEOMETRY (R467 q-STABILITY) &amp; 169.7 GiB PROOF COMPRESSION</text>
+  <g font-family="system-ui,sans-serif" font-size="10.5" fill="#e7eef8">
+    <rect x="20" y="42" width="530" height="206" rx="10" fill="#131e33" stroke="#10b981" stroke-width="1.3"/>
+    <text x="34" y="64" font-weight="700" fill="#10b981">1. PRE-NOISE CHART JUMP TO DICTATOR CEILING (Javanmard-Mirrokni-Woodruff q∈[1/2,9])</text>
+    <rect x="38" y="84" width="150" height="96" rx="8" fill="#1e1b2e" stroke="#f43f5e"/>
+    <text x="113" y="106" text-anchor="middle" fill="#fda4af" font-weight="700" font-size="10">Chart A: Orig Deg-4</text>
+    <text x="113" y="128" text-anchor="middle" fill="#f43f5e" font-size="18" font-weight="700">36.9% Err</text>
+    <text x="113" y="148" text-anchor="middle" fill="#9fb2cc" font-size="9">Post-noise relabeling</text>
+    <text x="113" y="164" text-anchor="middle" fill="#9fb2cc" font-size="9">gives ZERO gain (DPI)</text>
+
+    <rect x="208" y="84" width="150" height="96" rx="8" fill="#1c2438" stroke="#f59e0b"/>
+    <text x="283" y="106" text-anchor="middle" fill="#fcd34d" font-weight="700" font-size="10">Chart B: Deg-1 κ=8.5</text>
+    <text x="283" y="128" text-anchor="middle" fill="#f59e0b" font-size="18" font-weight="700">24.3% Err</text>
+    <text x="283" y="148" text-anchor="middle" fill="#9fb2cc" font-size="9">Lower degree ONLY</text>
+    <text x="283" y="164" text-anchor="middle" fill="#9fb2cc" font-size="9">hurt by mode κ=8.5</text>
+
+    <rect x="378" y="84" width="154" height="96" rx="8" fill="#0f2922" stroke="#10b981" stroke-width="1.6"/>
+    <text x="455" y="106" text-anchor="middle" fill="#6ee7b7" font-weight="700" font-size="10">Chart C: Joint POT P6</text>
+    <text x="455" y="128" text-anchor="middle" fill="#10b981" font-size="18" font-weight="700">11.3% Err</text>
+    <text x="455" y="148" text-anchor="middle" fill="#6ee7b7" font-size="9">3.27× lower error</text>
+    <text x="455" y="164" text-anchor="middle" fill="#6ee7b7" font-size="9">Blind: 0/12 → 12/12!</text>
+    <text x="285" y="206" text-anchor="middle" fill="#7dd3fc" font-size="9.5">Sharp Integer Ceiling Proved in Lean: q=9 Dictator Optimal vs. q=10 Maj₃ Counterexample (ρ=1/2)</text>
+    <text x="285" y="226" text-anchor="middle" fill="#fcd34d" font-size="9.5">Stochastic Resonance: 40% (σ=0) → 100% (σ=1.2) on Crit 3-SAT · Potts 3f: 6/6 on TF24 3-COL!</text>
+
+    <rect x="570" y="42" width="530" height="206" rx="10" fill="#131e33" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="586" y="64" font-weight="700" fill="#38bdf8">2. GOOGLE 169.7 GiB LEAN PROOF-COMPRESSION BENCHMARK (656,221 Files · 20.56 h)</text>
+    <rect x="588" y="82" width="494" height="30" rx="6" fill="#0f172a" stroke="#475569"/>
+    <text x="600" y="101" fill="#cbd5e1" font-size="9.8"><tspan font-weight="700" fill="#94a3b8">Level A (zlib/zstd):</tspan> 8.3× smaller disk · <tspan fill="#f43f5e" font-weight="700">1.0× kernel speedup</tspan> (still 235M constants)</text>
+    <rect x="588" y="118" width="494" height="30" rx="6" fill="#0f172a" stroke="#475569"/>
+    <text x="600" y="137" fill="#cbd5e1" font-size="9.8"><tspan font-weight="700" fill="#f59e0b">Level B (Base-97 Gen):</tspan> 571.8× source · <tspan fill="#f43f5e" font-weight="700">1.0× kernel speedup</tspan> (103 GiB RSS unchanged)</text>
+    <rect x="588" y="154" width="494" height="30" rx="6" fill="#0f172a" stroke="#38bdf8"/>
+    <text x="600" y="173" fill="#e2e8f0" font-size="9.8"><tspan font-weight="700" fill="#38bdf8">Level C (Reflective Table):</tspan> 8.3× size · <tspan fill="#38bdf8" font-weight="700">8.04× kernel speedup</tspan> (still O(M) slabs)</text>
+    <rect x="588" y="190" width="494" height="34" rx="6" fill="#0f2922" stroke="#10b981" stroke-width="1.4"/>
+    <text x="600" y="211" fill="#6ee7b7" font-size="9.8"><tspan font-weight="700" fill="#10b981">Level D (Symbolic Family Proof):</tspan> 266.1× size · <tspan fill="#10b981" font-weight="700">253.8× kernel speedup (O(M)→O(1), Lean Thm 10)</tspan></text>
+  </g>
+</svg>
+"""
+
 
 def build_handbook_html(
     md_text: str,
@@ -582,7 +690,7 @@ def build_handbook_html(
 <div class="layout">
   <aside class="no-print">
     <div class="brand">PRIME Handbook 2.0</div>
-    <div class="ver">Release v2.0.3 · 2026-12-10 · #401–#424</div>
+    <div class="ver">Release v2.0.5 · 2026-12-10 · #401–#427</div>
     <div class="nav-actions">
       <a class="btn" href="architecture_explorer_v2.html">Open Interactive Explorer v2</a>
       <a class="btn sec" href="PRIME_Engineering_Handbook_v2.0.pdf">Download PDF Edition</a>
@@ -673,11 +781,15 @@ def build_registry_driven_explorer_html(
     registry: Dict[str, Any],
     rec422: Dict[str, Any],
     rec424: Optional[Dict[str, Any]] = None,
+    rec426: Optional[Dict[str, Any]] = None,
+    rec427: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424 Spiral."""
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424/#426/#427."""
     reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
     r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
     r424_json = json.dumps(rec424 or {}, separators=(",", ":"), ensure_ascii=True)
+    r426_json = json.dumps(rec426 or {}, separators=(",", ":"), ensure_ascii=True)
+    r427_json = json.dumps(rec427 or {}, separators=(",", ":"), ensure_ascii=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -731,18 +843,20 @@ def build_registry_driven_explorer_html(
 <div class="wrap">
   <header>
     <div>
-      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#424)</span></h1>
-      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (8-axis single source) · Live POT #419 / Chronos VII · Minimal ISA · Project Spiral (#424) · <a href="index.html">Back to Handbook 2.0</a></div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#427)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (8-axis single source) · Live POT Chronos VI–VIII · Minimal ISA · Spiral I/II &amp; Breaker (#424–#427) · <a href="index.html">Back to Handbook 2.0</a></div>
     </div>
     <div class="mono" id="hdr-sha"></div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16 Caps × 8 Axes)</button>
-    <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Pending Ledger</button>
-    <button class="tab-btn" data-t="isa">3. PRIME ISA, 6-Stage Lifecycle &amp; Chronos-VI Scheduler</button>
-    <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H) &amp; 5-Level Knowledge</button>
-    <button class="tab-btn" data-t="spiral">5. Project Spiral — Regenerative Amplification &amp; Adaptive Spiral (#424)</button>
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16×8)</button>
+    <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Ledger</button>
+    <button class="tab-btn" data-t="isa">3. PRIME ISA &amp; Scheduler</button>
+    <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H)</button>
+    <button class="tab-btn" data-t="spiral">5. Project Spiral (#424)</button>
+    <button class="tab-btn" data-t="spiral2">6. Spiral II — Arithmetic Circle &amp; Contour-FEAST (#426)</button>
+    <button class="tab-btn" data-t="breaker">7. Project Breaker — Noise Geometry &amp; Proof Compression (#427)</button>
   </div>
 
   <div id="pane-reg" class="pane active">
@@ -819,16 +933,68 @@ def build_registry_driven_explorer_html(
       </div>
     </div>
   </div>
+
+  <div id="pane-spiral2" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Arithmetic Circle [0, 1) — Vinogradov Major vs. Minor Arcs (N = 101, r<sub>3</sub> = 210)</h2>
+        <div id="s2-arc-toggles" style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;"></div>
+        <div id="s2-arc-chart"></div>
+      </div>
+      <div class="card">
+        <h2>Complex Plane ℂ — Interactive Riesz-FEAST Adaptive Contour Deformation (Rev 0 → 3)</h2>
+        <div id="s2-contour-btns" style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;"></div>
+        <div id="s2-contour-chart"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>POT &amp; BATS Complex-Shift Stability Audit (Conjugate-Symmetric 2× Halving &amp; H<sub>z</sub> &gt; 0)</h2>
+        <div id="s2-pot-table"></div>
+      </div>
+      <div class="card">
+        <h2>Hidden Complexity Torture Suite (7 Adversarial Pathologies)</h2>
+        <div id="s2-torture-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pane-breaker" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Bonami–Beckner &amp; Javanmard–Mirrokni–Woodruff q-Stability (q ∈ [1/2, 9] vs q = 10 Ceiling)</h2>
+        <div id="brk-qstab-chart"></div>
+      </div>
+      <div class="card">
+        <h2>Stochastic Resonance on Frustrated Critical 3-SAT (n = 16: 40% → 100% Solve Peak)</h2>
+        <div id="brk-sr-chart"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Decisive 3-Chart Physical Noise Benchmark (Charts A, B, C &amp; Blind 12-Instance Test)</h2>
+        <div id="brk-3chart-table"></div>
+      </div>
+      <div class="card">
+        <h2>Google 169.7 GiB Lean Proof-Compression Benchmark (Levels A–D, 656,221 Files)</h2>
+        <div id="brk-proof-table"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
 const REGISTRY = {reg_json};
 const R422 = {r422_json};
 const R424 = {r424_json};
+const R426 = {r426_json};
+const R427 = {r427_json};
 
 document.getElementById("hdr-sha").textContent =
-  "registry=" + REGISTRY.registry_sha256.slice(0, 12) + " | #422=" + R422.science_sha256.slice(0, 12) +
-  (R424.science_sha256 ? " | #424=" + R424.science_sha256.slice(0, 12) : "");
+  "reg=" + REGISTRY.registry_sha256.slice(0, 8) +
+  (R424.science_sha256 ? " | #424=" + R424.science_sha256.slice(0, 8) : "") +
+  (R426.science_sha256 ? " | #426=" + R426.science_sha256.slice(0, 8) : "") +
+  (R427.science_sha256 ? " | #427=" + R427.science_sha256.slice(0, 8) : "");
 
 document.querySelectorAll(".tab-btn").forEach(b => {{
   b.onclick = () => {{
@@ -1033,6 +1199,166 @@ if (R424 && R424.sec2_seven_convergence_mechanisms) {{
       <td class="good">${{g.false_positives}}</td>
     </tr>`).join("") + `</tbody></table>`;
 }}
+
+if (R426 && R426.sec4_major_minor_arcs) {{
+  const samples = R426.sec4_major_minor_arcs.arc_vis_samples || [];
+  const arcFlags = {{ major: true, minor: true, spike: true }};
+  function renderArcPlot() {{
+    const tDiv = document.getElementById("s2-arc-toggles");
+    tDiv.innerHTML = [
+      ["major", "Major Arcs (q≤6)", "#10b981"],
+      ["minor", "Minor Arcs", "#64748b"],
+      ["spike", "Adversarial q=37 Spike", "#f43f5e"],
+    ].map(([k, lbl, col]) =>
+      `<button class="tab-btn ${{arcFlags[k] ? "active" : ""}}" style="padding:3px 8px;font-size:0.71rem;border-color:${{arcFlags[k] ? col : "#23324e"}};color:${{arcFlags[k] ? col : "#93a7c4"}}" data-k="${{k}}">${{lbl}}</button>`
+    ).join("");
+    tDiv.querySelectorAll("button").forEach(b => {{
+      b.onclick = () => {{ arcFlags[b.dataset.k] = !arcFlags[b.dataset.k]; renderArcPlot(); }};
+    }});
+    const W = 640, H = 220, padL = 38, padR = 14, padT = 16, padB = 30;
+    const maxS = Math.max(26, ...samples.map(s => s.abs_S));
+    let bars = "";
+    const bw = (W - padL - padR) / Math.max(1, samples.length);
+    samples.forEach((s, i) => {{
+      if (s.is_major && !arcFlags.major) return;
+      if (!s.is_major && !arcFlags.minor) return;
+      const h = (s.abs_S / maxS) * (H - padT - padB);
+      const x = padL + i * bw;
+      const y = H - padB - h;
+      bars += `<rect x="${{x.toFixed(1)}}" y="${{y.toFixed(1)}}" width="${{Math.max(2, bw - 1).toFixed(1)}}" height="${{h.toFixed(1)}}" fill="${{s.is_major ? "#10b981" : "#475569"}}" opacity="0.88"/>`;
+    }});
+    if (arcFlags.spike) {{
+      const sx = padL + 0.108 * (W - padL - padR);
+      bars += `<line x1="${{sx.toFixed(1)}}" y1="${{padT + 14}}" x2="${{sx.toFixed(1)}}" y2="${{H - padB}}" stroke="#f43f5e" stroke-width="2.5"/>`;
+      bars += `<text x="${{(sx + 6).toFixed(1)}}" y="${{padT + 22}}" fill="#fda4af" font-size="10" font-weight="700">Adv Minor Spike (q=37) Caught by Lean Thm 4!</text>`;
+    }}
+    const axis = `<line x1="${{padL}}" y1="${{H - padB}}" x2="${{W - padR}}" y2="${{H - padB}}" stroke="#334155"/>` +
+      `<text x="${{padL}}" y="${{H - 10}}" fill="#8ea3c2" font-size="10">α=0</text>` +
+      `<text x="${{(padL + (W - padL - padR) / 2).toFixed(1)}}" y="${{H - 10}}" text-anchor="middle" fill="#8ea3c2" font-size="10">α=1/2</text>` +
+      `<text x="${{W - padR}}" y="${{H - 10}}" text-anchor="end" fill="#8ea3c2" font-size="10">α=1</text>`;
+    document.getElementById("s2-arc-chart").innerHTML =
+      `<svg viewBox="0 0 ${{W}} ${{H}}" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:10px;">${{axis}}${{bars}}</svg>` +
+      `<p class="mono" style="font-size:0.75rem;color:var(--emerald);margin-top:6px;">Vinogradov r₃(101) = ${{R426.sec4_major_minor_arcs.vinogradov_three_primes_N101.exact_r3_101}} exact · 6/6 harmonic constraint classes verified · Vaughan error 1.33e-15</p>`;
+  }}
+  renderArcPlot();
+
+  const revs = R426.sec6_adaptive_contour_spiral.revolutions || [];
+  let activeRev = 3;
+  function renderContourPlot() {{
+    const bDiv = document.getElementById("s2-contour-btns");
+    bDiv.innerHTML = revs.map((r, i) =>
+      `<button class="tab-btn ${{activeRev === i ? "active" : ""}}" style="padding:3px 9px;font-size:0.71rem;" data-i="${{i}}">Rev ${{r.rev}} (r=${{r.contour_radius}}, Nq=${{r.n_quad_nodes}})</button>`
+    ).join("");
+    bDiv.querySelectorAll("button").forEach(b => {{ b.onclick = () => {{ activeRev = Number(b.dataset.i); renderContourPlot(); }}; }});
+    const rev = revs[activeRev] || revs[0];
+    const W = 640, H = 220, cx0 = 260, cy0 = 112, scale = 165;
+    const px = x => cx0 + x * scale;
+    const py = y => cy0 - y * scale;
+    const poles = activeRev >= 2 ? R426.sec6_adaptive_contour_spiral.poles_after_cut : R426.sec6_adaptive_contour_spiral.poles_before_cut;
+    let svg = `<line x1="20" y1="${{cy0}}" x2="${{W - 20}}" y2="${{cy0}}" stroke="#1e293b"/><line x1="${{cx0}}" y1="12" x2="${{cx0}}" y2="${{H - 12}}" stroke="#1e293b"/>`;
+    svg += `<circle cx="${{cx0}}" cy="${{cy0}}" r="${{scale}}" fill="none" stroke="#334155" stroke-dasharray="4,4"/>`;
+    const rPx = rev.contour_radius * scale;
+    svg += `<circle cx="${{px(1)}}" cy="${{py(0)}}" r="${{rPx.toFixed(1)}}" fill="rgba(16,185,129,0.10)" stroke="#10b981" stroke-width="2.2"/>`;
+    for (let j = 0; j < rev.n_quad_nodes; j++) {{
+      const th = (j + 0.5) * 2 * Math.PI / rev.n_quad_nodes;
+      const zx = 1 + rev.contour_radius * Math.cos(th), zy = rev.contour_radius * Math.sin(th);
+      const upper = zy > 0;
+      svg += `<circle cx="${{px(zx).toFixed(1)}}" cy="${{py(zy).toFixed(1)}}" r="${{upper ? 4.2 : 3.0}}" fill="${{upper ? "#38bdf8" : "#475569"}}"/>`;
+    }}
+    poles.forEach(p => {{
+      const isOne = Math.abs(p.re - 1.0) < 0.01 && Math.abs(p.im) < 0.01;
+      svg += `<circle cx="${{px(p.re).toFixed(1)}}" cy="${{py(p.im).toFixed(1)}}" r="${{isOne ? 5.5 : 4.5}}" fill="${{isOne ? "#10b981" : "#f43f5e"}}"/>`;
+    }});
+    svg += `<text x="24" y="24" fill="#7dd3fc" font-size="10.5" font-weight="700">Cyan = Upper-Half Physical Shifts (${{rev.physical_solves}} solves via 2× Conjugate Halving)</text>`;
+    svg += `<text x="24" y="42" fill="#6ee7b7" font-size="10">Witness Mass: ${{rev.witness_mass}} · Trap Leak: ${{rev.trap_leak_mass}} · Residual: ${{rev.residual}}</text>`;
+    document.getElementById("s2-contour-chart").innerHTML =
+      `<svg viewBox="0 0 ${{W}} ${{H}}" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:10px;">${{svg}}</svg>` +
+      `<p style="font-size:0.75rem;color:var(--muted);margin-top:6px;">${{rev.action}}</p>`;
+  }}
+  renderContourPlot();
+
+  const p8 = R426.sec8_physical_pot_bats_contour;
+  document.getElementById("s2-pot-table").innerHTML =
+    `<p class="warn" style="font-size:0.77rem;margin-bottom:8px;">${{p8.physical_stability_discovery}}</p>` +
+    `<table><thead><tr><th>Ch</th><th>POT Hz</th><th>BATS Hz</th><th>Shift z</th><th>Naive ρ(Q/z)</th><th>Adjoint H<sub>z</sub> ρ</th></tr></thead><tbody>` +
+    p8.shift_stability_audit.map(s => `<tr>
+      <td class="mono">${{s.channel_idx}}</td><td class="mono">${{s.pot_parallel_freq_hz}}</td>
+      <td class="mono">${{s.bats_parallel_freq_hz}}</td><td class="mono">${{s.shift_z.re}}+${{s.shift_z.im}}i</td>
+      <td class="${{s.naive_single_loop_stable ? "good" : "bad"}}">${{s.naive_feedback_rho}} ${{s.naive_single_loop_stable ? "OK" : "UNSTABLE"}}</td>
+      <td class="good">${{s.conjugate_adjoint_loop_rho}} STABLE</td>
+    </tr>`).join("") + `</tbody></table>`;
+
+  const t7 = R426.sec7_hidden_complexity_torture.cases || [];
+  document.getElementById("s2-torture-table").innerHTML =
+    `<table><thead><tr><th>Adversarial Pathology</th><th>Hidden Cost Exposed</th></tr></thead><tbody>` +
+    t7.map(c => `<tr><td class="mono" style="font-size:0.75rem;"><strong>${{c.pathology}}</strong></td><td style="font-size:0.75rem;">${{c.hidden_cost_exposed}}</td></tr>`).join("") +
+    `</tbody></table>`;
+}}
+
+if (R427 && R427.sec2_boolean_fourier_q_stability) {{
+  const rc = R427.sec2_boolean_fourier_q_stability.rho_stability_curve || [];
+  const W = 640, H = 220, padL = 42, padR = 16, padT = 18, padB = 30;
+  const xR = r => padL + ((r - 0.1) / 0.8) * (W - padL - padR);
+  const yS = v => H - padB - ((v - 0.5) / 0.5) * (H - padT - padB);
+  let qSvg = `<line x1="${{padL}}" y1="${{H - padB}}" x2="${{W - padR}}" y2="${{H - padB}}" stroke="#334155"/>`;
+  [0.5, 0.75, 1.0].forEach(v => {{
+    qSvg += `<line x1="${{padL}}" y1="${{yS(v)}}" x2="${{W - padR}}" y2="${{yS(v)}}" stroke="#1c2a44"/>`;
+    qSvg += `<text x="${{padL - 5}}" y="${{yS(v) + 4}}" text-anchor="end" fill="#8ea3c2" font-size="9.5">${{v.toFixed(2)}}</text>`;
+  }});
+  [
+    ["dictator_q2", "#10b981", "Dictator (deg 1 — JMW Optimal)"],
+    ["maj3_q2", "#38bdf8", "Maj₃ (deg 1+3)"],
+    ["parity2_q2", "#f59e0b", "Parity₂ (deg 2)"],
+    ["parity5_q2", "#f43f5e", "Parity₅ (deg 5)"],
+  ].forEach(([k, col, lbl], idx) => {{
+    const pts = rc.map(p => `${{xR(p.rho).toFixed(1)}},${{yS(p[k]).toFixed(1)}}`).join(" ");
+    qSvg += `<polyline fill="none" stroke="${{col}}" stroke-width="2.2" points="${{pts}}"/>`;
+    qSvg += `<text x="${{padL + 10}}" y="${{24 + idx * 14}}" fill="${{col}}" font-size="9.5" font-weight="700">— ${{lbl}}</text>`;
+  }});
+  document.getElementById("brk-qstab-chart").innerHTML =
+    `<svg viewBox="0 0 ${{W}} ${{H}}" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:10px;">${{qSvg}}</svg>` +
+    `<p class="mono" style="font-size:0.75rem;color:var(--emerald);margin-top:6px;">Lean Thm 2 at ρ=1/2: q=9 Maj₃ &lt; Dictator (-3.92e-3) · q=10 Maj₃ &gt; Dictator (+5.31e-4, sharp ceiling!)</p>`;
+
+  const sr = (R426 && R426.sec9_breaker_and_complexity_barriers) ? R426.sec9_breaker_and_complexity_barriers.breaker_stochastic_resonance_sweep_n16.curve : [];
+  if (sr.length) {{
+    let srSvg = `<line x1="${{padL}}" y1="${{H - padB}}" x2="${{W - padR}}" y2="${{H - padB}}" stroke="#334155"/>`;
+    const bw = (W - padL - padR) / sr.length;
+    sr.forEach((pt, i) => {{
+      const h = pt.solve_rate * (H - padT - padB - 14);
+      const x = padL + i * bw + 8;
+      const y = H - padB - h;
+      const peak = pt.solve_rate >= 0.99;
+      srSvg += `<rect x="${{x.toFixed(1)}}" y="${{y.toFixed(1)}}" width="${{(bw - 16).toFixed(1)}}" height="${{h.toFixed(1)}}" rx="4" fill="${{peak ? "#10b981" : (pt.noise_sigma === 0 ? "#f43f5e" : "#38bdf8")}}"/>`;
+      srSvg += `<text x="${{(x + (bw - 16) / 2).toFixed(1)}}" y="${{(y - 5).toFixed(1)}}" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">${{(pt.solve_rate * 100).toFixed(0)}}%</text>`;
+      srSvg += `<text x="${{(x + (bw - 16) / 2).toFixed(1)}}" y="${{H - 10}}" text-anchor="middle" fill="#8ea3c2" font-size="9.5">σ=${{pt.noise_sigma}}</text>`;
+    }});
+    document.getElementById("brk-sr-chart").innerHTML =
+      `<svg viewBox="0 0 ${{W}} ${{H}}" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:10px;">${{srSvg}}</svg>` +
+      `<p class="mono" style="font-size:0.75rem;color:var(--emerald);margin-top:6px;">Noiseless σ=0: 40% → Optimal Noise σ=1.2: 100% Verified t=0! Potts 3f TF24 3-COL: 6/6 (vs #400 0/12).</p>`;
+  }}
+
+  const c3 = R427.sec9_decisive_3chart_physical_noise_benchmark;
+  document.getElementById("brk-3chart-table").innerHTML =
+    `<table><thead><tr><th>Chart</th><th>Deg</th><th>κ</th><th>Error</th><th>Accuracy</th><th>POT ms / mJ</th></tr></thead><tbody>` +
+    c3.phase1_three_chart_comparison_N3000.map(r => `<tr>
+      <td style="font-size:0.75rem;"><strong>${{r.chart}}</strong></td>
+      <td class="mono">${{r.fourier_degree}}</td><td class="mono">${{r.physical_kappa}}</td>
+      <td class="${{r.observable_error_rate < 0.15 ? "good" : "warn"}}">${{(r.observable_error_rate * 100).toFixed(2)}}%</td>
+      <td class="mono">${{(r.witness_accuracy * 100).toFixed(2)}}%</td>
+      <td class="mono">${{r.latency_ms_pot_model}} / ${{r.energy_mj_pot_model}}</td>
+    </tr>`).join("") + `</tbody></table>` +
+    `<p class="good" style="font-size:0.78rem;margin-top:8px;">Blind Unsupplied-Chart Discovery (12 Frozen Instances): Original Coords ${{c3.phase2_blind_unsupplied_chart_discovery_12_frozen_instances.original_coords_pass_ge_80pct_acc}} → PRIME Blind Chart ${{c3.phase2_blind_unsupplied_chart_discovery_12_frozen_instances.prime_blind_chart_pass_ge_80pct_acc}}!</p>`;
+
+  const pc = R427.sec7_google_lean_proof_compression_benchmark.executable_29_slab_benchmark.four_strictly_separated_compression_levels;
+  document.getElementById("brk-proof-table").innerHTML =
+    `<table><thead><tr><th>Compression Level</th><th>Size Cut</th><th>Kernel Speedup</th><th>Verdict</th></tr></thead><tbody>` +
+    pc.map(l => `<tr>
+      <td style="font-size:0.74rem;"><strong>${{l.level}}</strong></td>
+      <td class="mono">${{l.size_compression_x}}×</td>
+      <td class="${{l.kernel_verification_speedup_x > 10 ? "good" : "warn"}}">${{l.kernel_verification_speedup_x}}×</td>
+      <td style="font-size:0.73rem;">${{l.verdict}}</td>
+    </tr>`).join("") + `</tbody></table>`;
+}}
 </script>
 </body>
 </html>
@@ -1121,11 +1447,13 @@ def publish_handbook_v2() -> Dict[str, Any]:
     rec422 = json.loads(RECEIPT_422_PATH.read_text(encoding="utf-8"))
     rec423 = json.loads(RECEIPT_423_PATH.read_text(encoding="utf-8")) if RECEIPT_423_PATH.exists() else {}
     rec424 = json.loads(RECEIPT_424_PATH.read_text(encoding="utf-8")) if RECEIPT_424_PATH.exists() else {}
+    rec426 = json.loads(RECEIPT_426_PATH.read_text(encoding="utf-8")) if RECEIPT_426_PATH.exists() else {}
+    rec427 = json.loads(RECEIPT_427_PATH.read_text(encoding="utf-8")) if RECEIPT_427_PATH.exists() else {}
 
     handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
     OUT_HTML.write_text(handbook_html, encoding="utf-8")
 
-    explorer_html = build_registry_driven_explorer_html(registry, rec422, rec424)
+    explorer_html = build_registry_driven_explorer_html(registry, rec422, rec424, rec426, rec427)
     OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
 
     pdf_engine = _render_pdf_edition(OUT_HTML, OUT_PDF, md_text)
@@ -1157,8 +1485,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "schema": "prime.handbook_release_manifest/v2.0",
         "release_version": "2.0.0",
-        "edition_patch": "2.0.3",
-        "hub_task": 424,
+        "edition_patch": "2.0.5",
+        "hub_task": 427,
         "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
         "canonical_handbook_sha256": canonical_sha,
         "canonical_source_sync_verified": canonical_sha == mirror_sha,
@@ -1177,6 +1505,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
         "receipt_422_sha256": rec422["science_sha256"],
         "receipt_423_sha256": rec423.get("science_sha256", ""),
         "receipt_424_sha256": rec424.get("science_sha256", ""),
+        "receipt_426_sha256": rec426.get("science_sha256", ""),
+        "receipt_427_sha256": rec427.get("science_sha256", ""),
         "artifacts": {
             fp.name: {
                 "repo_rel_path": str(fp.relative_to(ROOT)),
