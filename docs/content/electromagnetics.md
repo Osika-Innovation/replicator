@@ -154,6 +154,8 @@ Patents and replication accounts that assert lift or softening from vortex coils
 | What axial field, stray field and pulse energy does a ring coil of this size deliver? | Electrodynamic model, which does not exist yet |
 | Is there a recoverable part or residue that forms a closed conducting path through the ring? | Matter-loop design |
 | Does pulsed current soften a metal joint beyond what its heating explains? | Literature search, then a temperature-controlled bench test |
+| Does desk-scale ESR-resonant magnetoplasticity (`EM-0`, `50 µT–1 mT` + MHz RF) replicate on NaCl or Si microhardness against a matched thermal control? | Desk replication (`EM-0`) before any chamber coil build |
+| Does a `50 × 50 mm` `3 × 3` bifilar-toroid + pancake pixel tile on ferrite match the `2π z / ln D` depth-decay law while keeping rear stray field below `10 mT`? | Bench tile measurement |
 | Can a plasma loop be struck at the crucible, and at what pressure? | Literature search, then model |
 | Do the levitation shortfalls of 10⁷ and 9 × 10⁸ quoted by the two studies refer to the same case? | Simulation |
 

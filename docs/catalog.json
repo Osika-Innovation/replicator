@@ -223,7 +223,7 @@
         "ultimate vs prototype",
         "prototype"
       ],
-      "reviewed": "2026-12-03",
+      "reviewed": "2026-12-04",
       "review_scope": "Ultimate vs. Prototype programme checkpoint",
       "related": [
         "glossary",
@@ -440,7 +440,7 @@
         "vortex",
         "levitation"
       ],
-      "reviewed": "2026-12-03",
+      "reviewed": "2026-12-04",
       "review_scope": "Counter-wound toroidal vs. close solenoid shot/powder skin-depth scaling (S-EM5), pulsed Faraday closed-loop bound, Conrad 2000 anchor, and GHz microwave/RF distinction",
       "related": [
         "architecture",
@@ -450,6 +450,34 @@
         "optics",
         "manufacturing",
         "map"
+      ]
+    },
+    {
+      "id": "frontier",
+      "title": "Frontier claims, in engineering terms",
+      "source": "docs/content/frontier.md",
+      "url": "guides/frontier.html",
+      "type": "guide",
+      "group": "Systems",
+      "status": "Current guide",
+      "owner": "Electromagnetic control",
+      "summary": "Hover, weight, softening and cooling claims sorted into medium forces, field-gated material effects and sealed-vacuum metrology questions, with the vocabulary and tests for each.",
+      "topics": [
+        "medium manipulation",
+        "magnetoplasticity",
+        "electrohydrodynamics",
+        "sealed-vacuum metrology",
+        "boundary mode conditioning",
+        "claims"
+      ],
+      "reviewed": "2026-12-03",
+      "review_scope": "Frontier and patent claims: mainstream mechanisms, status tags and decisive tests",
+      "related": [
+        "electromagnetics",
+        "research",
+        "evidence",
+        "oph",
+        "acoustics"
       ]
     },
     {
@@ -487,7 +515,8 @@
         "status",
         "upgrades",
         "prime",
-        "map"
+        "map",
+        "optical-core"
       ]
     },
     {
@@ -526,7 +555,8 @@
         "status",
         "agents",
         "prime",
-        "map"
+        "map",
+        "optical-core"
       ]
     },
     {
@@ -560,7 +590,7 @@
         "Buckingham-Pi",
         "GramSDP"
       ],
-      "reviewed": "2026-12-03",
+      "reviewed": "2026-12-04",
       "review_scope": "Architecture, PrimeOS v0.4, Bicameral v3, Waldorf-RSI v4/v4.1 SRWM, LTX-2 x WaveWorld suite, and finite-lattice coherent-settling receipts through 2026-12-03; all results Derived, Simulated, or Open",
       "related": [
         "cadence-memory",
@@ -572,7 +602,80 @@
         "subsystems",
         "architecture",
         "map",
-        "oph"
+        "oph",
+        "optical-core"
+      ]
+    },
+    {
+      "id": "optical-core",
+      "title": "Optical compute core and Prime",
+      "source": "docs/content/optical-core.md",
+      "url": "guides/optical-core.html",
+      "type": "guide",
+      "group": "Systems",
+      "status": "Current guide",
+      "owner": "Intelligence / Cadence",
+      "summary": "The planned optical compute card (12-diode Heart, Sb2S3 Mind, K-1 store, permanent digital checker), why Prime-Core's rules are the software form of a passive optical loop, the optical twin, the earlier optical-computer studies re-graded, and what the twelve-port geometry does and does not support.",
+      "topics": [
+        "optical core",
+        "Card 3",
+        "Optical Heart",
+        "Optical Mind",
+        "optical twin",
+        "Prime-Core",
+        "reciprocity",
+        "contraction certificate",
+        "phase conjugation",
+        "12-diode ring",
+        "Z12",
+        "Tonnetz",
+        "laser threshold"
+      ],
+      "reviewed": "2026-12-05",
+      "review_scope": "Prime-Core optical twin (#123), TL-1 ring twin (#122), INS-49 bench protocol, and the sister programme's optical-computer and finite-lattice studies through September 2026; nothing optical Measured by this project",
+      "related": [
+        "prime",
+        "cadence-memory",
+        "compute-control",
+        "optics",
+        "oph",
+        "upgrades",
+        "status",
+        "prime-engineering-handbook"
+      ]
+    },
+    {
+      "id": "prime-engineering-handbook",
+      "title": "PRIME Engineering Handbook 2.0",
+      "source": "docs/content/prime-engineering-handbook.md",
+      "url": "guides/prime-engineering-handbook.html",
+      "type": "guide",
+      "group": "Systems",
+      "status": "Current guide",
+      "owner": "Intelligence / EML & Bill-and-Ted",
+      "summary": "Unified PRIME + EML Gen XV–XIX + Bill & Ted I–VI architecture (32 objects, 10-primitive typed ISA, compositional widely-linear algebra, Chronos VI 6C-3 & blinded live #419 POT execution, Arnoldi projectors, 5-tier nonlinear hybrids, G0–G5 cumulative learning, and open complexity barriers).",
+      "topics": [
+        "PRIME Handbook 2.0",
+        "Recursive Consistency Computer",
+        "widely-linear algebra",
+        "native conjugation",
+        "Arnoldi projector",
+        "Ho-Kalman minimal realization",
+        "Chronos VI",
+        "blinded physical execution",
+        "typed PRIME ISA",
+        "cumulative learning",
+        "open barriers"
+      ],
+      "reviewed": "2026-12-10",
+      "review_scope": "Unified v2.0.0 release consolidating EML Gen XIX (#421), Bill & Ted VI (#422), and Chronos VI (#419 live POT return); cross-vendor peer review pending on #412-#422",
+      "related": [
+        "prime",
+        "optical-core",
+        "oph",
+        "cadence-memory",
+        "status",
+        "insights"
       ]
     },
     {
@@ -622,7 +725,7 @@
         "fabrication",
         "FAB-01"
       ],
-      "reviewed": "2026-11-17",
+      "reviewed": "2026-12-04",
       "review_scope": "Consolidated Assemble loop, placement/transport ladders, R15 softening, and Prototype vs. Ultimate fabrication",
       "related": [
         "architecture",
@@ -873,7 +976,7 @@
         "boundary",
         "model validation"
       ],
-      "reviewed": "2026-12-03",
+      "reviewed": "2026-12-04",
       "review_scope": "Primary proof/source review at upstream revision 4483a9c; large numerical study and Lean build not rerun",
       "related": [
         "physics",
@@ -887,29 +990,35 @@
     },
     {
       "id": "light-matter",
-      "title": "Light, fields and matter",
+      "title": "Quantum fields, spin, spinors and skyrmions",
       "source": "docs/content/light-matter.md",
       "url": "guides/light-matter.html",
       "type": "guide",
       "group": "Research framework",
       "status": "Current guide",
       "owner": "Physics / materials",
-      "summary": "The everything-is-light perspective, field descriptions and material interactions.",
+      "summary": "First-principles spin-0/1/2/1/2 quantum fields, SU(2) spinors and Pauli solidity, field vs. potential drives, skyrmions (N=+1) vs. acoustic merons (N=-1/2) and hopfions, and the five-organ cooperative pairing map.",
       "topics": [
-        "light",
-        "Walter Russell",
-        "fields",
-        "matter",
-        "energy"
+        "quantum fields",
+        "spin",
+        "spinors",
+        "skyrmions",
+        "hopfions",
+        "potentials",
+        "magnetoplasticity",
+        "Walter Russell"
       ],
-      "reviewed": "2026-11-13",
-      "review_scope": "Framework interpretation and engineering connections",
+      "reviewed": "2026-12-04",
+      "review_scope": "First-principles spin rungs, SU(2) spinors, topological skyrmion/meron/hopfion invariants, field vs. potential drives, and Prime five-organ curriculum",
       "related": [
         "physics",
         "oph",
         "periodic-table",
         "electromagnetics",
         "optics",
+        "acoustics",
+        "manufacturing",
+        "prime",
         "map"
       ]
     },

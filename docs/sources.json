@@ -6247,6 +6247,89 @@
       "next_action": "Evaluate hyperboloidal radial compactification vs PML when modeling open-front (--no-lift) exterior acoustic radiation and OPH holographic screen projection.",
       "engineering_task": "handbook-prime",
       "decision": "PREPRINT numerical PDE reference for reflection-free bulk-to-screen wave matching and QNM/nonlinear-memory extraction"
+    },
+    {
+      "id": "R321",
+      "title": "Grab, Drop, Glue: Formalizing Deep Learning's Data Flows (LeanNCD, PyNCD & Interactive Neural Circuit Diagrams)",
+      "kind": "preprint",
+      "canonical_url": "https://github.com/mit-zardini-lab/leanncd",
+      "identifier": "github:mit-zardini-lab/leanncd",
+      "authors": [
+        "Vincent Abbott",
+        "Gioele Zardini"
+      ],
+      "publication_date": "2026-12",
+      "checked_date": "2026-12-03",
+      "review_status": "primary_paper_lean_repo_and_interactive_diagrams",
+      "evidence_status": "THEORY + LEAN 4 FORMALIZATION + OPEN SOFTWARE (MIT LIDS: LeanNCD on Mathlib, PyNCD/TSNCD, grabdropglue.pdf)",
+      "possible_insight": "Formalizes multi-chain neural and hardware-lowered dataflows as morphisms in Heterogeneous Taped Categories (HTC), giving Lean-4-checked congruence laws for trading activation storage against wave recomputation, sparse |k|-of-e routing, norm-preserving gated residuals, and multi-precision lowering (BF16/MXFP8/MXFP4) alongside interactive TSNCD circuit diagrams.",
+      "scope_limit": "Covers algebraic dataflow equivalence and quantization templates rather than continuous-time analog phase noise; M03 wave-card parity still requires empirical V3 and INS-48 benchmarks.",
+      "fabrication_and_precision": "Software/Lean 4 formal verification and multi-precision lowering templates for M03 compute compilation.",
+      "next_action": "Benchmark norm-preserving gated residuals in Prime and prototype an interactive TSNCD-style circuit explorer for Prime and M03.",
+      "engineering_task": "PRIME/COMPUTE/HANDBOOK",
+      "decision": "THEORY + LEAN 4 + UI reference for Prime->M03 lowering, tape-free wave recomputation, and interactive circuit diagrams"
+    },
+    {
+      "id": "R322",
+      "title": "Reversibly Assembled Cellular Composite Materials",
+      "kind": "journal_article",
+      "canonical_url": "https://doi.org/10.1126/science.1240889",
+      "identifier": "10.1126/science.1240889",
+      "authors": [
+        "Kenneth C. Cheung",
+        "Neil Gershenfeld"
+      ],
+      "publication_date": "2013-09-13",
+      "checked_date": "2026-12-03",
+      "review_status": "primary_metadata_and_abstract",
+      "evidence_status": "LAB_PROVEN — peer-reviewed experimental report (Science 341(6151), 1219-1223; MIT Center for Bits and Atoms)",
+      "possible_insight": "Demonstrates ultralight discrete 'digital cellular materials' assembled from standardized composite voxel subunits with reversible mechanical joints, local error reduction, and repairability.",
+      "scope_limit": "Mechanical/structural discrete lattice assembly; optical and ultrasonic waveguide joints across tiles require mode-matched alignment tolerances.",
+      "fabrication_and_precision": "Discrete composite cellular voxels with reversible interlocking joints; foundational precedent for tiled super-chamber assemblies.",
+      "next_action": "Design blind-mate optical and mechanical tile couplers so parts larger than Ø240x240 mm assemble from chamber-sized cellular tiles.",
+      "engineering_task": "PRIME/CAD",
+      "decision": "ADOPTED MIT CBA precedent for digital cellular lattices and super-chamber tiled fabrication"
+    },
+    {
+      "id": "R323",
+      "title": "Uncertainty in Monotone Co-Design Problems",
+      "kind": "journal_article",
+      "canonical_url": "https://doi.org/10.1109/LRA.2016.2633624",
+      "identifier": "10.1109/LRA.2016.2633624",
+      "authors": [
+        "Andrea Censi"
+      ],
+      "publication_date": "2017-04",
+      "checked_date": "2026-12-03",
+      "review_status": "primary_metadata_and_methods",
+      "evidence_status": "THEORY + ALGORITHMS — peer-reviewed mathematical co-design framework (IEEE Robotics and Automation Letters 2(2))",
+      "possible_insight": "Formalizes engineering subsystems as monotone Design Problems relating functionality posets to resource posets across cyclic feedback loops (payload, thrust, power, mass, cooling), solving exact Pareto fixed points via Kleene iteration.",
+      "scope_limit": "Requires monotone capability envelopes around resonant wave subsystems before system-level composition.",
+      "fabrication_and_precision": "n/a (mathematical co-design solver underlying Prime functional block composition).",
+      "next_action": "Extend Prime's functional-block co-design solver with multi-rung Pareto antichain search.",
+      "engineering_task": "PRIME",
+      "decision": "ADOPTED mathematical co-design foundation for Prime functional block composition"
+    },
+    {
+      "id": "R328",
+      "title": "The Magnetic Weak Gravity Conjecture from the Gravitational Path Integral",
+      "kind": "preprint",
+      "canonical_url": "https://arxiv.org/abs/2612.02568",
+      "identifier": "arXiv:2612.02568",
+      "authors": [
+        "Aidan Herderschee",
+        "Grant N. Remmen"
+      ],
+      "publication_date": "2026-12-01",
+      "checked_date": "2026-12-03",
+      "review_status": "primary_arxiv_html_full_text",
+      "evidence_status": "THEORY / PREPRINT — arXiv theoretical physics manuscript (arXiv:2612.02568v1; MIT-CTP/6166 & Harvard; hep-th, gr-qc)",
+      "possible_insight": "Derives the magnetic Weak Gravity Conjecture in 4D Einstein-Maxwell theory from 2x2 Hankel moment positivity on a finite cavity bounded by S1 x S2, showing unit-flux boundary walls without smooth caps violate positivity via Bertotti-Robinson wormholes unless EFT breaks down below e*M_Pl or unit-charge (|q|=1) horizonless magnetic solitons exist.",
+      "scope_limit": "Theoretical Euclidean quantum gravity; for Standard Model U(1) (e ~ 0.303) the breakdown radius sqrt(pi)/(e*M_Pl) ~ 5.85 Planck lengths stays microscopic, becoming mesoscopic only for emergent condensed-matter U(1) gauge fields or ultra-weak dark U(1) sectors.",
+      "fabrication_and_precision": "n/a (theoretical finite-cavity path-integral and moment-positivity bounds).",
+      "next_action": "Cross-check finite-wall Hankel positivity against OPH observer-screen Born positivity and GramSDP odd-flux parity obstructions.",
+      "engineering_task": "OPH/PNP",
+      "decision": "THEORY / PREPRINT reference for finite-cavity positivity and topological flux obstructions"
     }
   ]
 }
