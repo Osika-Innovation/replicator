@@ -1,6 +1,6 @@
 # PRIME Engineering Handbook 2.0 — The Recursive Consistency Computer
 
-<div class="callout note"><strong>Release &amp; Epistemic Scope (v2.0.0, 2026-12-10).</strong> Consolidates the unified <strong>PRIME + EML Gen XV–XIX + Project Bill &amp; Ted I–VI + POT Chronos IV–VI / BATS / ZER</strong> architecture across all 32 first-class objects, typed 10-primitive PRIME ISA, and 16-capability registry. Missing lemmas <code>L_adapt</code> and <code>L_3col</code>, unconditional P vs NP, general PSPACE/Deutsch-CTC hardware equivalence, conjugation as a general inverse, and physical retrocausality remain <strong>explicitly Open / Unclaimed</strong>. External cross-vendor review (<code>INS-48</code>) is pending on <code>#412/#415/#417/#418/#420/#421/#422</code>.</div>
+<div class="callout note"><strong>Release &amp; Epistemic Scope (v2.0 / v2.0.1, 2026-12-10).</strong> Consolidates the unified <strong>PRIME + EML Gen XV–XIX + Project Bill &amp; Ted I–VI + POT Chronos IV–VII / BATS / ZER</strong> architecture across all 32 first-class objects, typed 10-primitive PRIME ISA, 16-capability registry, and <code>604</code> additional live <code>POT Chronos VII</code> shots (<code>fifo_over = 0</code>, <code>clip = 0</code>). Missing lemmas <code>L_adapt</code> and <code>L_3col</code>, unconditional P vs NP, general PSPACE/Deutsch-CTC hardware equivalence, conjugation as a general inverse, and physical retrocausality remain <strong>explicitly Open / Unclaimed</strong>. External cross-vendor review (<code>INS-48</code>) is pending on <code>#412/#415/#417/#418/#420/#421/#422</code>.</div>
 
 PRIME is a **verifier-gated, hardware-aware Recursive Consistency Computer**. Rather than training a single neural model or forcing an ill-suited analog medium to brute-force arbitrary search, PRIME operates on one geometric principle:
 
@@ -81,7 +81,7 @@ PRIME is a **verifier-gated, hardware-aware Recursive Consistency Computer**. Ra
 | **Wave 1: KARMA &amp; ±1 Wave Logic** | Apr 2026 | Exact ±1 phase-product XOR algebra; Observer Patch Holography (`OPH`) boundary cuts | Broadband nonce self-selection oracle; 8-dim tiny body; shape = safety without external checker |
 | **Wave 2: EML, TargetCup &amp; Spring V3** | May 2026 | `TargetCup` pullback `C_t = F_t⁻¹(C_{t+1})`; gauge-orbit split `M = M_decode + M_gauge` (`99.96%` gauge) | `56,175`-frame unresolved amplitude-as-bit-0 decode (`0/56,175` pass); unverified diode `eml(x,y)` gate claim |
 | **Wave 3: Michael, Cadence, M5 &amp; M6** | Jul–Dec 2026 | `Medium + Score + ~3 KB Chord` (`INS-53`); bit-exact M5 ANE `Q15.16` (`1020/1020`); `M6` settling | Char-level JEPA (`4.34` vs `1.90` bpc); fixed reservoirs; single-chiral gyroid; M5 GPU timing reservoir (`MC = 0.0103` NULL) |
-| **Wave 4: Bill &amp; Ted I–VI, EML XV–XIX &amp; Chronos IV–VI** | Dec 2026 | Intertwining `RT = QR + Δ`; Ho–Kalman (`256 → 1/4/6`); matrix-free Arnoldi projectors (`N = 1024 → deg 5`); compositional widely-linear `y = Ax + Bx*`; live blinded `#419` (`4/4`) &amp; `6C-3` (`17.43×`); 5-tier hybrids &amp; `G0–G5` learning | Detuned `Arch C1` (`12.47×` red-teamed); naive `Hᵀ` gradient on real `L₂` loss (`A†r + Bᵀr*` required); uncompensated NIC RHP instability (`N = −2`) |
+| **Wave 4: Bill &amp; Ted I–VI, EML XV–XIX &amp; Chronos IV–VII** | Dec 2026 | Intertwining `RT = QR + Δ`; Ho–Kalman (`256 → 1/4/6`); matrix-free Arnoldi projectors (`N = 1024 → deg 5`); compositional `L₂ ∘ L₁` &amp; `y = Ax + Bx*`; live blinded `#419` (`4/4`), `N=24` (`24/24`, `Gap = 0.9167`) &amp; EML `#420` (`1.9235×` WL OOS); 5-tier hybrids &amp; `G0–G5` learning | Detuned `Arch C1` (`12.47×` red-teamed); naive `Hᵀ` gradient on real `L₂` loss (`A†r + Bᵀr*` required); `#419` `L₁ = 0.0696` vs strict `0.030` continuous budget (threshold kept unrelaxed); uncompensated NIC RHP instability (`N = −2`) |
 
 ---
 
@@ -118,10 +118,61 @@ Every experiment in PRIME adheres to a `10`-field cross-substrate contract acros
 | **Apple M5 CPU (`4S+6E`)** | `Measured` (`Sovereign Verifier`) | Exact DPLL/CDCL, `GF(2)` RREF, Lean `4.29.1` (`19` KARMA modules, `432` public / `836` total thms, `0` sorry), `0.029 ms / 0.0005 mJ` (`r=4`) | Sequential on long unbatched trajectories; permanent `t = 0` truth authority |
 | **Apple M5 Metal GPU (`mlx`)** | `Measured` | Associative prefix scan (`1M → depth 20`, `49 ms`), batched WL (`1024 → depth 10`, `9.04e-7` err) | `fp32` rounding; Layer-C timing reservoir is a confirmed **NULL** (`MC = 0.0103`) |
 | **Apple M5 Neural Engine (`ANE`)** | `Measured` | Bit-exact `Q15.16` dot products (`1020/1020`), JEPA premise critic (`78.6%` Top-1, `&lt; 6 W`) | Static shapes; exact integer horizon `\|y\| &lt;= 2,048` |
-| **`POT` (`Ø275×0.5 mm` 304SS, `RP2350`)** | `Live measured` (`Chronos IV–VI v2.7`) | **First live `#419` blinded execution (`4/4` `t = 0`, `Gap = +0.50`)**; `2×2` `(A, B, c)` native conjugation (`218.9×` zero-TX ringdown); `6C-3` `256→4→2` WL `0.0127` (`17.43×` vs `B=0`); `6D` Arnoldi `13.48×`; `8/8` Peierls (`2.87×`) | Passive `|v|/|u| ≈ 0.07–0.08`; `51.5%` gauge CV at large square-wave shifts; `job_eml18` `39.93 mV` contrast is a **calibrated twin prediction (not measured)**; `TMUX1108` (`$14.50`) recommended before any unbuilt `OPA2192` NIC |
+| **`POT` (`Ø275×0.5 mm` 304SS, `RP2350`)** | `Live measured` (`Chronos IV–VII v2.7`) | **Live `#419` (`4/4` `t=0`, `Gap=+0.50`) + `N=24` blinded (`24/24`, `Gap=0.9167`) + EML `#420` `job_eml18` (`14.26/19.86 mV`, `−60.0°` chart rot, `1.9235×` WL OOS)**; `L₂ ∘ L₁` all 4 compositions (`1.25–1.46×`); equal-resource `2WL` `0.298` vs `4M` `0.583`; autonomous `0`-MCU steel `7.93%` (`12` RHS); `16×10` `J_steel` rank `10/10`; passive `XOR` `4/4` (`8/8` NAND, Hebbian `1.002→4.564`); coded TR `rho=0.9596`; EML `Cycle_d3` `12.02×` | Passive `|v|/|u| ≈ 0.07–0.12`; `#419` `L₁ = 0.0696` fails strict `0.030` continuous budget (`0.020` scalar OK); `R4→R8` scaling (`0.06→0.48`) isolated to high-duty TX compression + current dilution; closed-loop `d=1..4` TX saturates at `5.63`; build-ready Tier-1 `TMUX1108` (`$18.00`) strictly passive (`PROPOSED_UNBUILT`) gating Tier-2 NIC |
 | **`BATS` (Speakers + MEMS Mic, `RP2350`)** | `Live measured` (`Gen I–II`) | `67.46 dB` stereo TR, `302` tail SVD dims (`2856 bits`), `4.02%` closed-loop resolvent | `16.0 ms` causal loop latency; `#419` blinded return awaited (`DISPATCHED`) |
 | **`ZER` (`v2.1` Optical Chamber, `RP2350`)** | `Live measured` (`Gen I–II`) | `49.992 evals/s`, `64` nonlinear ops/shot (`r = 0.964–0.989`) | `1.98 ENOB / 13.7 dB` SNR rejected for precision minreal (`δ &lt;= 0.03`) |
 | **RF Torus (`5.8 GHz`) &amp; CVD Diamond** | `Proposed / Unbuilt` | Genus-1 toroidal persistent phase + geodesic nodes (double-gyroid required; single-chiral retired) | Zero built hardware receipts; excluded from all live ISA schedules |
+
+### 4.1 POT Chronos VII Hardware Architecture, Signal Flow &amp; MCU-vs-Steel Division
+
+<figure>
+<svg viewBox="0 0 980 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="POT Chronos VII hardware architecture, widely-linear chart signal flow, and MCU vs steel division" style="width:100%;height:auto;background:#0e1b18;border:1px solid #28453d;border-radius:10px;">
+  <defs>
+    <marker id="arrow-c7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7be0c8"/>
+    </marker>
+  </defs>
+  <rect x="18" y="20" width="205" height="110" rx="8" fill="#142924" stroke="#45b39d"/>
+  <text x="120" y="42" text-anchor="middle" fill="#e6f7f2" font-size="12" font-weight="700">HOST OBSERVER / EML</text>
+  <text x="120" y="61" text-anchor="middle" fill="#9ccbc0" font-size="10">Ho-Kalman + MinPoly + Chart S</text>
+  <text x="120" y="77" text-anchor="middle" fill="#9ccbc0" font-size="10">S(30 deg) -> -60 deg Conj Rot</text>
+  <text x="120" y="93" text-anchor="middle" fill="#7be0c8" font-size="10">USB Firewall: POT only</text>
+  <text x="120" y="109" text-anchor="middle" fill="#f5c97b" font-size="10">Strict t=0 Verifier (No Leak)</text>
+
+  <line x1="223" y1="75" x2="255" y2="75" stroke="#7be0c8" stroke-width="2" marker-end="url(#arrow-c7)"/>
+
+  <rect x="257" y="20" width="225" height="110" rx="8" fill="#142924" stroke="#45b39d"/>
+  <text x="369" y="42" text-anchor="middle" fill="#e6f7f2" font-size="12" font-weight="700">RP2350-Zero (pot_v2_fw v2.7)</text>
+  <text x="369" y="61" text-anchor="middle" fill="#9ccbc0" font-size="10">Core-0: PIO Diff TX (L0..L4, L6..L8)</text>
+  <text x="369" y="77" text-anchor="middle" fill="#9ccbc0" font-size="10">Core-1: MMODE / REGEN (&lt;=3 us)</text>
+  <text x="369" y="93" text-anchor="middle" fill="#9ccbc0" font-size="10">Pump Shunts (2f, f0+f2, |f2-f0|)</text>
+  <text x="369" y="109" text-anchor="middle" fill="#7be0c8" font-size="10">L10 &amp; L11 12-bit 125 kS/s I/Q ADC</text>
+
+  <line x1="482" y1="75" x2="514" y2="75" stroke="#7be0c8" stroke-width="2" marker-end="url(#arrow-c7)"/>
+
+  <rect x="516" y="20" width="232" height="110" rx="8" fill="#18352d" stroke="#7be0c8"/>
+  <text x="632" y="42" text-anchor="middle" fill="#e6f7f2" font-size="12" font-weight="700">304SS LID (Ø275x0.5 mm Steel)</text>
+  <text x="632" y="61" text-anchor="middle" fill="#9ccbc0" font-size="10">12x PZT-8 (L6 270 deg &lt;-&gt; L7 180 deg)</text>
+  <text x="632" y="77" text-anchor="middle" fill="#9ccbc0" font-size="10">Physical z_out = A z_in + B z_in* + c</text>
+  <text x="632" y="93" text-anchor="middle" fill="#7be0c8" font-size="10">Passive L2 o L1, Duffing, 4/4 XOR</text>
+  <text x="632" y="109" text-anchor="middle" fill="#f5c97b" font-size="10">Autonomous 0-MCU Steel (7.93% err)</text>
+
+  <line x1="748" y1="75" x2="778" y2="75" stroke="#7be0c8" stroke-width="2" marker-end="url(#arrow-c7)"/>
+
+  <rect x="780" y="20" width="182" height="110" rx="8" fill="#231f16" stroke="#f5c97b"/>
+  <text x="871" y="42" text-anchor="middle" fill="#f5c97b" font-size="12" font-weight="700">TIER-1 BUILD ($18)</text>
+  <text x="871" y="61" text-anchor="middle" fill="#f5dfb0" font-size="10">PROPOSED_UNBUILT (L5/L9)</text>
+  <text x="871" y="77" text-anchor="middle" fill="#f5dfb0" font-size="10">2x TMUX1108 Off-Lid Mux</text>
+  <text x="871" y="93" text-anchor="middle" fill="#f5dfb0" font-size="10">64 Passive Re(Z)&gt;=0 States</text>
+  <text x="871" y="109" text-anchor="middle" fill="#f5dfb0" font-size="10">+7.70 Hz Span, 0 Op-Amps</text>
+
+  <rect x="18" y="150" width="944" height="96" rx="8" fill="#10211d" stroke="#28453d"/>
+  <text x="34" y="173" fill="#e6f7f2" font-size="11" font-weight="700">Chronos VII Signal Flow &amp; MCU-vs-Steel Attribution Boundary:</text>
+  <text x="34" y="193" fill="#9ccbc0" font-size="10">1. Bare Steel Physics (0 MCU Loop Ops): eigenmode summation (J_steel SVD rank 10/10), 2-hop L2 o L1 mixing, >1 ms free ringdown (218.9x), Duffing/IMD, wave-cancel XOR (4/4).</text>
+  <text x="34" y="211" fill="#9ccbc0" font-size="10">2. RP2350 Core-1 Control (&lt;= 3 us): crystal-locked TX carriers, shunt gating (SW_MODE=1,4,6), MMODE MODE=2 coupling, REGEN saturation, Hebbian ETA_HB=0.25 (w_ratio 1.00->4.56).</text>
+  <text x="34" y="229" fill="#7be0c8" font-size="10">3. Strict Auditing: N=24 blinded replication (24/24, Gap=0.9167), coded 2048-pt TR envelope (rho=0.9596), EML Cycle_d3 (12.02x), R4->R8 bottleneck isolated to high-duty compression.</text>
+</svg>
+</figure>
 
 ---
 
