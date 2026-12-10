@@ -42,6 +42,7 @@ RECEIPT_423_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "bill_and_ted_vii_4
 RECEIPT_424_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "project_spiral_424_receipt.json"
 RECEIPT_426_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "spiral_ii_426_receipt.json"
 RECEIPT_427_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "project_breaker_427_receipt.json"
+RECEIPT_429_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "spiral_iii_429_receipt.json"
 
 OUT_HTML = PUB_DIR / "index.html"
 OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
@@ -690,7 +691,7 @@ def build_handbook_html(
 <div class="layout">
   <aside class="no-print">
     <div class="brand">PRIME Handbook 2.0</div>
-    <div class="ver">Release v2.0.5 · 2026-12-10 · #401–#427</div>
+    <div class="ver">Release v2.0.6 · 2026-12-10 · #401–#429</div>
     <div class="nav-actions">
       <a class="btn" href="architecture_explorer_v2.html">Open Interactive Explorer v2</a>
       <a class="btn sec" href="PRIME_Engineering_Handbook_v2.0.pdf">Download PDF Edition</a>
@@ -783,13 +784,15 @@ def build_registry_driven_explorer_html(
     rec424: Optional[Dict[str, Any]] = None,
     rec426: Optional[Dict[str, Any]] = None,
     rec427: Optional[Dict[str, Any]] = None,
+    rec429: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424/#426/#427."""
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424/#426/#427/#429."""
     reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
     r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
     r424_json = json.dumps(rec424 or {}, separators=(",", ":"), ensure_ascii=True)
     r426_json = json.dumps(rec426 or {}, separators=(",", ":"), ensure_ascii=True)
     r427_json = json.dumps(rec427 or {}, separators=(",", ":"), ensure_ascii=True)
+    r429_json = json.dumps(rec429 or {}, separators=(",", ":"), ensure_ascii=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -843,20 +846,21 @@ def build_registry_driven_explorer_html(
 <div class="wrap">
   <header>
     <div>
-      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#427)</span></h1>
-      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (8-axis single source) · Live POT Chronos VI–VIII · Minimal ISA · Spiral I/II &amp; Breaker (#424–#427) · <a href="index.html">Back to Handbook 2.0</a></div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#429)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+3 × 8-axis single source) · Live POT Chronos VI–IX · EML #428 · Spiral I–III (#424–#429) · <a href="index.html">Back to Handbook 2.0</a></div>
     </div>
     <div class="mono" id="hdr-sha"></div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16×8)</button>
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+3×8)</button>
     <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Ledger</button>
     <button class="tab-btn" data-t="isa">3. PRIME ISA &amp; Scheduler</button>
     <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H)</button>
     <button class="tab-btn" data-t="spiral">5. Project Spiral (#424)</button>
     <button class="tab-btn" data-t="spiral2">6. Spiral II — Arithmetic Circle &amp; Contour-FEAST (#426)</button>
     <button class="tab-btn" data-t="breaker">7. Project Breaker — Noise Geometry &amp; Proof Compression (#427)</button>
+    <button class="tab-btn" data-t="spiral3">8. Spiral III — Dual-Field Stability, Exact Filter &amp; Real Lean Compression (#429)</button>
   </div>
 
   <div id="pane-reg" class="pane active">
@@ -981,6 +985,29 @@ def build_registry_driven_explorer_html(
       </div>
     </div>
   </div>
+
+  <div id="pane-spiral3" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>7-Dynamics Shifted-Resolvent Comparison (κ² Normal-Eq vs. Linear-κ Primal–Dual &amp; Chebyshev)</h2>
+        <div id="s3-dyn-table"></div>
+      </div>
+      <div class="card">
+        <h2>Real Lean 4 v4.31.0 Kernel Compression on Unmodified Google QStab/Cert (ClosureCert0..9.lean)</h2>
+        <div id="s3-lean-chart"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Untouched Final Critical 3-SAT Suite (24×3 = 72 Runs/Method) &amp; Exact #400 TF24 (24v, 56e)</h2>
+        <div id="s3-sat-chart"></div>
+      </div>
+      <div class="card">
+        <h2>Non-Normal Jordan m=1..4 Failure of Scalar Bounds &amp; Unified K=1 Shortening Audit (#418–#429)</h2>
+        <div id="s3-jordan-table"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -989,12 +1016,14 @@ const R422 = {r422_json};
 const R424 = {r424_json};
 const R426 = {r426_json};
 const R427 = {r427_json};
+const R429 = {r429_json};
 
 document.getElementById("hdr-sha").textContent =
   "reg=" + REGISTRY.registry_sha256.slice(0, 8) +
   (R424.science_sha256 ? " | #424=" + R424.science_sha256.slice(0, 8) : "") +
   (R426.science_sha256 ? " | #426=" + R426.science_sha256.slice(0, 8) : "") +
-  (R427.science_sha256 ? " | #427=" + R427.science_sha256.slice(0, 8) : "");
+  (R427.science_sha256 ? " | #427=" + R427.science_sha256.slice(0, 8) : "") +
+  (R429.science_sha256 ? " | #429=" + R429.science_sha256.slice(0, 8) : "");
 
 document.querySelectorAll(".tab-btn").forEach(b => {{
   b.onclick = () => {{
@@ -1359,6 +1388,68 @@ if (R427 && R427.sec2_boolean_fourier_q_stability) {{
       <td style="font-size:0.73rem;">${{l.verdict}}</td>
     </tr>`).join("") + `</tbody></table>`;
 }}
+
+if (R429 && R429.section1_dual_field_stability) {{
+  const s1 = R429.section1_dual_field_stability;
+  document.getElementById("s3-dyn-table").innerHTML =
+    `<table><thead><tr><th>Shifted-Resolvent Dynamics (z = 0.80+0.14i, ρ(Q/z)=1.23)</th><th>Eff. κ</th><th>Steps</th><th>Status</th></tr></thead><tbody>` +
+    s1.seven_dynamics_comparison.map(d => `<tr>
+      <td style="font-size:0.75rem;"><strong>${{d.method}}</strong></td>
+      <td class="mono">${{d.effective_kappa === null ? "—" : d.effective_kappa}}</td>
+      <td class="mono">${{d.steps_to_tol}}</td>
+      <td class="${{d.diverged ? "bad" : (d.converged ? "good" : "warn")}}">${{d.diverged ? "DIVERGED" : (d.converged ? "CONVERGED" : "STALLED (κ²)")}}</td>
+    </tr>`).join("") + `</tbody></table>` +
+    `<p class="mono" style="font-size:0.74rem;color:var(--amber);margin-top:8px;">Physical Non-Idealities: H_z &gt; 0 is NOT unconditional physical stability (fails at η ≥ 2/λ_max, τ ≥ π/2λ_max, or ||Δ|| ≥ σ_min). Direct instability uses |z| &lt; ρ(Q), not Re(z) &lt; 1.</p>`;
+
+  const s9 = R429.section9_real_external_google_proof_compression.five_separated_compression_axes;
+  const uS = s9.axis_3_real_lean4_kernel_wall_time.unmodified_google_10_files_s;
+  const hS = s9.axis_2_generator_hoisting_ablation.hoisting_only_kernel_s;
+  const cS = s9.axis_3_real_lean4_kernel_wall_time.prime_compressed_file_s;
+  const maxS = Math.max(uS, hS, cS) * 1.12;
+  const bars = [
+    {{label: "Unmodified Google (100 deg-26 V)", val: uS, col: "#38bdf8"}},
+    {{label: "Hoisting-Only Ablation (100 deg-26 V)", val: hS, col: "#f43f5e"}},
+    {{label: "PRIME Symbolic Domination (60/100 V)", val: cS, col: "#10b981"}},
+  ];
+  let lSvg = "";
+  bars.forEach((b, idx) => {{
+    const y = 26 + idx * 54;
+    const w = (b.val / maxS) * 340;
+    lSvg += `<text x="14" y="${{y - 6}}" fill="#cbd5e1" font-size="11" font-weight="700">${{b.label}}</text>`;
+    lSvg += `<rect x="14" y="${{y}}" width="${{w.toFixed(1)}}" height="22" rx="5" fill="${{b.col}}"/>`;
+    lSvg += `<text x="${{(22 + w).toFixed(1)}}" y="${{y + 15}}" fill="#e2e8f0" font-size="11" font-weight="700">${{b.val.toFixed(2)}} s</text>`;
+  }});
+  document.getElementById("s3-lean-chart").innerHTML =
+    `<svg viewBox="0 0 470 190" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:10px;">${{lSvg}}</svg>` +
+    `<p class="good" style="font-size:0.78rem;margin-top:8px;">Real Lean 4 v4.31.0 Kernel Win: 359.94s → 270.77s (1.33×, -89.17s saved, 40/100 deg-26 obligations eliminated, 0 sorry, [propext, Quot.sound] only). Hoisting alone was 0.70× SLOWER!</p>`;
+
+  const s6 = R429.section6_untouched_3sat_adaptive_noise.eight_method_comparison;
+  const tf = R429.section7_factorized_oscillator_scaling.exact_400_tf24_benchmark;
+  let satSvg = "";
+  const bw3 = 48;
+  s6.forEach((m, i) => {{
+    const h = m.verified_solve_rate_runs * 125;
+    const x = 22 + i * (bw3 + 7);
+    const y = 148 - h;
+    const col = m.verified_solve_rate_runs >= 0.99 ? "#10b981" : (i === 0 ? "#f59e0b" : "#38bdf8");
+    satSvg += `<rect x="${{x}}" y="${{y.toFixed(1)}}" width="${{bw3}}" height="${{h.toFixed(1)}}" rx="4" fill="${{col}}"/>`;
+    satSvg += `<text x="${{x + bw3/2}}" y="${{(y - 5).toFixed(1)}}" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700">${{m.solved_runs}}</text>`;
+    satSvg += `<text x="${{x + bw3/2}}" y="164" text-anchor="middle" fill="#8ea3c2" font-size="8.5">M${{i+1}}</text>`;
+  }});
+  document.getElementById("s3-sat-chart").innerHTML =
+    `<svg viewBox="0 0 470 176" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:10px;">${{satSvg}}</svg>` +
+    `<p class="mono" style="font-size:0.74rem;color:var(--emerald);margin-top:6px;">M4 (Frustration Adaptive, 0 external schedule), M6 (Orbit-to-Cut), M8 (Combined): 72/72 (100%, 0 FP). Exact #400 TF24 (24v, 56e): 3f Potts ${{tf.factorized_3f_potts_oscillator.solved_count}} vs #400 0/12 (CPU DSATUR still faster).</p>`;
+
+  const jRows = R429.section4_certified_contour_filter.nonnormal_jordan_matrix_audit;
+  const uRows = R429.section10_unified_shortening_model.audit_table;
+  document.getElementById("s3-jordan-table").innerHTML =
+    `<table><thead><tr><th>Jordan Size m</th><th>Scalar Bound</th><th>True Matrix Err</th><th>Underprediction</th></tr></thead><tbody>` +
+    jRows.map(j => `<tr><td class="mono">m = ${{j.jordan_block_size_m}}</td><td class="mono">${{j.scalar_eigenvalue_bound}}</td><td class="${{j.scalar_bound_fails ? "bad" : "good"}}">${{j.true_matrix_quadrature_err}}</td><td class="${{j.scalar_bound_fails ? "bad" : "good"}}">${{j.underprediction_factor}}×</td></tr>`).join("") +
+    `</tbody></table>` +
+    `<table style="margin-top:10px;"><thead><tr><th>Shortening Audit (#418–#429)</th><th>K=1 Win?</th><th>Breakeven</th></tr></thead><tbody>` +
+    uRows.map(u => `<tr><td style="font-size:0.73rem;">${{u.experiment}}</td><td class="${{u.single_shot_k1_wins_vs_digital ? "good" : "warn"}}">${{u.single_shot_k1_wins_vs_digital ? "YES" : "NO"}}</td><td style="font-size:0.72rem;">${{u.amortized_k_breakeven_vs_digital}}</td></tr>`).join("") +
+    `</tbody></table>`;
+}}
 </script>
 </body>
 </html>
@@ -1449,11 +1540,12 @@ def publish_handbook_v2() -> Dict[str, Any]:
     rec424 = json.loads(RECEIPT_424_PATH.read_text(encoding="utf-8")) if RECEIPT_424_PATH.exists() else {}
     rec426 = json.loads(RECEIPT_426_PATH.read_text(encoding="utf-8")) if RECEIPT_426_PATH.exists() else {}
     rec427 = json.loads(RECEIPT_427_PATH.read_text(encoding="utf-8")) if RECEIPT_427_PATH.exists() else {}
+    rec429 = json.loads(RECEIPT_429_PATH.read_text(encoding="utf-8")) if RECEIPT_429_PATH.exists() else {}
 
     handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
     OUT_HTML.write_text(handbook_html, encoding="utf-8")
 
-    explorer_html = build_registry_driven_explorer_html(registry, rec422, rec424, rec426, rec427)
+    explorer_html = build_registry_driven_explorer_html(registry, rec422, rec424, rec426, rec427, rec429)
     OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
 
     pdf_engine = _render_pdf_edition(OUT_HTML, OUT_PDF, md_text)
@@ -1485,8 +1577,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "schema": "prime.handbook_release_manifest/v2.0",
         "release_version": "2.0.0",
-        "edition_patch": "2.0.5",
-        "hub_task": 427,
+        "edition_patch": "2.0.6",
+        "hub_task": 429,
         "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
         "canonical_handbook_sha256": canonical_sha,
         "canonical_source_sync_verified": canonical_sha == mirror_sha,
@@ -1507,6 +1599,7 @@ def publish_handbook_v2() -> Dict[str, Any]:
         "receipt_424_sha256": rec424.get("science_sha256", ""),
         "receipt_426_sha256": rec426.get("science_sha256", ""),
         "receipt_427_sha256": rec427.get("science_sha256", ""),
+        "receipt_429_sha256": rec429.get("science_sha256", ""),
         "artifacts": {
             fp.name: {
                 "repo_rel_path": str(fp.relative_to(ROOT)),

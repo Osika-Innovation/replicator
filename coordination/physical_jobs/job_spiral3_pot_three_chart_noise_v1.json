@@ -1,0 +1,223 @@
+{
+  "blinded_test_inputs": [
+    {
+      "input_commitment_sha256": "0e03755db187db0eb3241cf52d4871d80ee49a3f91238c59d2f2f3a418d91546",
+      "raw_4bit_spins": [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "trial_id": "chart3_input_00"
+    },
+    {
+      "input_commitment_sha256": "858a5d28c2330383a123bddc606374bfc320d359a3cb36f8723ba5931c783814",
+      "raw_4bit_spins": [
+        1,
+        1,
+        -1,
+        1
+      ],
+      "trial_id": "chart3_input_01"
+    },
+    {
+      "input_commitment_sha256": "f65584c0ec73c3920bb072c72bf6418160a0229438bf97e63b2468f4c2126c53",
+      "raw_4bit_spins": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "trial_id": "chart3_input_02"
+    },
+    {
+      "input_commitment_sha256": "c93d71f99b1ebc1032cf736eb4245595c850be2f385c3269805822add3a6e0d8",
+      "raw_4bit_spins": [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "trial_id": "chart3_input_03"
+    },
+    {
+      "input_commitment_sha256": "95cae95effa3020d92adcc7ebe80c42ea955f2a9c46324d7956f36c4c2288247",
+      "raw_4bit_spins": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "trial_id": "chart3_input_04"
+    },
+    {
+      "input_commitment_sha256": "cb639f3b077760e5b3e8f25f96920f22f8665b72dfca9718681d7ad804796dc7",
+      "raw_4bit_spins": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "trial_id": "chart3_input_05"
+    },
+    {
+      "input_commitment_sha256": "e867e5128701b3aa5699d5522a9ae4ae3e668c22f1114aeac8e8e36ac2f96655",
+      "raw_4bit_spins": [
+        1,
+        1,
+        -1,
+        1
+      ],
+      "trial_id": "chart3_input_06"
+    },
+    {
+      "input_commitment_sha256": "5b3bcc401aa91df9f86068e8934fcffe0d8feb94ca0e6615bbd12a07248bda29",
+      "raw_4bit_spins": [
+        1,
+        1,
+        1,
+        -1
+      ],
+      "trial_id": "chart3_input_07"
+    },
+    {
+      "input_commitment_sha256": "8e5621ebd2697f2f400ecdc650cfdf364c9a20e022ec5f38db77fa5a37c6ee41",
+      "raw_4bit_spins": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "trial_id": "chart3_input_08"
+    },
+    {
+      "input_commitment_sha256": "3125096420adf3c392b9da03f211474e0a067ae3cc845f14cd133cdd70b3e413",
+      "raw_4bit_spins": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "trial_id": "chart3_input_09"
+    },
+    {
+      "input_commitment_sha256": "64d1a88179ab15e3fb367eaecf416512f10980d0016814cbe6277e4ef69aad0a",
+      "raw_4bit_spins": [
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "trial_id": "chart3_input_10"
+    },
+    {
+      "input_commitment_sha256": "f746407e273a42246231f25569bf966b7954b5a5d64bfc78dca4a8ec435a8fdd",
+      "raw_4bit_spins": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "trial_id": "chart3_input_11"
+    },
+    {
+      "input_commitment_sha256": "19292beffdd22c2662d36b08b6148156f792317165a3897a378523c31465db2d",
+      "raw_4bit_spins": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "trial_id": "chart3_input_12"
+    },
+    {
+      "input_commitment_sha256": "d00bf44866b163bfd3e4dc7b8eb38d1ad3e03fb6d134e69a29c23fc9baf4984b",
+      "raw_4bit_spins": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "trial_id": "chart3_input_13"
+    },
+    {
+      "input_commitment_sha256": "0235c5de28d0b388e6b3afa686eb184ea9dc5c8414f4607282b80aed86b48780",
+      "raw_4bit_spins": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "trial_id": "chart3_input_14"
+    },
+    {
+      "input_commitment_sha256": "4577776bb2c6f9ba1df83211dc12f96b2df27316b435537a265aad3f483915ea",
+      "raw_4bit_spins": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "trial_id": "chart3_input_15"
+    }
+  ],
+  "charts": [
+    {
+      "chart_id": "Chart_A_original_deg4",
+      "expected_conditioning": "well_conditioned_4port_high_degree",
+      "fourier_degree": 4,
+      "port_assignment": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "chart_id": "Chart_B_deg1_ill_conditioned_port",
+      "expected_conditioning": "deliberately_attenuated_ill_conditioned_port",
+      "fourier_degree": 1,
+      "port_assignment": [
+        9
+      ],
+      "purpose": "Tests whether low Fourier degree alone fails under bad physical port conditioning."
+    },
+    {
+      "chart_id": "Chart_C_deg1_optimal_pot_port6",
+      "expected_conditioning": "optimal_low_noise_pot_port6",
+      "fourier_degree": 1,
+      "port_assignment": [
+        6
+      ]
+    }
+  ],
+  "hardware_safety_envelope": {
+    "gp16_guard": "ARMED",
+    "require_fifo_over_sum_zero": true,
+    "require_l11_clip_max_zero": true
+  },
+  "job_id": "job_spiral3_pot_three_chart_noise_v1",
+  "noise_separation_protocol": {
+    "freeze_encoders_decoders_before_test": true,
+    "report_full_2x2_iq_covariance": true,
+    "report_input_referred_snr_db": true,
+    "separate_post_encoding_channel_noise": true,
+    "separate_pre_encoding_noise": true,
+    "separate_regenerative_2f_noise": true,
+    "sigma_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ]
+  },
+  "observable_family": "degree4_parity_x1x2x3x4",
+  "origin_agent": "antigravity-bill-ted",
+  "origin_task": "#429",
+  "packet_commitment_sha256": "daefe7207ce8a11849ff0f7426fda01862bb8fbc3d80aeef1e640a72da7b6d07",
+  "schema": "prime.spiral3_pot_three_chart_noise_job/v1",
+  "status": "DISPATCHED_AWAITING_POT_CHRONOS_X_LIVE_RETURN",
+  "target_hardware": "POT_CHRONOS_X",
+  "usb_hardware_touched_by_prime": false
+}
