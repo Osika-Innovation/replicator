@@ -1,0 +1,178 @@
+{
+  "dual_run_bit_identical": true,
+  "epistemic_contract": {
+    "automatization_barrier_closed": false,
+    "coherence_equals_truth": false,
+    "coordinated_with_project_logos_433": true,
+    "live_usb_touched": false,
+    "p_vs_np_claim": "NONE",
+    "retrocausality_claim": "NONE"
+  },
+  "experiment_a_blind_oxigen_conservation": {
+    "auto_compiled_oxigen_doob_fsa": {
+      "Z_backward": 0.051883921875,
+      "Z_forward": 0.051883921875,
+      "boundary_width_max": 37,
+      "doob_fsa_neutral_rate": 1.0,
+      "max_cut_conservation_drift": 2.776e-17,
+      "n_draws": 200,
+      "n_sites": 6,
+      "unconstrained_neutral_rate": 0.05
+    },
+    "blind_epigenetic_domain_split": {
+      "D1_metallic_false_positives": 0,
+      "D1_true_ionic_captured": 16,
+      "D2_metallic_correctly_abstained": 10,
+      "discovered_D1_size": 16,
+      "domain_purity": 1.0,
+      "total_unlabeled_train_rows": 26
+    },
+    "discovered_conservation_law": {
+      "discovered_primitive_vector": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        -2,
+        -1
+      ],
+      "identifiable_unique_ray": true,
+      "matches_true_oxidation_states_exact": true,
+      "nullspace_dim_on_D1": 1,
+      "overdetermination_margin_excess_eqs": 8,
+      "unseen_heldout_crystals_total": 8,
+      "unseen_heldout_crystals_zero_residual": 8
+    },
+    "elements": [
+      "Na",
+      "K",
+      "Mg",
+      "Ca",
+      "Al",
+      "Fe",
+      "Ti",
+      "O",
+      "Cl"
+    ],
+    "identifiability_vs_empirical_coincidence_controls": {
+      "disconnected_components_dim_before_bridge": 2,
+      "disconnected_dim_after_single_Na2O_bridge": 1,
+      "disconnected_identifiable_after_bridge": true,
+      "disconnected_rejected_as_unidentifiable": true,
+      "overdetermined_random_16rows_nullspace_dim": 0,
+      "underdetermined_5rows_nullspace_dim": 4,
+      "underdetermined_rejected_by_mind": true,
+      "underdetermined_unseen_heldout_hits": 0
+    },
+    "mixed_corpus_without_domain_split_nullspace_dim": 0
+  },
+  "experiment_b_blind_symmetry_dna_0": {
+    "world_b1_scrambled_z6_vs_hardcoded_fft": {
+      "arm_blind_raw_linear_ood_acc": 0.390625,
+      "arm_hardcoded_human_fft_ood_acc": 0.6875,
+      "arm_symmetry_dna_theseus_ood_acc": 1.0,
+      "discovered_commutator_defect": 0.007445,
+      "dna_strictly_beats_hardcoded_fft_on_scrambled_ring": true,
+      "generator_S6_identity_err": 0.0,
+      "schur_intertwiner_cert_err": 2.184e-15,
+      "secret_permutation_hidden_from_observer": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ]
+    },
+    "world_b2_hidden_eisenstein_cubic": {
+      "T3_cube_identity_err": 0.0,
+      "blind_raw_linear_ood_acc": 0.25,
+      "eisenstein_dna_intertwiner_ood_acc": 1.0,
+      "eisenstein_strictly_beats_raw_linear": true,
+      "pleroma_3way_unit_sum_abs": 3.331e-16
+    },
+    "world_b3_real_pot_broken_symmetry_audit": {
+      "capacitive_anchored_complex_antisym_err": 0.081361,
+      "capacitive_anchored_complex_certified_at_5pct": false,
+      "capacitive_anchored_mag_certified_at_5pct": true,
+      "capacitive_anchored_mag_gauge_err": 0.04349,
+      "capacitive_anchored_repeat_err": 0.002279,
+      "live_usb_touched": false,
+      "pot_exp1_digital_fft_ood": 1.0,
+      "pot_exp1_digital_mlp_ood": 0.5,
+      "pot_exp1_pot_heart_energy_ood": 0.7917,
+      "pot_probe_sha256": "a68fa7c43bb8a96480d8d14b38a4e53bf0b5ee2464c52128374a4d87d7688f0d",
+      "pot_steel_of_theseus_2of2_ood": 0.9583,
+      "pot_stepjepa_sha256": "4621a36e4d47d76d73806e9305ea871efa0dfe43b7a05d2eca2c494dcee20081",
+      "pot_theseus_sha256": "db9c0efb0b0723939396eb4cd75e974f1ba236343403727994ec0320c76f00f0",
+      "unanchored_certified_at_5pct": false,
+      "unanchored_passive_lid_gauge_err": 0.25119
+    },
+    "world_b4_asymmetry_abstention_and_pleroma_litmus": {
+      "asymmetric_graph_min_nonid_commutator": 0.088637,
+      "asymmetry_abstained_zero_fake_genes": true,
+      "pleroma_dead_zero_activity_rejected": {
+        "fullness_norm": 0.0,
+        "genuine_pleroma_consistent": false,
+        "parseval_orthogonal_power": 0.0,
+        "signed_global_sum": 0.0
+      },
+      "pleroma_genuine_consistent_zero_nonzero_field": {
+        "fullness_norm": 1.0,
+        "genuine_pleroma_consistent": true,
+        "parseval_orthogonal_power": 0.0,
+        "signed_global_sum": 0.0
+      },
+      "pleroma_opposite_contradictions_plus1_minus1": {
+        "fullness_norm": 1.0,
+        "genuine_pleroma_consistent": false,
+        "parseval_orthogonal_power": 2.0,
+        "signed_global_sum": 0.0
+      },
+      "symmetry_cert_tol": 0.05
+    }
+  },
+  "experiment_c_recursive_invariant_chain": {
+    "cycle_1_fiber_quotient": {
+      "compression_ratio": 4.0,
+      "intertwiner_defect": 2.677e-16,
+      "quotient_dim": 4,
+      "raw_dim": 16
+    },
+    "cycle_2_quotient_symmetry_invariant": {
+      "composed_R2_o_R1_defect": 3.554e-16,
+      "compressed_dim": 2,
+      "discovered_q1_automorphism": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "stage2_intertwiner_defect": 1.241e-16,
+      "total_compression_ratio": 8.0
+    },
+    "p_vs_np_expander_negative_control": {
+      "bisimulation_defect": 0.0,
+      "compression_ratio": 1.0,
+      "no_nontrivial_invariant_found": true,
+      "project_logos_433_coordination_note": "Recursive invariant discovery yields constructive polynomial collapse whenever hierarchical Myhill-Nerode / automorphism quotients exist; on unstructured expanders and general 3-SAT, quotient width stays exponential unless new non-trivial invariants exist (exact open seam tracked with #433 Project Logos).",
+      "quotient_dim": 16,
+      "raw_dim": 16
+    }
+  },
+  "hub_task": 434,
+  "lean_audit": {
+    "lean_file": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+    "returncode": 0,
+    "theorem_count_checked": 17,
+    "verified": true,
+    "zero_classical_choice": true,
+    "zero_sorry": true,
+    "zero_stderr_warnings": true
+  },
+  "schema": "prime.invariant_dna_0/v1",
+  "science_sha256": "310ee437934017beb302077cba6deb3fe3e3a07b10707beace1de828d065715c"
+}

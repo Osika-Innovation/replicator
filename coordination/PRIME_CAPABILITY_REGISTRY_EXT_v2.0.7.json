@@ -1,0 +1,83 @@
+{
+  "schema": "prime.capability_registry_extension/v2.0.7",
+  "base_registry": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+  "base_registry_sha256": "13e2b6b42009a5230f3d0b3a4f78bf3a3a00b7e15861b41e779434f212cd9f0e",
+  "previous_extension": "coordination/PRIME_CAPABILITY_REGISTRY_EXT_v2.0.6.json",
+  "hub_tasks": [430, 431, 432, 434],
+  "active_coordination": {
+    "project_logos_433": "IN_PROGRESS (holo/project_logos/*, OxiGen R470 Myhill-Nerode / Phi(F) / P vs NP seam — strictly disjoint)"
+  },
+  "new_capabilities": [
+    {
+      "id": "CAP-20",
+      "name": "Mathematical DNA Germline (LogosGene, Epigenetic Switches, Mirage Firewall & Karma/MDL Apoptosis)",
+      "hub_tasks": [431, 434],
+      "receipt": "holo/runs/bill_and_ted/logos_dna_semiosis_theseus_0_receipt.json",
+      "science_sha256": "c2a81de4447ee907b406f46a02266306b6ef7e90d45211b5ce9005ba1d747a5a",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (17 thms, 0 sorry, 0 Classical.choice, v4.29.1 & v4.31.0)",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (wraps holo/prime_minimal/genome.py; 0 parallel stores)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (88/88 pytest -W error, dual-run bit-identical)",
+        "physical_implementation": "CONSUMES_LIVE_POT_RECEIPTS_READ_ONLY (97+750+3966 live shots; 0 USB touches)",
+        "live_integration": "PASS_READ_ONLY_POT_BRIDGE (blocks real 25.1% unanchored lid mirage; certifies 4.35% anchored gauge)",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "DEMONSTRATED_ON_STRUCTURED_UNSEEN (2.884x amortized speedup vs backtrack after 281 upfront ops, N*=2; Crit-3SAT abstains)",
+        "generalization": "CONDITIONAL_WITH_HONEST_ABSTENTION (automatization_barrier_closed=False)"
+      }
+    },
+    {
+      "id": "CAP-21",
+      "name": "Blind Conservation-Law & Symmetry Invariant Discovery (OxiGen Nullspace/FSA, Scrambled Z6, Eisenstein Z[omega], Recursive 16->4->2 Chain & Pleroma Parseval)",
+      "hub_tasks": [432, 434],
+      "receipt": "holo/runs/bill_and_ted/invariant_dna_0_434_receipt.json",
+      "science_sha256": "310ee437934017beb302077cba6deb3fe3e3a07b10707beace1de828d065715c",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (Thms 7-11: additive intertwiner, OxiGen telescoping, identifiability vs non-identifiability, R2 o R1 composition, Pleroma Parseval)",
+        "software_implementation": "IMPLEMENTED_EXACT_FRACTION_RREF_AND_SCHUR (zero floating-point nullspace guessing)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (16/16 ionic vs 0/10 metal blind purity 1.0; 8/8 unseen crystals 0 residual; Doob FSA 100% vs 5% unconstrained; scrambled Z6 100% vs hardcoded FFT 68.75%; Eisenstein 100% vs 25%; recursive 16->4->2 3.55e-16)",
+        "physical_implementation": "READ_ONLY_POT_BROKEN_SYMMETRY_AUDIT (unanchored 25.1% REJECTED vs capacitive-anchored 4.35% CERTIFIED)",
+        "live_integration": "COORDINATED_WITH_EML_432_AND_PROJECT_LOGOS_433",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "DEMONSTRATED_ON_STRUCTURED_QUOTIENTS (8x recursive collapse, 20x FSA neutrality gain; honest 1.0x expander abstention)",
+        "generalization": "IDENTIFIABILITY_GATED (rejects underdetermined dim=4 & disconnected dim=2; abstains on asymmetric Aut={e} & expanders)"
+      }
+    },
+    {
+      "id": "CAP-22",
+      "name": "Progressive Single-Plank Replacement (Network of Theseus x StepJEPA on M5 Metal MLX, EML #432 & Live POT #405 Steel of Theseus)",
+      "hub_tasks": [405, 430, 431, 432],
+      "receipt": "holo/runs/bill_and_ted/logos_dna_semiosis_theseus_0_receipt.json",
+      "pot_live_receipt": "holo/pot_hardware_lab/receipt_theseus_pat_stepjepa_v1.json",
+      "eml_receipt": "holo/rsi_prime/runs/symmetry_theseus_genome_receipt.json",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (theseus_progressive_replacement_exact, theseus_exact_plank_reduces_error, plasticity_frontier_necessity + EML Mod 23 G23_1-12)",
+        "software_implementation": "IMPLEMENTED_M5_MLX_5_GATE_COMPLIANT (Overfit-16=1.0, GradRatio=1.372, PR=7.59/3.49)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (0/3->3/3: 1826->1210->306->0 params, ID 100%, unseen-S OOD 10.16%->25%->100%, exact CPU==POT Probe C1/C2; frozen 3/3 37.5% vs Hybrid Frontier 100% OOD with 0 forgetting)",
+        "physical_implementation": "LIVE_POT_HARDWARE_VERIFIED (POT #405 Steel of Theseus: 3,966 live shots, 2 cascaded steel passes 95.83% OOD, CKA 0.7531 vs ShufNull 0.2354, StepJEPA halt 9/9)",
+        "live_integration": "LIVE_POT_AND_M5_MLX_VERIFIED (honest latency: 808.75 ms POT vs 8.65 us M5 CPU)",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "PARAMETER_AND_EXACTNESS_WIN_DIGITAL_HONEST_LATENCY_GAP_POT",
+        "generalization": "PROVES_CERTIFIED_CORE_PLUS_PLASTIC_FRONTIER_NECESSITY"
+      }
+    }
+  ],
+  "sister_session_ingestions": {
+    "eml_430_recursive_symbol_invention": {
+      "science_sha256": "8a7007cb2b479479ef34d5933c92938ce23b7561eba342603588932878d6a184",
+      "objects": ["#43", "#44", "#45", "#46"],
+      "highlights": "PHP_10 Depth-9 ER 0.01782s (>112x vs CMS5 & Flat ER timeouts); Leaf #174553 Hex_Hyperbola 2.97029 vs Google 3.23341; SymbolJEPA 5-gate OOD=1.0"
+    },
+    "eml_432_symmetry_theseus_genome": {
+      "science_sha256": "2a3e21b708b709967eca4d0057c0c1af104f46635d781da567fef278b7251cde",
+      "objects": ["#47", "#48", "#49", "#50"],
+      "highlights": "Eisenstein CM tori, 8/8 blind commutants, 5-arm MLX Theseus 25.96x->4.93e-31, Lean Mod 23 (480 pub / 946 total thms, 174/174 pytest)"
+    },
+    "pot_405_stepjepa_and_steel_of_theseus": {
+      "stepjepa_sha256": "4621a36e4d47d76d73806e9305ea871efa0dfe43b7a05d2eca2c494dcee20081",
+      "theseus_sha256": "db9c0efb0b0723939396eb4cd75e974f1ba236343403727994ec0320c76f00f0",
+      "highlights": "750 + 3,966 live shots (fifo=0, clip=0): capacitive anchor 0.23% rep / 4.35% gauge; Digital |FFT| 100% vs MLP 50% vs POT Heart 79.2% vs 2/2 Steel of Theseus LivePAT 95.83% (5/6 unseen defects, StepJEPA halt 9/9)"
+    }
+  }
+}
