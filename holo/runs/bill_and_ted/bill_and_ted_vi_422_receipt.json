@@ -1,0 +1,910 @@
+{
+  "schema": "prime.bill_and_ted_vi/v1",
+  "hub_task": 422,
+  "epistemic_contract": {
+    "p_vs_np_claim": "NONE",
+    "pspace_hardware_claim": "NONE",
+    "physical_retrocausality_claim": "NONE",
+    "ladapt_open": true,
+    "l3col_open": true,
+    "usb_devices_touched": []
+  },
+  "headline": {
+    "live_pot_419_t0_verified": "4/4",
+    "live_pot_419_max_l1": 0.069639,
+    "live_pot_419_v24_bound": 0.068655,
+    "live_pot_419_counterfactual_gap": 0.5,
+    "live_pot_419_commitment_matched": true,
+    "objects_consolidated_count": 28,
+    "consolidated_lifecycle_stages": 6,
+    "consolidated_trace_t0_verified": true,
+    "honest_cpu_wins_small_ops_under_perf": true,
+    "isa_primitives_count": 10,
+    "substrates_modeled_count": 7,
+    "compositional_ladder_rungs_verified": "8/8",
+    "rung_c_t64_fusion_gain_x": 64.0,
+    "rung_e_chronos6_wl_gain_x": 17.43,
+    "rung_f_widely_linear_blocked_on_AND": true,
+    "knowledge_5lvl_l5_structured_speedup_x": 99.076,
+    "knowledge_5lvl_monotonic": true,
+    "knowledge_5lvl_ood_regressions_preserved": true,
+    "registry_capabilities_count": 16,
+    "registry_sha256": "39c7d065ca0ce744f9b36c0af7e0919941d1bcc79a27e54663afb408366c2be0",
+    "lean_theorem_count": 10,
+    "lean_file_sha256": "dab45582b7a46611d298168afc50fbe0c48b01abc6e350692a2cffe6eb8aa8f8",
+    "all_11_frozen_baselines_intact": true,
+    "p_vs_np_claim": "NONE",
+    "pspace_hardware_claim": "NONE",
+    "physical_retrocausality_claim": "NONE"
+  },
+  "sec1_live_pot_419_integration_audit": {
+    "schema": "prime.integration_receipt.live_pot_419/v1",
+    "hub_tasks_linked": [
+      418,
+      419,
+      422
+    ],
+    "execution_mode": "LIVE_BLINDED_EXECUTION",
+    "evidence_classifications": [
+      "LIVE INTEGRATED",
+      "MEASURED",
+      "FORMALLY PROVED"
+    ],
+    "independent_peer_review_status": "PENDING_CROSS_VENDOR_KIMI_REVIEW",
+    "pilot_scope_disclosure": "PILOT_N4_REQUIRES_LARGER_REPLICATION: 4 stratified instances establish end-to-end live feasibility and counterfactual attribution (C=4/4 vs D=0/4, E=0/4, F=2/4 with 12x L1 gap), but n=4 is a pilot requiring N>=16-32 independent randomized replication.",
+    "artifacts_and_hashes": {
+      "public_job_packet_path": "coordination/physical_jobs/job_bt5_pot_blinded_v1.json",
+      "public_job_blind_sha256": "a28173c5f96ccfd9e87b05422c8a386d26714815d3eb1068b8ffe0eea77da399",
+      "public_job_sha256_reverified": true,
+      "zero_answer_leakage_in_public_packet": true,
+      "sealed_verifier_commitment_sha256": "a14352bea7ec1ea26d9345194d21983b98e16a8ee1bece1a2de7eef4ef2b70a4",
+      "sealed_verifier_commitment_matched": true,
+      "live_return_path": "coordination/physical_jobs/return_bt5_pot_live_v1.json",
+      "live_return_file_sha256": "b7e05e4cffa2934266c1d6784b16925d1a01c3cbcced3ea7ee99ff7069bf992d",
+      "chronos6_minreal_receipt_sha256": "578d477ad047aa211bdb74270d00664be3394fb2dab86ff2d52c650344fc694d",
+      "chronos6_conj_receipt_sha256": "03268fd712a87cff707ad73dcd4d0daa9907ac70d82d784b59c27751b0d7d9bb",
+      "usb_iserial": "57420812DFD04E6F",
+      "firmware_version": "pot_v2_fw_v2.7",
+      "hardware_safety": {
+        "fifo_over_sum": 0,
+        "l11_clip_max": 0,
+        "max_loop_us": 5,
+        "gp16_guard": "ARMED"
+      }
+    },
+    "calibration_frozen_snapshot": [
+      {
+        "logical_mode": 0,
+        "port": 7,
+        "freq_hz": 27563.396,
+        "cal_re": -1.55991,
+        "cal_im": -1.51838
+      },
+      {
+        "logical_mode": 1,
+        "port": 5,
+        "freq_hz": 34546.292,
+        "cal_re": -4.2258,
+        "cal_im": -0.64002
+      },
+      {
+        "logical_mode": 2,
+        "port": 9,
+        "freq_hz": 37821.483,
+        "cal_re": 1.23202,
+        "cal_im": 2.09804
+      },
+      {
+        "logical_mode": 3,
+        "port": 6,
+        "freq_hz": 18670.65,
+        "cal_re": -1.39382,
+        "cal_im": 0.49481
+      }
+    ],
+    "operator_contract_vs_witness_audit": {
+      "preregistered_v24_intertwining_l1_bound": 0.068655,
+      "calibrated_twin_predicted_max_l1": 0.033672,
+      "measured_live_max_l1": 0.069639,
+      "instances_strictly_within_v24_bound": "2/4",
+      "max_exceedance_over_v24_bound_pct": 1.433,
+      "ratio_live_to_twin_l1": 2.068,
+      "witness_t0_verified_count": "4/4",
+      "audit_interpretation": "2/4 instances (inst_00: 0.02904, inst_03: 0.04316) stayed well inside the 0.068655 v2.4 operator L1 ceiling; 2/4 instances (inst_01: 0.06872, inst_02: 0.06964) exceeded it by 0.09%-1.43% (2.07x above twin prediction 0.03367) due to real multi-mode plate coupling drift, while still remaining >5x below the ~0.38 argmax margin so 4/4 microscopic 256-state witnesses decoded and passed t=0 verification (formalized in BillAndTedVI Lean Thm 7).",
+      "per_instance_breakdown": [
+        {
+          "instance_id": "bt5_blind_inst_00",
+          "decoded_mode": 0,
+          "true_mode_unblinded": 0,
+          "lifted_256_state": 38,
+          "t0_verified": true,
+          "measured_resolvent_l1_err": 0.02904,
+          "within_v24_operator_bound_0p068655": true,
+          "ratio_to_v24_bound": 0.423,
+          "ratio_to_twin_0p033672": 0.862
+        },
+        {
+          "instance_id": "bt5_blind_inst_01",
+          "decoded_mode": 2,
+          "true_mode_unblinded": 2,
+          "lifted_256_state": 171,
+          "t0_verified": true,
+          "measured_resolvent_l1_err": 0.068719,
+          "within_v24_operator_bound_0p068655": false,
+          "ratio_to_v24_bound": 1.0009,
+          "ratio_to_twin_0p033672": 2.041
+        },
+        {
+          "instance_id": "bt5_blind_inst_02",
+          "decoded_mode": 3,
+          "true_mode_unblinded": 3,
+          "lifted_256_state": 218,
+          "t0_verified": true,
+          "measured_resolvent_l1_err": 0.069639,
+          "within_v24_operator_bound_0p068655": false,
+          "ratio_to_v24_bound": 1.0143,
+          "ratio_to_twin_0p033672": 2.068
+        },
+        {
+          "instance_id": "bt5_blind_inst_03",
+          "decoded_mode": 1,
+          "true_mode_unblinded": 1,
+          "lifted_256_state": 73,
+          "t0_verified": true,
+          "measured_resolvent_l1_err": 0.043164,
+          "within_v24_operator_bound_0p068655": true,
+          "ratio_to_v24_bound": 0.6287,
+          "ratio_to_twin_0p033672": 1.282
+        }
+      ]
+    },
+    "live_attribution_controls": {
+      "C_LIVE_PHYSICAL": {
+        "accuracy": 1.0,
+        "max_l1": 0.069639
+      },
+      "D_OFF_RESONANCE_BYPASS": {
+        "accuracy": 0.0,
+        "max_l1": 0.944153
+      },
+      "E_WRONG_COUPLING": {
+        "accuracy": 0.0,
+        "max_l1": 0.915041
+      },
+      "F_MATCHED_ENERGY_SHAM": {
+        "accuracy": 0.5,
+        "max_l1": 0.836785
+      },
+      "counterfactual_accuracy_gap_min": 0.5,
+      "counterfactual_l1_ratio_sham_over_live": 12.02,
+      "counterfactual_gap_verified": true
+    },
+    "four_way_epistemic_separation": {
+      "1_commitment_integrity": "VERIFIED (SHA-256 matches & zero answer keys in public job packet)",
+      "2_experimental_blinding": "PARTIAL_SHARED_HOST_CAVEAT (public packet is strictly answer-free, but private verifier resided on same MacBook filesystem; SHA-256 proves post-hoc integrity, NOT cryptographic air-gapped inaccessibility; replication should use external/air-gapped verifier or out-of-band key reveal)",
+      "3_physical_attribution": "VERIFIED_PILOT_N4 (C=4/4 L1<=0.0696 vs D=0/4 L1=0.944, E=0/4 L1=0.915, F=2/4 L1=0.837; 12.0x L1 separation; note mcu_ops=37,500 billed honestly alongside host_ops=0)",
+      "4_computational_advantage": "NOT_CLAIMED (M5 CPU solves 4-mode resolvent in 512 ops / 0.04 ms / 0.0005 mJ vs POT live 1562.7 ms / 74.0 mJ + 37,500 MCU ops; CPU is >39,000x faster on r=4 \u2014 POT value is attributable physical wave computation & native conjugation)"
+    },
+    "complete_resource_ledger_comparison": {
+      "POT_live_arm_C_10ch": {
+        "host_ops": 0.0,
+        "mcu_ops": 37500.0,
+        "physical_prop_ms": 1200.0,
+        "calibration_ops": 1200.0,
+        "discovery_ops": 4800.0,
+        "boundary_prog_ops": 480.0,
+        "pump_energy_mJ": 74.0,
+        "encode_decode_ops": 384.0,
+        "reconstruction_ops": 64.0,
+        "verification_ops": 128.0
+      },
+      "POT_live_wall_ms": 1562.668,
+      "M5_CPU_reference": {
+        "host_ops": 512.0,
+        "mcu_ops": 0.0,
+        "wall_ms": 0.04,
+        "energy_mJ": 0.0005
+      }
+    },
+    "chronos6_additional_live_anchors": {
+      "part_6c2_pure_steel_8arm_12trial": {
+        "zero_mcu_loop": true,
+        "C_live_acc": 1.0,
+        "H_phase_flip_acc": 1.0,
+        "D_E_F_margin_gated_acc": 0.0
+      },
+      "part_6c3_256_to_4_to_2_widely_linear": {
+        "4mode_scalar_B0_err": 0.10683,
+        "2mode_wl_with_B_err": 0.0127,
+        "2mode_ablation_B0_err": 0.2213,
+        "wl_gain_over_B0_ablation_x": 17.43,
+        "wl_gain_over_4mode_scalar_x": 8.41
+      }
+    },
+    "integration_receipt_sha256": "f37e582ecd4586e99571baa6d2892217d08af4230633b1ff57f6181db331207f"
+  },
+  "sec2_eml420_consolidation_and_trace": {
+    "audit": {
+      "total_objects_across_414_418_420": 28,
+      "consolidated_lifecycle_stages": 6,
+      "overlaps_identified_and_unified": [
+        {
+          "objects": [
+            "#14 MinimalRealization (PRIME #418)",
+            "#23 AnswerRelevantRealization (EML #420)"
+          ],
+          "overlap_verdict": "OVERLAPPING_CONSOLIDATED",
+          "resolution": "Unified at Stage 2 via direct adapter: #14 carries explicit (A_r,b_r,c_r) matrices; #23 adds state_prep/readout/witness ops & substrate tag."
+        },
+        {
+          "objects": [
+            "#17 PhysicalOperatorCompilation (PRIME #418)",
+            "#21 PhysicalChart & #22 ReachableOperatorFamily (EML #420)"
+          ],
+          "overlap_verdict": "COMPLEMENTARY_CHAINED",
+          "resolution": "Unified at Stage 3: #22 specifies hardware family H(theta), #21 certifies chart S & kappa(S), #17 binds mode slots & schedules via PRIME ISA."
+        },
+        {
+          "objects": [
+            "#10 ConsistencyProjector (PRIME #414)",
+            "#24 CertifiedProjectionPolynomial (EML #420)"
+          ],
+          "overlap_verdict": "COMPLEMENTARY_UNIFIED",
+          "resolution": "Unified at Stage 4 under ISA CONSISTENCY_PROJECT: #24 handles exact finite minimal-poly/Cesaro projectors, #10 handles Abel + selective K=(I-D)T(I-D)."
+        },
+        {
+          "objects": [
+            "#19 ObserverKnowledge & #20 ReusableMathTransform (#418)",
+            "#26 ReusableProofTemplate, #27 MathematicalKnowledgeLibrary & #28 RecursiveDiscoveryPolicy (#420)"
+          ],
+          "overlap_verdict": "OVERLAPPING_CONSOLIDATED",
+          "resolution": "Unified at Stage 6 into 5-Level Cumulative Mathematical Knowledge (L1 Solution .. L5 Physical Compile Policy) with D8 semantic cache validation."
+        }
+      ],
+      "six_stage_lifecycle": [
+        {
+          "stage": 1,
+          "name": "Formulate",
+          "objects": [
+            "#1 Problem",
+            "#3 ObserverPatch",
+            "#13 AnswerRelevantObservable"
+          ]
+        },
+        {
+          "stage": 2,
+          "name": "Discover & Compress",
+          "objects": [
+            "#2 MathematicalChart",
+            "#4 BoundaryRelation",
+            "#5 TemporalSummary",
+            "#6 Intertwiner",
+            "#14/#23 MinimalRealization",
+            "#15 CertifiedCompression"
+          ]
+        },
+        {
+          "stage": 3,
+          "name": "Hardware-Aware Chart Compile & Schedule",
+          "objects": [
+            "#22 ReachableOperatorFamily",
+            "#21 PhysicalChart",
+            "#25 WidelyLinearOperator",
+            "#17 PhysicalOperatorCompilation",
+            "PRIME ISA + Chronos-VI Scheduler"
+          ]
+        },
+        {
+          "stage": 4,
+          "name": "Execute (Digital or Blinded Physical)",
+          "objects": [
+            "#7 ForwardField",
+            "#8 BackwardField",
+            "#9 GaugeState",
+            "#10/#24 ConsistencyProjector",
+            "#18 PhysicalExecutionReceipt"
+          ]
+        },
+        {
+          "stage": 5,
+          "name": "Reconstruct & Independently Verify",
+          "objects": [
+            "#11 WitnessReconstruction",
+            "#16 ConditionalWitnessQuery",
+            "#12 IndependentVerifier"
+          ]
+        },
+        {
+          "stage": 6,
+          "name": "Accumulate Verified Knowledge",
+          "objects": [
+            "#19/#27 KnowledgeLibrary",
+            "#20/#26 ReusableTemplates",
+            "#28 RecursiveDiscoveryPolicy"
+          ]
+        }
+      ]
+    },
+    "end_to_end_trace": {
+      "trace_id": "bt6_unified_6stage_trace_v1",
+      "objects_bridged": [
+        "#13 AnswerRelevantObservable",
+        "#14 MinimalRealization",
+        "#23 AnswerRelevantRealization",
+        "#22 ReachableOperatorFamily",
+        "#21 PhysicalChart",
+        "#25 WidelyLinearOperator",
+        "#24 CertifiedProjectionPolynomial",
+        "#27 MathematicalKnowledgeLibrary",
+        "#28 RecursiveDiscoveryPolicy"
+      ],
+      "stage1_observable": {
+        "observable_id": "bt6_q2_even_sector",
+        "question_text": "Even logical sector resolvent g(eps=0.25) on 256-state circular-gauge system",
+        "state_dim": 256,
+        "h_nnz": 128,
+        "p0_nnz": 128,
+        "observable_type": "terminal_acceptance_probability",
+        "tolerance_delta": 0.03,
+        "target_predicate": "g_eps > 0"
+      },
+      "stage2_minreal_and_eml_arr": {
+        "prime_mr_rank": 4,
+        "eml_arr_rank": 4,
+        "transfer_max_err": 2.1094237467877974e-15
+      },
+      "stage3_chart_and_wl": {
+        "pot_family_modes": 5,
+        "chart_cond_s": 1.0,
+        "r4_to_c2_isomorphism_err": 2.6305846072801183e-16,
+        "wl_conj_to_lin_ratio": 0.486301
+      },
+      "stage4_poly_and_schedules": {
+        "not_poly_degree": 1,
+        "not_poly_tv_err": 0.0,
+        "schedule_min_latency_energy": {
+          "CPU_M5": 4
+        },
+        "schedule_physical_wave_research": {
+          "CPU_M5": 2,
+          "POT_CHRONOS_VI": 2
+        },
+        "honest_cpu_wins_small_ops_under_perf": true,
+        "pot_selected_under_physical_research": true
+      },
+      "stage5_verification": {
+        "g_minreal": 0.6238633861,
+        "g_exact_256": 0.6238633861,
+        "abs_err": 1.3322676295501878e-15,
+        "t0_verified": true
+      },
+      "stage6_knowledge": {
+        "library_id": "prime_bt6_unified_knowledge_lib",
+        "policy_frozen_sha256": "2102ee116a80953d684a440130cc5c43717924545e0f454adf2e922056fc11c8"
+      }
+    }
+  },
+  "sec3_sec4_prime_isa_and_chronos6_substrates": {
+    "primitives": [
+      "COMPLEX_LINEAR",
+      "CONJUGATE_LINEAR",
+      "WIDELY_LINEAR",
+      "AFFINE",
+      "BOUNDARY_COMPOSE",
+      "OBSERVABLE_PROJECT",
+      "CONSISTENCY_PROJECT",
+      "WITNESS_DECIMATE",
+      "NONLINEAR_PROJECT",
+      "OPERATOR_ADAPT"
+    ],
+    "substrates": {
+      "CPU_M5": {
+        "substrate_id": "CPU_M5",
+        "evidence_tag": "LIVE_MEASURED",
+        "receipt_anchor": "holo/runs/bill_and_ted/bill_and_ted_v_418_receipt.json",
+        "supported_primitives": [
+          "COMPLEX_LINEAR",
+          "CONJUGATE_LINEAR",
+          "WIDELY_LINEAR",
+          "AFFINE",
+          "BOUNDARY_COMPOSE",
+          "OBSERVABLE_PROJECT",
+          "CONSISTENCY_PROJECT",
+          "WITNESS_DECIMATE",
+          "NONLINEAR_PROJECT",
+          "OPERATOR_ADAPT"
+        ],
+        "max_real_dim": 65536,
+        "max_complex_dim": 32768,
+        "native_conjugation_ratio": 1.0,
+        "independent_control_dirs": 65536,
+        "base_error_floor": 1e-14,
+        "stability_spectral_cap": 1000000.0,
+        "enob_bits": 53.0,
+        "bandwidth_hz": 4000000000.0,
+        "fixed_overhead_ms": 0.005,
+        "per_op_us": 0.0005,
+        "energy_per_shot_mJ": 0.0005,
+        "calibration_ops": 0,
+        "encode_decode_ops_per_dim": 0,
+        "verification_required": true
+      },
+      "GPU_M5_MLX": {
+        "substrate_id": "GPU_M5_MLX",
+        "evidence_tag": "LIVE_MEASURED",
+        "receipt_anchor": "holo/runs/bill_and_ted/bill_and_ted_411_receipt.json",
+        "supported_primitives": [
+          "COMPLEX_LINEAR",
+          "CONJUGATE_LINEAR",
+          "WIDELY_LINEAR",
+          "AFFINE",
+          "BOUNDARY_COMPOSE",
+          "OBSERVABLE_PROJECT",
+          "CONSISTENCY_PROJECT"
+        ],
+        "max_real_dim": 16384,
+        "max_complex_dim": 8192,
+        "native_conjugation_ratio": 1.0,
+        "independent_control_dirs": 8192,
+        "base_error_floor": 6e-07,
+        "stability_spectral_cap": 10000.0,
+        "enob_bits": 24.0,
+        "bandwidth_hz": 1400000000.0,
+        "fixed_overhead_ms": 0.3,
+        "per_op_us": 8e-05,
+        "energy_per_shot_mJ": 0.08,
+        "calibration_ops": 0,
+        "encode_decode_ops_per_dim": 2,
+        "verification_required": true
+      },
+      "ANE_M5": {
+        "substrate_id": "ANE_M5",
+        "evidence_tag": "LIVE_MEASURED",
+        "receipt_anchor": "holo/runs/prime_v2/prime_hybrid_foundations_409_receipt.json",
+        "supported_primitives": [
+          "AFFINE",
+          "OBSERVABLE_PROJECT",
+          "OPERATOR_ADAPT"
+        ],
+        "max_real_dim": 2048,
+        "max_complex_dim": 0,
+        "native_conjugation_ratio": 0.0,
+        "independent_control_dirs": 2048,
+        "base_error_floor": 0.0001,
+        "stability_spectral_cap": 2048.0,
+        "enob_bits": 16.0,
+        "bandwidth_hz": 1000000000.0,
+        "fixed_overhead_ms": 0.13,
+        "per_op_us": 0.00015,
+        "energy_per_shot_mJ": 0.015,
+        "calibration_ops": 120,
+        "encode_decode_ops_per_dim": 4,
+        "verification_required": true
+      },
+      "POT_CHRONOS_VI": {
+        "substrate_id": "POT_CHRONOS_VI",
+        "evidence_tag": "LIVE_MEASURED",
+        "receipt_anchor": "receipt_chronos6_conjugation_augmented_v1 (03268fd712a87cff) + prime_blinded_minreal (578d477ad047aa21)",
+        "supported_primitives": [
+          "COMPLEX_LINEAR",
+          "CONJUGATE_LINEAR",
+          "WIDELY_LINEAR",
+          "OBSERVABLE_PROJECT",
+          "CONSISTENCY_PROJECT"
+        ],
+        "max_real_dim": 5,
+        "max_complex_dim": 2,
+        "native_conjugation_ratio": 0.082,
+        "independent_control_dirs": 7,
+        "base_error_floor": 0.0127,
+        "stability_spectral_cap": 0.92,
+        "enob_bits": 10.79,
+        "bandwidth_hz": 34000.0,
+        "fixed_overhead_ms": 390.0,
+        "per_op_us": 1.711,
+        "energy_per_shot_mJ": 18.5,
+        "calibration_ops": 1200,
+        "encode_decode_ops_per_dim": 24,
+        "verification_required": true
+      },
+      "BATS_EXP3": {
+        "substrate_id": "BATS_EXP3",
+        "evidence_tag": "MEASURED",
+        "receipt_anchor": "holo/bats_hardware_lab/receipt_chronos_exp3_closed_loop_v1.json",
+        "supported_primitives": [
+          "COMPLEX_LINEAR",
+          "OBSERVABLE_PROJECT",
+          "CONSISTENCY_PROJECT"
+        ],
+        "max_real_dim": 14,
+        "max_complex_dim": 14,
+        "native_conjugation_ratio": 0.0,
+        "independent_control_dirs": 14,
+        "base_error_floor": 0.0402,
+        "stability_spectral_cap": 0.82,
+        "enob_bits": 5.5,
+        "bandwidth_hz": 8125.0,
+        "fixed_overhead_ms": 16.0,
+        "per_op_us": 20.8,
+        "energy_per_shot_mJ": 64.0,
+        "calibration_ops": 2400,
+        "encode_decode_ops_per_dim": 28,
+        "verification_required": true
+      },
+      "ZER_V21": {
+        "substrate_id": "ZER_V21",
+        "evidence_tag": "MEASURED",
+        "receipt_anchor": "holo/zer_hardware_lab/receipt_zer_v21_zero_bottleneck_v1.json",
+        "supported_primitives": [
+          "AFFINE",
+          "OBSERVABLE_PROJECT"
+        ],
+        "max_real_dim": 4,
+        "max_complex_dim": 0,
+        "native_conjugation_ratio": 0.0,
+        "independent_control_dirs": 4,
+        "base_error_floor": 0.1023,
+        "stability_spectral_cap": 0.7,
+        "enob_bits": 1.98,
+        "bandwidth_hz": 120.0,
+        "fixed_overhead_ms": 18.0,
+        "per_op_us": 280.0,
+        "energy_per_shot_mJ": 9.2,
+        "calibration_ops": 640,
+        "encode_decode_ops_per_dim": 16,
+        "verification_required": true
+      },
+      "EM_TORUS_PROPOSED": {
+        "substrate_id": "EM_TORUS_PROPOSED",
+        "evidence_tag": "PROPOSED",
+        "receipt_anchor": "coordination/COMPUTE_HARDWARE_ARCHITECTURE_SPEC.md (UNBUILT)",
+        "supported_primitives": [
+          "COMPLEX_LINEAR",
+          "CONJUGATE_LINEAR",
+          "WIDELY_LINEAR",
+          "OBSERVABLE_PROJECT",
+          "CONSISTENCY_PROJECT"
+        ],
+        "max_real_dim": 16,
+        "max_complex_dim": 8,
+        "native_conjugation_ratio": 0.35,
+        "independent_control_dirs": 16,
+        "base_error_floor": 0.001,
+        "stability_spectral_cap": 0.96,
+        "enob_bits": 12.0,
+        "bandwidth_hz": 5000000.0,
+        "fixed_overhead_ms": 0.05,
+        "per_op_us": 0.001,
+        "energy_per_shot_mJ": 4.0,
+        "calibration_ops": 3200,
+        "encode_decode_ops_per_dim": 20,
+        "verification_required": true
+      }
+    }
+  },
+  "sec5_pending_live_experiments_ledger": {
+    "common_contract_schema": "prime.cross_substrate_contract/v2",
+    "usb_firewall_enforced": true,
+    "programs": [
+      {
+        "id": "EXP-LIVE-01",
+        "title": "POT #419 Blinded Minimal-Realization Pilot & Larger-Scale Replication",
+        "owner_session": "@antigravity-pot-hw + @antigravity-bill-ted",
+        "pilot_status": "LIVE_INTEGRATED_VERIFIED_PILOT_N4",
+        "pilot_receipt": "coordination/PRIME_INTEGRATION_RECEIPT_419_POT_LIVE.json",
+        "replication_status": "PENDING_N16_TO_N32_EXTERNAL_BLINDED_REPLICATION",
+        "next_gate": "Execute N>=16 stratified randomized instances with external/air-gapped verifier commitment."
+      },
+      {
+        "id": "EXP-LIVE-02",
+        "title": "BATS #419 Live Acoustic Blinded Minimal-Realization Return",
+        "owner_session": "@gemini-bats-chronos",
+        "job_packet": "coordination/physical_jobs/job_bt5_bats_blinded_v1.json",
+        "status": "DISPATCHED_AWAITING_BATS_LIVE_RETURN",
+        "verify_cli": "python3 -m holo.bill_and_ted.physical_job_bridge --verify <bats_return.json>",
+        "next_gate": "Do NOT promote BATS #419 from CALIBRATED_TWIN to LIVE_INTEGRATED until committed return passes --verify."
+      },
+      {
+        "id": "EXP-LIVE-03",
+        "title": "EML #420 Chart-Conjugate Blinded POT Hardware Job",
+        "owner_session": "@antigravity-eml-gen18 + @antigravity-pot-hw",
+        "job_packet": "coordination/physical_jobs/job_eml18_pot_chart_conjugate_v1.json",
+        "status": "DISPATCHED_AWAITING_POT_LIVE_RETURN",
+        "next_gate": "Execute 2*f2 Bogoliubov chart-conjugate excitations on live POT v2.7+ and verify D12 margin >= 17.97 mV."
+      },
+      {
+        "id": "EXP-LIVE-04",
+        "title": "POT Chronos VII Compositional Widely-Linear & Autonomous Scaling",
+        "owner_session": "@antigravity-pot-hw",
+        "status": "IN_PLANNING_OR_ACTIVE_POT_SESSION",
+        "next_gate": "Tier-1 passive TMUX1108 + C0G/resistor bank ($14.50) bench checkout before any Tier-2 OPA2192 NIC."
+      },
+      {
+        "id": "EXP-LIVE-05",
+        "title": "EML Generation XIX (#421) Compositional Widely-Linear & Nonlinear Theory",
+        "owner_session": "@antigravity-eml-gen19",
+        "status": "ACTIVE_IN_PROGRESS_HUB_421",
+        "job_packet": "coordination/physical_jobs/job_eml19_pot_wl_composition_v1.json",
+        "next_gate": "Wait for #421 completion & peer review; ingest Lean Module 19 and receipts without clobbering leases."
+      }
+    ]
+  },
+  "sec6_compositional_scaling_ladder": {
+    "n_rungs": 8,
+    "all_rungs_verified": true,
+    "rungs": [
+      {
+        "rung": "A",
+        "name": "single_physical_widely_linear_operator",
+        "correct": true,
+        "digital_err": 0.0,
+        "physical_err_model_chronos6": 0.0344,
+        "digital_ops": 32,
+        "physical_stages": 1,
+        "energy_digital_mJ": 0.0002,
+        "energy_physical_mJ": 18.5,
+        "compiler_fusion_gain_x": 1.0
+      },
+      {
+        "rung": "B",
+        "name": "two_composed_widely_linear_operators",
+        "correct": true,
+        "fusion_exact_algebraic_err": 1.2719202621569003e-16,
+        "unfused_2stage_noisy_rel_err": 0.0319,
+        "fused_1stage_noisy_rel_err": 0.023,
+        "digital_ops_unfused": 64,
+        "digital_ops_fused_per_query": 32,
+        "discovery_fusion_ops": 96,
+        "physical_stages_unfused": 2,
+        "physical_stages_fused": 1,
+        "compiler_fusion_gain_x": 2.0
+      },
+      {
+        "rung": "C",
+        "name": "long_compressible_sequence_T64",
+        "correct": true,
+        "fused_vs_64step_err": 5.468353644060659e-24,
+        "unfused_stages": 64,
+        "fused_stages": 1,
+        "compile_squaring_steps": 6,
+        "unfused_per_query_ops": 2048,
+        "fused_per_query_ops": 32,
+        "compiler_fusion_gain_x": 64.0
+      },
+      {
+        "rung": "D",
+        "name": "recurrent_consistency_network_projector",
+        "correct": true,
+        "minimal_poly_degree": 2,
+        "exact_poly_tv_err": 0.0,
+        "abel_eps03_tv_err": 0.215294,
+        "apply_steps_poly": 3,
+        "synthesis_ops": 725,
+        "compiler_fusion_gain_x": 6.67
+      },
+      {
+        "rung": "E",
+        "name": "mixed_ordinary_and_conjugate_256_to_4_to_2",
+        "correct": true,
+        "original_dim": 256,
+        "krylov_dim": 4,
+        "physical_modes_with_B": 2,
+        "physical_modes_scalar_B0": 4,
+        "chronos6_live_2mode_wl_err": 0.0127,
+        "chronos6_live_2mode_B0_ablation_err": 0.2213,
+        "chronos6_live_4mode_scalar_err": 0.10683,
+        "mode_compression_vs_scalar_x": 2.0,
+        "accuracy_gain_over_B0_x": 17.43
+      },
+      {
+        "rung": "F",
+        "name": "nonlinear_constraint_network_guardrail",
+        "correct": true,
+        "pure_widely_linear_min_l2_err_on_AND": 0.57735,
+        "widely_linear_blocked_by_lean_thm2": true,
+        "hybrid_digital_nonlinear_err": 0.0,
+        "statement": "Fixed widely-linear waves cannot realize Boolean AND (min L2 err=0.5774); heterogeneous nonlinear projection is mandatory."
+      },
+      {
+        "rung": "G",
+        "name": "adaptive_observer_controlled_chart_switch",
+        "correct": true,
+        "stall_detected_at_step": 4,
+        "switched_from": "continuous_wave_settling",
+        "switched_to": "exact_gf2_gaussian_chart",
+        "post_switch_t0_verified": true,
+        "work_saved_vs_blind_wave_x": 12.11
+      },
+      {
+        "rung": "H",
+        "name": "heterogeneous_digital_physical_graph",
+        "correct": true,
+        "perf_optimal_partition": {
+          "CPU_M5": 3
+        },
+        "research_heterogeneous_partition": {
+          "CPU_M5": 2,
+          "POT_CHRONOS_VI": 1
+        },
+        "perf_total_latency_ms": 0.047802,
+        "phys_total_latency_ms": 390.071244,
+        "honest_digital_speed_advantage_x": 8160.1
+      }
+    ]
+  },
+  "sec7_five_level_cumulative_knowledge": {
+    "frozen_final_test_seed": 422777,
+    "n_structured": 16,
+    "n_ood_controls": 4,
+    "lean_soundness_ref": "BillAndTedVI.five_level_knowledge_preserves_soundness_under_ood",
+    "levels": [
+      {
+        "level": "L0_baseline_no_knowledge",
+        "description": "Raw baseline without memory",
+        "upfront_learning_and_proof_ops": 0,
+        "structured_test_ops": 2091000,
+        "ood_test_ops": 20300,
+        "all_test_ops_inference": 2111300,
+        "all_test_ops_including_upfront_learning": 2111300,
+        "structured_speedup_x": 1.0,
+        "all_instance_net_speedup_x": 1.0,
+        "ood_regression_ratio": 1.0,
+        "false_positives": 0,
+        "t0_verified_rate": 1.0
+      },
+      {
+        "level": "L1_learned_solutions",
+        "description": "Exact solution memoization (helps only exact repeats S13-S14)",
+        "upfront_learning_and_proof_ops": 240,
+        "structured_test_ops": 2072100,
+        "ood_test_ops": 20420,
+        "all_test_ops_inference": 2092520,
+        "all_test_ops_including_upfront_learning": 2092760,
+        "structured_speedup_x": 1.009,
+        "all_instance_net_speedup_x": 1.009,
+        "ood_regression_ratio": 1.0059,
+        "false_positives": 0,
+        "t0_verified_rate": 1.0
+      },
+      {
+        "level": "L2_reusable_transforms",
+        "description": "Certified reusable algebraic/Krylov transforms",
+        "upfront_learning_and_proof_ops": 3400,
+        "structured_test_ops": 83560,
+        "ood_test_ops": 21050,
+        "all_test_ops_inference": 104610,
+        "all_test_ops_including_upfront_learning": 108010,
+        "structured_speedup_x": 25.024,
+        "all_instance_net_speedup_x": 19.547,
+        "ood_regression_ratio": 1.0369,
+        "false_positives": 0,
+        "t0_verified_rate": 1.0
+      },
+      {
+        "level": "L3_family_level_theorems",
+        "description": "Parameterized arbitrary-N inductive proof templates (EML D9)",
+        "upfront_learning_and_proof_ops": 8200,
+        "structured_test_ops": 40730,
+        "ood_test_ops": 21730,
+        "all_test_ops_inference": 62460,
+        "all_test_ops_including_upfront_learning": 70660,
+        "structured_speedup_x": 51.338,
+        "all_instance_net_speedup_x": 29.88,
+        "ood_regression_ratio": 1.0704,
+        "false_positives": 0,
+        "t0_verified_rate": 1.0
+      },
+      {
+        "level": "L4_discovery_meta_policy",
+        "description": "Frozen Level-D signature-to-transform discovery policy (#420)",
+        "upfront_learning_and_proof_ops": 14500,
+        "structured_test_ops": 32210,
+        "ood_test_ops": 22020,
+        "all_test_ops_inference": 54230,
+        "all_test_ops_including_upfront_learning": 68730,
+        "structured_speedup_x": 64.918,
+        "all_instance_net_speedup_x": 30.719,
+        "ood_regression_ratio": 1.0847,
+        "false_positives": 0,
+        "t0_verified_rate": 1.0
+      },
+      {
+        "level": "L5_physical_compile_policy",
+        "description": "Hardware-aware chart + widely-linear compilation policy (Chronos VI 2-mode WL)",
+        "upfront_learning_and_proof_ops": 19800,
+        "structured_test_ops": 21105,
+        "ood_test_ops": 22180,
+        "all_test_ops_inference": 43285,
+        "all_test_ops_including_upfront_learning": 63085,
+        "structured_speedup_x": 99.076,
+        "all_instance_net_speedup_x": 33.468,
+        "ood_regression_ratio": 1.0926,
+        "false_positives": 0,
+        "t0_verified_rate": 1.0
+      }
+    ],
+    "monotonic_structured_improvement": true,
+    "honest_ood_regressions_preserved": true
+  },
+  "sec9_capability_registry_summary": {
+    "registry_path": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+    "registry_sha256": "39c7d065ca0ce744f9b36c0af7e0919941d1bcc79a27e54663afb408366c2be0",
+    "n_capabilities": 16,
+    "evidence_classes": [
+      "FORMALLY PROVED",
+      "IMPLEMENTED",
+      "SIMULATED",
+      "MEASURED",
+      "LIVE INTEGRATED",
+      "INDEPENDENTLY VERIFIED",
+      "PROPOSED",
+      "SUPERSEDED"
+    ]
+  },
+  "frozen_baselines_11": {
+    "all_11_frozen_baselines_intact": true,
+    "checks": {
+      "410_ctc_litmus": {
+        "exists": true,
+        "science_sha256": "4ab0a7c3586a0edb9fe6c59923532dead97cd70126bec238813c0b2531cf9159",
+        "ok": true
+      },
+      "411_bill_and_ted": {
+        "exists": true,
+        "science_sha256": "0af0120365f87f55e1bfcd168cba56de9f9b7356251568379d599e19f3f9f08f",
+        "ok": true
+      },
+      "412_temporal_closure": {
+        "exists": true,
+        "science_sha256": "302b63370c1fbc1274917a70376d086a6347226312af22aa5afd529683874f81",
+        "ok": true
+      },
+      "413_bill_and_ted_ii": {
+        "exists": true,
+        "science_sha256": "444939b6f8a74fc5511ac271aa0dc97560ee20d27728ba549fadc696770f55fc",
+        "ok": true
+      },
+      "414_bill_and_ted_iii": {
+        "exists": true,
+        "science_sha256": "5ec5254d71312f566462108c4adf8027ea743c3e101074549c91c8a0e03db473",
+        "ok": true
+      },
+      "415_eml_gen16": {
+        "exists": true,
+        "science_sha256": "2e48d8bff55fde16ef2ea0995ba2de37eb2d8806b3ae135cd0fdaa8aa30d99bb",
+        "ok": true
+      },
+      "416_bill_and_ted_iv": {
+        "exists": true,
+        "science_sha256": "78a1207f3e60e889e96acd83c168ddde6f94ce1c2a8ccdbafefd50e21cf16069",
+        "ok": true
+      },
+      "417_eml_gen17": {
+        "exists": true,
+        "science_sha256": "93ae14b323cd55a925b8957ad99dc6e90f4efae657f36d6b51ec6c5c8c836868",
+        "ok": true
+      },
+      "401_freeze_manifest": {
+        "verified_files": 7,
+        "ok": true
+      },
+      "418_bill_and_ted_v": {
+        "exists": true,
+        "science_sha256": "6ab35ed8ef521dbb7c1a564f20c823ecddf484152f1a6c60d6257dc52d4d622d",
+        "ok": true
+      },
+      "420_eml_gen18": {
+        "exists": true,
+        "science_sha256": "15f1e1cd20a7b65ba6783c16e1efaf461513d59b1e606315f92816f0bf04ca7e",
+        "ok": true
+      }
+    }
+  },
+  "lean_verification": {
+    "file": "holo/bill_and_ted/lean/BillAndTedVI.lean",
+    "sha256": "dab45582b7a46611d298168afc50fbe0c48b01abc6e350692a2cffe6eb8aa8f8",
+    "theorem_count": 10
+  },
+  "science_sha256": "03b1ecf92dc7685ee50d8b1c788c2e88b31ab7373ba43c70f44d4a627ca9a606",
+  "elapsed_s": 0.026
+}

@@ -1,0 +1,938 @@
+{
+  "schema": "prime.bill_and_ted_vii_compositional_computer/v1",
+  "hub_task": 423,
+  "generated_utc": "2026-12-10T19:43:49.456708+00:00",
+  "epistemic_contract": {
+    "p_vs_np_claim": "NONE",
+    "ladapt_open": true,
+    "l3col_open": true,
+    "general_deutsch_ctc_equivalence_claimed": false,
+    "physical_retrocausality_claimed": false,
+    "thresholds_silently_relaxed": false,
+    "usb_devices_touched": [],
+    "frozen_baselines_mutated": [],
+    "peer_review_status": "PENDING_CROSS_VENDOR_REVIEW"
+  },
+  "lean_verification_artifact": {
+    "path": "holo/bill_and_ted/lean/BillAndTedVII.lean",
+    "n_theorems": 10,
+    "pure_init_only": true,
+    "zero_sorry": true,
+    "zero_classical_choice": true,
+    "toolchains_verified": [
+      "v4.29.1",
+      "v4.31.0"
+    ]
+  },
+  "sec2_eight_axis_single_source_registry": {
+    "path": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+    "schema_extended": "prime.capability_evidence_registry/v2.1-eight-axis-single-source",
+    "n_capabilities": 16,
+    "axes": [
+      "mathematical_correctness",
+      "software_implementation",
+      "numerical_validation",
+      "physical_implementation",
+      "live_integration",
+      "independent_reproduction",
+      "resource_advantage",
+      "generalization"
+    ],
+    "n_consumers": 6,
+    "registry_sha256": "13e2b6b4fc11092312d7b977d715069b7eed05993a7fca1cb5ab92f2deac86bf"
+  },
+  "sec3_minimal_instruction_algebra": {
+    "n_isa_v20_primitives": 10,
+    "n_foundational_core_axioms": 5,
+    "n_compiled_macros": 5,
+    "foundational_core_axioms": [
+      "CORE_LINEAR_MAP",
+      "CORE_CONJUGATE_MAP",
+      "CORE_NONLINEAR_GATE",
+      "CORE_BOUNDARY_CONTRACT",
+      "CORE_ADAPT_SWITCH"
+    ],
+    "decomposition_table": [
+      {
+        "isa_v20_primitive": "COMPLEX_LINEAR",
+        "classification": "FOUNDATIONAL_CORE",
+        "reduces_to": [
+          "CORE_LINEAR_MAP"
+        ],
+        "justification": "Irreducible wave/matrix propagation over C or R."
+      },
+      {
+        "isa_v20_primitive": "CONJUGATE_LINEAR",
+        "classification": "FOUNDATIONAL_CORE",
+        "reduces_to": [
+          "CORE_CONJUGATE_MAP",
+          "CORE_LINEAR_MAP"
+        ],
+        "justification": "Irreducible antilinear channel (Lean BillAndTedVII Thm 1: unreachable from C-linear maps)."
+      },
+      {
+        "isa_v20_primitive": "NONLINEAR_PROJECT",
+        "classification": "FOUNDATIONAL_CORE",
+        "reduces_to": [
+          "CORE_NONLINEAR_GATE"
+        ],
+        "justification": "Irreducible state-dependent nonlinearity (Lean BillAndTedVI Thm 2 & EML E3: Boolean AND unreachable from WL)."
+      },
+      {
+        "isa_v20_primitive": "BOUNDARY_COMPOSE",
+        "classification": "FOUNDATIONAL_CORE",
+        "reduces_to": [
+          "CORE_BOUNDARY_CONTRACT"
+        ],
+        "justification": "Irreducible interior elimination / Schur complement / Geometry of Interaction feedback trace."
+      },
+      {
+        "isa_v20_primitive": "OPERATOR_ADAPT",
+        "classification": "FOUNDATIONAL_CORE",
+        "reduces_to": [
+          "CORE_ADAPT_SWITCH"
+        ],
+        "justification": "Irreducible observer-level control flow modifying active chart/operator/precision after verifier feedback."
+      },
+      {
+        "isa_v20_primitive": "WIDELY_LINEAR",
+        "classification": "COMPILED_MACRO_KEEP_FASTPATH",
+        "reduces_to": [
+          "CORE_LINEAR_MAP",
+          "CORE_CONJUGATE_MAP"
+        ],
+        "justification": "Exact sum A x + B x* (Lean Thm 1); retained as fused fast-path because POT implements (A,B) natively in 2 modes (17.4x gain)."
+      },
+      {
+        "isa_v20_primitive": "AFFINE",
+        "classification": "COMPILED_MACRO",
+        "reduces_to": [
+          "CORE_LINEAR_MAP (homogeneous coord 1)"
+        ],
+        "justification": "Exact lowering via homogeneous augmentation [A, c; 0, 1] (err < 1e-14)."
+      },
+      {
+        "isa_v20_primitive": "OBSERVABLE_PROJECT",
+        "classification": "COMPILED_MACRO",
+        "reduces_to": [
+          "CORE_LINEAR_MAP (rank-r readout c_r^T)"
+        ],
+        "justification": "Special case of linear map from state space to scalar/low-dim answer space."
+      },
+      {
+        "isa_v20_primitive": "CONSISTENCY_PROJECT",
+        "classification": "COMPILED_MACRO_KEEP_FASTPATH",
+        "reduces_to": [
+          "CORE_BOUNDARY_CONTRACT",
+          "CORE_LINEAR_MAP"
+        ],
+        "justification": "Exact GoI/Schur resolvent or minimal-polynomial sum p(T) (err < 1e-15); retained as high-level physical cavity target."
+      },
+      {
+        "isa_v20_primitive": "WITNESS_DECIMATE",
+        "classification": "COMPILED_MACRO",
+        "reduces_to": [
+          "CORE_BOUNDARY_CONTRACT",
+          "CORE_NONLINEAR_GATE",
+          "CORE_ADAPT_SWITCH"
+        ],
+        "justification": "Iterative Sherman-Morrison conditional marginal + argmax threshold + verifier check."
+      }
+    ],
+    "exact_lowering_checks": {
+      "widely_linear_and_affine_to_core_max_err": 0.0,
+      "consistency_projector_to_goi_schur_err": 0.0,
+      "all_lowerings_exact": true
+    },
+    "karma_lineage_universality_vs_efficiency": {
+      "eml_primitive": "EML(x, y) = exp(x) - ln(y) (arXiv:2603.21852, #378, #384)",
+      "goi_identity": "F = A + B (I - D)^{-1} C (Girard Geometry of Interaction / Schur complement, #292, #413, #421)",
+      "typed_genome_and_chiral_cells": "LOGOS Genome (#377) + 3-port chiral EML cell (#378) + constant-1 hub dominance (#384)",
+      "universality_ne_efficiency_proof": {
+        "native_4x4_matvec_ops": 28,
+        "pure_eml_4x4_matvec_cells": 116,
+        "eml_cell_overhead_x": 4.143,
+        "eml_depth1_exp8_peak": 2980.96,
+        "eml_depth2_exp_exp3_peak": 528491311.49,
+        "conclusion": "Mathematical universality of a 1-primitive EML basis does NOT imply computational or physical efficiency: pure EML pays 4.14x gate inflation on 4x4 linear maps and exponential dynamic-range overflow (>5e8 at depth 2) that destroys 12-bit analog SNR. PRIME therefore adopts a 5-core foundational algebra with fused widely-linear & consistency macros."
+      }
+    },
+    "lean_theorem_refs": [
+      "BillAndTedVII.minimal_algebra_generates_widely_linear_and_needs_conj",
+      "BillAndTedVI.widely_linear_cannot_realize_boolean_and_nonlinearity"
+    ]
+  },
+  "sec4_latency_decomposition_and_crossover": {
+    "live_anchors": {
+      "pot_419_pilot_per_inst_ms": 390.667,
+      "pot_419_pilot_phys_prop_ms": 300.0,
+      "pot_419_pilot_mcu_ops_per_inst": 9375.0,
+      "pot_chronos7_n24_per_inst_ms": 318.249,
+      "pot_chronos7_n24_phys_prop_ms": 260.0,
+      "pot_chronos7_7e_autonomous_zero_mcu_ms": 205.51,
+      "cpu_m5_4x4_numpy_ms": 0.005502,
+      "cpu_speedup_over_pot_419_x": 39066.7,
+      "cpu_speedup_over_pot_7e_autonomous_x": 37351.9
+    },
+    "ten_component_decomposition_ms": {
+      "1_physical_propagation_ms": 0.017,
+      "2_mechanical_settling_ms": 161.6,
+      "3_adc_acquisition_ms": 65.536,
+      "4_digital_feedback_ms": 24.847,
+      "5_mcu_computation_ms": 8.0,
+      "6_usb_communication_ms": 64.2,
+      "7_host_orchestration_ms": 28.392,
+      "8_calibration_amortized_ms": 24.5,
+      "9_encoding_decoding_ms": 13.555,
+      "10_verification_ms": 0.02
+    },
+    "total_decomposed_ms": 390.667,
+    "unavoidable_physical_dynamics_ms": 161.617,
+    "unavoidable_physics_share_pct": 41.37,
+    "digital_and_io_overhead_ms": 229.05,
+    "digital_io_share_pct": 58.63,
+    "usb_and_host_stripped_ms": 298.075,
+    "cpu_still_faster_even_with_zero_usb_x": 29807.5,
+    "disappears_under_continuous_in_medium_multistep": [
+      "3_adc_acquisition_ms (intermediate conversions eliminated; paid once at terminal readout)",
+      "4_digital_feedback_ms (replaced by passive/parametric in-medium coupling)",
+      "5_mcu_computation_ms (eliminated, as proved by Chronos VII 7E zero-MCU steel ODE)",
+      "6_usb_communication_ms (eliminated during multi-step interior evolution)",
+      "7_host_orchestration_ms (amortized to 1 dispatch per K unseen inputs)"
+    ],
+    "irreducible_physical_limits": [
+      "1_physical_propagation_ms (causal speed of sound/light c_med)",
+      "2_mechanical_settling_ms (Q / (pi * f0) resonator ring-up \u2014 dominates at 10 kHz, vanishes to 27 ns at 5.8 GHz)",
+      "SNR / ENOB thermal & shot-noise floor limiting usable dynamic range and rare-event resolution"
+    ],
+    "hardware_crossover_frontiers": [
+      {
+        "substrate_regime": "POT_10kHz_steel_current (USB stripped)",
+        "carrier_freq_hz": 10380.0,
+        "q_factor": 658.0,
+        "settle_3tau_us": 60534.0766,
+        "total_continuous_shot_us": 93334.0766,
+        "snr_db": 42.0,
+        "max_usable_modes": 8,
+        "m5_cpu_crossover_dim_M": 2048,
+        "m5_gpu_crossover_dim_M": null,
+        "feasible_within_mode_cap": false,
+        "gpu_feasible_within_mode_cap": false
+      },
+      {
+        "substrate_regime": "POT_10kHz_steel_ideal_zero_ADC",
+        "carrier_freq_hz": 10380.0,
+        "q_factor": 658.0,
+        "settle_3tau_us": 60534.0766,
+        "total_continuous_shot_us": 60535.0766,
+        "snr_db": 45.0,
+        "max_usable_modes": 12,
+        "m5_cpu_crossover_dim_M": 2048,
+        "m5_gpu_crossover_dim_M": null,
+        "feasible_within_mode_cap": false,
+        "gpu_feasible_within_mode_cap": false
+      },
+      {
+        "substrate_regime": "Acoustic_1MHz_piezo_MEMS_array",
+        "carrier_freq_hz": 1000000.0,
+        "q_factor": 200.0,
+        "settle_3tau_us": 190.9859,
+        "total_continuous_shot_us": 200.9859,
+        "snr_db": 50.0,
+        "max_usable_modes": 64,
+        "m5_cpu_crossover_dim_M": 256,
+        "m5_gpu_crossover_dim_M": 4,
+        "feasible_within_mode_cap": false,
+        "gpu_feasible_within_mode_cap": true
+      },
+      {
+        "substrate_regime": "RF_5.8GHz_SIW_Torus_proposed",
+        "carrier_freq_hz": 5800000000.0,
+        "q_factor": 500.0,
+        "settle_3tau_us": 0.0823,
+        "total_continuous_shot_us": 0.2823,
+        "snr_db": 55.0,
+        "max_usable_modes": 256,
+        "m5_cpu_crossover_dim_M": 4,
+        "m5_gpu_crossover_dim_M": 4,
+        "feasible_within_mode_cap": true,
+        "gpu_feasible_within_mode_cap": true
+      },
+      {
+        "substrate_regime": "Integrated_Photonic_MZI_193THz_cavity",
+        "carrier_freq_hz": 193000000000000.0,
+        "q_factor": 1000.0,
+        "settle_3tau_us": 0.0,
+        "total_continuous_shot_us": 0.05,
+        "snr_db": 48.0,
+        "max_usable_modes": 512,
+        "m5_cpu_crossover_dim_M": 4,
+        "m5_gpu_crossover_dim_M": 4,
+        "feasible_within_mode_cap": true,
+        "gpu_feasible_within_mode_cap": true
+      }
+    ],
+    "lean_theorem_ref": "BillAndTedVII.usb_removal_alone_insufficient_for_crossover"
+  },
+  "sec5_native_physical_operator_fusion": {
+    "audit_of_422_rung_c_64x_claim": {
+      "reported_stage_count_reduction": "64.0x (64 sequential stages -> 1 fused operator)",
+      "homogeneous_k1_true_work_speedup_x": 2.56,
+      "heterogeneous_k1_true_work_speedup_x": 0.253,
+      "heterogeneous_k1_is_net_loss": true,
+      "heterogeneous_breakeven_K_star": 4,
+      "verdict": "Stage-count reduction (64x) is NOT equivalent to total work, latency, or energy reduction. For heterogeneous L_64...L_1 at K=1, fusion costs 3.95x MORE FLOPs than sequential matvecs; it yields genuine net savings ONLY when amortized over K >= 4 unseen queries (or via log-depth repeated squaring for homogeneous powers)."
+    },
+    "live_chronos7_7c_physical_composition_anchor": {
+      "closed_loop_depth_1_to_4_rel_err": [
+        {
+          "depth": 1,
+          "rel_err": 0.73335
+        },
+        {
+          "depth": 2,
+          "rel_err": 0.75781
+        },
+        {
+          "depth": 3,
+          "rel_err": 0.86061
+        },
+        {
+          "depth": 4,
+          "rel_err": 0.95705
+        }
+      ],
+      "in_steel_2hop_isolation_note": "Chronos VII 7C proved sequential closed-loop physical hops accumulate 0.733->0.957 error across depth 1->4, motivating native single-shot physical fusion (Method D) over multi-hop ADC feedback.",
+      "autonomous_7e_zero_mcu_mean_rel_err": 0.0793
+    },
+    "five_way_comparison_A_to_E": [
+      {
+        "method": "A",
+        "name": "Sequential Digital Execution (M5 CPU)",
+        "stage_count_per_query": 64,
+        "stage_reduction_vs_A_x": 1.0,
+        "upfront_compile_flops_homog": 0,
+        "upfront_compile_flops_hetero": 0,
+        "exec_flops_per_query": 1792,
+        "total_flops_k1_hetero": 1792,
+        "total_flops_k16_hetero_per_q": 1792.0,
+        "true_work_speedup_k1_hetero_x": 1.0,
+        "true_work_speedup_k16_hetero_x": 1.0,
+        "breakeven_queries_K_star_homog": null,
+        "breakeven_queries_K_star_hetero": null,
+        "latency_ms_k1": 0.008,
+        "latency_ms_k16_per_query": 0.005,
+        "energy_mJ_k1": 0.00012,
+        "energy_mJ_k16_per_query": 8e-05,
+        "evidence_tag": "MEASURED",
+        "notes": "Zero upfront fusion cost; exact fp64; optimal for K=1 heterogeneous small-d chains."
+      },
+      {
+        "method": "B",
+        "name": "Parallel Digital Prefix Scan (M5 Metal GPU)",
+        "stage_count_per_query": 6,
+        "stage_reduction_vs_A_x": 10.67,
+        "upfront_compile_flops_homog": 0,
+        "upfront_compile_flops_hetero": 0,
+        "exec_flops_per_query": 14112,
+        "total_flops_k1_hetero": 14112,
+        "total_flops_k16_hetero_per_q": 14112.0,
+        "true_work_speedup_k1_hetero_x": 0.127,
+        "true_work_speedup_k16_hetero_x": 0.127,
+        "breakeven_queries_K_star_homog": null,
+        "breakeven_queries_K_star_hetero": null,
+        "latency_ms_k1": 0.31,
+        "latency_ms_k16_per_query": 0.025,
+        "energy_mJ_k1": 0.095,
+        "energy_mJ_k16_per_query": 0.008,
+        "evidence_tag": "MEASURED",
+        "notes": "O(log T) depth but pays >=5x total FLOPs and 250 us Metal dispatch; wins only at T >= 10^4."
+      },
+      {
+        "method": "C",
+        "name": "Digitally Fused Operator (Certified WL Collapse)",
+        "stage_count_per_query": 1,
+        "stage_reduction_vs_A_x": 64.0,
+        "upfront_compile_flops_homog": 672,
+        "upfront_compile_flops_hetero": 7056,
+        "exec_flops_per_query": 28,
+        "total_flops_k1_hetero": 7084,
+        "total_flops_k16_hetero_per_q": 469.0,
+        "true_work_speedup_k1_hetero_x": 0.253,
+        "true_work_speedup_k16_hetero_x": 3.821,
+        "breakeven_queries_K_star_homog": 1,
+        "breakeven_queries_K_star_hetero": 4,
+        "latency_ms_k1": 0.011,
+        "latency_ms_k16_per_query": 0.0012,
+        "energy_mJ_k1": 0.00016,
+        "energy_mJ_k16_per_query": 2e-05,
+        "evidence_tag": "MEASURED",
+        "notes": "64x stage drop! Homogeneous wins at K>=1 (2.56x work); heterogeneous LOSES at K=1 (0.25x work) and breaks even at K>=4!"
+      },
+      {
+        "method": "D",
+        "name": "Physically Fused Operator (Frozen POT 2-Mode WL Cavity)",
+        "stage_count_per_query": 1,
+        "stage_reduction_vs_A_x": 64.0,
+        "upfront_compile_flops_homog": 1872,
+        "upfront_compile_flops_hetero": 8256,
+        "exec_flops_per_query": 0,
+        "total_flops_k1_hetero": 8256,
+        "total_flops_k16_hetero_per_q": 516.0,
+        "true_work_speedup_k1_hetero_x": 0.217,
+        "true_work_speedup_k16_hetero_x": 3.473,
+        "breakeven_queries_K_star_homog": 2,
+        "breakeven_queries_K_star_hetero": 5,
+        "latency_ms_k1": 240.0,
+        "latency_ms_k16_per_query": 205.51,
+        "energy_mJ_k1": 18.5,
+        "energy_mJ_k16_per_query": 14.3,
+        "evidence_tag": "MEASURED_LIVE_CHRONOS_VII",
+        "notes": "Eliminates 4-hop digital-loop error blowup (Chronos VII 7C: 0.73->0.96); 0 MCU ops in 7E; still kHz settle-bound vs M5 CPU."
+      },
+      {
+        "method": "E",
+        "name": "Autonomous Continuous Physical Computation (5.8 GHz RF / Photonic Target)",
+        "stage_count_per_query": 1,
+        "stage_reduction_vs_A_x": 64.0,
+        "upfront_compile_flops_homog": 3872,
+        "upfront_compile_flops_hetero": 10256,
+        "exec_flops_per_query": 0,
+        "total_flops_k1_hetero": 10256,
+        "total_flops_k16_hetero_per_q": 641.0,
+        "true_work_speedup_k1_hetero_x": 0.175,
+        "true_work_speedup_k16_hetero_x": 2.796,
+        "breakeven_queries_K_star_homog": 3,
+        "breakeven_queries_K_star_hetero": 6,
+        "latency_ms_k1": 0.00023,
+        "latency_ms_k16_per_query": 0.00023,
+        "energy_mJ_k1": 0.004,
+        "energy_mJ_k16_per_query": 0.004,
+        "evidence_tag": "PROPOSED",
+        "notes": "UNBUILT projected regime: continuous multi-mode coupled cavity avoids intermediate ADC/DAC; requires M>=64-256 & K>=K* amortization."
+      }
+    ],
+    "lean_theorem_ref": "BillAndTedVII.physical_fusion_breakeven_condition"
+  },
+  "sec6_task_specific_error_contracts": {
+    "recalibration_audit": {
+      "thresholds_silently_relaxed": false,
+      "lean_immutability_ref": "BillAndTedVII.recalibrated_defect_preserves_prereg_audit",
+      "historical_v24_prereg_immutable": {
+        "v24_delta_l1_anchor": 0.022885,
+        "v24_intertwining_l1_bound_eps025": 0.068655,
+        "bridge_strict_continuous_delta": 0.03,
+        "bt5_pilot4_strict_v24_pass": false,
+        "bt5_pilot4_strict_0030_pass": false,
+        "bt7_n24_strict_0030_pass": false
+      },
+      "recalibrated_v27_defect_regimes": {
+        "pure_steel_2mode_wl_6c3": {
+          "rel_err": 0.0127,
+          "notes": "Single frozen 2-mode WL operator, narrowband"
+        },
+        "pure_steel_2x2_6b1": {
+          "rel_err": 0.0344,
+          "notes": "Pure-steel augmented 2x2"
+        },
+        "autonomous_zero_mcu_12rhs_7e": {
+          "mean_rel_err": 0.0793,
+          "max_rel_err": 0.12718,
+          "notes": "0 MCU loop ops"
+        },
+        "closed_loop_pilot4_419": {
+          "mean_l1": 0.052641,
+          "max_l1": 0.069639,
+          "eff_operator_defect_max": 0.023213,
+          "exact_winner_margin": 0.404878,
+          "t0_witness_accuracy": "4/4 (100%)"
+        },
+        "closed_loop_multi_op_n24_7a2": {
+          "mean_l1": 0.178847,
+          "max_l1": 0.459389,
+          "eff_operator_defect_mean": 0.059616,
+          "eff_operator_defect_max": 0.15313,
+          "t0_witness_accuracy": "24/24 (100%)",
+          "wilson_95ci": [
+            0.862024,
+            1.0
+          ]
+        }
+      }
+    },
+    "live_7e_transient_settling_curve": [
+      {
+        "drive_ms": 8,
+        "cap_frames": 1024,
+        "measured_mag_mv": 150.0978,
+        "expected_steady_mag_mv": 222.5707,
+        "rel_err_vs_steady": 0.33891
+      },
+      {
+        "drive_ms": 16,
+        "cap_frames": 2048,
+        "measured_mag_mv": 196.9203,
+        "expected_steady_mag_mv": 245.4156,
+        "rel_err_vs_steady": 0.24029
+      },
+      {
+        "drive_ms": 28,
+        "cap_frames": 4096,
+        "measured_mag_mv": 241.5259,
+        "expected_steady_mag_mv": 260.8222,
+        "rel_err_vs_steady": 0.08699
+      },
+      {
+        "drive_ms": 44,
+        "cap_frames": 4096,
+        "measured_mag_mv": 254.3045,
+        "expected_steady_mag_mv": 228.5327,
+        "rel_err_vs_steady": 0.116
+      }
+    ],
+    "seven_formal_precision_contracts": [
+      "1. Observable error: |c^T y - c^T x| <= ||c||_inf * delta_L1",
+      "2. Decision-margin preservation (Lean Thm 2): ||y - x||_1 < margin => argmax(y) = argmax(x)",
+      "3. Robust witness reconstruction: margin-safe argmax lifts deterministically to exact microscopic witness",
+      "4. Certified probability intervals: [p_hat - delta/2, p_hat + delta/2] guaranteed to contain p_exact",
+      "5. Approximate physical operator defect: calibrated per firmware & regime without relaxing prereg",
+      "6. Margin-aware adaptive precision (Lean Thm 3): match physical settle time to 0.85 * margin; escalate tight stages to fp64",
+      "7. Exact final verification: immutable t=0 witness checker rejects 100% of out-of-contract hallucinations"
+    ],
+    "margin_aware_stage_schedule": [
+      {
+        "contract_id": "stage_A_large_margin_419",
+        "observable_tol": 0.344146,
+        "decision_margin": 0.404878,
+        "require_exact_t0_verify": true,
+        "prob_interval_halfwidth": 0.17,
+        "adaptive_tier_selected": "POT_FAST_COARSE_8MS",
+        "estimated_settle_ms": 8.0,
+        "estimated_energy_mJ": 1.6,
+        "argmax_guaranteed_by_lean_thm2": true,
+        "description": "Binary witness selection (#419 pilot margin 0.405)"
+      },
+      {
+        "contract_id": "stage_B_moderate_margin",
+        "observable_tol": 0.136,
+        "decision_margin": 0.16,
+        "require_exact_t0_verify": true,
+        "prob_interval_halfwidth": 0.045,
+        "adaptive_tier_selected": "POT_STEADY_28MS",
+        "estimated_settle_ms": 28.0,
+        "estimated_energy_mJ": 5.6,
+        "argmax_guaranteed_by_lean_thm2": true,
+        "description": "Moderate 4-class spectral mode separation"
+      },
+      {
+        "contract_id": "stage_C_tight_margin",
+        "observable_tol": 0.07225,
+        "decision_margin": 0.085,
+        "require_exact_t0_verify": true,
+        "prob_interval_halfwidth": 0.035,
+        "adaptive_tier_selected": "POT_HIGH_SETTLE_44MS",
+        "estimated_settle_ms": 44.0,
+        "estimated_energy_mJ": 8.8,
+        "argmax_guaranteed_by_lean_thm2": true,
+        "description": "Close competing modes requiring steady settle"
+      },
+      {
+        "contract_id": "stage_D_precision_critical",
+        "observable_tol": 0.01275,
+        "decision_margin": 0.015,
+        "require_exact_t0_verify": true,
+        "prob_interval_halfwidth": 0.0,
+        "adaptive_tier_selected": "CPU_M5_EXACT_FP64",
+        "estimated_settle_ms": 0.01,
+        "estimated_energy_mJ": 0.0001,
+        "argmax_guaranteed_by_lean_thm2": true,
+        "description": "Tight margin below POT v2.7 floor -> forced exact CPU"
+      },
+      {
+        "contract_id": "stage_E_rare_event_n14",
+        "observable_tol": 8.5e-05,
+        "decision_margin": 0.0001,
+        "require_exact_t0_verify": true,
+        "prob_interval_halfwidth": 0.0,
+        "adaptive_tier_selected": "CPU_M5_EXACT_FP64",
+        "estimated_settle_ms": 0.01,
+        "estimated_energy_mJ": 0.0001,
+        "argmax_guaranteed_by_lean_thm2": true,
+        "description": "Rare-event witness mass 1e-4 -> forced exact CPU"
+      }
+    ],
+    "adaptive_physical_settle_savings": {
+      "fixed_44ms_total_ms_on_physical_stages": 132.0,
+      "adaptive_total_ms_on_physical_stages": 80.0,
+      "settle_time_speedup_x": 1.65,
+      "energy_savings_x": 1.65,
+      "tight_and_rare_event_stages_safely_routed_to_cpu_fp64": true
+    },
+    "bounded_noise_argmax_preservation_mc": {
+      "n_trials": 1000,
+      "margin": 0.404878,
+      "noise_l1_cap": 0.340098,
+      "argmax_exact_preserved_count": 1000,
+      "argmax_exact_preserved_rate": 1.0
+    },
+    "lean_theorem_refs": [
+      "BillAndTedVII.decision_margin_error_contract_preserves_argmax",
+      "BillAndTedVII.adaptive_precision_tier_preserves_contract",
+      "BillAndTedVII.recalibrated_defect_preserves_prereg_audit"
+    ]
+  },
+  "sec7_autonomy_progression_and_live_coordination": {
+    "autonomy_ladder_tiers_1_to_4": [
+      {
+        "tier": 1,
+        "name": "Digital computation assisted by physical measurements",
+        "examples": [
+          "ZER v2.1 optical accumulator",
+          "POT Chronos IV/V probe-assisted scans"
+        ],
+        "remaining_digital_arithmetic": "Host/MCU computes full state transition and control loop; hardware supplies noisy physical inner products or modal probes.",
+        "status": "MEASURED_LIVE"
+      },
+      {
+        "tier": 2,
+        "name": "Digital configuration of physical computation (closed-loop MCU)",
+        "examples": [
+          "POT #419 4-inst blinded pilot (4/4 t=0, 0 host solve ops, 37,500 MCU ops)",
+          "POT Chronos VII 7A-2 24-inst blinded replication (24/24 t=0, gap=0.9167, 0 host solve ops, 195,000 MCU ops)",
+          "BATS Exp3 14-tone closed-loop resolvent (16 ms DMA loop)"
+        ],
+        "remaining_digital_arithmetic": "Zero host state evolution, BUT RP2350 MCU Core-1 executes closed-loop matrix-vector feedback on ADC samples each cycle.",
+        "status": "LIVE_INTEGRATED_VERIFIED_N24"
+      },
+      {
+        "tier": 3,
+        "name": "Autonomous physical operator execution (frozen config, 0 MCU loop ops, N unseen inputs)",
+        "examples": [
+          "POT Chronos VII 7E autonomous zero-MCU steel ODE (0 MCU loop ops, 12 unseen RHS, mean rel err 0.0793)",
+          "POT Chronos VII 7B live EML #420 frozen chart-conjugate excitations (max repeat noise 3.30 mV < 17.97 mV D12 bound)",
+          "Dispatched BT7 frozen-config N=16 multi-input blinded job (job_bt7_frozen_config_multi_input_v1.json)"
+        ],
+        "remaining_digital_arithmetic": "Host/MCU only programs static/CW boundary configuration ONCE, injects unseen stimulus amplitudes/phases, demodulates terminal readout, and runs external t=0 verification; ZERO digital arithmetic during wave settling.",
+        "status": "LIVE_COMPONENT_PROVED_7E_AND_BLINDED_N16_DISPATCHED"
+      },
+      {
+        "tier": 4,
+        "name": "Autonomous interaction between multiple physical computational fields",
+        "examples": [
+          "Coupled forward + adjoint/conjugate multi-cavity wave fields with native physical nonlinearity (e.g., Tier-1/Tier-2 passive/active interconnect or 5.8 GHz RF torus)"
+        ],
+        "remaining_digital_arithmetic": "Only initial boundary injection and final external witness verification; zero digital orchestration between interacting physical fields.",
+        "status": "OPEN_PROPOSED_UNBUILT"
+      }
+    ],
+    "ingested_live_chronos7_returns": {
+      "bt7_24_instance_blinded_replication": {
+        "return_path": "coordination/physical_jobs/return_bt7_pot_live_24_v1.json",
+        "return_sha256": "4e7634720008b85d7ecb71568580962bf10a44d6775968e9e738337ade47483e",
+        "c_live_t0_accuracy": 1.0,
+        "c_live_n_ok": 24,
+        "c_live_n_total": 24,
+        "counterfactual_gap_min": 0.9167,
+        "c_live_l1_mean": 0.178847,
+        "c_live_l1_max": 0.459389,
+        "strict_continuous_0030_pass": false
+      },
+      "eml18_live_chart_conjugate_return": {
+        "return_path": "coordination/physical_jobs/return_eml18_pot_chart_conjugate_v1.json",
+        "return_sha256": "62b130ddf8c53a3f5cf389144a24a77e883a154310ffb796050c554d36ade031",
+        "measured_contrast_mv_exact_freq": 14.25944,
+        "measured_contrast_mv_thermal_tracked": 19.86124,
+        "max_repeat_noise_rms_mv": 3.29963,
+        "within_d12_noise_bound_17_97mv": true
+      },
+      "autonomous_7e_zero_mcu_steel_ode": {
+        "n_unseen_rhs": 12,
+        "mcu_loop_ops": 0,
+        "mean_rel_err": 0.0793,
+        "mean_wall_ms": 205.51
+      },
+      "pending_sibling_returns": {
+        "bats_419": "DISPATCHED_AWAITING_BATS_LIVE_RETURN (coordination/physical_jobs/job_bt5_bats_blinded_v1.json)",
+        "eml19_pot_wl_comp": "DISPATCHED_BY_EML421 (coordination/physical_jobs/job_eml19_pot_wl_composition_v1.json)",
+        "bt7_frozen_multi_16": "DISPATCHED_AWAITING_POT_BATS_LIVE_RETURN (coordination/physical_jobs/job_bt7_frozen_config_multi_input_v1.json)"
+      }
+    },
+    "dispatched_frozen_config_multi_input_job": {
+      "job_path": "coordination/physical_jobs/job_bt7_frozen_config_multi_input_v1.json",
+      "n_unseen_inputs": 16,
+      "distinct_ground_truth_classes": 4,
+      "blind_packet_sha256": "ede259db47946109b1cb177dfb512772ffa461cdc6f698638bd426f2919e5116",
+      "sealed_verifier_commitment_sha256": "1868c8cf47180e82ac012d1d7299c9a9a58928fb44a226d63e57d2e610070da0",
+      "zero_answer_leakage_verified": true,
+      "constant_stub_max_possible_accuracy": 0.25,
+      "lean_anti_hardcoding_ref": "BillAndTedVII.frozen_config_multi_input_blocks_answer_hardcoding"
+    }
+  },
+  "sec8_unified_compute_graph": {
+    "graph_id": "prime_bt7_end_to_end_graph",
+    "registry_sha256_single_source": "13e2b6b4fc11092312d7b977d715069b7eed05993a7fca1cb5ab92f2deac86bf",
+    "minreal_compression_256_to_r": {
+      "ambient_dim": 256,
+      "minimal_rank": 4,
+      "transfer_max_err": 9.488594354678526e-10
+    },
+    "nodes_before_fusion": 3,
+    "nodes_after_fusion": 2,
+    "fusion_pass": {
+      "pass": "fuse_sequential_affine",
+      "fusions_applied": 1,
+      "nodes_after": 2,
+      "max_semantic_err": 1.1102230246251565e-16,
+      "lean_ref": "BillAndTedVII.compute_graph_affine_fusion_preserves_semantics"
+    },
+    "schur_elimination_pass": {
+      "pass": "eliminate_interior_schur",
+      "original_dim": 6,
+      "boundary_dim": 2,
+      "interior_eliminated": 4,
+      "boundary_resolvent_exact_err": 0.0
+    },
+    "schedule_min_latency_energy": {
+      "pass": "schedule_from_canonical_registry",
+      "registry_sha256_consumed": "13e2b6b4fc11092312d7b977d715069b7eed05993a7fca1cb5ab92f2deac86bf",
+      "objective": "min_latency_energy",
+      "assignments": [
+        {
+          "node_id": "n1_pre_chart__fused__n2_wl_step",
+          "core_op": "CORE_LINEAR_MAP",
+          "assigned_substrate": "CPU_M5",
+          "precision_tier": "CPU_M5_EXACT_FP64",
+          "decision_margin": 0.405
+        },
+        {
+          "node_id": "n3_t0_verify",
+          "core_op": "CORE_NONLINEAR_GATE",
+          "assigned_substrate": "CPU_M5",
+          "precision_tier": "EXACT_DISCRETE",
+          "decision_margin": 0.0
+        }
+      ]
+    },
+    "schedule_physical_wave_research": {
+      "pass": "schedule_from_canonical_registry",
+      "registry_sha256_consumed": "13e2b6b4fc11092312d7b977d715069b7eed05993a7fca1cb5ab92f2deac86bf",
+      "objective": "physical_wave_research",
+      "assignments": [
+        {
+          "node_id": "n1_pre_chart__fused__n2_wl_step",
+          "core_op": "CORE_LINEAR_MAP",
+          "assigned_substrate": "POT_CHRONOS_VII",
+          "precision_tier": "POT_FAST_COARSE_8MS",
+          "decision_margin": 0.405
+        },
+        {
+          "node_id": "n3_t0_verify",
+          "core_op": "CORE_NONLINEAR_GATE",
+          "assigned_substrate": "CPU_M5",
+          "precision_tier": "EXACT_DISCRETE",
+          "decision_margin": 0.0
+        }
+      ]
+    },
+    "failure_driven_adaptation_trace": {
+      "initial_margin": 0.012,
+      "pot_v27_floor": 0.0127,
+      "contract_violated_on_pot": true,
+      "observer_action": "CORE_ADAPT_SWITCH -> escalate to CPU_M5_EXACT_FP64 + verify t=0",
+      "post_adaptation_error": 1e-14,
+      "t0_verified": true
+    },
+    "comparison_vs_mature_frameworks": [
+      {
+        "framework": "XLA / MLIR",
+        "mature_capabilities_reused_not_duplicated": "SSA dialect lowering, kernel fusion, static shape inference, tensor layout scheduling.",
+        "genuinely_distinctive_prime_capability": "Does NOT perform mathematical chart/consimilarity discovery (S^{-1} H S), answer-relevant Ho-Kalman realization, counterfactual physical attribution, or t=0 external witness verification."
+      },
+      {
+        "framework": "TVM / PyTorch FX",
+        "mature_capabilities_reused_not_duplicated": "Graph capture, operator fusion, auto-tuning across CPU/GPU/NPU backends.",
+        "genuinely_distinctive_prime_capability": "Optimizes fixed tensor expressions; lacks semantic-tier proof contracts (witness preservation vs observable scalar), margin-aware physical defect bounds, and failure-driven algebraic cut insertion."
+      },
+      {
+        "framework": "CasADi / SymPy / E-Graphs",
+        "mature_capabilities_reused_not_duplicated": "Symbolic differentiation, sparse Jacobian elimination, algebraic rewriting.",
+        "genuinely_distinctive_prime_capability": "Lacks live physical-substrate reachability families (POT/BATS/ZER/RF), zero-leakage blinded physical execution bridges, and cross-family 5-level inductive proof template reuse with D8 cache-poison guards."
+      }
+    ],
+    "lean_theorem_ref": "BillAndTedVII.compute_graph_affine_fusion_preserves_semantics"
+  },
+  "sec9_deutsch_shortcut_scaling": {
+    "central_question": "Can PRIME establish consistency relationships cheaper than full history traversal when ALL costs are billed?",
+    "answer_summary": "YES on structured regimes with low answer-relevant Hankel/quotient rank, semisimple low-degree minimal polynomials, amortized multi-query fusion (K >= K*), or bounded QBF collars; NO on dense expanders, arbitrary S_N black boxes, inner-product QBF, or the open L_adapt / L_3col frontier.",
+    "total_cost_regimes": [
+      {
+        "regime": "1. Succinct parity-gauge quotient (N=1,048,576 -> r=16)",
+        "c_full_history": 1048576,
+        "c_discovery": 256,
+        "c_compile": 128,
+        "c_exec": 4096,
+        "c_verify": 64,
+        "net_shortcut_advantage": true,
+        "net_speedup_x": 230.76,
+        "condition": "Succinct transition rule admits exact gauge invariant discovered without materializing N x N."
+      },
+      {
+        "regime": "2. Non-lumpable Ho-Kalman observable subspace (N=256 -> r=4)",
+        "c_full_history": 65536,
+        "c_discovery": 2012,
+        "c_compile": 256,
+        "c_exec": 64,
+        "c_verify": 32,
+        "net_shortcut_advantage": true,
+        "net_speedup_x": 27.72,
+        "condition": "Answer observable h^T T^t p0 has Hankel rank r << N; verified on CPU and live POT."
+      },
+      {
+        "regime": "3. Matrix-free Arnoldi minimal-poly projector (EML #421 N=256, deg=5)",
+        "c_full_history": 65536,
+        "c_discovery": 4352,
+        "c_compile": 640,
+        "c_exec": 1280,
+        "c_verify": 256,
+        "net_shortcut_advantage": true,
+        "net_speedup_x": 10.04,
+        "condition": "Semisimple eigenvalue 1 with low-degree minimal polynomial (fails on defective Jordan traps)."
+      },
+      {
+        "regime": "4. 6-Gen Recursive Discovery (EML #421 G0 -> G5 untouched 30-inst suite)",
+        "c_full_history": 487650,
+        "c_discovery": 24400,
+        "c_compile": 7400,
+        "c_exec": 29379,
+        "c_verify": 1200,
+        "net_shortcut_advantage": true,
+        "net_speedup_x": 7.818,
+        "condition": "Structured reuse pays back cumulative discovery + proof cost; OOD unstructured pays small probe tax (0 FP)."
+      },
+      {
+        "regime": "5. Temporal Operator Fusion (T=64 heterogeneous, K=1 vs K=16)",
+        "c_full_history": 28672,
+        "c_discovery": 0,
+        "c_compile": 7056,
+        "c_exec": 448,
+        "c_verify": 256,
+        "net_shortcut_advantage": true,
+        "net_speedup_x": 3.695,
+        "condition": "LOSES at K=1 (0.25x work), WINS at K>=4 (3.70x at K=16) once upfront fusion is amortized."
+      },
+      {
+        "regime": "6. Structured 2-QBF Universal Collar Contraction (n=12)",
+        "c_full_history": 4096,
+        "c_discovery": 96,
+        "c_compile": 48,
+        "c_exec": 12,
+        "c_verify": 24,
+        "net_shortcut_advantage": true,
+        "net_speedup_x": 22.76,
+        "condition": "Low boundary collar rank only; fails on inner-product QBF (full 16/16 SVD rank)."
+      },
+      {
+        "regime": "7. NEGATIVE BARRIER: Dense Expander / N-State Delay Line / S_N Black-Box",
+        "c_full_history": 256,
+        "c_discovery": 65536,
+        "c_compile": 4096,
+        "c_exec": 256,
+        "c_verify": 32,
+        "net_shortcut_advantage": false,
+        "net_speedup_x": 0.00366,
+        "condition": "Hankel rank = N and discovery dominates (C_disc >> C_full); Lean Thm 10 proves NO shortcut exists."
+      },
+      {
+        "regime": "8. NEGATIVE BARRIER: Triangle-Free 4-Chromatic L_3col & L_adapt Frontier (EML #421)",
+        "c_full_history": 18341,
+        "c_discovery": 18341,
+        "c_compile": 0,
+        "c_exec": 18341,
+        "c_verify": 256,
+        "net_shortcut_advantage": false,
+        "net_speedup_x": 0.5,
+        "condition": "Local radius-1 looks 3-colorable (EML E10); adaptive core extraction yields 0 shortcut; L_adapt & L_3col remain OPEN."
+      }
+    ],
+    "eml421_frontier_sync": {
+      "ladapt_closed": false,
+      "l3col_closed": false,
+      "unconditional_p_vs_np_claimed": false,
+      "general_deutsch_ctc_equivalence_claimed": false,
+      "physical_retrocausality_claimed": false
+    },
+    "lean_theorem_ref": "BillAndTedVII.deutsch_shortcut_total_cost_criterion"
+  },
+  "frozen_baselines_audit": {
+    "n_baselines_checked": 13,
+    "all_13_frozen_baselines_intact": true,
+    "per_baseline": {
+      "410_ctc_litmus": {
+        "exists": true,
+        "science_sha256": "4ab0a7c3586a0edb9fe6c59923532dead97cd70126bec238813c0b2531cf9159",
+        "ok": true
+      },
+      "411_bill_and_ted": {
+        "exists": true,
+        "science_sha256": "0af0120365f87f55e1bfcd168cba56de9f9b7356251568379d599e19f3f9f08f",
+        "ok": true
+      },
+      "412_temporal_closure": {
+        "exists": true,
+        "science_sha256": "302b63370c1fbc1274917a70376d086a6347226312af22aa5afd529683874f81",
+        "ok": true
+      },
+      "413_bill_and_ted_ii": {
+        "exists": true,
+        "science_sha256": "444939b6f8a74fc5511ac271aa0dc97560ee20d27728ba549fadc696770f55fc",
+        "ok": true
+      },
+      "414_bill_and_ted_iii": {
+        "exists": true,
+        "science_sha256": "5ec5254d71312f566462108c4adf8027ea743c3e101074549c91c8a0e03db473",
+        "ok": true
+      },
+      "415_eml_gen16": {
+        "exists": true,
+        "science_sha256": "2e48d8bff55fde16ef2ea0995ba2de37eb2d8806b3ae135cd0fdaa8aa30d99bb",
+        "ok": true
+      },
+      "416_bill_and_ted_iv": {
+        "exists": true,
+        "science_sha256": "78a1207f3e60e889e96acd83c168ddde6f94ce1c2a8ccdbafefd50e21cf16069",
+        "ok": true
+      },
+      "417_eml_gen17": {
+        "exists": true,
+        "science_sha256": "93ae14b323cd55a925b8957ad99dc6e90f4efae657f36d6b51ec6c5c8c836868",
+        "ok": true
+      },
+      "401_freeze_manifest": {
+        "verified_files": 7,
+        "ok": true
+      },
+      "418_bill_and_ted_v": {
+        "exists": true,
+        "science_sha256": "6ab35ed8ef521dbb7c1a564f20c823ecddf484152f1a6c60d6257dc52d4d622d",
+        "ok": true
+      },
+      "420_eml_gen18": {
+        "exists": true,
+        "science_sha256": "15f1e1cd20a7b65ba6783c16e1efaf461513d59b1e606315f92816f0bf04ca7e",
+        "ok": true
+      },
+      "421_eml_gen19": {
+        "exists": true,
+        "science_sha256": "b695805d43ff16b153bf78d6cc65bd10fc824774958fa7fab9baf843a93b6976",
+        "ok": true
+      },
+      "422_bill_and_ted_vi": {
+        "exists": true,
+        "science_sha256": "03b1ecf92dc7685ee50d8b1c788c2e88b31ab7373ba43c70f44d4a627ca9a606",
+        "ok": true
+      }
+    }
+  },
+  "wall_time_s": 0.0161,
+  "science_sha256": "a958e8740aca9371e80d9ed7a64c8675a084281a2ed7f96e23d3ac7684464e73"
+}

@@ -1,0 +1,389 @@
+{
+  "schema": "prime.bt7_frozen_config_multi_input_job/v1",
+  "job_id": "job_bt7_frozen_config_multi_input_v1",
+  "hub_task": 423,
+  "target_substrates": [
+    "POT_CHRONOS_VII",
+    "BATS_EXP3"
+  ],
+  "autonomy_tier_target": 3,
+  "protocol_rules": [
+    "1. Program and FREEZE the single physical 2-mode widely-linear configuration ONCE before viewing any stimulus.",
+    "2. Supply all 16 unseen excitations sequentially WITHOUT re-programming operator weights or running MCU feedback math.",
+    "3. Record mandatory counterfactual arms: C_LIVE_FROZEN_AUTONOMOUS, D_OFF_RESONANCE, E_PUMP_OFF_B0, F_CONSTANT_STUB_SHAM.",
+    "4. Commit return JSON SHA-256 BEFORE unblinding against sealed verifier commitment."
+  ],
+  "frozen_operator_spec": {
+    "complex_dim": 2,
+    "real_dim": 4,
+    "eps_regularization": 0.25,
+    "A_real": [
+      [
+        0.52,
+        -0.11
+      ],
+      [
+        0.09,
+        0.48
+      ]
+    ],
+    "A_imag": [
+      [
+        0.14,
+        0.08
+      ],
+      [
+        -0.12,
+        -0.16
+      ]
+    ],
+    "B_real": [
+      [
+        0.055,
+        0.018
+      ],
+      [
+        -0.014,
+        0.05
+      ]
+    ],
+    "B_imag": [
+      [
+        0.015,
+        -0.012
+      ],
+      [
+        0.02,
+        -0.018
+      ]
+    ],
+    "b_over_a_ratio": 0.11027
+  },
+  "n_unseen_inputs": 16,
+  "excitations": [
+    {
+      "input_id": "bt7_frozen_in_00",
+      "stimulus_real4": [
+        0.982002,
+        -0.12116,
+        0.117365,
+        0.084959
+      ],
+      "stimulus_c2": [
+        [
+          0.982002,
+          0.117365
+        ],
+        [
+          -0.12116,
+          0.084959
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_01",
+      "stimulus_real4": [
+        -0.148393,
+        0.98598,
+        -0.035426,
+        -0.067588
+      ],
+      "stimulus_c2": [
+        [
+          -0.148393,
+          -0.035426
+        ],
+        [
+          0.98598,
+          -0.067588
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_02",
+      "stimulus_real4": [
+        -0.129839,
+        -0.162096,
+        0.975784,
+        0.068651
+      ],
+      "stimulus_c2": [
+        [
+          -0.129839,
+          0.975784
+        ],
+        [
+          -0.162096,
+          0.068651
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_03",
+      "stimulus_real4": [
+        -0.052698,
+        -0.154413,
+        0.191024,
+        0.967931
+      ],
+      "stimulus_c2": [
+        [
+          -0.052698,
+          0.191024
+        ],
+        [
+          -0.154413,
+          0.967931
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_04",
+      "stimulus_real4": [
+        0.946894,
+        0.200534,
+        0.19298,
+        -0.161049
+      ],
+      "stimulus_c2": [
+        [
+          0.946894,
+          0.19298
+        ],
+        [
+          0.200534,
+          -0.161049
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_05",
+      "stimulus_real4": [
+        -0.030596,
+        0.978883,
+        -0.188958,
+        0.071742
+      ],
+      "stimulus_c2": [
+        [
+          -0.030596,
+          -0.188958
+        ],
+        [
+          0.978883,
+          0.071742
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_06",
+      "stimulus_real4": [
+        -0.143137,
+        0.019778,
+        0.989505,
+        0.000153
+      ],
+      "stimulus_c2": [
+        [
+          -0.143137,
+          0.989505
+        ],
+        [
+          0.019778,
+          0.000153
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_07",
+      "stimulus_real4": [
+        0.114998,
+        -0.00736,
+        0.096742,
+        0.988616
+      ],
+      "stimulus_c2": [
+        [
+          0.114998,
+          0.096742
+        ],
+        [
+          -0.00736,
+          0.988616
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_08",
+      "stimulus_real4": [
+        0.964371,
+        0.147841,
+        0.179314,
+        0.126401
+      ],
+      "stimulus_c2": [
+        [
+          0.964371,
+          0.179314
+        ],
+        [
+          0.147841,
+          0.126401
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_09",
+      "stimulus_real4": [
+        -0.167178,
+        0.973156,
+        -0.071561,
+        0.141059
+      ],
+      "stimulus_c2": [
+        [
+          -0.167178,
+          -0.071561
+        ],
+        [
+          0.973156,
+          0.141059
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_10",
+      "stimulus_real4": [
+        -0.188862,
+        -0.041721,
+        0.980922,
+        -0.019529
+      ],
+      "stimulus_c2": [
+        [
+          -0.188862,
+          0.980922
+        ],
+        [
+          -0.041721,
+          -0.019529
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_11",
+      "stimulus_real4": [
+        -0.112872,
+        -0.056971,
+        -0.137242,
+        0.982435
+      ],
+      "stimulus_c2": [
+        [
+          -0.112872,
+          -0.137242
+        ],
+        [
+          -0.056971,
+          0.982435
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_12",
+      "stimulus_real4": [
+        0.989936,
+        -0.005968,
+        0.094353,
+        0.105304
+      ],
+      "stimulus_c2": [
+        [
+          0.989936,
+          0.094353
+        ],
+        [
+          -0.005968,
+          0.105304
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_13",
+      "stimulus_real4": [
+        0.162618,
+        0.970015,
+        0.029243,
+        -0.178244
+      ],
+      "stimulus_c2": [
+        [
+          0.162618,
+          0.029243
+        ],
+        [
+          0.970015,
+          -0.178244
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_14",
+      "stimulus_real4": [
+        0.022333,
+        -0.110968,
+        0.98006,
+        -0.163309
+      ],
+      "stimulus_c2": [
+        [
+          0.022333,
+          0.98006
+        ],
+        [
+          -0.110968,
+          -0.163309
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    },
+    {
+      "input_id": "bt7_frozen_in_15",
+      "stimulus_real4": [
+        0.181306,
+        0.129967,
+        -0.060526,
+        0.97292
+      ],
+      "stimulus_c2": [
+        [
+          0.181306,
+          -0.060526
+        ],
+        [
+          0.129967,
+          0.97292
+        ]
+      ],
+      "required_margin_safe_l1_tol": 0.15
+    }
+  ],
+  "sealed_verifier_commitment_sha256": "1868c8cf47180e82ac012d1d7299c9a9a58928fb44a226d63e57d2e610070da0",
+  "lean_anti_hardcoding_ref": "BillAndTedVII.frozen_config_multi_input_blocks_answer_hardcoding",
+  "status": "DISPATCHED_AWAITING_POT_BATS_LIVE_RETURN",
+  "blind_packet_sha256": "ede259db47946109b1cb177dfb512772ffa461cdc6f698638bd426f2919e5116"
+}

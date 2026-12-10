@@ -1,0 +1,186 @@
+{
+  "schema": "prime.integration_receipt.live_pot_419/v1",
+  "hub_tasks_linked": [
+    418,
+    419,
+    422
+  ],
+  "execution_mode": "LIVE_BLINDED_EXECUTION",
+  "evidence_classifications": [
+    "LIVE INTEGRATED",
+    "MEASURED",
+    "FORMALLY PROVED"
+  ],
+  "independent_peer_review_status": "PENDING_CROSS_VENDOR_KIMI_REVIEW",
+  "pilot_scope_disclosure": "PILOT_N4_REQUIRES_LARGER_REPLICATION: 4 stratified instances establish end-to-end live feasibility and counterfactual attribution (C=4/4 vs D=0/4, E=0/4, F=2/4 with 12x L1 gap), but n=4 is a pilot requiring N>=16-32 independent randomized replication.",
+  "artifacts_and_hashes": {
+    "public_job_packet_path": "coordination/physical_jobs/job_bt5_pot_blinded_v1.json",
+    "public_job_blind_sha256": "a28173c5f96ccfd9e87b05422c8a386d26714815d3eb1068b8ffe0eea77da399",
+    "public_job_sha256_reverified": true,
+    "zero_answer_leakage_in_public_packet": true,
+    "sealed_verifier_commitment_sha256": "a14352bea7ec1ea26d9345194d21983b98e16a8ee1bece1a2de7eef4ef2b70a4",
+    "sealed_verifier_commitment_matched": true,
+    "live_return_path": "coordination/physical_jobs/return_bt5_pot_live_v1.json",
+    "live_return_file_sha256": "b7e05e4cffa2934266c1d6784b16925d1a01c3cbcced3ea7ee99ff7069bf992d",
+    "chronos6_minreal_receipt_sha256": "578d477ad047aa211bdb74270d00664be3394fb2dab86ff2d52c650344fc694d",
+    "chronos6_conj_receipt_sha256": "03268fd712a87cff707ad73dcd4d0daa9907ac70d82d784b59c27751b0d7d9bb",
+    "usb_iserial": "57420812DFD04E6F",
+    "firmware_version": "pot_v2_fw_v2.7",
+    "hardware_safety": {
+      "fifo_over_sum": 0,
+      "l11_clip_max": 0,
+      "max_loop_us": 5,
+      "gp16_guard": "ARMED"
+    }
+  },
+  "calibration_frozen_snapshot": [
+    {
+      "logical_mode": 0,
+      "port": 7,
+      "freq_hz": 27563.396,
+      "cal_re": -1.55991,
+      "cal_im": -1.51838
+    },
+    {
+      "logical_mode": 1,
+      "port": 5,
+      "freq_hz": 34546.292,
+      "cal_re": -4.2258,
+      "cal_im": -0.64002
+    },
+    {
+      "logical_mode": 2,
+      "port": 9,
+      "freq_hz": 37821.483,
+      "cal_re": 1.23202,
+      "cal_im": 2.09804
+    },
+    {
+      "logical_mode": 3,
+      "port": 6,
+      "freq_hz": 18670.65,
+      "cal_re": -1.39382,
+      "cal_im": 0.49481
+    }
+  ],
+  "operator_contract_vs_witness_audit": {
+    "preregistered_v24_intertwining_l1_bound": 0.068655,
+    "calibrated_twin_predicted_max_l1": 0.033672,
+    "measured_live_max_l1": 0.069639,
+    "instances_strictly_within_v24_bound": "2/4",
+    "max_exceedance_over_v24_bound_pct": 1.433,
+    "ratio_live_to_twin_l1": 2.068,
+    "witness_t0_verified_count": "4/4",
+    "audit_interpretation": "2/4 instances (inst_00: 0.02904, inst_03: 0.04316) stayed well inside the 0.068655 v2.4 operator L1 ceiling; 2/4 instances (inst_01: 0.06872, inst_02: 0.06964) exceeded it by 0.09%-1.43% (2.07x above twin prediction 0.03367) due to real multi-mode plate coupling drift, while still remaining >5x below the ~0.38 argmax margin so 4/4 microscopic 256-state witnesses decoded and passed t=0 verification (formalized in BillAndTedVI Lean Thm 7).",
+    "per_instance_breakdown": [
+      {
+        "instance_id": "bt5_blind_inst_00",
+        "decoded_mode": 0,
+        "true_mode_unblinded": 0,
+        "lifted_256_state": 38,
+        "t0_verified": true,
+        "measured_resolvent_l1_err": 0.02904,
+        "within_v24_operator_bound_0p068655": true,
+        "ratio_to_v24_bound": 0.423,
+        "ratio_to_twin_0p033672": 0.862
+      },
+      {
+        "instance_id": "bt5_blind_inst_01",
+        "decoded_mode": 2,
+        "true_mode_unblinded": 2,
+        "lifted_256_state": 171,
+        "t0_verified": true,
+        "measured_resolvent_l1_err": 0.068719,
+        "within_v24_operator_bound_0p068655": false,
+        "ratio_to_v24_bound": 1.0009,
+        "ratio_to_twin_0p033672": 2.041
+      },
+      {
+        "instance_id": "bt5_blind_inst_02",
+        "decoded_mode": 3,
+        "true_mode_unblinded": 3,
+        "lifted_256_state": 218,
+        "t0_verified": true,
+        "measured_resolvent_l1_err": 0.069639,
+        "within_v24_operator_bound_0p068655": false,
+        "ratio_to_v24_bound": 1.0143,
+        "ratio_to_twin_0p033672": 2.068
+      },
+      {
+        "instance_id": "bt5_blind_inst_03",
+        "decoded_mode": 1,
+        "true_mode_unblinded": 1,
+        "lifted_256_state": 73,
+        "t0_verified": true,
+        "measured_resolvent_l1_err": 0.043164,
+        "within_v24_operator_bound_0p068655": true,
+        "ratio_to_v24_bound": 0.6287,
+        "ratio_to_twin_0p033672": 1.282
+      }
+    ]
+  },
+  "live_attribution_controls": {
+    "C_LIVE_PHYSICAL": {
+      "accuracy": 1.0,
+      "max_l1": 0.069639
+    },
+    "D_OFF_RESONANCE_BYPASS": {
+      "accuracy": 0.0,
+      "max_l1": 0.944153
+    },
+    "E_WRONG_COUPLING": {
+      "accuracy": 0.0,
+      "max_l1": 0.915041
+    },
+    "F_MATCHED_ENERGY_SHAM": {
+      "accuracy": 0.5,
+      "max_l1": 0.836785
+    },
+    "counterfactual_accuracy_gap_min": 0.5,
+    "counterfactual_l1_ratio_sham_over_live": 12.02,
+    "counterfactual_gap_verified": true
+  },
+  "four_way_epistemic_separation": {
+    "1_commitment_integrity": "VERIFIED (SHA-256 matches & zero answer keys in public job packet)",
+    "2_experimental_blinding": "PARTIAL_SHARED_HOST_CAVEAT (public packet is strictly answer-free, but private verifier resided on same MacBook filesystem; SHA-256 proves post-hoc integrity, NOT cryptographic air-gapped inaccessibility; replication should use external/air-gapped verifier or out-of-band key reveal)",
+    "3_physical_attribution": "VERIFIED_PILOT_N4 (C=4/4 L1<=0.0696 vs D=0/4 L1=0.944, E=0/4 L1=0.915, F=2/4 L1=0.837; 12.0x L1 separation; note mcu_ops=37,500 billed honestly alongside host_ops=0)",
+    "4_computational_advantage": "NOT_CLAIMED (M5 CPU solves 4-mode resolvent in 512 ops / 0.04 ms / 0.0005 mJ vs POT live 1562.7 ms / 74.0 mJ + 37,500 MCU ops; CPU is >39,000x faster on r=4 \u2014 POT value is attributable physical wave computation & native conjugation)"
+  },
+  "complete_resource_ledger_comparison": {
+    "POT_live_arm_C_10ch": {
+      "host_ops": 0.0,
+      "mcu_ops": 37500.0,
+      "physical_prop_ms": 1200.0,
+      "calibration_ops": 1200.0,
+      "discovery_ops": 4800.0,
+      "boundary_prog_ops": 480.0,
+      "pump_energy_mJ": 74.0,
+      "encode_decode_ops": 384.0,
+      "reconstruction_ops": 64.0,
+      "verification_ops": 128.0
+    },
+    "POT_live_wall_ms": 1562.668,
+    "M5_CPU_reference": {
+      "host_ops": 512.0,
+      "mcu_ops": 0.0,
+      "wall_ms": 0.04,
+      "energy_mJ": 0.0005
+    }
+  },
+  "chronos6_additional_live_anchors": {
+    "part_6c2_pure_steel_8arm_12trial": {
+      "zero_mcu_loop": true,
+      "C_live_acc": 1.0,
+      "H_phase_flip_acc": 1.0,
+      "D_E_F_margin_gated_acc": 0.0
+    },
+    "part_6c3_256_to_4_to_2_widely_linear": {
+      "4mode_scalar_B0_err": 0.10683,
+      "2mode_wl_with_B_err": 0.0127,
+      "2mode_ablation_B0_err": 0.2213,
+      "wl_gain_over_B0_ablation_x": 17.43,
+      "wl_gain_over_4mode_scalar_x": 8.41
+    }
+  },
+  "integration_receipt_sha256": "f37e582ecd4586e99571baa6d2892217d08af4230633b1ff57f6181db331207f"
+}
