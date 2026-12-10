@@ -15,6 +15,7 @@ from holo.bill_and_ted.logos_dna_engine import (
     run_hankel_atlas_0,
     run_invariant_dna_0,
     run_logos_dna_suite,
+    run_molecule_dna_0,
     run_port_hamiltonian_dna_0,
     run_semiosis_0,
 )
@@ -23,6 +24,7 @@ from holo.bill_and_ted.logos_dna_lab import (
     HANKEL_RECEIPT_PATH,
     INVARIANT_RECEIPT_PATH,
     LEAN_PATH,
+    MOLECULE_RECEIPT_PATH,
     PORT_RECEIPT_PATH,
     RECEIPT_PATH,
     _check_lean_module,
@@ -34,7 +36,7 @@ def test_lean_dna_module_zero_sorry_zero_classical() -> None:
     audit = _check_lean_module()
     assert audit["verified"] is True
     assert audit["returncode"] == 0
-    assert audit["theorem_count_checked"] == 31
+    assert audit["theorem_count_checked"] == 36
     assert audit["zero_sorry"] is True
     assert audit["zero_classical_choice"] is True
     assert audit["zero_stderr_warnings"] is True
@@ -384,3 +386,75 @@ def test_hankel_atlas_0_cpu_benchmark_and_439_audit() -> None:
     assert all(r["sandwich_exact_lb_eq_mn_eq_ub"] for r in rows)
     assert rows[-1]["certification_work_reduction_x"] > 1000.0
     assert a4["defect_2_exact_mn_intractability_fixed_by_sandwich"]["expander_w8_sampled_hankel_lb_refutes_low_rank"] == 16
+
+
+def test_molecule_dna_0_e8_discovery_chirality_and_ec() -> None:
+    assert MOLECULE_RECEIPT_PATH.exists()
+    saved = json.loads(MOLECULE_RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_molecule_dna_0()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+    assert saved["lean_audit"]["theorem_count_checked"] == 36
+    assert saved["lean_audit"]["zero_sorry"] is True
+    assert saved["lean_audit"]["zero_classical_choice"] is True
+
+    # Part 1: Prior E8 archaeology grounded on disk
+    p1 = live["part_1_prior_e8_archaeology"]
+    assert len(p1["recovered_experiments"]) == 6
+    assert p1["on_disk_receipt_sha256_prefixes"]["hub_394_e8_sealkv_a5"] != "ABSENT"
+
+    # Part 2: E8 positive control & Theta series E_4(q) exact on shells 1..4
+    p2 = live["part_2_e8_positive_control_and_theta_series"]
+    assert p2["simple_root_count"] == 8
+    assert p2["generated_root_count"] == 240
+    assert p2["coxeter_number_h"] == 30
+    assert p2["coxeter_exponents_exact_match"] is True
+    assert p2["all_four_shells_exact_match"] is True
+    assert p2["braid_s_i_s_j_s_i_max_err"] < 1e-12
+    assert p2["commuting_s_i_s_j_max_err"] < 1e-12
+
+    # Part 3: Blind rotated/shuffled generator discovery + honest abstentions
+    p3 = live["part_3_blind_generator_discovery"]
+    assert p3["POS_1_E8_ROTATED_SHUFFLED_240"]["certified"] is True
+    assert p3["POS_1_E8_ROTATED_SHUFFLED_240"]["discovered_dynkin"]["dynkin_family"] == "E_8"
+    assert p3["POS_1_E8_ROTATED_SHUFFLED_240"]["discovered_coxeter_number_h"] == 30
+    assert p3["POS_1_E8_ROTATED_SHUFFLED_240"]["hausdorff_reconstruction_err"] < 1e-12
+    assert p3["POS_2_D8_ROTATED_SHUFFLED_112"]["discovered_dynkin"]["dynkin_family"] == "D_8"
+    assert p3["POS_3_D4_ROTATED_SHUFFLED_24"]["discovered_dynkin"]["dynkin_family"] == "D_4"
+    assert p3["POS_4_A2_ROTATED_SHUFFLED_6"]["discovered_dynkin"]["dynkin_family"] == "A_2"
+    assert p3["NEG_1_RANDOM_ANTIPODAL_SPHERE_240"]["certified"] is False
+    assert p3["NEG_2_NOISY_E8_SIGMA_015_RAW"]["certified"] is False
+    assert p3["POS_5_NOISY_E8_AFTER_CONWAY_SLOANE_EC"]["certified"] is True
+    assert p3["POS_5_NOISY_E8_AFTER_CONWAY_SLOANE_EC"]["discovered_dynkin"]["dynkin_family"] == "E_8"
+
+    # Part 4: Shape-DNA vs Chirality & 4-Complex-Mode Harmonia C^4 = R^8 bridge
+    p4 = live["part_4_shape_dna_chirality_and_harmonia_bridge"]
+    assert p4["dynkin_tree_shape_dna_reuter_2006"]["shape_dna_separates_dynkin_trees"] is True
+    assert len(p4["dynkin_tree_shape_dna_reuter_2006"]["e8_240root_kissing_graph_spectrum"]) == 5
+    ch = p4["chirality_blindness_audit"]
+    assert ch["shape_dna_blind_to_3d_enantiomers"] is True
+    assert ch["signed_orientation_separates_enantiomers"] is True
+    assert ch["peierls_loop_unsigned_spec_diff_plus_vs_minus_flux"] < 1e-12
+    assert ch["peierls_signed_holonomy_pos_flux"] == -ch["peierls_signed_holonomy_neg_flux"]
+    assert ch["e8_lattice_is_achiral_self_mirror"] is True
+    hb = p4["four_complex_mode_harmonia_c4_r8_bridge"]
+    assert hb["ambient_real_dim_of_C4"] == 8
+    assert hb["single_mode_conjugation_det_mirror"] == -1
+    assert hb["full_4mode_conjugation_det_proper"] == 1
+    assert hb["harmonia_392_plus2_vs_minus2_intensity_diff"] < 1e-12
+    assert hb["harmonia_392_signed_winding_area_plus2"] == -hb["harmonia_392_signed_winding_area_minus2"]
+
+    # Part 5: Construction-A [8,4,4] EC + Honest Equal-Covolume & Equal-Memory Tradeoffs
+    p5 = live["part_5_error_correction_and_equal_resource_audit"]
+    ca = p5["construction_a_hamming_8_4_4_verification"]
+    assert ca["single_bit_correction_100pct"] is True
+    assert ca["double_bit_detection_100pct"] is True
+    assert ca["construction_a_minimal_root_count"] == 240
+    assert ca["construction_a_self_decode_maxabs_err"] < 1e-12
+    assert ca["conway_sloane_e8_self_decode_maxabs_err"] < 1e-12
+    # Isotropic L2: E8 strictly beats Z8, A2^4, and D8 at every sigma!
+    for row in p5["regime_a_isotropic_L2_gaussian_sweep"]:
+        assert row["E8_Gosset_FER"] < row["D8_Checkerboard_FER"] < row["A2_4_Hex4_FER"] < row["Z8_Cubic_FER"]
+    # Negative Control: Z^8 beats E8, D8, and A2^4 cleanly on L_inf box [-0.48, 0.48]^8!
+    assert p5["regime_b_z8_beats_e8_on_Linf_box"] is True
+    assert p5["regime_b_negative_control_Linf_box_048_FER"]["Z8_Cubic"] == 0.0

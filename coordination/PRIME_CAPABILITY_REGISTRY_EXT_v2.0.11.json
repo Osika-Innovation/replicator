@@ -1,0 +1,27 @@
+{
+  "schema": "prime.capability_registry_extension/v2.0.11",
+  "base_registry": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+  "base_registry_sha256": "13e2b6b42009a5230f3d0b3a4f78bf3a3a00b7e15861b41e779434f212cd9f0e",
+  "previous_extension": "coordination/PRIME_CAPABILITY_REGISTRY_EXT_v2.0.10.json",
+  "hub_tasks": [443],
+  "new_capabilities": [
+    {
+      "id": "CAP-28",
+      "name": "Generative Mathematical Molecules (E8 Positive Control, Blind Cartan/Coxeter Discovery, Shape-DNA vs. Signed Chirality, 4-Complex-Mode Harmonia C^4=R^8 Bridge & Equal-Resource Error Correction)",
+      "hub_tasks": [443],
+      "receipt": "holo/runs/bill_and_ted/molecule_dna_0_443_receipt.json",
+      "science_sha256": "23abb8e117823be277880aea8be8ef0bcf7980ae003277700f4b393f26e1ff52",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (36/36 thms, 159 cumulative PRIME thms, 0 sorry, 0 Classical.choice: weyl_reflection_involution_and_isometry, coxeter_braid_and_commuting_closure, hamming_8_4_4_construction_a_even_and_dmin_four, shape_dna_chirality_blindness_vs_signed_orientation, generator_molecule_compression_and_l2_vs_linf_tradeoff)",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (extends logos_dna_engine.py, pure CPU NumPy, 0 GPU, 0 new subsystems)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (93/93 pytest PASS, 12/12 strict -W error; E8 8 simple roots generate 240 roots, Coxeter h=30, exponents [1,7,11,13,17,19,23,29], braid/comm err 0.0, exact Theta series E_4(q) shells 1..4 = [240, 2160, 6720, 17520] verified by direct backtracking enumeration in 15.5 ms; blind rotated/shuffled discovery certifies E_8 (2.12e-15), D_8 (9.02e-16), D_4 (1.11e-15), A_2 (3.14e-16), and post-EC noisy E_8 (1.98e-15) while honestly abstaining on random 240-pt sphere & raw sigma=0.15 noise; Reuter Shape-DNA separates A_8/D_8/E_8 trees & exposes 5-eigenvalue E8 kissing spectrum [0,28,48,58,60], yet is 100% blind to 3D enantiomers (0.0 diff vs signed vol +/-2.08) & Peierls +/-flux (0.0 vs +/-0.866) & Harmonia +/-2 winding (4.44e-16 vs +/-0.5); Construction-A [8,4,4] corrects 128/128 1-bit & detects 28/28 2-bit; equal-covolume det=1 L2 Gaussian sweep: E8 < D8 < A2^4 < Z8 at every sigma (0.90% vs 4.80% at sigma=0.18), while negative-control L_inf box [-0.48,0.48]^8 flips winner to Z^8 (0.00% vs D8 8.65%, A2^4 24.65%, E8 36.70%) at 8 vs 50 decode ops)",
+        "physical_implementation": "BRIDGED_TO_FOUR_COMPLEX_MODE_HARMONIA_C4_R8_AND_REV_F2_SMI (0 USB touches)",
+        "live_integration": "GROUNDED_IN_RECOVERED_E8_ARCHAEOLOGY_259_260_261_264_283_310_394_AND_KIMI_D8_W3",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "REGIME_DEPENDENT_HONEST_TRADEOFF (30x shell-1 & 3,330x shells 1..4 compression at 512 B + +3.01 dB L2 gain on isotropic channels; Z^8 wins cleanly on L_inf coordinate noise & <=12-op compute budgets; random clouds 1.0x incompressible)",
+        "generalization": "ROTATION_AND_PERMUTATION_INVARIANT_BLIND_DISCOVERY_WITH_EXPLICIT_ABSTENTION"
+      }
+    }
+  ]
+}

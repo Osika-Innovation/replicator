@@ -13,6 +13,7 @@ from holo.bill_and_ted.logos_dna_engine import (
     run_hankel_atlas_0,
     run_invariant_dna_0,
     run_logos_dna_suite,
+    run_molecule_dna_0,
     run_port_hamiltonian_dna_0,
 )
 
@@ -30,6 +31,9 @@ PORT_RECEIPT_PATH = (
 )
 HANKEL_RECEIPT_PATH = (
     REPO_ROOT / "holo" / "runs" / "bill_and_ted" / "hankel_atlas_0_440_receipt.json"
+)
+MOLECULE_RECEIPT_PATH = (
+    REPO_ROOT / "holo" / "runs" / "bill_and_ted" / "molecule_dna_0_443_receipt.json"
 )
 LEAN_PATH = REPO_ROOT / "holo" / "bill_and_ted" / "lean" / "LogosDnaSemiosisTheseus.lean"
 
@@ -122,9 +126,29 @@ def run_and_save_hankel_atlas_0() -> Dict[str, Any]:
     return r1
 
 
+def run_and_save_molecule_dna_0() -> Dict[str, Any]:
+    r1 = run_molecule_dna_0()
+    r2 = run_molecule_dna_0()
+    if r1["science_sha256"] != r2["science_sha256"]:
+        raise RuntimeError(
+            f"Non-deterministic MOLECULE-DNA-0 sha256: {r1['science_sha256']} != {r2['science_sha256']}"
+        )
+    r1["dual_run_bit_identical"] = True
+    r1["lean_audit"] = _check_lean_module()
+    MOLECULE_RECEIPT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    MOLECULE_RECEIPT_PATH.write_text(
+        json.dumps(r1, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return r1
+
+
 def main() -> int:
     import sys
 
+    if "--molecule" in sys.argv:
+        out = run_and_save_molecule_dna_0()
+        print(json.dumps(out, indent=2, sort_keys=True))
+        return 0
     if "--hankel" in sys.argv:
         out = run_and_save_hankel_atlas_0()
         print(json.dumps(out, indent=2, sort_keys=True))
