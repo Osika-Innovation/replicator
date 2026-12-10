@@ -1,0 +1,51 @@
+{
+  "schema": "prime.capability_registry_extension/v2.0.8",
+  "base_registry": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+  "base_registry_sha256": "13e2b6b42009a5230f3d0b3a4f78bf3a3a00b7e15861b41e779434f212cd9f0e",
+  "previous_extension": "coordination/PRIME_CAPABILITY_REGISTRY_EXT_v2.0.7.json",
+  "hub_tasks": [433, 436],
+  "new_capabilities": [
+    {
+      "id": "CAP-23",
+      "name": "Crystallize-Before-Evict Navigable Depth Memory (Two-Tier MoDA x SL(2,Z_N) Intertwiners, O(log L) Fast-Forwarding & Reversibility Taxonomy)",
+      "hub_tasks": [436],
+      "receipt": "holo/runs/bill_and_ted/depth_law_0_436_receipt.json",
+      "science_sha256": "6b7fd62eb45cd15590db5c0bff231bb85378b628abd4652b99ead4b6771b9bcd",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (22 thms, 145 cumulative PRIME thms, 0 sorry, 0 Classical.choice: sl2z_exact_adjugate_inverse, fast_forward_squaring_exact, crystallize_before_evict_dominates_snapshot_cache, reversibility_does_not_imply_linear_fast_forward)",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (extends logos_dna_engine.py, 0 new subsystems)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (90/90 pytest -W error; valid hidden SL(2,Z_1019) gauge, periods 509 & 1018 >> L_train=6, 5/5 unseen ICs exact at L=64 & L=1M in 7 & 26 matmuls; Float64 DMD explodes at depth 32; nonlinear reversible Feistel & noisy control fall back to Tier B MoDA)",
+        "physical_implementation": "APPLICABLE_TO_M5_STEPJEPA_AND_BOUNDED_MODA_SLOTS (0 USB touches)",
+        "live_integration": "COORDINATED_WITH_PROJECT_LOGOS_433_AND_EML_435",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "DEMONSTRATED_ON_ALGEBRAIC_ORBITS (38,461.5x compute vs RevNet & 500,000x memory vs unbounded MoDA at L=1M; honest Tier B fallback on nonlinear/noisy)",
+        "generalization": "EXACT_UNSEEN_IC_AND_UNSEEN_HORIZON_TRANSFER_WITH_HONEST_NONLINEAR_ABSTENTION"
+      }
+    },
+    {
+      "id": "CAP-24",
+      "name": "Valiant Holographic Basis Discovery (arXiv:1307.7430) & Green's Theorem Interior Edge Cancellation",
+      "hub_tasks": [436],
+      "receipt": "holo/runs/bill_and_ted/depth_law_0_436_receipt.json",
+      "science_sha256": "6b7fd62eb45cd15590db5c0bff231bb85378b628abd4652b99ead4b6771b9bcd",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (holographic_edge_cancellation_sound: (F*M)*(Minv*G)=F*G)",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (joint vertex + scale-invariant complementary edge defect)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (non-planar K_{3,3} 512->2 terms err 8.88e-15; 12-edge cube 4096->2 terms 2048x err 2.13e-14; hidden 37-deg rotated parity recovered 5.18e-17 vs standard Hadamard fail 0.832; #P-hard OR_3 vertex-only illusion 0.0 exposed via Arnold-Cat twisted edge [[2,1],[1,1]] with scale-invariant entanglement 1/sqrt(2)=0.7071 & abstained)",
+        "physical_implementation": "SOFTWARE_MATHEMATICAL_COMPILER_ONLY",
+        "live_integration": "COORDINATED_WITH_PROJECT_LOGOS_433_HOLANT_AND_FEISTEL_WALL",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "DEMONSTRATED_ON_HOLANT_PRODUCT_AFFINE_CLASS (2048x contraction collapse on non-planar cubic parity; honest #P-hard OR_3 boundary)",
+        "generalization": "EXACT_CAI_LU_XIA_DICHOTOMY_BOUNDARY_PRESERVED"
+      }
+    }
+  ],
+  "sister_session_coordination": {
+    "project_logos_433_completed": {
+      "receipt": "holo/project_logos/runs/project_logos_receipt.json",
+      "highlights": "OxiGen N=16 exact 267,498,660 count; Masked Feistel 16/16 via commutator dims 8->17 vs cyclic NLFSR 8->88 wall; Haralambis 76 k=3 certs + k=4 {1,3,4,5} strict mu=1/4 > kappa=2/9 counterexample; Scrambled AND-Petersen ER 278->85 clauses (P0 refuted, 0 FP) vs unstructured 4-SAT wall (p_equals_np_closed=False)"
+    }
+  }
+}

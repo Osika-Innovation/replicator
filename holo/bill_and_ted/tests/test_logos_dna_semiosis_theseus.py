@@ -11,11 +11,13 @@ from holo.bill_and_ted.logos_dna_engine import (
     LogosGene,
     SubstrateIntertwiner,
     exact_rational_nullspace,
+    run_depth_law_0,
     run_invariant_dna_0,
     run_logos_dna_suite,
     run_semiosis_0,
 )
 from holo.bill_and_ted.logos_dna_lab import (
+    DEPTH_RECEIPT_PATH,
     INVARIANT_RECEIPT_PATH,
     LEAN_PATH,
     RECEIPT_PATH,
@@ -28,7 +30,7 @@ def test_lean_dna_module_zero_sorry_zero_classical() -> None:
     audit = _check_lean_module()
     assert audit["verified"] is True
     assert audit["returncode"] == 0
-    assert audit["theorem_count_checked"] == 17
+    assert audit["theorem_count_checked"] == 22
     assert audit["zero_sorry"] is True
     assert audit["zero_classical_choice"] is True
     assert audit["zero_stderr_warnings"] is True
@@ -217,3 +219,72 @@ def test_invariant_dna_0_symmetry_pot_pleroma_and_recursive_chain() -> None:
 def test_exact_rational_nullspace_unit() -> None:
     ker = exact_rational_nullspace([[2, 1], [4, 2]])
     assert ker == [[1, -2]]
+
+
+def test_depth_law_0_crystallize_before_evict_and_baselines() -> None:
+    assert DEPTH_RECEIPT_PATH.exists()
+    saved = json.loads(DEPTH_RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_depth_law_0()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+
+    e1 = live["experiment_1_depth_law_0_crystallize_before_evict"]
+    assert e1["prime_modulus_N"] == 1019
+    regs = e1["six_operator_regimes"]
+
+    # Golden + Non-Golden hyperbolic SL(2, Z_1019) with large periods >> L_train=6
+    for k, min_per in (("1_golden_arnold_cat", 500), ("2_nongolden_dyadic_sl2z", 1000)):
+        r = regs[k]
+        assert r["exact_recurrence_period"] >= min_per
+        assert r["blind_law_certified_tier_a"] is True
+        assert r["evicted_tier_b_snapshots"] is True
+        assert r["unseen_L64_forward_exact"] == 5
+        assert r["unseen_L1M_forward_exact"] == 5
+        assert r["unseen_L64_backward_exact"] == 5
+        assert r["fast_forward_L1M_matmuls"] <= 40
+
+    # Rank-1 irreversible: fast-forwardable=True, reversible=False
+    r4 = regs["4_rank1_irreversible_quotient"]
+    assert r4["four_property_taxonomy"]["O_log_L_fast_forwardable"] is True
+    assert r4["four_property_taxonomy"]["reversible"] is False
+    assert r4["unseen_L1M_forward_exact"] == 5
+    assert r4["unseen_L64_backward_exact"] == 0
+
+    # Nonlinear reversible Feistel: reversible=True, fast-forwardable=False
+    r5 = regs["5_nonlinear_reversible_feistel"]
+    assert r5["four_property_taxonomy"]["reversible"] is True
+    assert r5["four_property_taxonomy"]["O_log_L_fast_forwardable"] is False
+    assert r5["unseen_L64_backward_exact"] == 5
+    assert r5["fallback_to_tier_b_moda"] is True
+
+    # Noisy unstructured control abstains to Tier B
+    assert regs["6_noisy_unstructured_control"]["fallback_to_tier_b_moda"] is True
+
+    # Baselines: Float64 DMD explodes on unwrapped Cat Map despite ~1e-13 train error
+    led = e1["baseline_comparison_and_cost_ledger"]
+    dmd = led["float64_ordinary_system_id_dmd"]
+    assert dmd["proves_finite_numerical_agreement_neq_exact_cert"] is True
+    assert 10 <= dmd["unwrapped_float64_integer_explosion_depth"] <= 45
+    assert led["prime_crystallize_before_evict_tier_a"]["compute_speedup_vs_revnet_at_L1M"] > 10000.0
+
+
+def test_holographic_valiant_green_basis_discovery() -> None:
+    live = run_depth_law_0()
+    e2 = live["experiment_2_valiant_holographic_green_dna"]
+
+    c1 = e2["case1_nonplanar_k33_and_cube_even_parity"]
+    assert c1["green_interior_edge_cancellation_err"] < 1e-14
+    assert c1["joint_vertex_and_edge_defect"] < 1e-14
+    assert c1["k33_abs_err"] < 1e-12
+    assert c1["cube_abs_err"] < 1e-12
+    assert c1["contraction_collapse_ratio_cube"] == 2048.0
+
+    c2 = e2["case2_hidden_37deg_rotated_basis_discovery"]
+    assert c2["standard_hadamard_defect_fails"] > 0.5
+    assert c2["joint_vertex_and_edge_defect"] < 1e-14
+    assert c2["k33_abs_err"] < 1e-12
+
+    c3 = e2["case3_sharp_p_hard_or3_negative_control"]
+    assert c3["vertex_only_nonorthogonal_illusion_defect"] < 1e-14
+    assert abs(c3["scale_invariant_edge_entanglement_ratio"] - (2.0 ** -0.5)) < 1e-5
+    assert c3["no_local_holographic_collapse_abstained"] is True
