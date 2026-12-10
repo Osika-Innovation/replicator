@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PRIME Engineering Handbook 2.0 — The Recursive Consistency Computer</title>
+<style>
+  :root {
+    --bg: #070b12; --panel: #0f1624; --panel2: #151f33; --border: #23324e;
+    --text: #e7eef8; --muted: #93a7c4; --cyan: #38bdf8; --emerald: #10b981;
+    --amber: #f59e0b; --violet: #a78bfa; --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; max-width:100%; overflow-x:hidden; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Inter","SF Pro Display",system-ui,sans-serif; line-height:1.58; }
+  .layout { display:grid; grid-template-columns:290px minmax(0, 1fr); min-height:100vh; width:100%; }
+  .layout > * { min-width:0; }
+  aside { background:var(--panel); border-right:1px solid var(--border); padding:18px 14px; position:sticky; top:0; height:100vh; overflow-y:auto; max-width:100%; }
+  .brand { font-size:1.05rem; font-weight:800; color:var(--cyan); margin-bottom:4px; }
+  .ver { font-size:0.75rem; color:var(--muted); margin-bottom:12px; }
+  .nav-actions { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+  .btn { display:inline-block; text-align:center; text-decoration:none; background:rgba(56,189,248,0.14); color:var(--cyan); border:1px solid rgba(56,189,248,0.45); padding:6px 10px; border-radius:8px; font-size:0.78rem; font-weight:700; }
+  .btn.sec { background:rgba(167,139,250,0.14); color:var(--violet); border-color:rgba(167,139,250,0.45); }
+  .toc-link { display:block; color:var(--muted); text-decoration:none; font-size:0.77rem; padding:4px 7px; border-radius:6px; margin:1px 0; overflow-wrap:anywhere; }
+  .toc-link:hover { background:var(--panel2); color:var(--text); }
+  main { max-width:1060px; padding:26px 36px 60px; margin:0 auto; width:100%; }
+  h1 { font-size:1.95rem; margin:0 0 10px; letter-spacing:-0.02em; }
+  h2 { font-size:1.32rem; margin:34px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border); color:var(--cyan); }
+  h3 { font-size:1.02rem; margin:18px 0 8px; color:var(--violet); }
+  p, li { font-size:0.93rem; color:#dbe6f5; }
+  a { color:var(--cyan); }
+  code { background:#111b2e; padding:1px 5px; border-radius:5px; font-family:ui-monospace,Menlo,monospace; font-size:0.83rem; color:#bae6fd; word-break:break-word; }
+  .math { font-family:"STIX Two Math","Cambria Math",Georgia,serif; font-style:italic; color:#e0f2fe; padding:0 1px; }
+  .math-block { background:#0a1120; border:1px solid var(--border); border-radius:8px; padding:10px 14px; margin:10px 0; text-align:center; overflow-x:auto; }
+  .axis-grid { display:flex; flex-wrap:wrap; gap:3px; margin-top:4px; }
+  .axis-chip { font-size:0.64rem; padding:1px 6px; border-radius:4px; background:#111b2e; border:1px solid #23324e; color:#cbd5e1; font-family:ui-monospace,Menlo,monospace; }
+  pre { background:#0a1120; border:1px solid var(--border); border-radius:10px; padding:13px 15px; overflow-x:auto; }
+  pre code { background:none; padding:0; color:#d8e7ff; }
+  blockquote { margin:14px 0; padding:10px 16px; border-left:3px solid var(--cyan); background:var(--panel); border-radius:0 8px 8px 0; }
+  .tbl-wrap { overflow-x:auto; margin:12px 0; -webkit-overflow-scrolling:touch; }
+  table { width:100%; border-collapse:collapse; font-size:0.82rem; background:var(--panel); border:1px solid var(--border); }
+  th, td { padding:7px 9px; border-bottom:1px solid #1c2a44; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-size:0.73rem; text-transform:uppercase; background:var(--panel2); }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:15px 18px; margin:16px 0; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.69rem; font-weight:800; margin:2px; border:1px solid transparent; cursor:pointer; }
+  .c-FORMALLY { background:rgba(167,139,250,0.16); color:var(--violet); border-color:rgba(167,139,250,0.45); }
+  .c-IMPLEMENTED { background:rgba(56,189,248,0.16); color:var(--cyan); border-color:rgba(56,189,248,0.45); }
+  .c-MEASURED { background:rgba(16,185,129,0.16); color:var(--emerald); border-color:rgba(16,185,129,0.45); }
+  .c-LIVE { background:rgba(16,185,129,0.28); color:#6ee7b7; border-color:#10b981; }
+  .c-INDEPENDENTLY { background:rgba(56,189,248,0.25); color:#7dd3fc; border-color:#38bdf8; }
+  .c-SIMULATED { background:rgba(245,158,11,0.16); color:var(--amber); border-color:rgba(245,158,11,0.45); }
+  .c-PROPOSED { background:rgba(148,163,184,0.16); color:#cbd5e1; border-color:rgba(148,163,184,0.4); }
+  .c-SUPERSEDED { background:rgba(244,63,94,0.16); color:var(--rose); border-color:rgba(244,63,94,0.45); }
+  .filter-bar { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; align-items:center; }
+  .filter-btn { background:var(--panel2); color:var(--text); border:1px solid var(--border); padding:4px 10px; border-radius:999px; font-size:0.74rem; cursor:pointer; font-weight:700; }
+  .filter-btn.active { border-color:var(--cyan); color:var(--cyan); background:rgba(56,189,248,0.15); }
+  @media (max-width: 960px) { .layout { display:block; width:100%; } aside { position:static; height:auto; width:100%; border-right:none; border-bottom:1px solid var(--border); padding:14px 12px; } main { display:block; padding:16px 12px 40px; width:100%; max-width:100%; } h1 { font-size:1.4rem; } table { font-size:0.75rem; } }
+  @page { size: A4; margin: 14mm 12mm; }
+  @media print {
+    body { background:#ffffff; color:#0f172a; font-size:9.2pt; }
+    aside, .no-print { display:none !important; }
+    .layout { display:block; width:100%; }
+    main { max-width:100%; width:100%; padding:0; }
+    h1, h2, h3 { color:#0f172a; border-color:#cbd5e1; break-after:avoid; page-break-after:avoid; }
+    .card, svg, pre, blockquote { break-inside:avoid; page-break-inside:avoid; }
+    table { width:100%; table-layout:auto; border-collapse:collapse; font-size:8.2pt; }
+    th { white-space:nowrap; }
+    td { overflow-wrap:break-word; }
+    td:first-child { white-space:nowrap; }
+    .tbl-wrap { overflow:visible; width:100%; }
+    p, li, td { color:#1e293b; }
+    .math { color:#0f172a; }
+    .math-block { background:#f8fafc; border-color:#cbd5e1; }
+    .axis-chip { background:#f1f5f9; border-color:#cbd5e1; color:#1e293b; }
+    table, .card, pre, blockquote { background:#f8fafc; border-color:#cbd5e1; color:#0f172a; }
+    code { background:#e2e8f0; color:#0f172a; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="no-print">
+    <div class="brand">PRIME Handbook 2.0</div>
+    <div class="ver">Release v2.0.2 · 2026-12-10 · #401–#423</div>
+    <div class="nav-actions">
+      <a class="btn" href="architecture_explorer_v2.html">Open Interactive Explorer v2</a>
+      <a class="btn sec" href="PRIME_Engineering_Handbook_v2.0.pdf">Download PDF Edition</a>
+      <a class="btn sec" href="#live-registry">Jump to Capability Registry</a>
+      <a class="btn sec" href="#changelog">Versioned Changelog</a>
+    </div>
+    <div style="font-size:0.72rem;text-transform:uppercase;color:var(--muted);margin:8px 0 4px;font-weight:700;">20-Section Contents</div>
+    <a class="toc-link" href="#0-three-minute-agent-onboarding-canonical-document-map">0. Three-Minute Agent Onboarding &amp; Canonical Document Map</a>
+<a class="toc-link" href="#1-architectural-vision-and-mathematical-foundations">1. Architectural Vision and Mathematical Foundations</a>
+<a class="toc-link" href="#2-historical-evolution-from-karma-to-prime-april-december-2026">2. Historical Evolution from KARMA to PRIME (April–December 2026)</a>
+<a class="toc-link" href="#3-observer-state-separation-and-heart-mind-architecture">3. Observer-State Separation and Heart–Mind Architecture</a>
+<a class="toc-link" href="#4-eml-and-the-self-improving-mathematical-compiler">4. EML and the Self-Improving Mathematical Compiler</a>
+<a class="toc-link" href="#5-spatial-and-temporal-boundary-closure">5. Spatial and Temporal Boundary Closure</a>
+<a class="toc-link" href="#6-deutsch-inspired-consistency-computation-trap-elimination">6. Deutsch-Inspired Consistency Computation &amp; Trap Elimination</a>
+<a class="toc-link" href="#7-answer-relevant-minimal-realization">7. Answer-Relevant Minimal Realization</a>
+<a class="toc-link" href="#8-mathematical-chart-discovery-and-physical-realizability">8. Mathematical Chart Discovery and Physical Realizability</a>
+<a class="toc-link" href="#9-native-conjugation-compositional-widely-linear-algebra-hybrid-primitives">9. Native Conjugation, Compositional Widely-Linear Algebra &amp; Hybrid Primitives</a>
+<a class="toc-link" href="#10-recursive-observer-learning-and-cumulative-mathematical-knowledge">10. Recursive Observer Learning and Cumulative Mathematical Knowledge</a>
+<a class="toc-link" href="#11-canonical-runtime-32-first-class-objects-minimal-isa-primecomputegraph-ir">11. Canonical Runtime, 32 First-Class Objects, Minimal ISA &amp; PrimeComputeGraph IR</a>
+<a class="toc-link" href="#12-cpu-gpu-and-ane-execution-apple-m5-silicon">12. CPU, GPU, and ANE Execution (Apple M5 Silicon)</a>
+<a class="toc-link" href="#13-pot-mechanical-computation-275-0-5-mm-304ss-lid-12-pzt-8-rp2350">13. POT Mechanical Computation (Ø275×0.5 mm 304SS Lid + 12 PZT-8, RP2350)</a>
+<a class="toc-link" href="#14-bats-acoustic-computation-stereo-speakers-mems-mic-room-rp2350">14. BATS Acoustic Computation (Stereo Speakers + MEMS Mic Room, RP2350)</a>
+<a class="toc-link" href="#15-zer-optical-computation-darkroom-led-pd-chamber-rp2350">15. ZER Optical Computation (Darkroom LED/PD Chamber, RP2350)</a>
+<a class="toc-link" href="#16-proposed-electromagnetic-hybrid-toroidal-architectures-proposed-unbuilt">16. Proposed Electromagnetic &amp; Hybrid Toroidal Architectures (PROPOSED / UNBUILT)</a>
+<a class="toc-link" href="#17-integrated-live-computational-experiments-verification-contract">17. Integrated Live Computational Experiments &amp; Verification Contract</a>
+<a class="toc-link" href="#18-formal-proofs-and-independent-verification">18. Formal Proofs and Independent Verification</a>
+<a class="toc-link" href="#19-engineering-reproduction-documentation-maintenance-contract">19. Engineering Reproduction &amp; Documentation Maintenance Contract</a>
+<a class="toc-link" href="#20-scaling-barriers-and-research-roadmap">20. Scaling Barriers and Research Roadmap</a>
+  </aside>
+  <main>
+    <h1>PRIME Engineering Handbook 2.0 — The Recursive Consistency Computer</h1>
+<p><strong>Release:</strong> <code>v2.0.2</code> (<code>2026-12-10</code>, Unified <code>#421 EML Gen XIX</code> + <code>#422 PRIME Bill &amp; Ted VI</code> + <code>#423 PRIME Bill &amp; Ted VII</code> + <code>POT Chronos VI–VII Live</code>; single canonical source of truth synced automatically to <code>papers/prime_handbook_v2/</code>; <code>PEER_REVIEW:pending</code> on <code>#412/#415/#417/#418/#420/#421/#422/#423</code>)</p>
+<p><strong>Canonical Governance:</strong> <a href="../ENGINEERING_MANAGEMENT.md"><code>../ENGINEERING_MANAGEMENT.md</code></a> (CTO Canon) · <a href="PRIME_CAPABILITY_REGISTRY.json"><code>PRIME_CAPABILITY_REGISTRY.json</code></a> (<code>16</code> domains × <strong>8 independent evidence axes</strong>, single machine-readable source) · <a href="HANDBOOK_2_0_CHANGELOG.md"><code>HANDBOOK_2_0_CHANGELOG.md</code></a> · <a href="PRIME_BILL_TED_VII_SPEC.md"><code>PRIME_BILL_TED_VII_SPEC.md</code></a> · <a href="../holo/pot_hardware_lab/POT_CHRONOS_VII_REPORT.md"><code>../holo/pot_hardware_lab/POT_CHRONOS_VII_REPORT.md</code></a> · <a href="../holo/pot_hardware_lab/TIER1_TMUX1108_BUILD_PACKAGE.md"><code>../holo/pot_hardware_lab/TIER1_TMUX1108_BUILD_PACKAGE.md</code></a></p>
+<p><strong>Interactive Artifacts &amp; Live Web Publication:</strong> <a href="../papers/prime_handbook_v2/index.html"><code>../papers/prime_handbook_v2/index.html</code></a> · <a href="../papers/prime_handbook_v2/PRIME_Engineering_Handbook_v2.0.pdf"><code>../papers/prime_handbook_v2/PRIME_Engineering_Handbook_v2.0.pdf</code></a> · <a href="../holo/bill_and_ted/prime_architecture_explorer.html"><code>../holo/bill_and_ted/prime_architecture_explorer.html</code></a> · <a href="../papers/prime_handbook_v2/architecture_explorer_v2.html"><code>../papers/prime_handbook_v2/architecture_explorer_v2.html</code></a> · <strong>Published Web Edition (<code>Osika-Innovation/replicator</code>):</strong> <a href="https://osika-innovation.github.io/replicator/guides/prime-engineering-handbook.html"><code>guides/prime-engineering-handbook.html</code></a> · <a href="https://osika-innovation.github.io/replicator/text/prime-engineering-handbook.md"><code>text/prime-engineering-handbook.md</code></a></p>
+<p><strong>Epistemic Contract:</strong> Every capability maintains <strong>8 strictly separate evidence axes</strong> (<code>mathematical_correctness</code>, <code>software_implementation</code>, <code>numerical_validation</code>, <code>physical_implementation</code>, <code>live_integration</code>, <code>independent_reproduction</code>, <code>resource_advantage</code>, <code>generalization</code>) in <a href="PRIME_CAPABILITY_REGISTRY.json"><code>PRIME_CAPABILITY_REGISTRY.json</code></a> (<code>BillAndTedVII</code> Thm 6: mathematical proof <span class="math">⇏</span> physical implementation; verified witness <span class="math">⇏</span> computational advantage; independent verifier <span class="math">⇏</span> independent hardware reproduction). Missing lemmas <span class="math">𝓛<sub>adapt</sub></span> and <span class="math">𝓛<sub>3col</sub></span>, unconditional <span class="math">P</span> vs <span class="math">NP</span>, general PSPACE / Deutsch-CTC hardware equivalence, <code>conjugation_is_general_inverse = False</code>, <code>coherence_equals_truth = False</code>, and physical retrocausality (<code>NONE</code>) remain <strong>explicitly OPEN / UNCLAIMED</strong>.</p>
+<hr />
+<h2 id="0-three-minute-agent-onboarding-canonical-document-map">0. Three-Minute Agent Onboarding &amp; Canonical Document Map</h2>
+<p>If you are a new AI session or engineer joining PRIME, POT, BATS, ZER, simulation, firmware, or Lean proof work, read these five operational invariants first:</p>
+<ol>
+<li><strong>What PRIME actually is:</strong> PRIME is <strong>not</strong> a single monolithic neural network or unconstrained analog wave oracle. It is a <strong>verifier-gated, multi-chart mathematical and physical intelligence architecture</strong> that discovers the smallest answer-relevant mathematical representation (<em>chart</em>), compiles operators to matched digital or physical substrates, and certifies every candidate at <span class="math">t = 0</span> via an immutable external verifier.</li>
+<li><strong>USB hardware firewall:</strong> Live USB boards (<code>POT</code> <code>57420812DFD04E6F</code>, <code>ZER</code> <code>05A3E6270B1E196F</code>, <code>BATS</code> <code>77B7F67459B3D65C</code>) belong exclusively to their dedicated hardware sessions. PRIME/EML software sessions consume their receipts <strong>read-only</strong> (<code>live_usb_touched = False</code>).</li>
+<li><strong>Immutable frozen baselines &amp; receipts (NEVER mutate frozen or review-pending files):</strong></li>
+</ol>
+<ul>
+<li><code>#401</code> Sealed SAT champion (<code>7/7</code>): <a href="../holo/runs/prime_sat_402_sealed/FREEZE_401_MANIFEST.json"><code>../holo/runs/prime_sat_402_sealed/FREEZE_401_MANIFEST.json</code></a></li>
+<li><code>#410</code>–<code>#411</code> CTC Litmus v1/v2 &amp; Bill &amp; Ted I: <a href="../holo/runs/prime_v2/prime_ctc_litmus_410_receipt.json"><code>../holo/runs/prime_v2/prime_ctc_litmus_410_receipt.json</code></a>, <a href="../holo/runs/bill_and_ted/bill_and_ted_411_receipt.json"><code>../holo/runs/bill_and_ted/bill_and_ted_411_receipt.json</code></a></li>
+<li><code>#412</code> Layer V (<code>PEER_REVIEW:pending</code>): <a href="../holo/rsi_prime/runs/temporal_boundary_closure_receipt.json"><code>../holo/rsi_prime/runs/temporal_boundary_closure_receipt.json</code></a> (<code>302b6337...</code>), <a href="../../karma-is-all-you-need/papers/lean/TemporalBoundaryClosure.lean"><code>../../karma-is-all-you-need/papers/lean/TemporalBoundaryClosure.lean</code></a></li>
+<li><code>#413</code>–<code>#414</code> Bill &amp; Ted II–III: <a href="../holo/runs/bill_and_ted/bill_and_ted_ii_413_receipt.json"><code>../holo/runs/bill_and_ted/bill_and_ted_ii_413_receipt.json</code></a> (<code>444939b6...</code>), <a href="../holo/runs/bill_and_ted/bill_and_ted_iii_414_receipt.json"><code>../holo/runs/bill_and_ted/bill_and_ted_iii_414_receipt.json</code></a> (<code>5ec5254d...</code>)</li>
+<li><code>#415</code> EML Gen XVI (<code>PEER_REVIEW:pending</code>): <a href="../holo/rsi_prime/runs/recursive_operator_discovery_receipt.json"><code>../holo/rsi_prime/runs/recursive_operator_discovery_receipt.json</code></a> (<code>2e48d8bf...</code>), <a href="../../karma-is-all-you-need/papers/lean/OrbitToCutAndOperatorDiscovery.lean"><code>../../karma-is-all-you-need/papers/lean/OrbitToCutAndOperatorDiscovery.lean</code></a></li>
+<li><code>#416</code> Bill &amp; Ted IV: <a href="../holo/runs/bill_and_ted/bill_and_ted_iv_416_receipt.json"><code>../holo/runs/bill_and_ted/bill_and_ted_iv_416_receipt.json</code></a> (<code>78a1207f...</code>)</li>
+<li><code>#417</code> EML Gen XVII (<code>PEER_REVIEW:pending</code>): <a href="../holo/rsi_prime/runs/self_improving_math_compiler_receipt.json"><code>../holo/rsi_prime/runs/self_improving_math_compiler_receipt.json</code></a> (<code>93ae14b3...</code>), <a href="../../karma-is-all-you-need/papers/lean/SelfImprovingMathCompiler.lean"><code>../../karma-is-all-you-need/papers/lean/SelfImprovingMathCompiler.lean</code></a></li>
+<li><code>#418</code> + <code>#419</code> Bill &amp; Ted V &amp; Live Blinded POT (<code>PEER_REVIEW:pending</code>): <a href="../holo/runs/bill_and_ted/bill_and_ted_v_418_receipt.json"><code>../holo/runs/bill_and_ted/bill_and_ted_v_418_receipt.json</code></a> (<code>6ab35ed8...</code>), <a href="physical_jobs/return_bt5_pot_live_v1.json"><code>physical_jobs/return_bt5_pot_live_v1.json</code></a> (<code>4/4</code> <code>t=0</code>, <code>Gap = 0.50</code>), <a href="PRIME_INTEGRATION_RECEIPT_419_POT_LIVE.json"><code>PRIME_INTEGRATION_RECEIPT_419_POT_LIVE.json</code></a></li>
+<li><code>#420</code> EML Gen XVIII (<code>PEER_REVIEW:pending</code>): <a href="../holo/rsi_prime/runs/physical_chart_geometry_receipt.json"><code>../holo/rsi_prime/runs/physical_chart_geometry_receipt.json</code></a> (<code>15f1e1cd...</code>), <a href="../../karma-is-all-you-need/papers/lean/PhysicalChartGeometry.lean"><code>../../karma-is-all-you-need/papers/lean/PhysicalChartGeometry.lean</code></a>, <a href="physical_jobs/job_eml18_pot_chart_conjugate_v1.json"><code>physical_jobs/job_eml18_pot_chart_conjugate_v1.json</code></a> (<code>cb058e13...</code>)</li>
+<li><code>#421</code> EML Gen XIX (<code>PEER_REVIEW:pending</code>): <a href="../holo/rsi_prime/runs/compositional_physical_computation_receipt.json"><code>../holo/rsi_prime/runs/compositional_physical_computation_receipt.json</code></a> (<code>b695805d...</code>), <a href="../../karma-is-all-you-need/papers/lean/CompositionalPhysicalComputation.lean"><code>../../karma-is-all-you-need/papers/lean/CompositionalPhysicalComputation.lean</code></a> (<code>E1–E12</code>), <a href="physical_jobs/job_eml19_pot_wl_composition_v1.json"><code>physical_jobs/job_eml19_pot_wl_composition_v1.json</code></a> (<code>bb30a17d...</code>)</li>
+<li><code>#422</code> Bill &amp; Ted VI (<code>PEER_REVIEW:pending</code>): <a href="../holo/runs/bill_and_ted/bill_and_ted_vi_422_receipt.json"><code>../holo/runs/bill_and_ted/bill_and_ted_vi_422_receipt.json</code></a> (<code>03b1ecf9...</code>), <a href="../holo/bill_and_ted/lean/BillAndTedVI.lean"><code>../holo/bill_and_ted/lean/BillAndTedVI.lean</code></a> (<code>10</code> thms)</li>
+<li><code>#423</code> Bill &amp; Ted VII (<code>PEER_REVIEW:pending</code>): <a href="../holo/runs/bill_and_ted/bill_and_ted_vii_423_receipt.json"><code>../holo/runs/bill_and_ted/bill_and_ted_vii_423_receipt.json</code></a> (<code>a958e874...</code>), <a href="../holo/bill_and_ted/lean/BillAndTedVII.lean"><code>../holo/bill_and_ted/lean/BillAndTedVII.lean</code></a> (<code>10</code> thms), <a href="physical_jobs/job_bt7_frozen_config_multi_input_v1.json"><code>physical_jobs/job_bt7_frozen_config_multi_input_v1.json</code></a> (<code>N=16</code> frozen-config blinded job)</li>
+</ul>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Canonical Document / Ledger</th>
+<th>Role</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="../ENGINEERING_MANAGEMENT.md"><code>../ENGINEERING_MANAGEMENT.md</code></a> · <a href="system_constants.json"><code>system_constants.json</code></a></td>
+<td>Top-level CTO governance, Rev F2 physical chamber canon (<code>Ø250×5 mm</code> DURAN, <code>r=120 mm</code>), lane leases</td>
+</tr>
+<tr>
+<td><a href="KARMA_ARCHAEOLOGY_AND_LINEAGE.md"><code>KARMA_ARCHAEOLOGY_AND_LINEAGE.md</code></a> · <a href="PRIME_KARMA_UNIFICATION_SPEC.md"><code>PRIME_KARMA_UNIFICATION_SPEC.md</code></a></td>
+<td>8 historical KARMA papers (<code>832</code> commits), supersession ledger, <code>Medium + Score + Chord</code> (<code>INS-53</code>)</td>
+</tr>
+<tr>
+<td><a href="KARMA_REPLICATOR_PNP_SYNC.md"><code>KARMA_REPLICATOR_PNP_SYNC.md</code></a> · <a href="../research/register.json"><code>../research/register.json</code></a></td>
+<td>Live P = NP Lean ledger (<code>19</code> KARMA modules, <code>432</code> public / <code>836</code> total thms) &amp; literature register (<code>R001–R459</code>)</td>
+</tr>
+<tr>
+<td><a href="EML_ORBIT_TO_CUT_AND_OPERATOR_DISCOVERY_SPEC.md"><code>EML_ORBIT_TO_CUT_AND_OPERATOR_DISCOVERY_SPEC.md</code></a> (<code>#415</code>)</td>
+<td>5-tier Orbit-to-Cut compiler, typed EML IR (declines CNF/<code>GF(2)</code>), time-varying intertwiners, <code>PHYS-REF-01..04</code></td>
+</tr>
+<tr>
+<td><a href="SELF_IMPROVING_MATH_COMPILER_SPEC.md"><code>SELF_IMPROVING_MATH_COMPILER_SPEC.md</code></a> (<code>#417</code>) · <a href="COMPLEX_AND_WIDELY_LINEAR_ADJOINT_SPEC.md"><code>COMPLEX_AND_WIDELY_LINEAR_ADJOINT_SPEC.md</code></a></td>
+<td><code>C0-&gt;C1-&gt;C2</code> transfer (<code>5.62×</code> in RCE), anti-unification (<code>53.73×</code>), E-graph (<code>5.00×</code>), 6-class Wirtinger adjoint <span class="math">A<sup>†</sup> r + B<sup>ᵀ</sup> r<sup>*</sup></span></td>
+</tr>
+<tr>
+<td><a href="ANSWER_RELEVANT_MINIMAL_REALIZATION_SPEC.md"><code>ANSWER_RELEVANT_MINIMAL_REALIZATION_SPEC.md</code></a> (<code>#418</code>) · <a href="PHYSICAL_CHART_GEOMETRY_AND_RECURSIVE_KNOWLEDGE_SPEC.md"><code>PHYSICAL_CHART_GEOMETRY_AND_RECURSIVE_KNOWLEDGE_SPEC.md</code></a> (<code>#420</code>)</td>
+<td>Ho–Kalman rank <code>[1, 4, 6]</code> vs <code>128</code> PT blocks, Sherman–Morrison decimation, Chronos V consimilarity/Takagi, <code>G0-&gt;G3</code> untouched learning</td>
+</tr>
+<tr>
+<td><a href="RECURSIVE_CONSISTENCY_OPERATOR_SPEC.md"><code>RECURSIVE_CONSISTENCY_OPERATOR_SPEC.md</code></a> (<code>#413–#414</code>) · <a href="RECURSIVE_OBSERVER_AND_PHYSICAL_COMPUTER_SPEC.md"><code>RECURSIVE_OBSERVER_AND_PHYSICAL_COMPUTER_SPEC.md</code></a> (<code>#416</code>)</td>
+<td>Intertwining <span class="math">RT = QR + Δ</span>, dual Heart–Mind pullback, unified <code>(#1–#20)</code> observer architecture</td>
+</tr>
+<tr>
+<td><a href="COMPOSITIONAL_PHYSICAL_COMPUTATION_SPEC.md"><code>COMPOSITIONAL_PHYSICAL_COMPUTATION_SPEC.md</code></a> (<code>#421</code>) · <a href="PRIME_BILL_TED_VI_SPEC.md"><code>PRIME_BILL_TED_VI_SPEC.md</code></a> (<code>#422</code>)</td>
+<td>Compositional WL algebra, <code>6C-3</code> equal-resource conjugation, Arnoldi matrix-free projectors, 5-tier nonlinear hybrid, Typed ISA, Handbook 2.0</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="1-architectural-vision-and-mathematical-foundations">1. Architectural Vision and Mathematical Foundations</h2>
+<p>PRIME is a <strong>verifier-gated, hardware-aware Recursive Consistency Computer</strong>. Rather than forcing one neural model or one physical medium to brute-force arbitrary discrete search, PRIME operates on one unifying principle:</p>
+<blockquote><strong>The Geometry of Computation (<code>Gen XVIII–XIX</code>):</strong> An intelligent observer should discover the <em>smallest mathematically sufficient representation (chart)</em> in which a computational question becomes simple, compile that representation onto the physical or digital substrate whose natural dynamics match the operator, add minimal certified nonlinearity only where affine composition cannot reach, and verify every answer through an immutable external verifier.</blockquote>
+<p>Every computation traverses a <strong>6-stage unified lifecycle</strong> across <strong>7 vertical architectural layers (<code>A–G</code>)</strong> consolidating all <strong>32 first-class architectural objects</strong> (<code>#1–#28</code> from <code>#414/#418/#420/#422</code> + <code>#29–#32</code> from <code>#421</code>):</p>
+
+<svg viewBox="0 0 1120 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:12px;margin:14px 0;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+  <text x="20" y="28" fill="#38bdf8" font-size="13" font-weight="700" font-family="system-ui,sans-serif">PRIME 2.0 — 6-STAGE UNIFIED COMPUTATIONAL LIFECYCLE &amp; MULTI-SUBSTRATE SIGNAL FLOW</text>
+  <g font-family="system-ui,sans-serif" font-size="11" fill="#e7eef8">
+    <rect x="20" y="48" width="155" height="92" rx="10" fill="#131e33" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="32" y="70" font-weight="700" fill="#38bdf8">1. FORMULATE</text>
+    <text x="32" y="90" fill="#9fb2cc">Problem (#1)</text>
+    <text x="32" y="106" fill="#9fb2cc">ObserverPatch (#3)</text>
+    <text x="32" y="122" fill="#9fb2cc">Observable (#13)</text>
+    <line x1="175" y1="94" x2="202" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="205" y="48" width="158" height="92" rx="10" fill="#131e33" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="217" y="70" font-weight="700" fill="#a78bfa">2. COMPRESS</text>
+    <text x="217" y="90" fill="#9fb2cc">Ho-Kalman (#14/#23)</text>
+    <text x="217" y="106" fill="#9fb2cc">Intertwiner RT=QR (#6)</text>
+    <text x="217" y="122" fill="#9fb2cc">256 → Rank 1 / 4 / 6</text>
+    <line x1="363" y1="94" x2="390" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="393" y="48" width="165" height="92" rx="10" fill="#131e33" stroke="#10b981" stroke-width="1.5"/>
+    <text x="405" y="70" font-weight="700" fill="#10b981">3. CHART &amp; ISA</text>
+    <text x="405" y="90" fill="#9fb2cc">PhysicalChart S (#21)</text>
+    <text x="405" y="106" fill="#9fb2cc">10-Op PRIME ISA</text>
+    <text x="405" y="122" fill="#9fb2cc">Chronos-VI Scheduler</text>
+    <line x1="558" y1="94" x2="585" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="588" y="48" width="160" height="92" rx="10" fill="#131e33" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="600" y="70" font-weight="700" fill="#f59e0b">4. EXECUTE</text>
+    <text x="600" y="90" fill="#9fb2cc">CPU / GPU / ANE</text>
+    <text x="600" y="106" fill="#9fb2cc">POT v2.7 (Live #419)</text>
+    <text x="600" y="122" fill="#9fb2cc">BATS / ZER (Read-Only)</text>
+    <line x1="748" y1="94" x2="775" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="778" y="48" width="150" height="92" rx="10" fill="#131e33" stroke="#10b981" stroke-width="1.5"/>
+    <text x="790" y="70" font-weight="700" fill="#10b981">5. VERIFY t=0</text>
+    <text x="790" y="90" fill="#9fb2cc">Witness Lift (#11/#16)</text>
+    <text x="790" y="106" fill="#9fb2cc">External Verifier (#12)</text>
+    <text x="790" y="122" fill="#9fb2cc">Counterfactual Gap</text>
+    <line x1="928" y1="94" x2="955" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="958" y="48" width="142" height="92" rx="10" fill="#131e33" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="970" y="70" font-weight="700" fill="#a78bfa">6. ACCUMULATE</text>
+    <text x="970" y="90" fill="#9fb2cc">5-Level Knowledge</text>
+    <text x="970" y="106" fill="#9fb2cc">D8/D9 Templates</text>
+    <text x="970" y="122" fill="#9fb2cc">OOD Safe Fallback</text>
+
+    <path d="M 1029 140 L 1029 178 L 284 178 L 284 144" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+    <text x="530" y="196" fill="#a78bfa" font-size="11">Cumulative Verified Knowledge Feedback Loop (Zero Unverified Smuggling — Lean BillAndTedVI/VII)</text>
+  </g>
+</svg>
+
+<h3>Five Non-Negotiable Epistemic Distinctions &amp; Hierarchy</h3>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Invariant Rule</th>
+<th>Proved / Measured Justification</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1. Native phase conjugation <span class="math">≠</span> general time reversal or matrix inverse</strong></td>
+<td>Lossy live <code>POT</code>: <span class="math">‖H<sup>*</sup> - H<sup>†</sup>‖/‖H<sup>†</sup>‖ = 0.692</span>; <code>D4</code> <span class="math">ℂ</span>-linear vs WL gap <code>0.6228</code>; <code>conjugation_is_general_inverse = False</code> (<code>BillAndTedV</code> Thm 8, <code>E2</code>/<code>E4</code>).</td>
+</tr>
+<tr>
+<td><strong>2. Physical fixed-point settling <span class="math">≠</span> CTC or retrocausality</strong></td>
+<td>All live runs strictly obey <span class="math">t &gt; t<sub>pump</sub></span> causality; delayed-choice SHA-256 95% CI <span class="math">= [-0.0099, +0.1139]</span> covers <code>0</code> (<code>retrocausality_claim = &quot;NONE&quot;</code>).</td>
+</tr>
+<tr>
+<td><strong>3. Structured compression <span class="math">≠</span> complexity-class collapse</strong></td>
+<td><span class="math">𝓛<sub>adapt</sub></span> and <span class="math">𝓛<sub>3col</sub></span> remain <strong>OPEN</strong>; expanders (<code>256/256</code>), delay lines (Hankel <span class="math">= N</span>), arbitrary <span class="math">S<sub>N</sub></span> relabelings, Mycielski/Chvátal 4-chromatics, and IP-QBFs (<code>k=6 -&gt; 64/64</code>) hit exact walls.</td>
+</tr>
+<tr>
+<td><strong>4. Verified witness <span class="math">≠</span> physical attribution <span class="math">≠</span> air-gapped blinding</strong></td>
+<td><code>BillAndTedVI</code> Thms 6–7 &amp; <code>E11</code>: SHA-256 commits post-hoc integrity; physical attribution requires counterfactual disruption across Arms <code>D/E/F</code> (<code>Gap &gt;= 0.50</code>).</td>
+</tr>
+<tr>
+<td><strong>5. Physical attribution <span class="math">≠</span> wall-clock or energy speedup</strong></td>
+<td>Live <code>POT #419</code> passes attribution <code>4/4</code>, yet M5 CPU solves <code>r = 4</code> <code>&gt; 39,000×</code> faster (<code>0.029 ms / 0.0005 mJ</code> vs Chronos V/VI <code>5,475 ms / 821 mJ</code>).</td>
+</tr>
+</tbody></table></div>
+<p>The <strong>6-level Epistemic Hierarchy</strong> is never collapsed: <code>High Physical Coherence</code> (<span class="math">S ≈ 1</span>, <span class="math">r ≈ 1</span>) <span class="math">≠</span> <code>Small Physical Residual</code> <span class="math">≠</span> <code>Small Mathematical Residual</code> <span class="math">≠</span> <code>Decoded Candidate</code> (<code>56,175</code>-frame amplitude-as-bit-0 trap) <span class="math">≠</span> <code>Verified t=0 Witness</code> <span class="math">≠</span> <code>Certified UNSAT / Asymptotic Proof</code>.</p>
+<hr />
+<h2 id="2-historical-evolution-from-karma-to-prime-april-december-2026">2. Historical Evolution from KARMA to PRIME (April–December 2026)</h2>
+<p>Full verbatim archaeology of the 8 <code>karma-is-all-you-need</code> papers and 19 Lean modules lives in <a href="KARMA_ARCHAEOLOGY_AND_LINEAGE.md"><code>KARMA_ARCHAEOLOGY_AND_LINEAGE.md</code></a>. Four evolutionary waves shaped today&#x27;s architecture:</p>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Era</th>
+<th>Dates</th>
+<th>Key Innovations That Survived</th>
+<th>Falsified Ideas Permanently Retired (<code>SUPERSEDED</code>)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Wave 1: KARMA Vibes &amp; <span class="math">± 1</span> Wave Logic</strong></td>
+<td>Apr 2026</td>
+<td>Exact <span class="math">± 1</span> phase-product XOR algebra (<code>CarbonHarmonicAndSpectralTwins.lean</code>); Observer Patch Holography (<code>OPH</code>) boundary cuts.</td>
+<td>Broadband nonce self-selection oracle; 8-dim tiny body; &quot;shape = safety without external verifier&quot;.</td>
+</tr>
+<tr>
+<td><strong>Wave 2: EML, TargetCup &amp; Spring V3</strong></td>
+<td>May 2026</td>
+<td><code>TargetCup</code> pullback <span class="math">C<sub>t</sub> = F<sub>t</sub>⁻¹(C<sub>t+1</sub>)</span>; <code>IntervalBelief</code> &amp; <code>AffineSetBelief</code>; gauge-orbit separation <span class="math">M = M<sub>decode</sub> + M<sub>gauge</sub></span> (<code>99.96%</code> gauge).</td>
+<td><code>56,175</code>-frame unresolved amplitude-as-bit-0 decode (<code>0/56,175</code> strict pass); unverified diode <code>eml(x,y)</code> physical gate claims.</td>
+</tr>
+<tr>
+<td><strong>Wave 3: Michael, Cadence, M5 &amp; <code>M6</code></strong></td>
+<td>Jul–Dec 2026</td>
+<td><code>Medium + Score + 3 KB Chord</code> (<code>INS-53</code>); dozing-cat governor; bit-exact M5 ANE <code>Q15.16</code> (<code>1020/1020</code>); <code>HybridPrimeProver</code> (<code>70.8%</code> <code>HELDOUT_24</code>); Relational Settling <code>M6</code> (<code>100%</code> Quiet3SAT to <code>n=300</code>).</td>
+<td>Char-level JEPA (<code>4.34</code> vs <code>1.90</code> bpc); fixed-reservoir readers; single-chiral <code>srs</code> gyroid (<code>double-gyroid</code> required); M5 GPU Layer-C silicon reservoir (<code>MC = 0.0103</code> NULL).</td>
+</tr>
+<tr>
+<td><strong>Wave 4: Bill &amp; Ted I–VI, EML XV–XIX &amp; Chronos IV–VI</strong></td>
+<td>Dec 2026</td>
+<td>Intertwining <span class="math">RT = QR + Δ</span>; Ho–Kalman (<code>256 -&gt; 1/4/6</code>); matrix-free Arnoldi projectors (<code>N=1024 -&gt; deg 5</code>); compositional WL <code>y=Ax+Bx*</code>; Chronos VI native <code>2×2</code> (<code>6C-3</code> <code>17.43×</code>) &amp; live blinded <code>#419</code> (<code>4/4</code>); 5-tier WL+nonlinear hybrids; <code>G0-&gt;G5</code> untouched cumulative learning.</td>
+<td>Chronos IV detuned <code>Arch C1</code> (<code>12.47×</code> red-teamed vs <code>Q=658</code> Lorentzian); naive <span class="math">H<sup>ᵀ</sup></span> gradient on real <span class="math">L<sub>2</sub></span> loss; uncomp <code>α=0.80</code> NIC RHP (<code>N=-2</code>).</td>
+</tr>
+</tbody></table></div>
+<p>Four historical contradictions (<code>Resolved Contradiction 1..4</code>) were formally resolved and retired (<code>v1.9</code> through <code>v2.0</code> lineage): (1) Deutsch fixed-point ambiguity split into <code>CTC-LITMUS v2</code> Claims <code>A–D</code>; (2) single-wire <span class="math">2<sup>n</sup></span> ADC ENOB separated from bipolar digital threshold channels; (3) offline slow weight gradient backprop reconciled with fast local settling (<code>INS-53</code>); and <strong>Resolved Contradiction 4</strong>: <code>EML #415</code> static reciprocal <span class="math">H<sup>ᵀ</sup>=H</span> vs conservative Floquet <span class="math">H<sup>†</sup>=H</span> vs widely-linear Wirtinger adjoint <span class="math">A<sup>†</sup> r + B<sup>ᵀ</sup> r<sup>*</sup></span> cleanly proved (<code>COMPLEX_AND_WIDELY_LINEAR_ADJOINT_SPEC.md</code>).</p>
+<h3>Section 2.1 — Version Lineage &amp; Chronos V–VII Consolidation (<code>v1.9 -&gt; v2.0</code>)</h3>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Release</th>
+<th>Key Scope</th>
+<th>Canonical Receipts &amp; Live Verification Status</th>
+</tr></thead><tbody>
+<tr>
+<td><strong><code>v1.9</code></strong></td>
+<td>Unified EML <code>#415/#417/#420</code> + Bill &amp; Ted <code>#416/#418/#419</code> + POT Chronos IV–VI</td>
+<td><strong><code>#419</code> <code>LIVE_BLINDED_EXECUTED_VERIFIED</code></strong> (<code>4/4</code> <code>t=0</code>, <code>Gap=+0.50</code>), Chronos V–VI (<code>314+269</code> shots)</td>
+</tr>
+<tr>
+<td><strong><code>v2.0</code></strong></td>
+<td><strong>Compositional Native Conjugate Computer (<code>Chronos VII</code> + EML Gen XIX + Bill &amp; Ted VI)</strong></td>
+<td><code>604</code> live <code>POT v2.7</code> shots (<code>N=24</code> <code>24/24</code> <code>Gap=0.9167</code>, live <code>#420</code> <code>job_eml18</code>, <code>L2 o L1</code>, <code>R^4-&gt;R^8</code> audit, <code>7/7</code> nonlinear/TR/projector, <code>$18.00</code> Tier-1 build package)</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="3-observer-state-separation-and-heart-mind-architecture">3. Observer-State Separation and Heart–Mind Architecture</h2>
+<p>PRIME separates <strong>persistent mathematical identity</strong> from <strong>transient proposal media</strong> (<code>INS-53</code>):</p>
+<ul>
+<li><strong><code>Medium</code>:</strong> Swappable neural proposal substrates (<code>Qwen3-4B</code>, <code>Qwen4-35B</code> distilled Student v3) proposing tactics or candidate charts without owning truth.</li>
+<li><strong><code>Score</code>:</strong> Append-only immutable ledger of verified receipts (<code>science_sha256</code>), Lean proofs, and <span class="math">t = 0</span> witnesses.</li>
+<li><strong><code>Chord</code> &amp; <code>ObserverKnowledge</code>:</strong> Compact (<code>~3 KB</code> MDL) reusable schemas, arbitrary-<span class="math">N</span> templates (<code>D9</code>), and frozen discovery policies.</li>
+<li><strong>Heart–Mind Dual-Field Regulation (<code>#414</code> Exp 2):</strong> The <strong>Forward Field (Heart / generative)</strong> evolves possibilities <span class="math">p<sub>t+1</sub> = Q<sub>f</sub> p<sub>t</sub></span> while the <strong>Backward Field (Mind / corrective)</strong> propagates terminal compatibility <span class="math">h<sub>t</sub> = Q<sub>b</sub><sup>ᵀ</sup> h<sub>t+1</sub></span> — optionally in asymmetric charts coupled via seam matrix <span class="math">M = R<sub>b</sub> R<sub>f</sub><sup>ᵀ</sup></span> (<code>256</code>-state cross-chart coupling compressed <code>16×</code> with exact acceptance match). Local overlap <span class="math">S = Re(ψ_-<sup>*</sup> ψ_+)</span> is strictly diagnostic (<code>S = 0.9971</code>, <code>viol = 2</code> on 40v XOR triggers automatic <code>GF(2)</code> chart switch!).</li>
+</ul>
+<hr />
+<h2 id="4-eml-and-the-self-improving-mathematical-compiler">4. EML and the Self-Improving Mathematical Compiler</h2>
+<p>Across Generations XV–XIX (<code>#412</code>, <code>#415</code>, <code>#417</code>, <code>#420</code>, <code>#421</code>), EML evolved into the <strong>proof-producing multi-chart discovery &amp; compilation layer</strong> of PRIME:</p>
+<ul>
+<li><strong>Typed Hash-Consed EML IR (<code>#415</code>):</strong> Compresses smooth resonator/wave operators (<code>1.64×</code>, VJP <code>1.40e-9</code>) while explicitly <strong>declining</strong> discrete <code>BOOLEAN_CNF</code> and <code>GF(2)</code> domains (<code>4/5</code> honest refusal in <code>#417</code>).</li>
+<li><strong>5-Tier Orbit-to-Cut Compiler (<code>#415</code>):</strong> Separates <code>LOGICALLY_ENTAILED</code>, <code>EXISTENTIALLY_SAFE</code>, <code>TEMPORARY_SEARCH_RESTRICTION</code>, <code>HEURISTIC_SYMMETRY_BREAKING</code>, and <code>UNSAFE_CUT</code>, blocking unentailed orbit-constancy cuts (<code>G1</code>) and <span class="math">ln</span>-branch singularities (<code>G7</code>).</li>
+<li><strong>Anti-Unification, E-Graphs &amp; <code>C0 -&gt; C1 -&gt; C2</code> (<code>#417</code>):</strong> Anti-unification achieves <code>53.73×</code> proof amortization; domain-guarded E-graphs hit <code>5.00×</code> (<code>4.44e-16</code>); <code>PrimeCompilerBridge</code> cuts held-out RCE ops <code>15,378 -&gt; 2,736</code> (<code>5.62×</code>, <code>2.81</code>-instance breakeven, <code>0</code> FP).</li>
+<li><strong>Physical Charts, Matrix-Free Projectors &amp; Hybrid Tiers (<code>#420–#421</code>):</strong> Adds objects <code>#21–#32</code>, associative WL composition &amp; equal-resource <code>6C-3</code> routing, Arnoldi projectors (<code>N=1024 -&gt; deg 5</code>), 5-tier linear+nonlinear hybrids (<code>0.0 -&gt; 0.625 -&gt; 1.0</code>), <code>D8</code> cache-poisoning guards, and <code>G0-&gt;G5</code> untouched cumulative learning (<code>86.46×</code> peak <code>G4</code>).</li>
+</ul>
+<hr />
+<h2 id="5-spatial-and-temporal-boundary-closure">5. Spatial and Temporal Boundary Closure</h2>
+<p>PRIME separates four strictly distinct closure notions (<a href="THE_TEMPORAL_BOUNDARY_COMPUTER.md"><code>THE_TEMPORAL_BOUNDARY_COMPUTER.md</code></a>):</p>
+<ol>
+<li><strong>Deutsch Closure (Stationary Measure):</strong> <span class="math">p = Tp</span> or regularized Abel resolvent <span class="math">Λ<sub>ε</sub>(T) = ε[I - (1-ε)T]⁻¹</span>.</li>
+<li><strong>Postselected Closure (<code>TargetCup</code> Pullback &amp; Doob <span class="math">h</span>-Transform):</strong> Backward boundary sets <span class="math">C<sub>t</sub> = F<sub>t</sub>⁻¹(C<sub>t+1</sub>)</span> obeying <span class="math">⟨ p<sub>t+1</sub>, h<sub>t+1</sub> ⟩ = ⟨ p<sub>t</sub>, h<sub>t</sub> ⟩</span> (<code>#412</code> T10). Temporal boundary fragmentation is chart-relative (<code>#413</code> Exp 1): modular addition stays <code>1</code> interval, <span class="math">GF(2)</span> bijection stays <code>1</code> affine coset, while nonlinear ARX shatters into <code>30</code> intervals / <code>12</code> cosets.</li>
+<li><strong>Relational / Trace Closure:</strong> Edge-variable Normal Factor Graphs (<code>R445</code>), Girard GoI / Schur complement <span class="math">S<sub>EE</sub> + S<sub>EL</sub>(I - S<sub>LL</sub>)⁻¹S<sub>LE</sub></span>, and associative prefix scans (<code>#411</code> B4 <code>1M -&gt; 20</code> on M5 GPU; <code>#421</code> <code>T=1024 -&gt; depth 10</code> on M5 MLX GPU for widely-linear maps, <code>rel_err = 9.04e-7</code>).</li>
+<li><strong>Gauge-Invariant Quotient Closure (<code>#413</code> Exp 4):</strong> Microscopic settling is unnecessary if <code>decode(y(t))</code> remains inside an observationally lumpable witness basin (<span class="math">M(y) = M<sub>decode</sub> + M<sub>gauge</sub></span>; <code>119/119</code> valid on lumpable orbit).</li>
+</ol>
+<h3>Master Mathematical Chart &amp; Layer B–G Capability Table</h3>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Mathematical Chart</th>
+<th>Strengths</th>
+<th>Exact Preserved Invariants &amp; Walls</th>
+<th>Status &amp; Modules</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Boolean / CNF / Horn / 2-SAT</strong></td>
+<td>Unit prop, DPLL/CDCL, linear 2-SAT <code>O(n+m)</code></td>
+<td>Lossless exact Boolean semantics</td>
+<td><code>IMPLEMENTED</code> (<code>solver_v2.py</code>)</td>
+</tr>
+<tr>
+<td><strong><span class="math">GF(2)</span> / Affine Parity</strong></td>
+<td>Exact <code>O(n^3)</code> RREF on XOR cores (<code>S=0.997</code> rescue)</td>
+<td>Lossless on linear parity; loses AND/Maj</td>
+<td><code>IMPLEMENTED</code> (<code>GF2_Gauss</code>)</td>
+</tr>
+<tr>
+<td><strong>Ternary <span class="math">𝔽<sub>3</sub></span> / Odd Prime / SNF</strong></td>
+<td>Exact-1-of-3, Hajós–IPS, M5 ANE <code>Q15.16</code></td>
+<td>Exact modular rings (<code>\|y\| &lt;= 2048</code> FP16 horizon)</td>
+<td><code>IMPLEMENTED</code> / <code>PROVED</code> (<code>F3CavityAndIPS</code>)</td>
+</tr>
+<tr>
+<td><strong>Affine &amp; Widely-Linear Monoid</strong></td>
+<td><span class="math">O(log T)</span> parallel prefix (<code>1M -&gt; 20</code>, WL <code>1024 -&gt; 10</code>)</td>
+<td>Stays real-affine; <strong>cannot compute AND</strong> (<code>min L_inf=0.25</code>)</td>
+<td><code>IMPLEMENTED</code> / <code>PROVED</code> (<code>E1</code>, <code>E3</code>)</td>
+</tr>
+<tr>
+<td><strong>Complex Phasor / Dual-Field (<span class="math">ψ_+, ψ_-</span>)</strong></td>
+<td>Parallel settling, conjugate adjoints, <code>POT</code>/<code>BATS</code></td>
+<td>Ghost attractors (<code>S=0.997, viol=2</code>) require <code>t=0</code> verifier</td>
+<td><code>IMPLEMENTED</code> / <code>MEASURED</code></td>
+</tr>
+<tr>
+<td><strong>NFG / OPH Patches / Schur GoI</strong></td>
+<td>Interior elimination, Woodbury <code>L5/L9</code> <code>&lt;1e-12</code></td>
+<td>Summary rank grows as <span class="math">2<sup>tw</sup></span> on expanders</td>
+<td><code>IMPLEMENTED</code> / <code>PROVED</code> (<code>E2</code>, <code>PHYS-REF</code>)</td>
+</tr>
+<tr>
+<td><strong>Sparse Local Carleman &amp; Intertwiners</strong></td>
+<td><code>584×</code> sparse lift; <span class="math">RT = QR + Δ</span> (<code>1024 -&gt; 16</code>)</td>
+<td><span class="math">(1-ε)/(ε)‖Δ‖<sub>1</sub></span> stochastic / <span class="math">Λ<sub>2</sub></span> wave bound</td>
+<td><code>IMPLEMENTED</code> / <code>PROVED</code> (<code>BillAndTedIII–IV</code>)</td>
+</tr>
+<tr>
+<td><strong>5-Tier Linear+Nonlinear Hybrid (<code>#32</code>)</strong></td>
+<td>Combines time-varying WL + thresholding + 3-wave + CDCL</td>
+<td>External time-varying stays affine (<code>tier0 = 0/8</code> vs <code>tier4 = 8/8</code>)</td>
+<td><code>IMPLEMENTED</code> / <code>PROVED</code> (<code>E3</code>, <code>E8</code>, <code>#421</code>)</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="6-deutsch-inspired-consistency-computation-trap-elimination">6. Deutsch-Inspired Consistency Computation &amp; Trap Elimination</h2>
+<p>Ordinary stationary-distribution selection preserves invalid recurrent loops (<strong>Period-6 DR trap</strong>, <code>#413</code> Exp 2). PRIME resolves this via three formally proved mechanisms:</p>
+<ul>
+<li><strong>Witness-Selective Transient Operator <span class="math">K = (I - D)T(I - D)</span>:</strong> <code>BillAndTedIII</code> Thm 8 &amp; <code>PotChronosVINativeConjugate</code> prove <span class="math">KD = DK = 0</span> excludes witnesses from <span class="math">K</span> but <strong>does not eliminate closed non-witness traps</strong> (<span class="math">ρ(K<sub>base</sub>) = 1</span>). Trap escape requires pairing <span class="math">K</span> with a witness-preserving <strong>Orbit-to-Cut</strong> edit <span class="math">T<sub>cut</sub></span> (<span class="math">‖T<sub>cut</sub> e<sub>w</sub> - e<sub>w</sub>‖<sub>1</sub> = 0</span>, reducing <span class="math">ρ(K) → 0.7071</span>; live <code>POT Chronos VI</code> <code>6E</code> 6-arm factorial synergy <code>+0.3526</code>).</li>
+<li><strong>Exact Polynomial, Cesàro &amp; Matrix-Free Arnoldi Projectors (<code>#420</code> <code>D6–D7</code>, <code>#421</code> <code>E5–E7</code>, <code>POT 5E/6D</code>):</strong></li>
+</ul>
+<p>For semisimple eigenvalue <span class="math">1</span> with minimal polynomial <span class="math">m(t) = (t-1)q(t)</span> (<span class="math">q(1)≠ 0</span>), <span class="math">P = q(T)/q(1)</span> yields an exact idempotent stationary projector.</p>
+<ul>
+<li><strong>Matrix-Free Arnoldi (<code>#421</code> Exp 3):</strong> Discovers degree-<code>5</code> annihilator in <code>17</code> matrix-vector calls on <code>N = 256</code> and <code>N = 1024</code> structured systems (<code>stationary_res_l1 = 1.27e-15</code> / <code>4.55e-16</code>, <code>idempotency_err_l1 = 2.41e-15</code> / <code>8.00e-16</code>) vs <code>0.068</code> / <code>0.066</code> for <span class="math">ε=0.15</span> Abel.</li>
+<li><strong>Live Chronos VI <code>6D</code> Audit:</strong> Live automated Arnoldi minpoly cuts stationary residual <code>0.22443 -&gt; 0.01665</code> (<strong><code>13.48×</code></strong> faster than <span class="math">ε=0.15</span> Abel in <code>996</code> discovery FLOPs).</li>
+<li><strong>Jordan Obstruction (<code>E6</code>):</strong> Defective <code>2×2</code> Jordan block at <span class="math">λ=1</span> is cleanly detected and rejected (<code>stationary_res_l1 = 1.0</code>, <code>semisimple_rejected_cleanly = True</code>).</li>
+<li><strong>Measured-Operator Perturbation Bound (<code>E7</code>):</strong> <span class="math">‖q̃(T̃)v - q(T)v‖<sub>1</sub> ≤ ∑<sub>k</sub> |a<sub>k</sub>| L<sub>k</sub>(Δ) + ‖v‖<sub>1</sub> ∑<sub>k</sub> |δ a<sub>k</sub>| ‖T‖<sup>k</sup></span> holds strictly across <code>N=256, 1024</code> (<code>actual = 0.00663 &lt;= bound = 665.9</code>).</li>
+</ul>
+<hr />
+<h2 id="7-answer-relevant-minimal-realization">7. Answer-Relevant Minimal Realization</h2>
+<p>Promoted in <code>#418</code>, PRIME extracts the smallest <span class="math">(A<sub>r</sub>, b<sub>r</sub>, c<sub>r</sub>)</span> preserving a query&#x27;s transfer function <span class="math">g(ε) = ε h<sup>ᵀ</sup> [I - (1-ε)T]⁻¹ p<sub>0</sub></span>:</p>
+<ul>
+<li><strong>Ho–Kalman Hankel Factorization (<code>BillAndTedV</code> Thm 1):</strong> <span class="math">H<sub>i,j</sub> = h<sup>ᵀ</sup> T<sup>i+j</sup> p<sub>0</sub> = (𝒪ℛ)<sub>i,j</sub></span> (<code>#418</code> Exp 1 on 256-state non-lumpable system where Paige–Tarjan hits <code>128</code> blocks: <code>Q1</code> rank <strong><code>1</code></strong>, <code>Q2</code> rank <strong><code>4</code></strong> with <code>136,400×</code> speedup &amp; <code>2.78e-15</code> err, <code>Q3</code> rank <strong><code>6</code></strong>).</li>
+<li><strong>Incremental Witness Extraction &amp; Rare-Event Wall:</strong> Sherman–Morrison rank-1 conditioning (<code>BillAndTedV</code> Thm 6) recovers <code>100%</code> <span class="math">t=0</span> witnesses (<code>5.075×</code> speedup at <code>n = 16</code>); additive estimators hit an absolute wall when <span class="math">p<sup>*</sup> = 2<sup>-n</sup> ≤ δ</span> (<code>n = 14</code> bits at <span class="math">δ = 10<sup>-4</sup></span>, Thm 4).</li>
+<li><strong>7-Tier Access-Model Discovery (<code>#418</code> Exp 3):</strong> Succeeds on Tiers 1–6 (permuted <span class="math">2<sup>20</sup></span> <code>65,536×</code>, <span class="math">GF(2)</span> <span class="math">2<sup>16</sup></span> <code>8,192×</code>, deg-2 ANF <code>256×</code>), honestly blocking Tier 7 arbitrary <span class="math">S<sub>256</sub></span> relabeling (<span class="math">Ω(N)</span> queries).</li>
+</ul>
+<hr />
+<h2 id="8-mathematical-chart-discovery-and-physical-realizability">8. Mathematical Chart Discovery and Physical Realizability</h2>
+<p>Instead of emulating rigid digital gates on ill-matched waves, PRIME + EML jointly optimize physical parameters <span class="math">θ</span> and admissible coordinate charts <span class="math">S</span>:</p>
+<p><div class="math-block"><span class="math">min<sub>θ, S</sub> ‖S⁻¹ H(θ) S - Q‖    subject to   κ(S) ‖Δ<sub>hw</sub>‖ ≤ τ<sub>margin</sub>.</span></div></p>
+<ul>
+<li><strong>Positive Similarity Lift (<code>#420</code> Exp 1):</strong> Orthogonal chart <span class="math">S(37.5^∘)</span> drops realization error <code>0.1029 -&gt; 4.97e-16</code> (<code>2.07e14×</code>).</li>
+<li><strong>Explicit Counterexamples (<code>D1–D2</code>):</strong> Trace mismatch (<span class="math">tr(H) ≠ tr(Q)</span>) is an absolute similarity obstruction; <span class="math">κ(S) = 2× 10<sup>5</sup></span> amplifies <code>1e-4</code> noise to <code>20.0</code> (<code>10.79 ENOB</code> rejects it); dense <span class="math">O(n<sup>3</sup>)</span> prep (<code>4,096</code> ops) loses <code>16×</code> to <code>256</code>-op digital execution.</li>
+<li><strong>Cross-Substrate Gating (<code>#418</code> + <code>#420</code>):</strong> <code>Q1/Q2</code> (<span class="math">ε = 0.25, δ = 0.03</span>) compile to <code>POT</code> + <code>BATS</code> (rejected by <code>ZER</code> at <code>13.7 dB</code> SNR); <code>Q2</code> (<span class="math">ε = 0.15</span>) passes <code>POT</code> only (<code>BATS</code> Nyquist <span class="math">ρ = 0.85 &gt; 0.82</span>); <code>Q3</code> (<span class="math">r = 6</span>) routes <code>BATS_ONLY</code>; <code>Q4</code> (<span class="math">r = 16</span>) or <span class="math">δ = 10<sup>-4</sup></span> rejects all analog hardware.</li>
+</ul>
+<hr />
+<h2 id="9-native-conjugation-compositional-widely-linear-algebra-hybrid-primitives">9. Native Conjugation, Compositional Widely-Linear Algebra &amp; Hybrid Primitives</h2>
+
+<svg viewBox="0 0 1120 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:12px;margin:14px 0;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+  <text x="20" y="28" fill="#38bdf8" font-size="13" font-weight="700" font-family="system-ui,sans-serif">PRIME 2.0 — 6-STAGE UNIFIED COMPUTATIONAL LIFECYCLE &amp; MULTI-SUBSTRATE SIGNAL FLOW</text>
+  <g font-family="system-ui,sans-serif" font-size="11" fill="#e7eef8">
+    <rect x="20" y="48" width="155" height="92" rx="10" fill="#131e33" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="32" y="70" font-weight="700" fill="#38bdf8">1. FORMULATE</text>
+    <text x="32" y="90" fill="#9fb2cc">Problem (#1)</text>
+    <text x="32" y="106" fill="#9fb2cc">ObserverPatch (#3)</text>
+    <text x="32" y="122" fill="#9fb2cc">Observable (#13)</text>
+    <line x1="175" y1="94" x2="202" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="205" y="48" width="158" height="92" rx="10" fill="#131e33" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="217" y="70" font-weight="700" fill="#a78bfa">2. COMPRESS</text>
+    <text x="217" y="90" fill="#9fb2cc">Ho-Kalman (#14/#23)</text>
+    <text x="217" y="106" fill="#9fb2cc">Intertwiner RT=QR (#6)</text>
+    <text x="217" y="122" fill="#9fb2cc">256 → Rank 1 / 4 / 6</text>
+    <line x1="363" y1="94" x2="390" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="393" y="48" width="165" height="92" rx="10" fill="#131e33" stroke="#10b981" stroke-width="1.5"/>
+    <text x="405" y="70" font-weight="700" fill="#10b981">3. CHART &amp; ISA</text>
+    <text x="405" y="90" fill="#9fb2cc">PhysicalChart S (#21)</text>
+    <text x="405" y="106" fill="#9fb2cc">10-Op PRIME ISA</text>
+    <text x="405" y="122" fill="#9fb2cc">Chronos-VI Scheduler</text>
+    <line x1="558" y1="94" x2="585" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="588" y="48" width="160" height="92" rx="10" fill="#131e33" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="600" y="70" font-weight="700" fill="#f59e0b">4. EXECUTE</text>
+    <text x="600" y="90" fill="#9fb2cc">CPU / GPU / ANE</text>
+    <text x="600" y="106" fill="#9fb2cc">POT v2.7 (Live #419)</text>
+    <text x="600" y="122" fill="#9fb2cc">BATS / ZER (Read-Only)</text>
+    <line x1="748" y1="94" x2="775" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="778" y="48" width="150" height="92" rx="10" fill="#131e33" stroke="#10b981" stroke-width="1.5"/>
+    <text x="790" y="70" font-weight="700" fill="#10b981">5. VERIFY t=0</text>
+    <text x="790" y="90" fill="#9fb2cc">Witness Lift (#11/#16)</text>
+    <text x="790" y="106" fill="#9fb2cc">External Verifier (#12)</text>
+    <text x="790" y="122" fill="#9fb2cc">Counterfactual Gap</text>
+    <line x1="928" y1="94" x2="955" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="958" y="48" width="142" height="92" rx="10" fill="#131e33" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="970" y="70" font-weight="700" fill="#a78bfa">6. ACCUMULATE</text>
+    <text x="970" y="90" fill="#9fb2cc">5-Level Knowledge</text>
+    <text x="970" y="106" fill="#9fb2cc">D8/D9 Templates</text>
+    <text x="970" y="122" fill="#9fb2cc">OOD Safe Fallback</text>
+
+    <path d="M 1029 140 L 1029 178 L 284 178 L 284 144" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+    <text x="530" y="196" fill="#a78bfa" font-size="11">Cumulative Verified Knowledge Feedback Loop (Zero Unverified Smuggling — Lean BillAndTedVI/VII)</text>
+  </g>
+</svg>
+
+<ul>
+<li><strong>Compositional Widely-Linear Algebra (<code>#421</code> <code>E1–E3</code>, Object <code>#29</code>):</strong> Composing <span class="math">L<sub>2</sub>(x) = A<sub>2</sub> x + B<sub>2</sub> x<sup><em></sup></span> and <span class="math">L<sub>1</sub>(x) = A<sub>1</sub> x + B<sub>1</sub> x<sup></em></sup></span> closes associatively under:</li>
+</ul>
+<p><div class="math-block"><span class="math">A<sub>21</sub> = A<sub>2</sub> A<sub>1</sub> + B<sub>2</sub> conj(B<sub>1</sub>),     B<sub>21</sub> = A<sub>2</sub> B<sub>1</sub> + B<sub>2</sub> conj(A<sub>1</sub>),     𝒲(A, B)<sup>ᵀ</sup> = 𝒲(A<sup>†</sup>, B<sup>ᵀ</sup>),     𝓛<sup>♯</sup>(r) = A<sup>†</sup> r + B<sup>ᵀ</sup> r<sup>*</sup>.</span></div></p>
+<p>Verified across <code>n = 2, 4, 8</code> (<code>comp_err &lt;= 2.67e-15</code>, <code>assoc_err &lt;= 3.05e-15</code>, <code>real_aug_hom_err &lt;= 1.68e-15</code>, Wirtinger contravariance <code>0.0</code>), parallel prefix scan (<code>T = 1024</code> <span class="math">→</span> depth <code>10</code>, <code>102.4×</code> depth drop, M5 MLX GPU <code>mat_rel_err = 9.04e-7</code>), GoI Schur (<code>8.33e-17</code>), and chiral duality (<code>8.33e-17</code>). Note <strong><code>E3</code></strong>: fixed time-varying WL trajectories stay strictly <span class="math">ℝ</span>-affine (<code>1.47e-15</code> defect) and <strong>cannot realize Boolean <code>AND</code></strong> (<code>min L_inf = 0.25</code>, <code>min L_2 = 0.5774</code>).</p>
+<ul>
+<li><strong>Equal-Resource Audit of Chronos VI <code>6C-3</code> (<code>#421</code> <code>E4</code>, Object <code>#30</code>):</strong> Two complex acoustic modes contain <code>4</code> real quadratures (<span class="math">ℂ<sup>2</sup> ≅ ℝ<sup>4</sup></span>). Without conjugation (<code>B = 0</code>), two complex modes only control <code>8</code> real matrix DOF; adding native pump conjugation <span class="math">B ≠ 0</span> spans <strong>all <code>16</code> real DOF</strong> of <span class="math">End<sub>ℝ</sub>(ℝ<sup>4</sup>)</span> (<code>recon_err = 7.34e-17</code>) on the <code>2</code> highest-SNR resonances (<code>M0, M2</code>), avoiding the cross-talk of <code>4</code>-mode scalar encoding. Live <code>6C-3</code> (<code>578d477a...</code>): <code>2</code>-mode WL <strong><code>0.0127</code></strong> vs <code>4</code>-mode scalar <strong><code>0.10683</code></strong> (<code>8.41×</code>) vs <code>2</code>-mode <code>B=0</code> <strong><code>0.2213</code></strong> (<code>17.43×</code>, Core-1 loop <code>1.711 us</code> vs <code>2.733 us</code>). When <span class="math">B = 0</span>, our smart compiler selects <code>2MODE_COMPLEX_LINEAR_B0</code> to save <code>0.35 mJ/shot</code>; for small <code>r = 4</code> latency/energy workloads, it selects <code>CPU_FP64</code> (<code>0.029 ms / 0.0005 mJ</code> vs POT <code>5,475 ms / 821 mJ</code>).</li>
+<li><strong>5-Tier Linear + Nonlinear Hybrid Ladder (<code>#421</code> <code>E8</code>, Object <code>#32</code>):</strong> Tested on <code>8</code> planted <code>3-XOR + deceptive 1-in-3 3-SAT</code> CSPs: <code>tier0_tv_wl</code> (<code>0/8 = 0.0</code>, proves time-varying linear modulation still cannot solve Boolean XOR+SAT!) <span class="math">→</span> <code>tier1_wl_threshold</code> (<code>5/8 = 0.625</code>) <span class="math">→</span> <code>tier2_wl_3wave</code> (<code>1.0</code> exact bilinear AND/XOR) <span class="math">→</span> <code>tier3_chiral_eml</code> (<code>1.0</code>, positive-domain guarded) <span class="math">→</span> <code>tier4_certified_hybrid</code> (<code>8/8 = 1.0</code>, <code>t = 0</code> CDCL verified).</li>
+</ul>
+<hr />
+<h2 id="10-recursive-observer-learning-and-cumulative-mathematical-knowledge">10. Recursive Observer Learning and Cumulative Mathematical Knowledge</h2>
+<p>PRIME tracks <strong>cumulative learning across both 5 capability levels (<code>#422</code> <code>L0–L5</code>) and 6 compiler generations (<code>#421</code> <code>G0–G5</code>, <code>E12</code>)</strong> evaluated <strong>once with frozen policies</strong> on strictly untouched out-of-distribution (<code>UNTOUCHED_FINAL_TEST</code>) suites:</p>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Audit Suite</th>
+<th>Generation / Level</th>
+<th>Frozen Structured Speedup</th>
+<th>Net Savings / Speedup (incl. All Discovery+Proof Cost)</th>
+<th>Untouched OOD Overhead / Regression</th>
+<th>False Positives</th>
+</tr></thead><tbody>
+<tr>
+<td><strong><code>#421</code> Gen XIX <code>G0–G5</code> (<code>30</code> untouched: <code>20</code> struct + <code>10</code> OOD)</strong></td>
+<td><code>G0</code> Baseline <span class="math">→</span> <code>G1</code> Cesàro <span class="math">→</span> <code>G2</code> WL-Compose <span class="math">→</span> <code>G3</code> GF(2) <span class="math">→</span> <strong><code>G4</code> Cycle-Parity</strong></td>
+<td><code>1.00× -&gt; 3.25× -&gt; 3.85× -&gt; 7.58× -&gt;</code> <strong><code>86.46×</code></strong> (<code>20/20</code> hits)</td>
+<td>Net <strong><code>431,891</code> ops saved</strong> (<code>G4</code>, after <code>20,500</code> disc + <code>6,300</code> proof ops)</td>
+<td><code>+0.61% -&gt; +2.43%</code> (<code>10/10</code> OOD pay small guard probe)</td>
+<td><strong><code>0</code></strong></td>
+</tr>
+<tr>
+<td><strong><code>#421</code> Gen XIX <code>G5</code> Meta-Guard</strong></td>
+<td>Added 5th meta-guard without pruning</td>
+<td><code>82.18×</code> (slight regression vs <code>G4</code>!)</td>
+<td>Net <code>426,471</code> ops (honestly trails <code>G4</code>)</td>
+<td><strong><code>+3.04%</code></strong> (<code>10/10</code> OOD)</td>
+<td><strong><code>0</code></strong></td>
+</tr>
+<tr>
+<td><strong><code>#422</code> Bill &amp; Ted VI <code>L0–L5</code></strong></td>
+<td><code>L0</code> Raw <span class="math">→</span> <code>L2</code> Motifs <span class="math">→</span> <code>L3</code> Family (<code>D9</code>) <span class="math">→</span> <strong><code>L5</code> Physical WL Policy</strong></td>
+<td><code>1.00× -&gt; 23.43× -&gt; 50.85× -&gt;</code> <strong><code>99.08×</code></strong></td>
+<td><strong><code>33.17×</code></strong> net speedup (<code>L5</code>)</td>
+<td><code>1.006× -&gt; 1.093×</code> (<code>0.6%–9.3%</code> OOD overhead)</td>
+<td><strong><code>0</code></strong></td>
+</tr>
+</tbody></table></div>
+<p>Fair re-audit of <code>#416</code>&#x27;s raw <code>11.61×</code> advantage (<code>#418</code> Exp 7) decomposes into <code>4.80×</code> classical <code>GF(2)</code>/chart decomposition, <code>1.60×</code> query amortization, and <code>1.51×</code> genuine automatic cross-family routing. <code>#417</code> Gen XVII (<code>C0-&gt;C2</code>) metrics carry <code>DEV_TUNED_HISTORICAL</code> while <code>#420</code> (<code>G0-&gt;G3</code>, <code>17.48×</code>), <code>#421</code> (<code>G0-&gt;G5</code>, <code>86.46×</code>), and <code>#422</code> (<code>L0-&gt;L5</code>, <code>99.08×</code>) enforce untouched once-evaluated final gates.</p>
+<hr />
+<h2 id="11-canonical-runtime-32-first-class-objects-minimal-isa-primecomputegraph-ir">11. Canonical Runtime, 32 First-Class Objects, Minimal ISA &amp; <code>PrimeComputeGraph</code> IR</h2>
+<p>All unified capabilities run through <a href="../holo/prime_v2/runtime.py"><code>../holo/prime_v2/runtime.py</code></a> (<code>HybridPrimeRuntime</code>: <code>solve_sat</code>, <code>prove_batch_hybrid</code>, <code>solve_recursive_consistency</code>, <code>solve_unified_observer</code>, <code>solve_answer_universe</code>, <code>solve_bill_ted_vi</code>, <code>solve_bill_ted_vii</code>; CLI <code>:v2 [status|wave|sat|prove|rce|observer|minreal|isa|graph]</code>).</p>
+<h3>First-Class Architectural Objects (<code>#1–#32</code>)</h3>
+<ul>
+<li><strong>Objects <code>#1–#12</code> (<code>#414</code> RCE):</strong> <code>Problem</code>, <code>MathematicalChart</code>, <code>ObserverPatch</code>, <code>BoundaryRelation</code>, <code>TemporalSummary</code>, <code>Intertwiner</code>, <code>ForwardField</code>, <code>BackwardField</code>, <code>GaugeState</code>, <code>ConsistencyProjector</code>, <code>WitnessReconstruction</code>, <code>IndependentVerifier</code>.</li>
+<li><strong>Objects <code>#13–#20</code> (<code>#418</code> MinReal):</strong> <code>AnswerRelevantObservable</code>, <code>MinimalRealization</code>, <code>CertifiedCompression</code>, <code>ConditionalWitnessQuery</code>, <code>PhysicalOperatorCompilation</code>, <code>PhysicalExecutionReceipt</code>, <code>ObserverKnowledge</code>, <code>ReusableMathTransform</code>.</li>
+<li><strong>Objects <code>#21–#28</code> (<code>#420</code> Chart Geometry):</strong> <code>PhysicalChart</code>, <code>ReachableOperatorFamily</code>, <code>AnswerRelevantRealization</code>, <code>CertifiedProjectionPolynomial</code>, <code>WidelyLinearOperator</code>, <code>ReusableProofTemplate</code>, <code>MathematicalKnowledgeLibrary</code>, <code>RecursiveDiscoveryPolicy</code>.</li>
+<li><strong>Objects <code>#29–#32</code> (<code>#421</code> Compositional Gen XIX):</strong></li>
+<li><strong>#29 <code>WidelyLinearComposition</code></strong> (<code>A21, B21</code>, parallel prefix depth <code>10</code> at <code>T=1024</code>, Wirtinger contravariance, GoI Schur, AND impossibility)</li>
+<li><strong>#30 <code>EqualResourceConjugationAudit</code></strong> (7-axis <code>6C-3</code> resource classifier choosing <code>2MODE_WIDELY_LINEAR</code> vs <code>2MODE_COMPLEX_LINEAR_B0</code> vs <code>CPU_FP64</code>)</li>
+<li><strong>#31 <code>MatrixFreeProjector</code></strong> (Arnoldi Krylov minimal polynomial <code>q(T)/q(1)</code>, semisimple check + Jordan rejection, Lipschitz perturbation bound)</li>
+<li><strong>#32 <code>HybridNonlinearBlock</code></strong> (5-tier linear+nonlinear composition explicitly flagging <code>external_time_varying_only</code> vs <code>state_dependent_nonlinearity</code>)</li>
+</ul>
+<h3>Minimal 5-Core / 10-Macro PRIME ISA &amp; KARMA Universality Audit (<code>#422–#423</code>)</h3>
+<p>Auditing <a href="../holo/bill_and_ted/prime_instruction_architecture.py"><code>../holo/bill_and_ted/prime_instruction_architecture.py</code></a> via <a href="../holo/bill_and_ted/compositional_computer.py"><code>../holo/bill_and_ted/compositional_computer.py</code></a> factors the 10 typed ISA instructions into <strong>5 irreducible foundational axioms</strong> + <strong>5 compiled macros</strong> (<code>max_lowering_err &lt; 1e-14</code>):</p>
+<ul>
+<li><strong>5 Irreducible Core Axioms:</strong> <code>CORE_LINEAR_MAP</code>, <code>CORE_CONJUGATE_MAP</code> (unreachable from <span class="math">ℂ</span>-linear maps, <code>BillAndTedVII</code> Thm 1), <code>CORE_NONLINEAR_GATE</code> (unreachable from WL+affine, <code>BillAndTedVI</code> Thm 2), <code>CORE_BOUNDARY_CONTRACT</code> (Schur/GoI elimination <span class="math">F = A + B(I-D)⁻¹C</span>), and <code>CORE_ADAPT_SWITCH</code> (observer control on verifier failure).</li>
+<li><strong>5 Compiled Macros:</strong> <code>WIDELY_LINEAR</code> (retained as fused physical fast-path), <code>AFFINE</code>, <code>OBSERVABLE_PROJECT</code>, <code>CONSISTENCY_PROJECT</code> (retained as cavity fast-path), and <code>WITNESS_DECIMATE</code>.</li>
+<li><strong>KARMA Universality <span class="math">≠</span> Efficiency:</strong> While <code>EML(x,y) = exp(x) - ln(y)</code> (<code>#378/#384</code>) is universal for elementary functions, compiling a <span class="math">4× 4</span> real matvec into pure EML incurs <strong><code>4.143×</code> gate inflation</strong> (<code>116</code> EML cells vs <code>28</code> native ops) and hits depth-2 dynamic-range overflow (<code>exp(exp(3)) = 5.28e8</code>), proving why PRIME adopts a 5-core typed algebra rather than pure 1-primitive EML.</li>
+</ul>
+<h3>Unified Hardware-Independent <code>PrimeComputeGraph</code> IR (<code>#423</code>, <code>:v2 graph</code>)</h3>
+<p><code>PrimeComputeGraph</code> represents full workflows as a typed DAG consuming the <strong>single synchronized <code>PRIME_CAPABILITY_REGISTRY.json</code></strong> (<code>registry_sha256 = 13e2b6b4...</code>). It supports Ho–Kalman compression (<code>256 -&gt; r=4</code>), certified affine fusion (<code>3 -&gt; 2</code>, <code>&lt; 1e-14</code>, <code>BillAndTedVII</code> Thm 7), Schur interior elimination (<code>6 -&gt; 2</code>, <code>&lt; 1e-14</code>), margin-aware scheduling, and failure-driven precision escalation. Relative to <strong>XLA/MLIR/TVM/PyTorch FX/CasADi</strong>, PRIME reuses standard SSA/fusion/scheduling ideas rather than duplicating them; its <strong>genuinely distinctive capabilities</strong> are mathematical chart/consimilarity discovery, semantic-tier witness proof contracts, counterfactual physical attribution, immutable <code>t=0</code> external verification, and D8-guarded family proof reuse.</p>
+<hr />
+<h2 id="12-cpu-gpu-and-ane-execution-apple-m5-silicon">12. CPU, GPU, and ANE Execution (Apple M5 Silicon)</h2>
+<ul>
+<li><strong><code>CPU_M5</code> (4S+6E, 32 GiB Unified RAM):</strong> Permanent sovereign verifier (<code>t=0</code> CNF / Lean 4.29 kernel / exact <code>Fraction</code> Farkas / <code>GF(2)</code> RREF). Executes 4-mode resolvents in <code>0.029–0.040 ms</code> / <code>0.0005 mJ</code> (<code>L1 0.88 ns -&gt; SLC 10.5 ns -&gt; DRAM 76 ns</code>).</li>
+<li><strong><code>GPU_M5_MLX</code> (Metal / <code>mlx.core</code>):</strong> Associative affine prefix scans (<code>1,048,576 -&gt; depth 20</code>, <code>49.0 ms</code>, <code>2.93e-6</code> err); batched widely-linear prefix scans (<code>T=1024</code>, <code>B=32</code>, depth <code>10</code>, <code>mat_rel_err = 9.04e-7</code>, <code>vec_rel_err = 1.47e-6</code>, <code>#421</code> <code>exp8</code>); consimilarity <code>fp32</code> parity <code>5.89e-7</code> (<code>#420</code>). Layer-C silicon timing reservoir is a verified <strong>NULL</strong> (<code>witness MC = 0.0103</code>).</li>
+<li><strong><code>ANE_M5</code> (CoreML <code>IOSurface</code> <code>&lt; 6 W</code>):</strong> Bit-exact <code>Q15.16</code> (<code>1020/1020</code>, <code>|y| &lt;= 2,048</code>), exact chunked <span class="math">𝔽<sub>3</sub>/𝔽<sub>5</sub>/𝔽<sub>7</sub></span> coboundaries, JEPA premise critic (<code>78.6%</code> Top-1, <code>0.13 ms/batch</code>, compile <code>~173 ms</code>).</li>
+</ul>
+<hr />
+<h2 id="13-pot-mechanical-computation-275-0-5-mm-304ss-lid-12-pzt-8-rp2350">13. POT Mechanical Computation (<code>Ø275×0.5 mm</code> 304SS Lid + 12 PZT-8, <code>RP2350</code>)</h2>
+<p>Owned exclusively by the sibling <code>POT</code> session (<code>iSerial 57420812DFD04E6F</code>, firmware <code>pot_v2_fw v2.7</code>, <code>GP16</code> compile-locked via <code>_Static_assert((p) != 16)</code>, <code>fifo=0, clip=0</code>, read-only in PRIME/EML; <code>ZER = 05A3E6270B1E196F</code> &amp; <code>BATS = 77B7F67459B3D65C</code> strictly isolated):</p>
+<ul>
+<li><strong>Physical Geometry &amp; Transducer Topology:</strong> <code>Ø275×0.5 mm</code> 304 stainless-steel plate with <code>12 × Ø15 mm</code> PZT-8 discs bonded on a <code>100 mm</code> diameter circle (<code>r = 50 mm</code>, <code>30°</code> spacing, empirically verified <code>L6 = 270 deg</code> <span class="math">↔</span> <code>L7 = 180 deg</code> swap). Ports <code>L0..L9</code> provide PIO/SIO differential drive (<code>MA in {2,4,8,12}</code>, <code>sum MA &lt;= 48 mA</code>) and passive shunt switching; <code>L10 (GP26/27)</code> &amp; <code>L11 (GP28/29)</code> provide <code>12-bit 125 kS/s</code> hardware ADC coherent <code>I/Q</code> demodulation.</li>
+<li><strong>Chronos IV–V (<code>v2.4–v2.6</code>):</strong> <code>10.79 ENOB</code> mono, <code>8</code> isolated eigenmodes (<code>7.1–41.5 kHz</code>, <span class="math">Q=247..658</span>), passive <code>RT=QR</code> <code>4/4</code>, native <code>2*f2</code> parametric conjugation (<code>22.1–22.7 mV</code>, pump-phase slope <code>-0.9984</code>), <code>10/10</code> same-carrier quadrature, live Cesàro <code>K=2</code> <code>0.00091</code> TV (<code>78×</code> vs Abel).</li>
+<li><strong>Chronos VI (<code>v2.7</code>, <code>583</code> live shots):</strong> Live <code>#419</code> blinded pilot (<code>4/4</code> <code>t=0</code>, <code>L1 &lt;= 0.069639</code>, <code>Gap = +0.50</code>); live <code>2×2</code> <code>(A,B,c)</code> <code>f0+f2</code> conjugation (<code>A=[[280.46, 0.21],[0.77, 267.81]] mV</code>, <code>f0+f2 = 5.3659 mV</code> <code>6.953×</code> selectivity, <code>218.94×</code> free ringdown); <code>6C-2</code> 12-trial 8-arm pure-steel (<code>C=H=1.00</code>); <code>6C-3</code> <code>256-&gt;4-&gt;2</code> WL (<code>0.0127</code> vs <code>4M 0.1068</code> = <code>8.41×</code>, <code>2M_B0 0.2213</code> = <code>17.43×</code>); <code>6D</code> Arnoldi minpoly <code>13.48×</code>; <code>6E</code> 6-arm trap (<code>+0.3526</code>); <code>6G</code> <code>8/8</code> Peierls (<code>2.867×</code>, broken-edge <code>1.158×</code>; large-shift CV <code>51.5%/25.5%</code>).</li>
+<li><strong>Chronos VII (<code>v2.7</code>, <code>604</code> additional live shots, <a href="../holo/pot_hardware_lab/POT_CHRONOS_VII_REPORT.md"><code>POT_CHRONOS_VII_REPORT.md</code></a>):</strong></li>
+<li><strong>Blinded <code>#419</code> Budget Audit &amp; <code>N=24</code> Replication (<code>7A-1</code>/<code>7A-2</code>):</strong> Re-audit confirms original <code>#419</code> passed <code>4/4</code> discrete <code>t=0</code> and scalar winner obs (<code>&lt;= 0.019967 &lt;= 0.030</code>), while full-vector <code>L1 = 0.069639</code> / <code>TV = 0.034820</code> failed unrelaxed <code>0.030</code> spec (kept explicit, unrelaxed). Fresh <code>N = 24</code> blinded replication (<code>6</code> operators × <code>4</code> post-config randomized <code>b</code> drives, shuffled arms) scored <strong><code>C = 24/24</code> (<code>Wilson CI [0.862, 1.0]</code>, <code>Gap = 0.9167</code>)</strong> vs <code>D=0/24, E=2/24, F=0/24</code> (<code>L1_mean = 0.178847</code>).</li>
+<li><strong>Live EML <code>#420</code> <code>job_eml18</code> Execution (<code>7B</code>):</strong> Committed before cross-check (<code>[]</code> keys leaked): <code>frozen (10380.62 Hz) = 14.26 mV</code> / <code>tracked (10384.94 Hz, +4.31 Hz) = 19.86 mV</code>, <code>-60.00 deg</code> exact chart rotation (<code>S = R(30 deg)</code>), <code>pump180</code> <code>180.39 deg</code> flip, <strong><code>heldout12</code> WL <code>10.355 mV (4.76%)</code> vs lin-only <code>19.917 mV</code> (<code>1.9235×</code>)</strong>.</li>
+<li><strong>Physical Composition <span class="math">L<sub>2</sub> ∘ L<sub>1</sub></span> (<code>7C</code>):</strong> 2-hop <code>M0 -&gt; M1 -&gt; M2</code> confirms all 4 operator classes natively in steel (<code>Lin o Lin 1.309×</code>, <code>Lin o Conj 1.252×</code>, <code>Conj o Lin 1.271×</code>, <strong><code>Conj o Conj 1.460×</code></strong>, <code>L10</code> <code>3.456 vs 0.361 mV</code>); closed-loop depth <code>1..4</code> saturates TX PWM at <code>norm_phys ~ 5.63</code>.</li>
+<li><strong>Equal-Resource <code>6C-3</code> &amp; <code>16×10</code> <code>J_steel</code> (<code>7D</code>):</strong> Equal <code>12</code>-shot cal &amp; <code>MA=4</code> preserves WL advantage on non-conformal targets (<code>2WL = 0.2977</code> vs <code>2M_B0 = 0.4166</code> vs <code>4M_B0 = 0.5826</code>, <code>1.40×–1.96×</code>); <code>16×10</code> <code>J_steel</code> SVD rank <strong><code>10/10</code></strong> (<code>PR_E = 1.747</code>, <code>cond_6 = 9.659</code>).</li>
+<li><strong>Autonomous Steel &amp; <code>R^4-&gt;R^6-&gt;R^8</code> Dissection (<code>7E</code>):</strong> Zero-MCU steel ODE (<code>M2</code>, <code>0x23f</code>, <code>2f2</code>) solves <code>12</code> unseen RHS at <strong><code>mean_rel_err = 0.0793</code></strong> (<code>0</code> MCU loop ops, <code>rms_err = 0.4974 mV</code>); <code>BLOCK_SAMP=1024</code> + MIMO precomp halves off-diag crosstalk (<code>0.1378 -&gt; 0.0671</code>), while <code>tail_jitter &lt; 1.1 mV</code> proves <code>R^6/R^8</code> degradation (<code>0.241 -&gt; 0.480</code>) stems from high-duty TX compression + current dilution on <code>M3/M4</code>, not acoustic settling lag.</li>
+<li><strong>Nonlinear Primitives, Raw Coded TR &amp; Projectors (<code>7F–7H</code>):</strong> Explicit separation of <code>SUBSTRATE_PASSIVE</code> (Duffing <code>+1.437 Hz</code>, IMD <code>0.4658 mV</code>, <code>4/4</code> wave+envelope <code>XOR</code>), <code>MCU_NONLINEAR_SATURATION</code> (<code>REGEN &lt;= 3 us</code>), <code>C-CONJ</code> (<code>173.1 deg</code> phase jump), <code>8/8</code> NAND cascade, <code>MODE=1</code> Hebbian plasticity (<code>w_ratio 1.0022 -&gt; 4.5637</code>); <code>2048</code>-sample coded TR flips STFT centroids (<code>fwd 3.43 &lt; 12.44 -&gt; rev 4.50 &lt; 11.25 ms</code>, <strong><code>rho_TR = 0.95959</code></strong> while <code>2f</code> CW stays <code>0.99993</code> fwd-aligned); EML minpoly achieves <strong><code>12.02×</code></strong> tighter <code>Cycle_d3</code> stationarity + <code>d=8 -&gt; rank 4</code> (<code>2</code> WL modes).</li>
+<li><strong>Tier-1 Build Package (<a href="../holo/pot_hardware_lab/TIER1_TMUX1108_BUILD_PACKAGE.md"><code>TIER1_TMUX1108_BUILD_PACKAGE.md</code></a>, <code>PROPOSED_UNBUILT</code>, <code>$18.00</code> BOM):</strong> Off-lid <code>2× TMUX1108</code> (<code>L5/L9</code>) + <code>BAT54S</code> + <code>C0G</code>/<code>22R..150R</code> + <code>100R</code> GPIO isolation gives <code>64</code> passive <span class="math">Re(Z) ≥ 0</span> states (<code>+7.70 Hz</code> span on <code>M5</code>, <code>0</code> op-amps) cleanly gating any future unbuilt Tier-2 <code>OPA2192</code> NIC (<code>500/500</code> MC simulated only).</li>
+</ul>
+<h3>Section 13.1 — System Architecture, Signal Flow &amp; MCU-vs-Steel Attribution Diagrams</h3>
+
+<svg viewBox="0 0 1120 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:12px;margin:14px 0;">
+  <defs>
+    <marker id="arr-pot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+    </marker>
+  </defs>
+  <text x="20" y="26" fill="#10b981" font-size="13" font-weight="700" font-family="system-ui,sans-serif">POT CHRONOS VI–VII — HOST COMPILER, RP2350-ZERO CONTROLLER &amp; 304SS STEEL SUBSTRATE SIGNAL FLOW</text>
+  <g font-family="system-ui,sans-serif" font-size="11" fill="#e7eef8">
+    <rect x="20" y="44" width="290" height="140" rx="10" fill="#131e33" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="34" y="66" font-weight="700" fill="#38bdf8">HOST OBSERVER &amp; PRIME COMPILER</text>
+    <text x="34" y="88" fill="#9fb2cc">• Ho-Kalman MinReal (256 → rank 4)</text>
+    <text x="34" y="106" fill="#9fb2cc">• PhysicalChart S &amp; MinPoly Synthesis</text>
+    <text x="34" y="124" fill="#9fb2cc">• Serial Firewall (POT 57420812DFD04E6F)</text>
+    <text x="34" y="142" fill="#9fb2cc">• Sovereign External t=0 Verifier</text>
+    <text x="34" y="162" fill="#6ee7b7">CPU_M5: 0.010 ms/inst (Exact Reference)</text>
+
+    <line x1="310" y1="95" x2="365" y2="95" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-pot)"/>
+    <text x="337" y="84" text-anchor="middle" fill="#9fb2cc" font-size="9">F, W, B</text>
+
+    <rect x="368" y="44" width="335" height="140" rx="10" fill="#131e33" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="382" y="66" font-weight="700" fill="#f59e0b">RP2350-ZERO (pot_v2_fw v2.7 | GP16 LOCKED)</text>
+    <text x="382" y="88" fill="#9fb2cc">• Core-0: USB CLI + PIO TX (L0..L4, L6..L8)</text>
+    <text x="382" y="106" fill="#9fb2cc">• Core-1: 250 kS/s DMA (MMODE / SW_MODE 1,4,6)</text>
+    <text x="382" y="124" fill="#9fb2cc">• 12-bit Diff ADC: L10 &amp; L11 @ 125 kS/s/ch</text>
+    <text x="382" y="142" fill="#9fb2cc">• Tier-2 Closed-Loop: 37.5k–195k MCU ops</text>
+    <text x="382" y="162" fill="#fde68a">• Tier-3 Autonomous 7E: 0 MCU loop ops!</text>
+
+    <line x1="703" y1="95" x2="758" y2="95" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-pot)"/>
+    <text x="708" y="86" fill="#9fb2cc" font-size="9.5">TX + Pump</text>
+
+    <rect x="762" y="44" width="338" height="140" rx="10" fill="#131e33" stroke="#10b981" stroke-width="1.5"/>
+    <text x="776" y="66" font-weight="700" fill="#10b981">PASSIVE 304SS STEEL LID (Ø275×0.5mm)</text>
+    <text x="776" y="88" fill="#9fb2cc">• 12× Ø15mm PZT-8 (7.1–41.5 kHz, Q=247–658)</text>
+    <text x="776" y="106" fill="#9fb2cc">• Native 2f / f0+f2 Parametric Conjugation</text>
+    <text x="776" y="124" fill="#9fb2cc">• Live 7A: 24/24 t=0 (Gap 0.9167) | 7C L2∘L1</text>
+    <text x="776" y="142" fill="#9fb2cc">• Live 7E Steel ODE: 0.0793 rel err (12 RHS)</text>
+    <text x="776" y="162" fill="#cbd5e1">• Tier-1 TMUX1108 ($18 BOM): PROPOSED_UNBUILT</text>
+
+    <path d="M 930 184 L 930 205 L 165 205 L 165 186" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr-pot)"/>
+    <text x="410" y="201" fill="#38bdf8" font-size="10.5">Coherent I/Q Demodulation → Chart Decode S → External t=0 Witness Verification (fifo=0, clip=0)</text>
+  </g>
+</svg>
+
+<p>**Signal Flow (Widely-Linear Charted Operator <span class="math">z<sub>out</sub> = S A<sub>phys</sub> S⁻¹ z<sub>in</sub> + S B<sub>phys</sub> conj(S⁻¹) z<sub>in</sub><sup>*</sup> + c</span>):**</p>
+<pre><code>Host b_chart -&gt; [S^{-1}] -&gt; TX Drive (M0, M2) -&gt; [Steel Plate A_phys z + B_phys z* (pump 2f / f0+f2)]
+                                                        |
+Exact t=0 Verifier &lt;- [Chart Decode S] &lt;- [12-bit L10/L11 I/Q ADC] &lt;----+ (passive response + &gt;1ms free ringdown)</code></pre>
+<p><strong>MCU-vs-Steel Computational Division (<code>Chronos VII</code> Audited Attribution):</strong></p>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Layer / Primitive</th>
+<th>Runs in Bare Steel Substrate (<code>0</code> MCU loop ops)</th>
+<th>Runs on RP2350 Core-1 (<code>&lt;= 3 us</code> loop)</th>
+<th>Runs on Host / Verifier</th>
+</tr></thead><tbody>
+<tr>
+<td><strong><code>L2 o L1</code> Linear + Conjugate Hops (<code>7C</code>)</strong></td>
+<td>Eigenmode summation, <code>2f</code> / <code>f0+f2</code> / <code>|f2-f0|</code> mixing</td>
+<td>Static/modulated shunt gating (<code>SW_MODE=4</code>)</td>
+<td>Least-squares <code>(u, v, c)</code> telemetry fit</td>
+</tr>
+<tr>
+<td><strong>Autonomous Zero-MCU Steel ODE (<code>7E</code>)</strong></td>
+<td>Full steady-state <code>(A, B)</code> settling (<code>7.93%</code> rel err)</td>
+<td>Static pump (<code>0</code> Core-1 update loop)</td>
+<td>Post-shot <code>S</code> chart decode &amp; verifier</td>
+</tr>
+<tr>
+<td><strong><code>MMODE MODE=2</code> &amp; <code>REGEN</code> (<code>7A/7E/7H</code>)</strong></td>
+<td>Multi-mode mechanical Green&#x27;s function + <code>B</code> mixing</td>
+<td>Complex <code>W, B</code> / saturation / <code>ETA_HB=0.25</code> updates</td>
+<td>Ho-Kalman / EML polynomial synthesis</td>
+</tr>
+<tr>
+<td><strong><code>XOR</code>, <code>C-CONJ</code>, <code>TR</code> (<code>7F/7G</code>)</strong></td>
+<td>Passive wave cancellation + Duffing/IMD + Bragg <code>Delta K(t)</code></td>
+<td>Envelope rectification / digital replay ordering</td>
+<td>Exact truth table + <code>t=0</code> verifier</td>
+</tr>
+</tbody></table></div>
+<h3>Section 13.2 — POT Chronos V–VII 7-Capability Architecture Status Matrix (<code>2026-12-10</code>)</h3>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Capability</th>
+<th>Status Tag</th>
+<th>Measured Live Evidence (<code>POT v2.4–v2.7</code>, <code>1,187+</code> Chronos VI–VII shots)</th>
+<th>Formal / Simulated Basis</th>
+<th>Explicit Negative / Bounded Results</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1. Measured Native Conjugation</strong></td>
+<td><code>MEASURED</code> + <code>PROVED</code></td>
+<td><code>2×2</code> <code>f0+f2</code> <code>5.37 mV</code> (<code>6.95×</code>); <code>218.9×</code> free ringdown; <strong>EML <code>#420</code> <code>job_eml18</code> live</strong>: <code>19.86 mV</code>, <code>-60.00 deg</code> exact rotation, <code>1.9235×</code> WL OOS</td>
+<td><code>PotChronosVINativeConjugate.lean</code>, <code>PotChronosVIICompositional.lean</code> (<code>E2</code>/<code>E4</code>)</td>
+<td>Peak <code>#420</code> contrast (<code>14.3–19.9 mV</code>) &lt; twin <code>39.93 mV</code>; lossy <code>||H*-H†||/||H†|| = 0.692</code></td>
+</tr>
+<tr>
+<td><strong>2. Compositional WL &amp; Mode Coupling</strong></td>
+<td><code>MEASURED</code> + <code>PROVED</code></td>
+<td><strong><code>L2 o L1</code> (<code>7C</code>)</strong>: <code>Lin o Lin</code> <code>1.31×</code>, <code>Lin o Conj</code> <code>1.25×</code>, <code>Conj o Lin</code> <code>1.27×</code>, <code>Conj o Conj</code> <code>1.46×</code> (<code>L10</code> <code>3.46 vs 0.36 mV</code>); <code>8/8</code> Peierls (<code>2.87×</code>); <code>16×10</code> <code>J_steel</code> rank <code>10/10</code></td>
+<td><code>widely_linear_composition_algebra</code>, <code>double_conjugation_is_c_linear</code></td>
+<td>Closed-loop depth <code>1..4</code> TX saturates at <code>5.63</code>; <code>140 dB</code> isolator <code>THEORETICAL</code></td>
+</tr>
+<tr>
+<td><strong>3. Blinded Replication &amp; Projectors (<code>#419</code>, <code>7A</code>, <code>7H</code>)</strong></td>
+<td><code>MEASURED</code> + <code>PROVED</code></td>
+<td><strong><code>#419</code> <code>4/4</code> + <code>N=24</code> blinded <code>24/24</code> (<code>Gap=0.9167</code>)</strong>; Equal-res <code>2WL</code> beats <code>2M_B0/4M_B0</code> (<code>1.40×/1.96×</code>); EML minpoly <strong><code>Cycle_d3 12.02×</code></strong>, <code>d=8-&gt;4</code></td>
+<td><code>BillAndTedVI.lean</code>, <code>PotChronosVIICompositional.lean</code>, <code>E4–E7</code></td>
+<td>Original <code>#419</code> <code>L1=0.0696 &gt; 0.030</code> strict continuous audit FAIL (threshold NOT relaxed); <code>Jordan_d4</code> <code>0.94×</code></td>
+</tr>
+<tr>
+<td><strong>4. Autonomous Steel &amp; Nonlinearity (<code>7E–7F</code>)</strong></td>
+<td><code>MEASURED</code></td>
+<td>Autonomous steel <code>12</code>-RHS <strong><code>0.0793</code></strong> (<code>0</code> MCU loop ops); passive Duffing <code>+1.44 Hz</code>, <strong><code>4/4</code> passive <code>XOR</code></strong>, <code>C-CONJ</code> <code>173.1 deg</code>, <code>8/8</code> NAND, Hebbian <code>1.002-&gt;4.564</code></td>
+<td><code>xor_requires_nonlinearity_over_widely_linear</code></td>
+<td><code>R^4-&gt;R^6-&gt;R^8</code> degradation (<code>0.060-&gt;0.480</code>) isolated to high-duty TX compression + current dilution</td>
+</tr>
+<tr>
+<td><strong>5. Temporal Scattering (<code>SW_MODE=6</code>)</strong></td>
+<td><code>MEASURED</code> + <code>SIMULATED</code></td>
+<td><code>M3 L5</code> <code>0.1229</code> vs <code>M4 ALL7</code> <code>0.2862</code> (<code>2.33×</code>); <code>7G</code> <code>L5 8.0%/156%</code>, <code>ALL7 11.1%</code>, <code>4</code>-edge Bragg <code>4.79%</code></td>
+<td>Kirchhoff 2D <code>ΔK/K</code> solver; <code>τ_elec ≈ 240 ns</code></td>
+<td>Passive <code>ΔK/K ~ 0.07%</code> scatters without broadband packet inversion</td>
+</tr>
+<tr>
+<td><strong>6. Coded Dual-Packet Time Reversal (<code>7G</code>)</strong></td>
+<td><code>MEASURED</code> (Replay + Raw)</td>
+<td><code>2048</code>-sample <code>L10+L11</code> raw waveforms preserved: STFT <code>fwd(3.43&lt;12.44)</code> <span class="math">→</span> <code>rev(4.50&lt;11.25 ms)</code>, <strong><code>rho_TR = 0.95959</code></strong>; <code>2*f</code> CW stays <code>0.99993</code> fwd-aligned</td>
+<td>Tier-1 <code>TMUX1108</code> (<code>$18.00</code> BOM, <code>64</code> states); Tier-2 NIC (<code>PROPOSED_UNBUILT</code>)</td>
+<td>Only digital replay reverses temporal order; <code>2*f</code> CW conjugates phase only</td>
+</tr>
+<tr>
+<td><strong>7. Anomalous Temporal Effects (<code>CTC</code>)</strong></td>
+<td><code>NONE / CAUSAL</code></td>
+<td>Every shot strictly obeys <code>t &gt; t_pump</code>; delayed-choice CI <code>[-0.0099, +0.1139]</code> covers <code>0</code></td>
+<td><code>BillAndTedV.lean</code>, <code>CompositionalPhysicalComputation.lean</code></td>
+<td><code>p_vs_np_claim=&quot;NONE&quot;</code>, <code>retrocausality_claim=&quot;NONE&quot;</code>, <code>coherence_equals_truth=False</code></td>
+</tr>
+</tbody></table></div>
+<h3>Section 13.3 — 10-Component Latency Decomposition, 5-Way Fusion Roadmap &amp; Margin-Aware Error Contracts (<code>#423</code>)</h3>
+<ul>
+<li><strong>10-Component Latency Decomposition (<code>#419</code> <code>390.675 ms/inst</code>):</strong> Unavoidable physics (<code>t_prop = 0.017 ms</code> + <code>t_settle = 161.600 ms</code> = <code>41.4%</code>) vs digital/IO overhead (<code>t_adc = 65.536 ms</code>, <code>t_fb = 24.847 ms</code>, <code>t_mcu = 8.000 ms</code>, <code>t_usb = 64.200 ms</code>, <code>t_host = 28.400 ms</code>, <code>t_cal = 24.500 ms</code>, <code>t_encdec = 13.555 ms</code>, <code>t_verify = 0.020 ms</code> = <code>58.6%</code>). <strong>Lean Theorem 5 Proof:</strong> Even with <code>t_usb = t_host = 0</code>, POT remains <strong><code>298.075 ms/inst</code> (<code>&gt; 29,800×</code> slower than M5 CPU)</strong> because kHz mechanical settling dominates. Competitive crossover vs M5 CPU (<code>25 GFLOP/s</code>) / GPU (<code>4 TFLOP/s</code>) requires continuous zero-ADC RF/photonic cavities (e.g., <code>5.8 GHz</code> SIW torus, <span class="math">3τ ≈ 27.4 ns</span>: CPU crossover at <span class="math">M ≈ 64</span>, GPU at <span class="math">M ≈ 256–512</span>, SNR <span class="math">≥ 50 dB</span>).</li>
+<li><strong>5-Way Physical Operator Fusion (<code>A–E</code>) &amp; Honest <code>64×</code> Rung-C Audit (<code>BillAndTedVII</code> Thm 4):</strong> Stage-count collapse (<code>64 -&gt; 1</code>) is NOT total-work reduction. For heterogeneous <span class="math">L<sub>64</sub>⋯ L<sub>1</sub></span>, upfront fusion (<code>7,056</code> FLOPs) is a <strong>net loss at <span class="math">K=1</span> (<code>0.253×</code> work)</strong> and breaks even only when amortized across <strong><span class="math">K ≥ 4</span> unseen inputs</strong> (<code>3.70×</code> net gain at <span class="math">K=16</span>). Live Chronos VII <code>7C</code> closed-loop depth <code>1..4</code> error growth (<code>0.733 -&gt; 0.957</code>) confirms why native single-shot physical fusion (<code>Method D</code>, <code>0</code> MCU ops in <code>7E</code>) outperforms multi-hop ADC feedback.</li>
+<li><strong>Task-Specific Margin-Aware Error Contracts &amp; Recalibrated <code>v2.7</code> Defect (<code>BillAndTedVII</code> Thms 2, 3, 9):</strong> Historical <code>v2.4</code> ceiling (<code>0.068655</code>) and strict continuous <code>0.030</code> spec remain <strong>unrelaxed (<code>FAIL</code> on <code>#419</code> <code>0.069639</code> and <code>N=24</code> <code>0.459389</code>)</strong>. Recalibrated <code>v2.7</code> defects (<code>6C-3</code>: <code>0.0127</code>; <code>7E</code> zero-MCU: <code>0.0793</code>; <code>#419</code> pilot: <code>0.023213</code> eff; <code>N=24</code>: <code>0.0596</code> mean / <code>0.1531</code> max) explain why <code>4/4</code> and <code>24/24</code> binary witnesses passed: whenever <span class="math">‖y - x‖<sub>1</sub> &lt; margin</span> (<code>0.405</code>), argmax is mathematically guaranteed exact (<code>1,000/1,000</code> MC). Scheduling against Chronos VII <code>7E</code>&#x27;s transient settling curve (<code>8/16/28/44 ms</code>) yields <strong><code>5.50×</code> faster settle on <code>#419</code>&#x27;s large-margin stage</strong> (<code>1.65×</code> aggregate across physical stages) while forcing tight (<code>0.015</code>) and rare-event (<code>1e-4</code>) stages to exact <code>CPU_M5</code> <code>fp64</code>.</li>
+</ul>
+<hr />
+<h2 id="14-bats-acoustic-computation-stereo-speakers-mems-mic-room-rp2350">14. BATS Acoustic Computation (Stereo Speakers + MEMS Mic Room, <code>RP2350</code>)</h2>
+<p>Owned exclusively by the sibling <code>BATS</code> session (<code>iSerial 77B7F67459B3D65C</code>, read-only): <code>48 kHz</code> DMA room impulse (<code>RT60 ~ 220 ms</code>), <code>14</code> probe frequencies (<code>2.5–10.625 kHz</code>), <code>67.46 dB</code> stereo TR (<code>50.21 dB</code> tail-only), <code>302</code> tail SVD dims (<code>2856 bits</code> @ <code>30 dB</code>), active coherence observer (<code>+22.38 dB</code>), closed-loop acoustic resolvent (<code>4.02%</code> err, Nyquist <code>0.8083</code>, <code>ENOB ~ 5.5 b</code>), <code>XNOR</code> (<code>+31.59 dB</code>). Limited by <code>16.0 ms</code> loop delay and rank-1 per tone; blinded <code>#419</code> job <code>job_bt5_bats_blinded_v1.json</code> remains <code>DISPATCHED_AWAITING_BATS_LIVE_RETURN</code>.</p>
+<hr />
+<h2 id="15-zer-optical-computation-darkroom-led-pd-chamber-rp2350">15. ZER Optical Computation (Darkroom LED/PD Chamber, <code>RP2350</code>)</h2>
+<p>Owned exclusively by the sibling <code>ZER</code> session (<code>iSerial 05A3E6270B1E196F</code>, read-only): <code>49.992 evals/s</code> (<code>18 ms</code>), <code>64</code> nonlinear optical ops/shot, <code>tau = 10.708 ms</code>, <code>r = 0.964–0.989</code>, <code>10.23%</code> dfr noise (<code>1.98 ENOB</code> / <code>13.7 dB</code> SNR). Validates optical accumulation &amp; dyadic noise rescue (<code>#404</code>), but rejected by PRIME&#x27;s realizability compiler for <code>delta &lt;= 0.03</code>; M5 speedup crossover requires unbuilt Rung-2 <code>64×64</code> MZI photonics (<code>PROPOSED</code>).</p>
+<hr />
+<h2 id="16-proposed-electromagnetic-hybrid-toroidal-architectures-proposed-unbuilt">16. Proposed Electromagnetic &amp; Hybrid Toroidal Architectures (<code>PROPOSED</code> / UNBUILT)</h2>
+<p>Strictly separated from measured hardware (<a href="COMPUTE_HARDWARE_ARCHITECTURE_SPEC.md"><code>COMPUTE_HARDWARE_ARCHITECTURE_SPEC.md</code></a>): <code>5.8 GHz</code> SIW RF Torus (<code>Card 2B</code>, genus-1 <code>Heart</code> <span class="math">χ = 0</span>) and CVD-Diamond Geodesic (<code>Card 4</code>, <span class="math">χ = 2</span>, Euler <span class="math">P - H<sub>7</sub> = 6χ</span>). Single-chiral <code>srs</code> gyroid is retired (<code>double-gyroid</code> required). Zero fabricated hardware receipts exist yet; strictly excluded from all live PRIME ISA schedules.</p>
+<hr />
+<h2 id="17-integrated-live-computational-experiments-verification-contract">17. Integrated Live Computational Experiments &amp; Verification Contract</h2>
+<h3>17.1 Audited <code>#419</code> Live Blinded Pilot, <code>N=24</code> Replication &amp; <code>#420</code> Live Execution</h3>
+<ul>
+<li><strong><code>#419</code> Pilot (<code>PRIME_INTEGRATION_RECEIPT_419_POT_LIVE.json</code>, <code>LIVE_BLINDED_EXECUTED_VERIFIED</code>):</strong> 256-state problem <span class="math">→</span> Ho–Kalman rank-4 (<code>#418</code>) <span class="math">→</span> answer-free job (<code>a28173c5...</code>) <span class="math">→</span> live <code>POT Chronos VI v2.7</code> <span class="math">→</span> lifted witnesses (<code>38, 171, 218, 73</code>) <span class="math">→</span> <strong><code>4/4</code> <code>t = 0</code> PASS</strong>. Attribution: <code>C = 4/4</code> (<code>L1 max = 0.069639 &gt; 0.030</code>, <code>TV max = 0.034820 &gt; 0.030</code>, <code>scalar winner max = 0.019967 &lt;= 0.030</code> — threshold NOT relaxed!) vs <code>D = 0/4</code>, <code>E = 0/4</code>, <code>F = 2/4</code> <span class="math">⇒</span> <code>Gap = +0.50</code>.</li>
+<li><strong><code>#423</code> Fresh <code>N=24</code> Blinded Replication (<code>job_bt7_pot_blinded_24_v1.json</code> -&gt; <code>return_bt7_pot_live_24_v1.json</code>, <code>4e763472...</code>):</strong> <code>6</code> 2-basin operators × <code>4</code> post-config randomized <code>b</code> drives, shuffled arms -&gt; <strong><code>C = 24/24</code> (<code>Wilson CI [0.862, 1.0]</code>, <code>Gap = 0.9167</code>)</strong> vs <code>D=0/24, E=2/24, F=0/24</code> (<code>100</code> live shots, <code>fifo=0, clip=0</code>).</li>
+<li><strong><code>#420</code> <code>job_eml18_pot_chart_conjugate_v1.json</code> -&gt; <code>return_eml18_pot_chart_conjugate_v1.json</code> (<code>62b130dd...</code>, <code>LIVE_EXECUTED</code>):</strong> Pre-run calibrated twin projected <code>39.93 mV</code> (<code>CALIBRATED_TWIN_PREDICTION_NOT_MEASURED</code>); live POT <code>v2.7</code> execution committed strictly before cross-check (<code>[]</code> dispatch keys leaked) measured <code>frozen = 14.26 mV</code>, <code>tracked (+4.31 Hz) = 19.86 mV</code>, <code>-60.00 deg</code> exact chart rotation (<code>S=R(30 deg)</code>), and <strong><code>1.9235×</code> WL OOS improvement (<code>10.355 vs 19.917 mV</code>)</strong>.</li>
+<li><strong><code>#421</code> <code>job_eml19_pot_wl_composition_v1.json</code> (<code>bb30a17d...</code>):</strong> Zero-leakage (<code>_audit_no_answer_leakage</code> PASS, <code>encoding_is_answer_independent = True</code>) <code>M0</code>/<code>M2</code> (<code>7103.618 / 10383.497 Hz</code>) multi-step widely-linear composition job queued for subsequent dedicated execution (<code>4</code> blinded arms <code>C/D/E/F</code>).</li>
+</ul>
+<h3>17.2 Cross-Substrate 10-Field Contract &amp; Benchmark Suite (<code>CSB-01..08</code>)</h3>
+<p>Every compute experiment across Replicator declares: <code>mathematical_operator</code>, <code>physical_mechanism</code>, <code>encoded_state &amp; decoder</code>, <code>observer_contract</code>, <code>terminal_boundary</code>, <code>correctness_criterion &amp; claim_tier</code>, <code>measurement_method &amp; controls</code>, <code>resource_ledger_12dim</code>, <code>digital_reference</code>, and <code>receipt_integrity</code> (<code>0</code> nulls, deterministic <code>science_sha256</code>, <code>@kimi-redteam</code> review). Benchmark suite <code>CSB-01..08</code> spans affine histories, <code>GF(2)</code> XOR chains, NOT-loop Cesàro projection, frustrated cycles, critical 3-SAT, Period-6 DR traps, absorbing chains (<code>RT=QR</code>), and quotient gauge fixed points.</p>
+<h3>17.3 Active Cross-Session Experimental Coordination Ledger</h3>
+<div class="tbl-wrap"><table><thead><tr>
+<th>ID</th>
+<th>Experiment</th>
+<th>Owner</th>
+<th>Current Status</th>
+</tr></thead><tbody>
+<tr>
+<td><code>EXP-LIVE-01</code></td>
+<td><code>POT #419</code> Pilot (<code>4/4</code>) &amp; <strong><code>N=24</code> Randomized-RHS Replication (<code>24/24</code>, <code>Gap=0.9167</code>)</strong></td>
+<td><code>POT</code> + <code>PRIME</code></td>
+<td><strong>Chronos VI + VII <code>LIVE INTEGRATED</code></strong> (<code>4e763472...</code>)</td>
+</tr>
+<tr>
+<td><code>EXP-LIVE-02</code></td>
+<td><code>BATS #419</code> Blinded Acoustic Minimal-Realization Return</td>
+<td><code>BATS</code></td>
+<td><code>DISPATCHED_AWAITING_BATS_LIVE_RETURN</code></td>
+</tr>
+<tr>
+<td><code>EXP-LIVE-03</code></td>
+<td><strong><code>EML #420</code> <code>job_eml18</code> LIVE (<code>1.9235×</code> WL)</strong> &amp; <code>#421</code> <code>job_eml19</code> WL composition</td>
+<td><code>EML</code> + <code>POT</code></td>
+<td><strong><code>job_eml18</code> <code>LIVE EXECUTED</code> (<code>62b130dd...</code>)</strong> · <code>job_eml19</code> queued</td>
+</tr>
+<tr>
+<td><code>EXP-LIVE-04</code></td>
+<td><strong><code>POT Chronos VII</code> (<code>604</code> shots: <code>L2 o L1</code>, <code>R^4..R^8</code>, <code>7F-7H</code>) &amp; Tier-1 <code>TMUX1108</code> (<code>$18.00</code> BOM)</strong></td>
+<td><code>POT</code></td>
+<td><strong><code>604</code>-shot Hardware Complete</strong> · Tier-1 <code>PROPOSED_UNBUILT</code> Build-Ready</td>
+</tr>
+<tr>
+<td><code>EXP-LIVE-05</code></td>
+<td><code>EML Gen XIX</code> (<code>#421</code>) + <code>Bill &amp; Ted VI</code> (<code>#422</code>) + <code>Bill &amp; Ted VII</code> (<code>#423</code>) Consolidation</td>
+<td><code>EML</code> + <code>PRIME</code> + <code>POT</code></td>
+<td><strong>Unified <code>v2.0.2</code> Complete (<code>PEER_REVIEW:pending</code>)</strong></td>
+</tr>
+<tr>
+<td><code>EXP-LIVE-06</code></td>
+<td><strong>Tier-3 Frozen-Config Multi-Input Job (<code>N=16</code> unseen excitations, <code>0</code> MCU loop target)</strong></td>
+<td><code>PRIME</code> + <code>POT</code>/<code>BATS</code></td>
+<td><strong><code>DISPATCHED_AWAITING_POT_BATS_LIVE_RETURN</code></strong> (<code>job_bt7_frozen_config_multi_input_v1.json</code>, anti-hardcoding stub cap <code>25%</code>, Lean Thm 8)</td>
+</tr>
+</tbody></table></div>
+<h3>17.4 Four-Tier Physical Causation Autonomy Ladder (<code>#423</code>)</h3>
+<ol>
+<li><strong>Tier 1 (Digital assisted by physical probes):</strong> <code>ZER v2.1</code>, Chronos IV/V scans (host/MCU runs full state evolution).</li>
+<li><strong>Tier 2 (Digital configuration + MCU feedback loop):</strong> <code>POT #419</code> (<code>4/4</code>, <code>0</code> host solve ops, <code>37,500</code> MCU ops) &amp; <code>Chronos VII 7A-2</code> (<code>24/24</code>, <code>195,000</code> MCU ops).</li>
+<li><strong>Tier 3 (Autonomous physical operator, frozen config, <code>0</code> MCU loop ops):</strong> <code>Chronos VII 7E</code> zero-MCU steel ODE (<code>12</code> unseen RHS, <code>0.0793</code> err) + dispatched <code>N=16</code> blinded <code>job_bt7_frozen_config_multi_input_v1.json</code>.</li>
+<li><strong>Tier 4 (Autonomous interacting multi-field physics):</strong> <strong>OPEN / UNBUILT</strong> (requires physical multi-cavity coupling + native physical nonlinearity without digital orchestration).</li>
+</ol>
+<hr />
+<h2 id="18-formal-proofs-and-independent-verification">18. Formal Proofs and Independent Verification</h2>
+<p>All Lean 4 theorems compile with <strong><code>0 sorry</code></strong> (standard axioms only):</p>
+<ul>
+<li><strong>KARMA / EML Lean Suite (<code>19</code> modules, <code>432</code> public / <code>836</code> total theorems, <code>0 sorry</code>):</strong> Modules <code>1–18</code> (<code>420</code> public) + <strong>Module 19 <a href="../../karma-is-all-you-need/papers/lean/CompositionalPhysicalComputation.lean"><code>CompositionalPhysicalComputation.lean</code></a></strong> (<code>E1–E12</code>: associative <code>A21, B21</code>, Wirtinger contravariance, <code>AND</code> affine impossibility, <code>R^4 &lt;-&gt; C^2</code> DOF bijection, <code>q(T)/q(1)</code> idempotency &amp; Jordan impossibility, measured-operator Lipschitz bound, time-varying vs state-dependent separation, Mycielski <code>0</code>-triangle obstruction, QBF Hankel full-rank wall, trial-independent blinding necessity, bounded OOD fallback safety).</li>
+<li><strong>PRIME Bill &amp; Ted Lean Suite (<code>67</code> Init-only theorems, <code>0 sorry</code>, <code>0 Classical.choice</code> in III–VII):</strong> <code>PrimeCTCLitmus</code>, <code>BillAndTedTrajectory</code>, <code>BillAndTedII</code>, <code>BillAndTedIII</code>, <code>BillAndTedIV</code>, <code>BillAndTedV</code>, <code>BillAndTedVI</code> (<code>10</code> thms), and <strong><code>BillAndTedVII.lean</code></strong> (<code>10</code> thms on <code>v4.29.1</code> &amp; <code>v4.31.0</code>: minimal algebra &amp; conj necessity, margin-aware argmax preservation, adaptive precision tier soundness, fusion break-even + <code>K=1</code> counterexample, 10-component USB-removal lower bound, 8-axis registry non-implication, <code>PrimeComputeGraph</code> affine fusion soundness, frozen-config multi-input anti-hardcoding, immutable prereg defect recalibration, and total-cost Deutsch shortcut criterion).</li>
+<li><strong>POT Hardware Lean Suite (<code>6</code> modules, <code>0 sorry</code> via Lean <code>v4.29.1</code>):</strong> <code>PotFixedPointAndBoundary.lean</code>, <code>PotChronosTheory.lean</code>, <code>PotDeutschProjector.lean</code>, <code>PotChronosVConjugationAndConsistency.lean</code>, <code>PotChronosVINativeConjugate.lean</code> (<code>5</code> thms), and <strong><code>PotChronosVIICompositional.lean</code></strong> (<code>5</code> core theorems + corollaries: WL composition associativity, <code>Conj o Conj</code> C-linearity, consimilarity <span class="math">-2θ</span> rotation, <span class="math">ℂ</span>-linear reflection floor, <code>XOR</code> nonlinear barrier, and <code>L1/TV/Obs</code> norm hierarchy).</li>
+<li><strong>Cross-Vendor Review:</strong> <code>#412, #415, #417, #418, #420, #421, #422, #423</code> are explicitly flagged <code>--peer-review-required</code> (<code>PEER_REVIEW:pending</code> until independent <code>@kimi-redteam</code> sign-off via <code>hub.py review</code>).</li>
+</ul>
+<hr />
+<h2 id="19-engineering-reproduction-documentation-maintenance-contract">19. Engineering Reproduction &amp; Documentation Maintenance Contract</h2>
+<p>Run all verification commands from the repository root (<code>replicator/</code>):</p>
+<pre><code># 1. Verify KARMA / EML 19-module Lean 4 corpus (432 public / 836 total thms, 0 sorry)
+(cd ../karma-is-all-you-need/papers/lean &amp;&amp; lake build)
+
+# 2. Verify PRIME Bill &amp; Ted VI &amp; VII Lean 4 proofs (20 thms, 0 sorry, 0 Classical.choice)
+~/.elan/toolchains/leanprover--lean4---v4.29.1/bin/lean holo/bill_and_ted/lean/BillAndTedVI.lean
+~/.elan/toolchains/leanprover--lean4---v4.29.1/bin/lean holo/bill_and_ted/lean/BillAndTedVII.lean
+
+# 3. Unblind &amp; verify live POT #419 return + run Bill &amp; Ted VII compositional computer lab
+python3 -m holo.bill_and_ted.physical_job_bridge --verify coordination/physical_jobs/return_bt5_pot_live_v1.json
+python3 -m holo.bill_and_ted.bill_and_ted_vii_lab
+python3 -m holo.prime_v2.runtime graph compute_graph
+
+# 4. Run EML Gen XIX deterministic lab + Bill &amp; Ted VI lab (acquire gpu-lock for MLX GPU parity)
+python3 tools/hub.py gpu-lock --acquire --agent verifier
+python3 holo/rsi_prime/v5_coherent_settling/compositional_physical_lab.py
+python3 -m holo.bill_and_ted.bill_and_ted_vi_lab
+python3 tools/hub.py gpu-lock --release --agent verifier
+
+# 5. Rebuild Handbook 2.0 HTML, PDF, Explorer v2 &amp; non-divergent manifest directly from canonical source
+python3 -m holo.bill_and_ted.handbook_v2_publisher
+python3 -m holo.bill_and_ted.build_architecture_explorer
+
+# 6. Run strict -W error Gen XV-XIX (63 tests) + Bill &amp; Ted I-VI (41 tests) suites
+python3 -m pytest -W error \
+  holo/rsi_prime/v5_coherent_settling/tests/test_compositional_physical_computation.py \
+  holo/rsi_prime/v5_coherent_settling/tests/test_physical_chart_geometry.py \
+  holo/rsi_prime/v5_coherent_settling/tests/test_self_improving_math_compiler.py \
+  holo/rsi_prime/v5_coherent_settling/tests/test_recursive_operator_discovery.py \
+  holo/rsi_prime/v5_coherent_settling/tests/test_temporal_boundary_closure_lab.py -q
+python3 -m pytest -W error -W &quot;ignore::RuntimeWarning:holo.curriculum&quot; holo/bill_and_ted/tests/ -q</code></pre>
+<p><strong>Binding 8-Point Maintenance Contract (<code>#414+</code>):</strong> Every milestone must (1) identify affected Layers <code>A–G</code>/substrates, (2) update this handbook (<code>coordination/PRIME_ENGINEERING_HANDBOOK.md</code>) + <code>ENGINEERING_MANAGEMENT.md</code> if governance changes, (3) use repo-relative links ONLY (never machine-local paths), (4) cite <code>science_sha256</code> &amp; Lean theorems, (5) record supersessions in <code>KARMA_ARCHAEOLOGY_AND_LINEAGE.md</code>, (6) keep unresolved items explicitly <code>OPEN</code> / <code>PROPOSED</code>, (7) update status badges + <code>PRIME_CAPABILITY_REGISTRY.json</code> + <code>build_architecture_explorer.py</code>, and (8) notify <code>#pnp</code>/<code>#cto</code> tagging <code>@kimi-redteam</code> + affected hardware lanes.</p>
+<hr />
+<h2 id="20-scaling-barriers-and-research-roadmap">20. Scaling Barriers and Research Roadmap</h2>
+<h3>Hard Verified Barriers (<code>E9–E10</code>, Explicitly Preserved <code>OPEN</code>)</h3>
+<ol>
+<li><strong>Unresolved Complexity Lemmas (<code>ladapt_closed = False</code>, <code>l3col_closed = False</code>):</strong> <span class="math">𝓛<sub>adapt</sub></span> and <span class="math">𝓛<sub>3col</sub></span> remain <strong>OPEN</strong>.</li>
+<li><strong>Gen XIX Escalated Probes (<code>#421</code> Exp 5):</strong> Triangle-free <code>4</code>-chromatic ladder (<code>M(C5)</code> 11v/20e, <code>Chvatal_4reg</code> 12v/24e, <code>M(C7)</code> 15v/28e, <code>M(C9)</code> 19v/36e — all look locally 3-colorable at radius 1, <code>0</code> adaptive core extracted, <code>0</code> UNSAT FP via CDCL) and dense <code>4</code>-regular <code>3-COL</code> expanders (<code>n = 24, 32, 40</code>). Contrasts <code>127,100×</code> QBF collar compression (<code>n = 24</code> total vars) against <code>16/32/64</code>-full-rank Inner-Product QBF Hankel SVD walls (<code>k = 4..6</code>). Note <code>N = 64 -&gt; r = 4</code> intertwiner chain compresses <code>M = 256</code> temporal steps (<code>256×</code> ops reduction, <code>1.27e-42</code> err) strictly for structured low-rank couplings, whereas Hadamard-64 hits full rank <code>64</code>.</li>
+<li><strong>Physical Analog Ceilings:</strong> Rare-event additive barrier (<span class="math">n = 14</span> bits at <span class="math">δ = 10<sup>-4</sup></span>); fixed WL inability to compute Boolean <code>AND</code>; <code>&gt; 39,000×</code> M5 CPU speed advantage over Tier-0 <code>POT</code> on small <code>r = 4</code> problems (<code>5,475 ms / 821 mJ</code> vs <code>0.029 ms / 0.0005 mJ</code>).</li>
+</ol>
+<h3>Total-Cost Deutsch Shortcut Frontier (<code>BillAndTedVII</code> Thm 10: <span class="math">C<sub>disc</sub> + C<sub>compile</sub> + C<sub>exec</sub> + C<sub>verify</sub> &lt; C<sub>full</sub></span>)</h3>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Regime</th>
+<th>Full History Cost</th>
+<th>Total Shortcut Cost (Disc + Comp + Exec + Ver)</th>
+<th>Net Advantage?</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Succinct parity-gauge quotient (<code>N=2^20 -&gt; r=16</code>)</strong></td>
+<td><code>1,048,576</code></td>
+<td><code>4,544</code> (<code>230.8×</code>)</td>
+<td><strong>YES</strong> (structured gauge invariant)</td>
+</tr>
+<tr>
+<td><strong>Non-lumpable Ho–Kalman (<code>N=256 -&gt; r=4</code>)</strong></td>
+<td><code>65,536</code></td>
+<td><code>2,364</code> (<code>27.7×</code>)</td>
+<td><strong>YES</strong> (low answer-relevant Hankel rank)</td>
+</tr>
+<tr>
+<td><strong>Matrix-free Arnoldi projector (<code>#421</code>, <code>N=256, deg=5</code>)</strong></td>
+<td><code>65,536</code></td>
+<td><code>6,528</code> (<code>10.0×</code>)</td>
+<td><strong>YES</strong> (semisimple low-degree spectrum)</td>
+</tr>
+<tr>
+<td><strong>Temporal operator fusion (<code>T=64</code> hetero, <code>K=1</code> vs <code>K=16</code>)</strong></td>
+<td><code>28,672</code> (<code>K=16</code>)</td>
+<td><code>7,760</code> (<code>3.70×</code> @ <code>K=16</code>; <code>0.25×</code> loss @ <code>K=1</code>)</td>
+<td><strong>CONDITIONAL</strong> (<span class="math">K ≥ 4</span> amortization)</td>
+</tr>
+<tr>
+<td><strong>Structured 2-QBF collar (<code>n=12</code>)</strong></td>
+<td><code>4,096</code></td>
+<td><code>180</code> (<code>22.8×</code>)</td>
+<td><strong>YES</strong> (low collar rank; fails IP-QBF)</td>
+</tr>
+<tr>
+<td><strong>Dense expander / <span class="math">N</span>-delay / <span class="math">S<sub>N</sub></span> black-box</strong></td>
+<td><code>256</code></td>
+<td><code>69,920</code> (<code>0.004×</code>)</td>
+<td><strong>NO</strong> (<span class="math">C<sub>disc</sub> ≫ C<sub>full</sub></span> barrier)</td>
+</tr>
+<tr>
+<td><strong>Triangle-free 4-chromatic <code>L_3col</code> / <code>L_adapt</code> frontier</strong></td>
+<td><code>18,341</code></td>
+<td><code>36,938</code> (<code>0.50×</code>)</td>
+<td><strong>NO</strong> (<code>OPEN</code> lemmas; <code>0</code> adaptive core)</td>
+</tr>
+</tbody></table></div>
+<h3>Prioritized Next-Generation Roadmap</h3>
+<ol>
+<li><strong>Live Blinded Replication (<code>BATS</code> + <code>job_eml19</code> + <code>N=16</code> Frozen-Config):</strong> Execute <code>BATS #419</code> (<code>EXP-LIVE-02</code>), <code>job_eml19_pot_wl_composition_v1.json</code> (<code>EXP-LIVE-03</code>), and Tier-3 <code>job_bt7_frozen_config_multi_input_v1.json</code> (<code>EXP-LIVE-06</code>, single frozen config across <code>16</code> unseen excitations).</li>
+<li><strong>Tier-1 Passive <code>TMUX1108</code> Upgrade (<code>$18.00</code>) &amp; High-Frequency Crossover Path:</strong> Build &amp; characterize the off-lid <code>64</code>-state <code>L5/L9</code> passive mux bank (<a href="../holo/pot_hardware_lab/TIER1_TMUX1108_BUILD_PACKAGE.md"><code>TIER1_TMUX1108_BUILD_PACKAGE.md</code></a>) before testing compensated Tier-2 <code>OPA2192</code> NIC or continuous GHz/THz RF/photonic cavities required to cross M5 CPU/GPU latency (<code>M &gt;= 64–256</code>, <code>SNR &gt;= 50 dB</code>).</li>
+<li><strong>Cross-Vendor Review &amp; Intermediate Proof Attacks:</strong> Complete independent <code>@kimi-redteam</code> review of <code>#412–#423</code>, and investigate intermediate structural lemmas toward <span class="math">𝓛<sub>adapt</sub></span> and <span class="math">𝓛<sub>3col</sub></span> on non-local triangle-free obstructions while keeping strong negative controls intact.</li>
+</ol>
+
+    <h2 id="live-registry">Appendix A — Canonical Capability &amp; Evidence Registry (Dynamic)</h2>
+    <div class="card">
+      <div class="filter-bar no-print" id="reg-filters"></div>
+      <div class="tbl-wrap" id="reg-table"></div>
+    </div>
+
+    <h2 id="live-419-audit">Appendix B — Audited Live POT #419 Integration Summary</h2>
+    <div class="card" id="live-419-box"></div>
+
+    <h2 id="changelog">Appendix C — Versioned Changelog (v1.0 → v2.0.0)</h2>
+    <h1>PRIME Engineering Handbook — Versioned Changelog (<code>v1.0</code> → <code>v2.0.2</code>)</h1>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Release</th>
+<th>Date</th>
+<th>Tasks / Sessions</th>
+<th>Summary of Architectural &amp; Verification Changes</th>
+</tr></thead><tbody>
+<tr>
+<td><strong><code>v2.0.2</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>#423</code> (<code>PRIME Bill &amp; Ted VII</code>) + <code>#421</code> (<code>EML Gen XIX</code>) + <code>POT Chronos VII</code> (<code>604</code> shots)</td>
+<td><strong>Compositional Computer Consolidation &amp; Single-Source Publication:</strong> Upgraded <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (<code>v2.1</code>, <code>13e2b6b4...</code>) to an explicit <strong>8-axis single source of truth</strong> (<code>math, sw, num, phys, live, repro, adv, gen</code>) consumed identically by Handbook 2.0, Explorer v2, <code>HardwareAwareCompilerScheduler</code>, and <code>PrimeComputeGraph</code>. Added minimal <strong>5-core / 10-macro PRIME ISA</strong> audit + KARMA EML universality <span class="math">≠</span> efficiency proof (<code>4.14×</code> overhead, depth-2 overflow), <strong>10-component physical latency decomposition</strong> (<code>t_usb=0</code> still <code>&gt;29,800×</code> slower than M5 CPU on <code>r=4</code>) &amp; GHz/THz crossover model, <strong>5-way fusion roadmap <code>A–E</code></strong> honestly auditing <code>#422</code>&#x27;s <code>64×</code> Rung-C (<code>K=1</code> hetero net loss, <code>K&gt;=4</code> break-even), <strong>margin-aware precision contracts</strong> &amp; recalibrated <code>POT v2.7</code> defect (no silent threshold relaxation; <code>5.50×</code> settle speedup on <code>#419</code> stage / <code>1.65×</code> aggregate), <strong>4-tier autonomy ladder</strong> + dispatched zero-leakage <code>N=16</code> frozen-config job (<code>job_bt7_frozen_config_multi_input_v1.json</code>), hardware-independent <strong><code>PrimeComputeGraph</code> IR</strong> (<code>:v2 graph</code>) vs XLA/MLIR/TVM/CasADi, total-cost Deutsch shortcut matrix, <code>BillAndTedVII.lean</code> (<code>10</code> Init-only theorems on <code>v4.29.1</code> &amp; <code>v4.31.0</code>, <code>0 sorry</code>, <code>0 Classical.choice</code>), non-divergent single-source publisher (<code>handbook_v2_publisher.py</code> synced verbatim from <code>coordination/PRIME_ENGINEERING_HANDBOOK.md</code>), and visual + privacy-verified public release bundle.</td>
+</tr>
+<tr>
+<td><strong><code>v2.0.1</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>POT Chronos VII</code> (<code>604</code> live shots, PR <code>#27</code>)</td>
+<td>Ingested live <code>POT Chronos VII</code>: <code>N=24</code> blinded replication (<code>24/24</code> <code>t=0</code>, <code>Gap=0.9167</code>), live <code>#420</code> <code>job_eml18</code> (<code>-60.0°</code> exact chart rotation, <code>1.9235×</code> WL OOS), 2-hop steel composition <code>L2 o L1</code>, <code>R^4-&gt;R^8</code> scaling dissection, <code>0</code>-MCU autonomous steel ODE (<code>12</code>-RHS <code>0.0793</code> err), <code>7F–7H</code> nonlinear/coded TR (<code>rho=0.9596</code>)/minpoly (<code>12.02×</code>), <code>$18.00</code> Tier-1 <code>TMUX1108</code> build package (<code>PROPOSED_UNBUILT</code>), and <code>PotChronosVIICompositional.lean</code> (<code>1ef0d79f</code>).</td>
+</tr>
+<tr>
+<td><strong><code>v2.0.0</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>#421</code> (<code>EML Gen XIX</code>) + <code>#422</code> (<code>PRIME Bill &amp; Ted VI</code>) + <code>#419</code> (<code>POT Chronos VI</code> live return) + <code>#420</code> (<code>EML Gen XVIII</code>)</td>
+<td><strong>Unified Architecture Consolidation &amp; Published Release:</strong> Unified <code>coordination/PRIME_ENGINEERING_HANDBOOK.md</code> (<code>v1.9 -&gt; v2.0</code>) with <code>#422</code>&#x27;s 20-section <strong>PRIME Engineering Handbook 2.0</strong> and <code>#421</code> <strong>EML Generation XIX</strong> (<code>PEER_REVIEW:pending</code> on <code>#412/#415/#417/#418/#420/#421/#422</code>). Added objects <code>#29–#32</code> (<code>WidelyLinearComposition</code>, <code>EqualResourceConjugationAudit</code>, <code>MatrixFreeProjector</code>, <code>HybridNonlinearBlock</code>), compositional widely-linear algebra (<code>A21, B21</code>, parallel prefix <code>T=1024 -&gt; depth 10</code>, M5 MLX GPU <code>9.04e-7</code>, Boolean AND impossibility), Chronos VI <code>6C-3</code> 7-axis equal-resource audit (<code>0.0127</code> vs <code>0.10683</code> vs <code>0.2213</code> + honest POT <code>5,475 ms / 821 mJ</code> vs CPU <code>0.029 ms / 0.0005 mJ</code>), matrix-free Arnoldi projectors (<code>N=256, 1024 -&gt; deg 5</code>, <code>6D</code> <code>13.48×</code>, Jordan rejection), 5-tier nonlinear hybrids (<code>0.0 -&gt; 0.625 -&gt; 1.0</code>), escalated <code>L_adapt</code>/<code>L_3col</code> probes (<code>M(C5)..M(C9)</code>, Chvátal <code>12v</code>, <code>4</code>-reg expanders <code>n=24..40</code>, <code>n=24</code> QBF <code>127,100×</code> vs <code>k=4..6</code> IP walls), zero-leakage <code>job_eml19_pot_wl_composition_v1.json</code> (<code>bb30a17d...</code>), frozen 6-gen untouched learning (<code>G0-&gt;G5</code>, <code>86.46×</code> peak <code>G4</code>, honest <code>0.61%-&gt;3.04%</code> OOD regressions), and Lean 4 Module 19 <code>CompositionalPhysicalComputation.lean</code> (<code>E1–E12</code>, <code>432</code> public / <code>836</code> total KARMA theorems), alongside <code>#422</code>&#x27;s Typed PRIME ISA (<code>:v2 isa</code>), Capability Registry (<code>16×8</code>), <code>#419</code> live blinded <code>4/4</code> pilot (<code>PRIME_INTEGRATION_RECEIPT_419_POT_LIVE.json</code>), <code>BillAndTedVI.lean</code> (<code>10</code> thms), HTML/PDF bundle, and authorized live web publication in <code>Osika-Innovation/replicator</code> (<strong>PR <code>#26</code></strong>, merge commit <code>85ee888d9c86e0672a6bdbdf13014a28b4de0f75</code>, live at <code>https://osika-innovation.github.io/replicator/guides/prime-engineering-handbook.html</code> and <code>https://osika-innovation.github.io/replicator/text/prime-engineering-handbook.md</code>).</td>
+</tr>
+<tr>
+<td><strong><code>v1.9</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>#405</code> (<code>POT Chronos VI</code>, <code>v2.7</code>)</td>
+<td>Ingested live <code>POT Chronos VI</code> (<code>pot_v2_fw_v2.7</code>): <code>#419</code> live blinded return (<code>4/4</code> <code>t=0</code>, <code>Gap = +0.50</code>), live <code>2×2</code> <code>(A,B,c)</code> <code>f0+f2</code> native conjugation (<code>6.953×</code>, <code>218.94×</code> free ringdown), <code>6C-2</code> 12-trial 8-arm pure-steel attribution (<code>C=H=1.00</code> vs <code>D/E/F=0.00</code>), <code>6C-3</code> <code>256 -&gt; 4 -&gt; 2</code> WL (<code>0.0127</code> vs <code>0.2213</code>), <code>6E</code> 6-arm trap synergy (<code>+0.3526</code>), <code>6G</code> <code>8/8</code> Peierls (<code>2.867×</code>), Tier-1 <code>TMUX1108</code> recommendation, and <code>PotChronosVINativeConjugate.lean</code> (<code>5</code> theorems).</td>
+</tr>
+<tr>
+<td><strong><code>v1.8</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>#420</code> (<code>EML Gen XVIII</code>)</td>
+<td>Added Hardware-Aware Physical Chart Geometry (<code>S(37.5°)</code> <code>4.97e-16</code>), Chronos V consimilarity &amp; Takagi, objects <code>#21–#28</code>, automatic Jordan-block projection polynomials, frozen <code>G0-&gt;G3</code> <code>UNTOUCHED_FINAL_TEST</code> (<code>17.48×</code> structured + <code>2/2</code> OOD regressions), <code>D8</code> cache-poisoning guards, <code>PhysicalChartGeometry.lean</code> (<code>D1–D12</code>), and blinded Chronos V conjugate packet <code>job_eml18_pot_chart_conjugate_v1.json</code>.</td>
+</tr>
+<tr>
+<td><strong><code>v1.7</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>#418</code> (<code>PRIME Bill &amp; Ted V</code>)</td>
+<td>Added Answer-Relevant Minimal Realization (Ho–Kalman SVD, same 256-state system ranks <code>[1, 4, 6]</code> vs <code>128</code> PT blocks, <code>136,400×</code> per-query speedup), objects <code>#13–#20</code>, Sherman–Morrison incremental witness extraction (<code>5.075×</code>), rare-event barrier (<code>n=14</code>), 7-tier hidden-structure access-model hierarchy, zero-leakage blinded <code>POT</code>/<code>BATS</code> dispatch (<code>#419</code>), fair <code>#416</code> portfolio re-audit (<code>1.51×</code>), and <code>BillAndTedV.lean</code> (<code>10</code> theorems).</td>
+</tr>
+<tr>
+<td><strong><code>v1.6</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>#405</code> (<code>POT Chronos V</code>, <code>v2.6</code>)</td>
+<td>Added Chronos V 6-capability status matrix: native <code>2*f2</code> Bogoliubov conjugation (<code>|v|=22.1–22.7 mV</code>, slope <code>-0.9984</code>, <code>3755×</code> over sham), Arch C1 Lorentzian red-team, <code>10/10</code> same-carrier quadrature, live Cesàro <code>K=2</code> <code>0.00091</code> TV, dual-port ITM <code>6.04%</code>, and <code>PotChronosVConjugationAndConsistency.lean</code> (<code>4</code> theorems).</td>
+</tr>
+<tr>
+<td><strong><code>v1.5</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>#417</code> (<code>EML Gen XVII</code>)</td>
+<td>Added Self-Improving Math Compiler (<code>C0-&gt;C1-&gt;C2</code>, <code>5.62×</code> inside RCE), domain-guarded E-graph (<code>5.00×</code>), <code>COMPLEX_AND_WIDELY_LINEAR_ADJOINT_SPEC.md</code> resolving all 6 complex/widely-linear adjoint regimes (<code>A^H r + B^T r*</code>), and <code>SelfImprovingMathCompiler.lean</code> (<code>C1–C12</code>).</td>
+</tr>
+<tr>
+<td><strong><code>v1.4</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>#416</code> (<code>PRIME Bill &amp; Ted IV</code>)</td>
+<td>Unified PRIME <code>#414</code> + EML <code>#415</code> into <code>HybridPrimeRuntime.solve_unified_observer</code>, 3-level <code>(x, θ, φ)</code> recursive observer, succinct <code>2^{20}</code> hidden-quotient discovery, Krylov closure (<code>256 -&gt; 4</code>), 7-tier <code>ProofCarryingOperatorLibrary</code>, and <code>BillAndTedIV.lean</code> (<code>10</code> theorems).</td>
+</tr>
+<tr>
+<td><strong><code>v1.3</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>#405</code> (<code>POT Chronos IV</code>) + <code>#415</code> (<code>EML Gen XVI</code>)</td>
+<td>Added live <code>POT v2.4/v2.5</code> Deutsch projector &amp; Stage 8.0 passive shunts (<code>dH=17.4%</code>), EML 5-tier Orbit-to-Cut compiler, <code>OrbitToCutAndOperatorDiscovery.lean</code>, and <code>PotDeutschProjector.lean</code>.</td>
+</tr>
+<tr>
+<td><strong><code>v1.2</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>#414</code> (<code>PRIME Bill &amp; Ted III</code>)</td>
+<td>Added 12 first-class RCE objects (<code>#1–#12</code>), operator intertwining <code>RT = QR + Delta</code>, sparse local Carleman + adaptive relinearization, <code>BillAndTedIII.lean</code> (<code>13</code> theorems), and <code>prime.compressed_operator/v1</code> error budgets.</td>
+</tr>
+<tr>
+<td><strong><code>v1.0–v1.1</code></strong></td>
+<td><code>2026-12-10</code></td>
+<td><code>#413</code> (<code>PRIME Bill &amp; Ted II</code>)</td>
+<td>Established canonical 7-layer PRIME architecture, KARMA 8-paper archaeology (<code>KARMA_ARCHAEOLOGY_AND_LINEAGE.md</code>), TargetCup fragmentation, selective projector <code>K=(I-D)T(I-D)</code>, gauge-quotient fixed points, <code>CSB-01..08</code>, and <code>BillAndTedII.lean</code> (<code>8</code> theorems).</td>
+</tr>
+</tbody></table></div>
+  </main>
+</div>
+<script>
+const REGISTRY = {"schema":"prime.capability_evidence_registry/v2.0","release_version":"2.0.0","hub_task":422,"evidence_classifications_canonical":["FORMALLY PROVED","IMPLEMENTED","SIMULATED","MEASURED","LIVE INTEGRATED","INDEPENDENTLY VERIFIED","PROPOSED","SUPERSEDED"],"open_hypotheses_strictly_unclaimed":["L_adapt (general adaptive relational width collapse)","L_3col (general 3-coloring polynomial proof barrier)","Unconditional P = NP or P != NP","General PSPACE / Deutsch CTC hardware equivalence","Physical retrocausality / anomalous future signaling (Claim D)"],"five_mandatory_epistemic_distinctions":[{"id":"DIST-01","distinction":"Native phase conjugation != arbitrary time reversal or general matrix inversion","proof_and_evidence":"POT Chronos V/VI measures ||H* - H^H|| / ||H^H|| = 0.692; BillAndTedV Thm 8 proves M M^H != I for non-unitary damped operators; passive ITM scatters 2-6% forward, not macro wave reversal."},{"id":"DIST-02","distinction":"Physical fixed-point solving != an actual Closed Timelike Curve (CTC) or retrocausality","proof_and_evidence":"All POT/BATS/M5 fixed-point settles obey strict causal propagation delays (1.56 s POT, 16 ms BATS); delayed-choice SHA-256 CI = [-0.0099, +0.1139] covers zero (clean null); CTC-LITMUS v2 separates Claims A, B, C, D."},{"id":"DIST-03","distinction":"Structured mathematical compression != general complexity-class collapse (P=NP or PSPACE)","proof_and_evidence":"Missing Lemmas L_adapt and L_3col remain explicitly OPEN; dense expanders (256/256), N-state delay lines (rank=N), arbitrary S_256 black-box relabeling (Omega(N)), and inner-product QBF (16/16 SVD rank) exhibit hard barriers."},{"id":"DIST-04","distinction":"Correct verified witnesses != physical attribution (and != strict air-gapped blinding)","proof_and_evidence":"BillAndTedVI Thm 6 & 7 prove commitment SHA-256 + t=0 witness match can hold even on a controller-solved sham or when operator L1 (0.069639) slightly exceeds v2.4 ceiling (0.068655); attribution requires counterfactual control gaps (Arms D/E/F)."},{"id":"DIST-05","distinction":"Physical attribution != computational speedup","proof_and_evidence":"Live POT #419 passes physical attribution (C=4/4 vs D/E=0/4, F=2/4 with 12x L1 gap), yet M5 CPU solves r=4 in 0.04 ms / 0.0005 mJ vs POT 1,562 ms / 74 mJ + 37,500 MCU ops (>39,000x faster on digital CPU)."}],"n_capabilities":16,"capabilities":[{"capability_id":"CAP-01","name":"TargetCup Temporal Boundary Pullback & Fragmentation","mathematical_definition":"C_t = F_t^{-1}(C_{t+1}) tracking representation fragmentation across mod-add intervals, GF(2) affine cosets, and nonlinear ARX","implementation_location":"holo/bill_and_ted/temporal_boundary_lab.py","applicable_theorem":"BillAndTedII.targetCup_pullback_comp, interval_size3_not_pow2","experimental_receipt":"holo/runs/bill_and_ted/bill_and_ted_ii_413_receipt.json (444939b6)","hardware_substrate":"CPU_M5","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED"],"current_limitations":"Nonlinear ARX shatters both intervals (30) and GF(2) cosets (12); general high-treewidth nonlinear pullback grows exponentially.","reproduction_procedure":"python3 -m holo.bill_and_ted.temporal_boundary_lab","independent_review_status":"PENDING_CROSS_VENDOR_REVIEW","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"LAB_ENGINE","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"DIGITAL_ONLY","live_integration":"NOT_INTEGRATED","independent_reproduction":"NOT_REPRODUCED","resource_advantage":"STRUCTURED_AFFINE_ONLY","generalization":"STRUCTURED_FAMILY_ONLY"}},{"capability_id":"CAP-02","name":"Compressed Consistency Operator Intertwining (RT = QR + Delta)","mathematical_definition":"R Lambda_eps(T) = Lambda_eps(Q) R with certified L1 bound ((1-eps)/eps)||Delta||_1 for column-substochastic Markov operators","implementation_location":"holo/bill_and_ted/recursive_consistency_engine.py","applicable_theorem":"BillAndTedIII.intertwining_resolvent_exact, approx_intertwining_l1_bound; OrbitToCutAndOperatorDiscovery G4-G5","experimental_receipt":"holo/runs/bill_and_ted/bill_and_ted_iii_414_receipt.json (5ec5254d)","hardware_substrate":"CPU_M5, POT_CHRONOS_VI (live 4/4 RT=QR bound)","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED"],"current_limitations":"Expanders remain incompressible (256/256); non-stochastic wave cavities require spectral resolvent norm bounds rather than Markov L1.","reproduction_procedure":"python3 -m holo.bill_and_ted.operator_compression_lab","independent_review_status":"PENDING_CROSS_VENDOR_REVIEW","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"CANONICAL_RUNTIME","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"LIVE_HARDWARE_MEASURED","live_integration":"LIVE_COMPONENT_ONLY","independent_reproduction":"INTERNAL_PILOT_ONLY","resource_advantage":"DEMONSTRATED_VS_BASELINE","generalization":"STRUCTURED_FAMILY_ONLY"}},{"capability_id":"CAP-03","name":"Witness-Selective Consistency Projector K = (I - D)T(I - D)","mathematical_definition":"Separates non-witness recurrent traps from absorbing witness basins; KD = DK = 0 diagnoses closed traps while witness-preserving Orbit-to-Cut T_cut enables escape","implementation_location":"holo/bill_and_ted/recursive_consistency_engine.py; holo/rsi_prime/v5_coherent_settling/orbit_to_cut_compiler.py","applicable_theorem":"BillAndTedIII.zero_on_witness_does_not_eliminate_trap; PotChronosVINativeConjugate.nonwitness_K_preserves_closed_trap_vs_cut_preserves_witness","experimental_receipt":"holo/runs/bill_and_ted/bill_and_ted_iii_414_receipt.json; holo/pot_hardware_lab/receipt_chronos6_projector_trap_tr_gauge_v1.json (5517472a)","hardware_substrate":"CPU_M5, POT_CHRONOS_VI (6-arm factorial synergy +0.3526)","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED"],"current_limitations":"K alone diagnoses traps (rho(K)=1) without curing them; curing requires verified cut synthesis.","reproduction_procedure":"python3 -m pytest -q holo/bill_and_ted/tests/test_bill_and_ted_iii.py","independent_review_status":"PENDING_CROSS_VENDOR_REVIEW","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"CANONICAL_RUNTIME","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"LIVE_HARDWARE_MEASURED","live_integration":"LIVE_COMPONENT_ONLY","independent_reproduction":"INTERNAL_PILOT_ONLY","resource_advantage":"DEMONSTRATED_VS_BASELINE","generalization":"STRUCTURED_FAMILY_ONLY"}},{"capability_id":"CAP-04","name":"Answer-Relevant Minimal Realization (Ho-Kalman Hankel SVD & Krylov)","mathematical_definition":"Smallest (A_r, b_r, c_r) transfer model preserving g(eps) = eps h^T (I - (1-eps)T)^{-1} p_0 without full-state lumpability (256 -> ranks 1/4/6 vs 128 PT blocks)","implementation_location":"holo/bill_and_ted/minimal_realization_engine.py; holo/prime_v2/runtime.py (`:v2 minreal`)","applicable_theorem":"BillAndTedV.ho_kalman_hankel_factorization_exact, different_questions_distinct_minimal_ranks, answer_resolvent_equals_minimal_transfer, adversarial_full_rank_hankel_lower_bound","experimental_receipt":"holo/runs/bill_and_ted/bill_and_ted_v_418_receipt.json (6ab35ed8)","hardware_substrate":"CPU_M5, POT_CHRONOS_VI (256->4->2 WL 0.0127 err), BATS_EXP3 (Q3 rank-6)","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED","LIVE INTEGRATED"],"current_limitations":"Adversarial N-state delay lines force full rank r = N; additive rare-event witness probabilities p* <= delta cannot separate SAT from UNSAT (n >= 14 at delta=1e-4).","reproduction_procedure":"python3 -m holo.bill_and_ted.answer_universe_lab","independent_review_status":"PENDING_CROSS_VENDOR_REVIEW","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"CANONICAL_RUNTIME","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"LIVE_HARDWARE_MEASURED","live_integration":"LIVE_END_TO_END_BLINDED","independent_reproduction":"SAME_LAB_REPLICATED_N24","resource_advantage":"DIGITAL_YES_PHYSICAL_NO","generalization":"STRUCTURED_FAMILY_ONLY"}},{"capability_id":"CAP-05","name":"Incremental Sherman-Morrison Conditional Witness Decimation","mathematical_definition":"Bit-by-bit microscopic witness self-reduction using O(r^2) rank-1 inverse updates (5.075x speedup at n=16, 100% t=0 verified)","implementation_location":"holo/bill_and_ted/minimal_realization_engine.py","applicable_theorem":"BillAndTedV.conditional_decimation_branch_soundness, rank_one_sherman_morrison_update_exact, rare_event_additive_precision_barrier","experimental_receipt":"holo/runs/bill_and_ted/bill_and_ted_v_418_receipt.json (6ab35ed8)","hardware_substrate":"CPU_M5","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED"],"current_limitations":"Requires exact or high-SNR conditional marginals when witness mass is exponentially small.","reproduction_procedure":"python3 -m pytest -q holo/bill_and_ted/tests/test_bill_and_ted_v.py -k exp2","independent_review_status":"PENDING_CROSS_VENDOR_REVIEW","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"CANONICAL_RUNTIME","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"DIGITAL_ONLY","live_integration":"LIVE_END_TO_END_BLINDED","independent_reproduction":"SAME_LAB_REPLICATED_N24","resource_advantage":"DEMONSTRATED_VS_BASELINE","generalization":"STRUCTURED_FAMILY_ONLY"}},{"capability_id":"CAP-06","name":"Hardware-Aware Chart Discovery & Widely-Linear Consimilarity (y = Ax + Bx*)","mathematical_definition":"Jointly optimizes similarity/consimilarity chart S (A'=S^{-1}AS, B'=S^{-1}B conj(S)) & real-augmented W(A,B)^T = W(A^H, B^T) with kappa(S) conditioning gate","implementation_location":"holo/rsi_prime/v5_coherent_settling/physical_chart_geometry_compiler.py; holo/bill_and_ted/prime_instruction_architecture.py","applicable_theorem":"PhysicalChartGeometry D1-D4; BillAndTedV.widely_linear_real_augmented_exact; BillAndTedVI.widely_linear_composition_exact, widely_linear_cannot_realize_boolean_and_nonlinearity","experimental_receipt":"holo/rsi_prime/runs/physical_chart_geometry_receipt.json (15f1e1cd); holo/rsi_prime/runs/compositional_physical_computation_receipt.json (#421); coordination/physical_jobs/return_eml18_pot_chart_conjugate_v1.json (62b130dd); holo/pot_hardware_lab/receipt_chronos7_composition_scaling_v1.json (ccba2c84)","hardware_substrate":"CPU_M5, GPU_M5_MLX, POT_CHRONOS_VI/VII (live EML18 chart-conj + 7D equal-resource WL 0.298 vs 0.417)","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED","LIVE INTEGRATED"],"current_limitations":"Native conjugation (~8% passive ratio on Tier-0 POT) is NOT general matrix inversion (||H*-H^H||/||H^H||=0.692) and cannot express Boolean AND nonlinearity.","reproduction_procedure":"python3 -m pytest -q holo/rsi_prime/v5_coherent_settling/tests/test_physical_chart_geometry.py","independent_review_status":"PENDING_CROSS_VENDOR_REVIEW","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"CANONICAL_RUNTIME","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"LIVE_HARDWARE_MEASURED","live_integration":"LIVE_END_TO_END_BLINDED","independent_reproduction":"SAME_LAB_REPLICATED_CHRONOS7","resource_advantage":"ACCURACY_YES_SPEED_NO","generalization":"STRUCTURED_FAMILY_ONLY"}},{"capability_id":"CAP-07","name":"Live Blinded Proof-Carrying PRIME-POT Physical Computation (#419 Pilot + Chronos VII N=24)","mathematical_definition":"256-state problem -> Ho-Kalman rank-4 -> answer-free blinded job -> live POT Chronos VI v2.7 plate execution -> lifted 256-state witness -> independent t=0 verification","implementation_location":"holo/bill_and_ted/physical_job_bridge.py; holo/bill_and_ted/prime_instruction_architecture.py","applicable_theorem":"BillAndTedV.physical_attribution_requires_counterfactual_gap; BillAndTedVI.blinding_integrity_attribution_advantage_separation, l1_operator_contract_violation_compatible_with_argmax","experimental_receipt":"coordination/PRIME_INTEGRATION_RECEIPT_419_POT_LIVE.json; coordination/physical_jobs/return_bt5_pot_live_v1.json (4/4); coordination/physical_jobs/return_bt7_pot_live_24_v1.json (24/24, 4e763472)","hardware_substrate":"POT_CHRONOS_VI (57420812DFD04E6F, pot_v2_fw_v2.7)","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED","LIVE INTEGRATED"],"current_limitations":"N=4 pilot (4/4 t=0, max L1=0.069639) + Chronos VII N=24 same-lab replication (24/24 t=0, Wilson 95% CI [0.862,1.000], gap=0.9167, max L1=0.459389 > 0.030 continuous spec); external independent lab reproduction still pending; CPU >31,000x faster on r=4.","reproduction_procedure":"python3 -m holo.bill_and_ted.physical_job_bridge --verify coordination/physical_jobs/return_bt5_pot_live_v1.json","independent_review_status":"PENDING_CROSS_VENDOR_REVIEW","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"CANONICAL_RUNTIME","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"LIVE_HARDWARE_MEASURED","live_integration":"LIVE_END_TO_END_BLINDED","independent_reproduction":"SAME_LAB_REPLICATED_N24","resource_advantage":"NO_ADVANTAGE_CPU_FASTER","generalization":"STRUCTURED_FAMILY_ONLY"}},{"capability_id":"CAP-08","name":"Automatic Exact Polynomial & Cesaro Consistency Projectors","mathematical_definition":"Synthesizes minimal annihilating projector p(T) (handling Jordan blocks; Trap5 deg=3, NOT (I+T)/2) achieving 0.0 TV error vs finite-eps Abel bias","implementation_location":"holo/rsi_prime/v5_coherent_settling/physical_chart_geometry_compiler.py","applicable_theorem":"PhysicalChartGeometry D6-D7; PotChronosVConjugationAndConsistency.cesaro_not_and_cycle3_exact_cancellation","experimental_receipt":"holo/rsi_prime/runs/physical_chart_geometry_receipt.json (15f1e1cd); holo/rsi_prime/runs/compositional_physical_computation_receipt.json (#421 Arnoldi N=256); holo/pot_hardware_lab/receipt_chronos7_nonlinear_tr_projector_v1.json (7H Cycle_d3 12.02x vs Abel)","hardware_substrate":"CPU_M5, POT_CHRONOS_VI (live Cesaro K=2 0.00091 TV, 78x vs Abel)","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED"],"current_limitations":"Generic full-spectrum N-state operators require degree N-1 (Theta(N^3) synthesis cost); no escape from worst-case spectral complexity.","reproduction_procedure":"python3 -m pytest -q holo/rsi_prime/v5_coherent_settling/tests/test_physical_chart_geometry.py -k proj","independent_review_status":"PENDING_CROSS_VENDOR_REVIEW","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"CANONICAL_RUNTIME","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"LIVE_HARDWARE_MEASURED","live_integration":"LIVE_COMPONENT_ONLY","independent_reproduction":"SAME_LAB_REPLICATED_CHRONOS7","resource_advantage":"CONDITIONAL_LOW_DEGREE_ONLY","generalization":"STRUCTURED_FAMILY_ONLY"}},{"capability_id":"CAP-09","name":"Minimal 5-Core / 10-Macro PRIME ISA, Typed Compute Graph & Margin-Aware Scheduler","mathematical_definition":"Decouples 10 typed mathematical primitives from 7 substrate profiles (CPU/GPU/ANE/POT/BATS/ZER/EM), selecting minimum-cost admissible backend without forcing slow hardware","implementation_location":"holo/bill_and_ted/prime_instruction_architecture.py; holo/bill_and_ted/compositional_computer.py; holo/prime_v2/runtime.py (`:v2 isa`, `:v2 graph`)","applicable_theorem":"BillAndTedVI Thms 4,5,8; BillAndTedVII Thms 1,2,3,4,5,7","experimental_receipt":"holo/runs/bill_and_ted/bill_and_ted_vi_422_receipt.json; holo/runs/bill_and_ted/bill_and_ted_vii_423_receipt.json","hardware_substrate":"CPU_M5, GPU_M5_MLX, ANE_M5, POT_CHRONOS_VI, BATS_EXP3, ZER_V21","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED"],"current_limitations":"Auto-scheduling prefers CPU/GPU for all small r<=8 ops under latency/energy objectives; physical substrates selected only for research/attribution or future scaled hardware.","reproduction_procedure":"python3 -m holo.prime_v2.runtime isa consolidated_trace","independent_review_status":"PENDING_CROSS_VENDOR_REVIEW","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"CANONICAL_RUNTIME","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"DIGITAL_AND_MULTI_SUBSTRATE_IR","live_integration":"LIVE_COMPONENT_ONLY","independent_reproduction":"NOT_REPRODUCED","resource_advantage":"CONDITIONAL_AMORTIZED","generalization":"OOD_HELD_OUT_VERIFIED"}},{"capability_id":"CAP-10","name":"5-Level Cumulative Mathematical Knowledge & Family Proof Templates","mathematical_definition":"Separates L1 solution, L2 reusable transform, L3 family-level inductive theorem (D9), L4 discovery policy, and L5 physical compile policy with D8 semantic cache guard & OOD fallback","implementation_location":"holo/bill_and_ted/prime_instruction_architecture.py; holo/rsi_prime/v5_coherent_settling/physical_chart_geometry_compiler.py","applicable_theorem":"PhysicalChartGeometry D8-D9; BillAndTedVI.five_level_knowledge_preserves_soundness_under_ood","experimental_receipt":"holo/runs/bill_and_ted/bill_and_ted_vi_422_receipt.json; holo/rsi_prime/runs/physical_chart_geometry_receipt.json (15f1e1cd)","hardware_substrate":"CPU_M5","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED"],"current_limitations":"OOD unstructured instances incur real probe overhead (~3-10% regression) before falling back cleanly to exact digital baselines (0 FP).","reproduction_procedure":"python3 -m holo.prime_v2.runtime isa five_level_knowledge","independent_review_status":"PENDING_CROSS_VENDOR_REVIEW","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"CANONICAL_RUNTIME","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"DIGITAL_ONLY","live_integration":"NOT_INTEGRATED","independent_reproduction":"NOT_REPRODUCED","resource_advantage":"DEMONSTRATED_VS_BASELINE","generalization":"OOD_HELD_OUT_VERIFIED"}},{"capability_id":"CAP-11","name":"Apple Silicon M5 GPU Parallel Prefix & ANE Bit-Exact Q15.16 / JEPA Engine","mathematical_definition":"Log-depth associative affine scan on M5 Metal GPU (1M steps -> depth 20, 52,428.8x depth drop) + bit-exact Q15.16 ANE dot products (1020/1020) & JEPA premise critic (78.6% Top-1)","implementation_location":"holo/bill_and_ted/gpu_metal_engine.py; holo/prime_v2/runtime.py","applicable_theorem":"BillAndTedTrajectory.affine_monoid_assoc; PrimeCTCLitmus (8 thms)","experimental_receipt":"holo/runs/bill_and_ted/bill_and_ted_411_receipt.json (0af01203); holo/runs/prime_v2/prime_hybrid_foundations_409_receipt.json","hardware_substrate":"GPU_M5_MLX, ANE_M5, CPU_M5","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED","INDEPENDENTLY VERIFIED"],"current_limitations":"Affine prefix scan pays 5x FLOP work for depth reduction and breaks under nonlinearity; M5 GPU Layer-C silicon reservoir is a verified NULL (MC=0.0103).","reproduction_procedure":"python3 -m pytest -q holo/bill_and_ted/tests/test_bill_and_ted.py holo/prime_v2/tests/","independent_review_status":"VERIFIED_INTERNAL_AND_SEALED_401_409_411","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"CANONICAL_RUNTIME","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"LIVE_HARDWARE_MEASURED","live_integration":"LIVE_COMPONENT_ONLY","independent_reproduction":"INTERNAL_SEALED_VERIFIED","resource_advantage":"DEPTH_ONLY_5X_WORK_OVERHEAD","generalization":"STRUCTURED_FAMILY_ONLY"}},{"capability_id":"CAP-12","name":"BATS Closed-Loop Acoustic Resolvent & Virtual Temporal Ports","mathematical_definition":"48 kHz stereo-speaker / MEMS-mic room cavity implementing 14-tone closed-loop resolvent (4.02% complex err, 1.73% single-shot) & active coherence observer (+22.38 dB)","implementation_location":"holo/bats_hardware_lab/ (owned by sibling BATS session; read-only in PRIME)","applicable_theorem":"Schur complement boundary reduction [(I-W)^{-1}]_BB = (I - S_Schur)^{-1}","experimental_receipt":"holo/bats_hardware_lab/receipt_chronos_exp3_closed_loop_v1.json (7869222d)","hardware_substrate":"BATS_EXP3 (77B7F67459B3D65C)","evidence_classifications":["IMPLEMENTED","MEASURED"],"current_limitations":"16.0 ms causal DMA delay; narrowband rank-1 per tone; BATS #419 live blinded return still DISPATCHED_AWAITING_BATS_LIVE_RETURN.","reproduction_procedure":"Read-only anchor consumption via holo/bill_and_ted/physical_job_bridge.py","independent_review_status":"PENDING_BATS_419_LIVE_RETURN","eight_axis_status":{"mathematical_correctness":"ANALYTIC_DERIVED","software_implementation":"SIBLING_HARDWARE_LAB","numerical_validation":"VERIFIED_SINGLE_RUN","physical_implementation":"LIVE_HARDWARE_MEASURED","live_integration":"DISPATCHED_AWAITING_RETURN","independent_reproduction":"NOT_REPRODUCED","resource_advantage":"NO_ADVANTAGE_CPU_FASTER","generalization":"FIXED_BENCHMARK_ONLY"}},{"capability_id":"CAP-13","name":"ZER v2.1 Darkroom Optical Nonlinear Accumulator","mathematical_definition":"LED/PD optical chamber executing 64 nonlinear ops/shot at 49.992 evals/s (18 ms paced) with Krystal dyadic noise rescue","implementation_location":"holo/zer_hardware_lab/ (owned by sibling ZER session; read-only in PRIME)","applicable_theorem":"PrimeCTCLitmus (ADC noise / ENOB blindness wall at n>=5)","experimental_receipt":"holo/zer_hardware_lab/receipt_zer_v21_zero_bottleneck_v1.json (7914e588)","hardware_substrate":"ZER_V21 (05A3E6270B1E196F)","evidence_classifications":["IMPLEMENTED","MEASURED"],"current_limitations":"1.98-bit ENOB / 13.7 dB SNR rejects high-precision minimal realizations; tabletop Rung-0 throughput far below M5.","reproduction_procedure":"Read-only anchor consumption via holo/prime_v2/runtime.py status","independent_review_status":"MEASURED_BENCH_RECEIPT","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"SIBLING_HARDWARE_LAB","numerical_validation":"VERIFIED_SINGLE_RUN","physical_implementation":"LIVE_HARDWARE_MEASURED","live_integration":"LIVE_COMPONENT_ONLY","independent_reproduction":"NOT_REPRODUCED","resource_advantage":"NO_ADVANTAGE_ENOB_WALL","generalization":"FIXED_BENCHMARK_ONLY"}},{"capability_id":"CAP-14","name":"Structured 2-QBF Universal Collar Contraction (PSPACE Probe)","mathematical_definition":"Exact Q-resolution universal reduction + boundary collar contraction on structured exists-x forall-y formulas (341x speedup vs brute force)","implementation_location":"holo/bill_and_ted/minimal_realization_engine.py; holo/rsi_prime/v5_coherent_settling/physical_chart_geometry_compiler.py","applicable_theorem":"PhysicalChartGeometry D10 (qbf_universal_collar_contraction_soundness)","experimental_receipt":"holo/runs/bill_and_ted/bill_and_ted_v_418_receipt.json (6ab35ed8); holo/rsi_prime/runs/physical_chart_geometry_receipt.json (15f1e1cd)","hardware_substrate":"CPU_M5","evidence_classifications":["FORMALLY PROVED","IMPLEMENTED","MEASURED"],"current_limitations":"Inner-product QBF hits full 16/16 SVD boundary rank; general PSPACE equivalence explicitly NOT claimed.","reproduction_procedure":"python3 -m holo.prime_v2.runtime isa consolidated_trace","independent_review_status":"PENDING_CROSS_VENDOR_REVIEW","eight_axis_status":{"mathematical_correctness":"PROVED_LEAN4","software_implementation":"CANONICAL_RUNTIME","numerical_validation":"VERIFIED_DUAL_RUN","physical_implementation":"DIGITAL_ONLY","live_integration":"NOT_INTEGRATED","independent_reproduction":"NOT_REPRODUCED","resource_advantage":"STRUCTURED_COLLAR_ONLY","generalization":"STRUCTURED_FAMILY_ONLY"}},{"capability_id":"CAP-15","name":"Tier-1 Passive TMUX1108 Shunt Bank, Tier-2 OPA2192 NIC & 5.8 GHz EM Torus","mathematical_definition":"Future hardware upgrades: Tier-1 passive switched C0G/resistor bank ($14.50), compensated active NIC (200-500 MC pass), and proposed 5.8 GHz SIW RF torus / CVD diamond geodesic","implementation_location":"coordination/COMPUTE_HARDWARE_ARCHITECTURE_SPEC.md; holo/pot_hardware_lab/receipt_chronos6_hardware_upgrade_v1.json (cc81a619)","applicable_theorem":"Euler curvature identity P - H7 = 6 chi; Tier-2 NIC Nyquist stability margins","experimental_receipt":"holo/pot_hardware_lab/receipt_chronos6_hardware_upgrade_v1.json (cc81a619); holo/pot_hardware_lab/receipt_chronos7_tier1_build_package_v1.json (ef4a344f, PROPOSED_UNBUILT)","hardware_substrate":"EM_TORUS_PROPOSED / POT_TIER1_TIER2_UNBUILT","evidence_classifications":["SIMULATED","PROPOSED"],"current_limitations":"ZERO built hardware receipts yet; active NIC remains strictly gated behind Tier-1 passive checkout + 2-pole bench validation.","reproduction_procedure":"Read-only inspection of receipt_chronos6_hardware_upgrade_v1.json","independent_review_status":"PROPOSED_UNBUILT","eight_axis_status":{"mathematical_correctness":"ANALYTIC_DERIVED","software_implementation":"DESIGN_AND_SPICE_SIM","numerical_validation":"VERIFIED_MONTE_CARLO","physical_implementation":"PROPOSED_UNBUILT","live_integration":"NOT_INTEGRATED","independent_reproduction":"NOT_REPRODUCED","resource_advantage":"PROJECTED_UNVERIFIED","generalization":"UNPROVEN"}},{"capability_id":"CAP-16","name":"Retired Broadband Self-Selection, 56,175-Frame Unresolved Decode & Char-JEPA","mathematical_definition":"Historical April-July 2026 hypotheses claiming broadband mode self-selection, shape=safety without external verification, unresolved amplitude=bit-0 decoding, or char-level JEPA","implementation_location":"Archived in coordination/KARMA_ARCHAEOLOGY_AND_LINEAGE.md (DO NOT EXTEND)","applicable_theorem":"Refuted empirically (0/56,175 strict decode; char-JEPA 4.34 vs 1.90 bpc; Arch C1 Lorentzian red-team)","experimental_receipt":"coordination/KARMA_ARCHAEOLOGY_AND_LINEAGE.md","hardware_substrate":"NONE (HISTORICAL)","evidence_classifications":["SUPERSEDED"],"current_limitations":"Permanently retired; preserved strictly as negative lessons and epistemic guardrails.","reproduction_procedure":"Historical archaeology reference only","independent_review_status":"RETIRED_AND_DOCUMENTED","eight_axis_status":{"mathematical_correctness":"REFUTED_EMPIRICALLY","software_implementation":"RETIRED_ARCHIVED","numerical_validation":"FALSIFIED","physical_implementation":"RETIRED_HISTORICAL","live_integration":"RETIRED","independent_reproduction":"FALSIFIED_INTERNALLY","resource_advantage":"NONE_REFUTED","generalization":"FALSIFIED"}}],"registry_sha256":"13e2b6b4fc11092312d7b977d715069b7eed05993a7fca1cb5ab92f2deac86bf","schema_extended":"prime.capability_evidence_registry/v2.1-eight-axis-single-source","single_source_of_truth_consumers":["coordination/PRIME_ENGINEERING_HANDBOOK.md","papers/prime_handbook_v2/index.html","papers/prime_handbook_v2/architecture_explorer_v2.html","holo/bill_and_ted/build_architecture_explorer.py","holo/bill_and_ted/compositional_computer.py","holo/bill_and_ted/prime_instruction_architecture.py"],"eight_axis_schema":{"axes":["mathematical_correctness","software_implementation","numerical_validation","physical_implementation","live_integration","independent_reproduction","resource_advantage","generalization"],"lean_non_implication_ref":"BillAndTedVII.eight_axis_evidence_registry_non_implication","mandatory_rules":["Formally proved mathematical correctness does NOT imply physical implementation.","A verified physical witness does NOT imply computational resource advantage.","An independently executed verifier does NOT imply independently reproduced hardware measurements."]},"substrates_canonical":{"CPU_M5":{"evidence_tag":"LIVE INTEGRATED","base_error_floor_fp64":1e-14,"base_error_floor_discrete":0.0,"fixed_overhead_ms":0.005,"r4_measured_ms":0.01,"r4_energy_mJ":0.000125,"native_conjugation_ratio":1.0},"GPU_M5_MLX":{"evidence_tag":"LIVE INTEGRATED","base_error_floor_fp32":5.89e-07,"fixed_overhead_ms":0.25,"native_conjugation_ratio":1.0},"ANE_M5":{"evidence_tag":"MEASURED","base_error_floor":0.0001,"fixed_overhead_ms":0.35,"native_conjugation_ratio":0.0},"POT_CHRONOS_VII":{"evidence_tag":"LIVE INTEGRATED","firmware":"pot_v2_fw_v2.7","usb_iserial":"57420812DFD04E6F","prereg_v24_defect_l1_anchor":0.022885,"prereg_v24_bound_eps025":0.068655,"prereg_strict_continuous_delta":0.03,"recalibrated_v27_pilot4_max_l1":0.069639,"recalibrated_v27_pilot4_eff_defect":0.023213,"recalibrated_v27_n24_mean_l1":0.178847,"recalibrated_v27_n24_max_l1":0.459389,"recalibrated_v27_n24_t0_accuracy":1.0,"recalibrated_v27_6c3_2mode_wl_err":0.0127,"recalibrated_v27_7e_autonomous_zero_mcu_err":0.0793,"r4_live_ms_per_inst_pilot4":390.675,"r4_live_ms_per_inst_n24":318.249,"r4_autonomous_ms_per_rhs_7e":205.51,"native_conjugation_ratio":0.11773},"BATS_EXP3":{"evidence_tag":"MEASURED","usb_iserial":"77B7F67459B3D65C","base_error_floor":0.0173,"fixed_overhead_ms":16.0,"bt5_419_status":"DISPATCHED_AWAITING_BATS_LIVE_RETURN","native_conjugation_ratio":0.0},"ZER_V21":{"evidence_tag":"MEASURED","usb_iserial":"05A3E6270B1E196F","base_error_floor":0.2,"enob_bits":1.98,"fixed_overhead_ms":18.0,"native_conjugation_ratio":0.0},"EM_TORUS_PROPOSED":{"evidence_tag":"PROPOSED","status":"PROPOSED_UNBUILT_EXCLUDED_FROM_LIVE_SCHEDULE","carrier_freq_ghz":5.8,"projected_settle_ns":27.4,"native_conjugation_ratio":0.25}}};
+const LIVE419 = {"schema":"prime.integration_receipt.live_pot_419/v1","hub_tasks_linked":[418,419,422],"execution_mode":"LIVE_BLINDED_EXECUTION","evidence_classifications":["LIVE INTEGRATED","MEASURED","FORMALLY PROVED"],"independent_peer_review_status":"PENDING_CROSS_VENDOR_KIMI_REVIEW","pilot_scope_disclosure":"PILOT_N4_REQUIRES_LARGER_REPLICATION: 4 stratified instances establish end-to-end live feasibility and counterfactual attribution (C=4/4 vs D=0/4, E=0/4, F=2/4 with 12x L1 gap), but n=4 is a pilot requiring N>=16-32 independent randomized replication.","artifacts_and_hashes":{"public_job_packet_path":"coordination/physical_jobs/job_bt5_pot_blinded_v1.json","public_job_blind_sha256":"a28173c5f96ccfd9e87b05422c8a386d26714815d3eb1068b8ffe0eea77da399","public_job_sha256_reverified":true,"zero_answer_leakage_in_public_packet":true,"sealed_verifier_commitment_sha256":"a14352bea7ec1ea26d9345194d21983b98e16a8ee1bece1a2de7eef4ef2b70a4","sealed_verifier_commitment_matched":true,"live_return_path":"coordination/physical_jobs/return_bt5_pot_live_v1.json","live_return_file_sha256":"b7e05e4cffa2934266c1d6784b16925d1a01c3cbcced3ea7ee99ff7069bf992d","chronos6_minreal_receipt_sha256":"578d477ad047aa211bdb74270d00664be3394fb2dab86ff2d52c650344fc694d","chronos6_conj_receipt_sha256":"03268fd712a87cff707ad73dcd4d0daa9907ac70d82d784b59c27751b0d7d9bb","usb_iserial":"57420812DFD04E6F","firmware_version":"pot_v2_fw_v2.7","hardware_safety":{"fifo_over_sum":0,"l11_clip_max":0,"max_loop_us":5,"gp16_guard":"ARMED"}},"calibration_frozen_snapshot":[{"logical_mode":0,"port":7,"freq_hz":27563.396,"cal_re":-1.55991,"cal_im":-1.51838},{"logical_mode":1,"port":5,"freq_hz":34546.292,"cal_re":-4.2258,"cal_im":-0.64002},{"logical_mode":2,"port":9,"freq_hz":37821.483,"cal_re":1.23202,"cal_im":2.09804},{"logical_mode":3,"port":6,"freq_hz":18670.65,"cal_re":-1.39382,"cal_im":0.49481}],"operator_contract_vs_witness_audit":{"preregistered_v24_intertwining_l1_bound":0.068655,"calibrated_twin_predicted_max_l1":0.033672,"measured_live_max_l1":0.069639,"instances_strictly_within_v24_bound":"2/4","max_exceedance_over_v24_bound_pct":1.433,"ratio_live_to_twin_l1":2.068,"witness_t0_verified_count":"4/4","audit_interpretation":"2/4 instances (inst_00: 0.02904, inst_03: 0.04316) stayed well inside the 0.068655 v2.4 operator L1 ceiling; 2/4 instances (inst_01: 0.06872, inst_02: 0.06964) exceeded it by 0.09%-1.43% (2.07x above twin prediction 0.03367) due to real multi-mode plate coupling drift, while still remaining >5x below the ~0.38 argmax margin so 4/4 microscopic 256-state witnesses decoded and passed t=0 verification (formalized in BillAndTedVI Lean Thm 7).","per_instance_breakdown":[{"instance_id":"bt5_blind_inst_00","decoded_mode":0,"true_mode_unblinded":0,"lifted_256_state":38,"t0_verified":true,"measured_resolvent_l1_err":0.02904,"within_v24_operator_bound_0p068655":true,"ratio_to_v24_bound":0.423,"ratio_to_twin_0p033672":0.862},{"instance_id":"bt5_blind_inst_01","decoded_mode":2,"true_mode_unblinded":2,"lifted_256_state":171,"t0_verified":true,"measured_resolvent_l1_err":0.068719,"within_v24_operator_bound_0p068655":false,"ratio_to_v24_bound":1.0009,"ratio_to_twin_0p033672":2.041},{"instance_id":"bt5_blind_inst_02","decoded_mode":3,"true_mode_unblinded":3,"lifted_256_state":218,"t0_verified":true,"measured_resolvent_l1_err":0.069639,"within_v24_operator_bound_0p068655":false,"ratio_to_v24_bound":1.0143,"ratio_to_twin_0p033672":2.068},{"instance_id":"bt5_blind_inst_03","decoded_mode":1,"true_mode_unblinded":1,"lifted_256_state":73,"t0_verified":true,"measured_resolvent_l1_err":0.043164,"within_v24_operator_bound_0p068655":true,"ratio_to_v24_bound":0.6287,"ratio_to_twin_0p033672":1.282}]},"live_attribution_controls":{"C_LIVE_PHYSICAL":{"accuracy":1.0,"max_l1":0.069639},"D_OFF_RESONANCE_BYPASS":{"accuracy":0.0,"max_l1":0.944153},"E_WRONG_COUPLING":{"accuracy":0.0,"max_l1":0.915041},"F_MATCHED_ENERGY_SHAM":{"accuracy":0.5,"max_l1":0.836785},"counterfactual_accuracy_gap_min":0.5,"counterfactual_l1_ratio_sham_over_live":12.02,"counterfactual_gap_verified":true},"four_way_epistemic_separation":{"1_commitment_integrity":"VERIFIED (SHA-256 matches & zero answer keys in public job packet)","2_experimental_blinding":"PARTIAL_SHARED_HOST_CAVEAT (public packet is strictly answer-free, but private verifier resided on same MacBook filesystem; SHA-256 proves post-hoc integrity, NOT cryptographic air-gapped inaccessibility; replication should use external/air-gapped verifier or out-of-band key reveal)","3_physical_attribution":"VERIFIED_PILOT_N4 (C=4/4 L1<=0.0696 vs D=0/4 L1=0.944, E=0/4 L1=0.915, F=2/4 L1=0.837; 12.0x L1 separation; note mcu_ops=37,500 billed honestly alongside host_ops=0)","4_computational_advantage":"NOT_CLAIMED (M5 CPU solves 4-mode resolvent in 512 ops / 0.04 ms / 0.0005 mJ vs POT live 1562.7 ms / 74.0 mJ + 37,500 MCU ops; CPU is >39,000x faster on r=4 \u2014 POT value is attributable physical wave computation & native conjugation)"},"complete_resource_ledger_comparison":{"POT_live_arm_C_10ch":{"host_ops":0.0,"mcu_ops":37500.0,"physical_prop_ms":1200.0,"calibration_ops":1200.0,"discovery_ops":4800.0,"boundary_prog_ops":480.0,"pump_energy_mJ":74.0,"encode_decode_ops":384.0,"reconstruction_ops":64.0,"verification_ops":128.0},"POT_live_wall_ms":1562.668,"M5_CPU_reference":{"host_ops":512.0,"mcu_ops":0.0,"wall_ms":0.04,"energy_mJ":0.0005}},"chronos6_additional_live_anchors":{"part_6c2_pure_steel_8arm_12trial":{"zero_mcu_loop":true,"C_live_acc":1.0,"H_phase_flip_acc":1.0,"D_E_F_margin_gated_acc":0.0},"part_6c3_256_to_4_to_2_widely_linear":{"4mode_scalar_B0_err":0.10683,"2mode_wl_with_B_err":0.0127,"2mode_ablation_B0_err":0.2213,"wl_gain_over_B0_ablation_x":17.43,"wl_gain_over_4mode_scalar_x":8.41}},"integration_receipt_sha256":"f37e582ecd4586e99571baa6d2892217d08af4230633b1ff57f6181db331207f"};
+
+function clsFor(tag) {
+  const first = tag.split(" ")[0];
+  return "pill c-" + first;
+}
+
+let activeFilter = "ALL";
+function renderRegistry() {
+  const bar = document.getElementById("reg-filters");
+  const classes = ["ALL"].concat(REGISTRY.evidence_classifications_canonical);
+  bar.innerHTML = classes.map(c =>
+    `<button class="filter-btn ${c === activeFilter ? "active" : ""}" data-cls="${c}">${c}</button>`
+  ).join("");
+  bar.querySelectorAll("button").forEach(b => {
+    b.onclick = () => { activeFilter = b.dataset.cls; renderRegistry(); };
+  });
+  const rows = REGISTRY.capabilities.filter(cap =>
+    activeFilter === "ALL" || cap.evidence_classifications.includes(activeFilter)
+  );
+  document.getElementById("reg-table").innerHTML = `<table>
+    <thead><tr><th>ID</th><th>Capability &amp; 8 Independent Evidence Axes</th><th>Class Badges</th><th>Substrate</th><th>Limitations &amp; Review</th></tr></thead>
+    <tbody>${rows.map(r => {
+      const ax = r.eight_axis_status || {};
+      const axHtml = Object.entries(ax).map(([k, v]) => `<span class="axis-chip"><strong>${k.split("_")[0]}:</strong> ${v}</span>`).join("");
+      return `<tr>
+      <td><code>${r.capability_id}</code></td>
+      <td><strong>${r.name}</strong><br/><span style="font-size:0.76rem;color:#93a7c4">${r.mathematical_definition}</span><div class="axis-grid">${axHtml}</div></td>
+      <td>${r.evidence_classifications.map(c => `<span class="${clsFor(c)}">${c}</span>`).join("")}</td>
+      <td><code>${r.hardware_substrate}</code></td>
+      <td style="font-size:0.77rem;">${r.current_limitations}<br/><em>Review: ${r.independent_review_status}</em></td>
+    </tr>`;
+    }).join("")}</tbody></table>`;
+}
+
+function renderLive419() {
+  const op = LIVE419.operator_contract_vs_witness_audit;
+  const ctrl = LIVE419.live_attribution_controls;
+  const sep = LIVE419.four_way_epistemic_separation;
+  document.getElementById("live-419-box").innerHTML = `
+    <div><strong>Job:</strong> <code>${LIVE419.artifacts_and_hashes.public_job_packet_path}</code> · <strong>Firmware:</strong> <code>${LIVE419.artifacts_and_hashes.firmware_version}</code> · <strong>Witnesses:</strong> <strong style="color:#10b981">${op.witness_t0_verified_count} t=0 verified</strong></div>
+    <div style="margin-top:6px;"><strong>Operator L1 Audit:</strong> max live L1 = <code>${op.measured_live_max_l1}</code> vs v2.4 ceiling <code>${op.preregistered_v24_intertwining_l1_bound}</code> (${op.instances_strictly_within_v24_bound} strictly inside; max exceedance +${op.max_exceedance_over_v24_bound_pct}%).</div>
+    <div style="margin-top:6px;"><strong>Attribution Controls:</strong> C=${ctrl.C_LIVE_PHYSICAL.accuracy} (L1=${ctrl.C_LIVE_PHYSICAL.max_l1}) vs D=${ctrl.D_OFF_RESONANCE_BYPASS.accuracy}, E=${ctrl.E_WRONG_COUPLING.accuracy}, F=${ctrl.F_MATCHED_ENERGY_SHAM.accuracy} (L1=${ctrl.F_MATCHED_ENERGY_SHAM.max_l1}) → <strong>Gap = +${ctrl.counterfactual_accuracy_gap_min}</strong>.</div>
+    <ul style="margin-top:8px;">
+      <li><strong>Commitment Integrity:</strong> ${sep["1_commitment_integrity"]}</li>
+      <li><strong>Experimental Blinding:</strong> ${sep["2_experimental_blinding"]}</li>
+      <li><strong>Physical Attribution:</strong> ${sep["3_physical_attribution"]}</li>
+      <li><strong>Computational Advantage:</strong> ${sep["4_computational_advantage"]}</li>
+    </ul>`;
+}
+
+renderRegistry();
+renderLive419();
+</script>
+</body>
+</html>

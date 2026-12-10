@@ -1,0 +1,1019 @@
+"""Reproducible Publication Engine for PRIME Engineering Handbook 2.0 (`#422`).
+
+Builds the complete public-safe release bundle under `papers/prime_handbook_v2/`:
+  1. `index.html`                           — Navigable rendered HTML Handbook 2.0 (all 20 sections,
+                                              inline SVG lifecycle diagram, live filterable Capability Registry,
+                                              audited POT #419 dashboard, and versioned changelog).
+  2. `architecture_explorer_v2.html`        — Registry-driven Interactive Architecture Explorer consuming
+                                              `coordination/PRIME_CAPABILITY_REGISTRY.json` & `#422` receipt.
+  3. `PRIME_Engineering_Handbook_v2.0.pdf`  — Downloadable PDF edition (headless Chrome print-to-PDF or reportlab).
+  4. `RELEASE_MANIFEST_v2.0.json`           — SHA-256 checksums, public/private leak audit, git HEAD, repro command.
+
+Enforces strict public/private hygiene:
+  - Reads directly from canonical `coordination/PRIME_ENGINEERING_HANDBOOK.md` and mirrors
+    verbatim to `papers/prime_handbook_v2/PRIME_ENGINEERING_HANDBOOK_v2.0.md` (zero divergence).
+  - Delegates private-term scanning to `tools/cto_git.py::scan_privacy_violations` AND fails
+    loudly if ANY release file contains `/Users/`, sealed verifier secrets, or API tokens.
+  - Never pushes to remote or alters repository visibility automatically from the build script.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html as html_lib
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+from typing import Any, Dict, List, Tuple
+
+from tools.cto_git import scan_privacy_violations
+
+ROOT = Path(__file__).resolve().parents[2]
+PUB_DIR = ROOT / "papers" / "prime_handbook_v2"
+HANDBOOK_MD_SRC = PUB_DIR / "PRIME_ENGINEERING_HANDBOOK_v2.0.md"
+CANONICAL_HANDBOOK_MD = ROOT / "coordination" / "PRIME_ENGINEERING_HANDBOOK.md"
+REGISTRY_PATH = ROOT / "coordination" / "PRIME_CAPABILITY_REGISTRY.json"
+LIVE_419_RECEIPT_PATH = ROOT / "coordination" / "PRIME_INTEGRATION_RECEIPT_419_POT_LIVE.json"
+CHANGELOG_PATH = ROOT / "coordination" / "HANDBOOK_2_0_CHANGELOG.md"
+RECEIPT_422_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "bill_and_ted_vi_422_receipt.json"
+RECEIPT_423_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "bill_and_ted_vii_423_receipt.json"
+
+OUT_HTML = PUB_DIR / "index.html"
+OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
+OUT_PDF = PUB_DIR / "PRIME_Engineering_Handbook_v2.0.pdf"
+OUT_MANIFEST = PUB_DIR / "RELEASE_MANIFEST_v2.0.json"
+
+FORBIDDEN_PUBLIC_PATTERNS = [
+    "/Users/",
+    "bt5_sealed_verifier_private",
+    "bt7_sealed_verifier_private",
+    "research/intake/",
+    "ghp_",
+    "sk-ant-",
+    "AIzaSy",
+]
+
+
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _pretty_math(expr: str) -> str:
+    """Convert LaTeX expressions to crisp offline-safe Unicode/HTML math."""
+    s = expr.strip()
+    # Handle structured commands first (recursive inner braces)
+    s = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1)/(\2)", s)
+    s = re.sub(r"\\overline\{([^{}]+)\}", r"conj(\1)", s)
+    s = re.sub(r"\\tilde\{([^{}]+)\}", r"\1̃", s)
+    s = re.sub(r"\\operatorname\{([^{}]+)\}", r"\1", s)
+    s = re.sub(r"\\text\{([^{}]*)\}", r"\1", s)
+    s = re.sub(r"\\mathrm\{([^{}]+)\}", r"\1", s)
+    s = re.sub(r"\\mathbb\{C\}", "ℂ", s)
+    s = re.sub(r"\\mathbb\{R\}", "ℝ", s)
+    s = re.sub(r"\\mathbb\{F\}", "𝔽", s)
+    s = re.sub(r"\\mathcal\{L\}", "𝓛", s)
+    s = re.sub(r"\\mathcal\{O\}", "𝒪", s)
+    s = re.sub(r"\\mathcal\{R\}", "ℛ", s)
+    s = re.sub(r"\\mathcal\{W\}", "𝒲", s)
+
+    # Longer tokens strictly BEFORE shorter prefixes (e.g. \top before \to)
+    replacements = [
+        (r"\leftrightarrow", "↔"),
+        (r"\not\Rightarrow", "⇏"),
+        (r"\Rightarrow", "⇒"),
+        (r"\implies", "⇒"),
+        (r"\varepsilon", "ε"),
+        (r"\Lambda", "Λ"),
+        (r"\Delta", "Δ"),
+        (r"\Omega", "Ω"),
+        (r"\lambda", "λ"),
+        (r"\kappa", "κ"),
+        (r"\theta", "θ"),
+        (r"\delta", "δ"),
+        (r"\omega", "ω"),
+        (r"\qquad", "   "),
+        (r"\quad", "  "),
+        (r"\dagger", "†"),
+        (r"\sharp", "♯"),
+        (r"\approx", "≈"),
+        (r"\times", "×"),
+        (r"\cdots", "⋯"),
+        (r"\langle", "⟨"),
+        (r"\rangle", "⟩"),
+        (r"\cong", "≅"),
+        (r"\circ", "∘"),
+        (r"\cdot", "·"),
+        (r"\rho", "ρ"),
+        (r"\tau", "τ"),
+        (r"\chi", "χ"),
+        (r"\psi", "ψ"),
+        (r"\phi", "φ"),
+        (r"\sum", "∑"),
+        (r"\min", "min"),
+        (r"\log", "log"),
+        (r"\exp", "exp"),
+        (r"\top", "ᵀ"),
+        (r"\neq", "≠"),
+        (r"\pm", "±"),
+        (r"\le", "≤"),
+        (r"\ge", "≥"),
+        (r"\ll", "≪"),
+        (r"\gg", "≫"),
+        (r"\ln", "ln"),
+        (r"\to", "→"),
+        (r"\|", "‖"),
+        (r"\,", " "),
+        (r"^{-1}", "⁻¹"),
+        (r"^{2}", "²"),
+        (r"^{3}", "³"),
+        (r"^{4}", "⁴"),
+    ]
+    for old, new in replacements:
+        s = s.replace(old, new)
+    # Second pass for \overline wrapping superscripts/subscripts like \overline{S⁻¹}
+    s = re.sub(r"\\overline\{([^{}]+)\}", r"conj(\1)", s)
+    # Handle subscripts/superscripts cleanly (two passes for nested braces)
+    for _ in range(2):
+        s = re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", s)
+        s = re.sub(r"\^\{([^{}]+)\}", r"<sup>\1</sup>", s)
+    s = re.sub(r"_([A-Za-z0-9ε])", r"<sub>\1</sub>", s)
+    s = re.sub(r"\^([A-Za-z0-9\*†ᵀ♯])", r"<sup>\1</sup>", s)
+    return f'<span class="math">{s}</span>'
+
+
+def _inline_md(text: str) -> str:
+    # Protect escaped literal dollars \$ before processing math
+    protected = text.replace("\\$", "%%LIT_DOLLAR%%")
+    esc = html_lib.escape(protected)
+    # Protect inline code `...` spans FIRST so math inside code isn't altered
+    code_slots: List[str] = []
+    def _save_code(m: re.Match) -> str:
+        code_slots.append(f"<code>{m.group(1)}</code>")
+        return f"%%CODE_{len(code_slots) - 1}%%"
+    esc = re.sub(r"`([^`]+)`", _save_code, esc)
+    # Display math $$...$$ first, then inline math $...$
+    esc = re.sub(r"\$\$([^$]+)\$\$", lambda m: f'<div class="math-block">{_pretty_math(m.group(1))}</div>', esc)
+    esc = re.sub(r"\$([^$\n]+)\$", lambda m: _pretty_math(m.group(1)), esc)
+    # Links [label](url)
+    esc = re.sub(
+        r"\[([^\]]+)\]\(([^)]+)\)",
+        lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>',
+        esc,
+    )
+    # Bold **...**
+    esc = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", esc)
+    # Italic *...*
+    esc = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", esc)
+    for idx, code_html in enumerate(code_slots):
+        esc = esc.replace(f"%%CODE_{idx}%%", code_html)
+    esc = esc.replace("%%LIT_DOLLAR%%", "$")
+    return esc
+
+
+def markdown_to_html_with_toc(md_text: str) -> Tuple[str, List[Tuple[str, str]]]:
+    """Deterministic zero-dependency Markdown -> HTML converter with section anchors & TOC."""
+    lines = md_text.splitlines()
+    out: List[str] = []
+    toc: List[Tuple[str, str]] = []
+    in_code = False
+    code_lang = ""
+    code_buf: List[str] = []
+    in_ul = False
+    in_ol = False
+    in_table = False
+    table_rows: List[List[str]] = []
+
+    def close_lists() -> None:
+        nonlocal in_ul, in_ol
+        if in_ul:
+            out.append("</ul>")
+            in_ul = False
+        if in_ol:
+            out.append("</ol>")
+            in_ol = False
+
+    def flush_table() -> None:
+        nonlocal in_table, table_rows
+        if not in_table:
+            return
+        if len(table_rows) >= 2:
+            out.append('<div class="tbl-wrap"><table><thead><tr>')
+            for cell in table_rows[0]:
+                out.append(f"<th>{_inline_md(cell.strip())}</th>")
+            out.append("</tr></thead><tbody>")
+            for row in table_rows[2:]:
+                out.append("<tr>")
+                for cell in row:
+                    out.append(f"<td>{_inline_md(cell.strip())}</td>")
+                out.append("</tr>")
+            out.append("</tbody></table></div>")
+        in_table = False
+        table_rows = []
+
+    for raw in lines:
+        line = raw.rstrip("\r\n")
+        if line.strip().startswith("```"):
+            close_lists()
+            flush_table()
+            if not in_code:
+                in_code = True
+                code_lang = line.strip()[3:].strip().lower()
+                code_buf = []
+            else:
+                raw_block = "\n".join(code_buf)
+                if code_lang == "mermaid":
+                    if "RP2350" in raw_block or "STEEL" in raw_block:
+                        out.append(SVG_POT_ARCH_DIAGRAM)
+                    else:
+                        out.append(SVG_LIFECYCLE_DIAGRAM)
+                else:
+                    out.append("<pre><code>" + html_lib.escape(raw_block) + "</code></pre>")
+                in_code = False
+                code_lang = ""
+            continue
+        if in_code:
+            code_buf.append(line)
+            continue
+
+        if line.strip().startswith("|") and line.strip().endswith("|"):
+            close_lists()
+            inner = line.strip()[1:-1]
+            # Protect pipes inside inline code `...` so `|v|` never splits a table cell!
+            inner_safe = re.sub(r"`([^`]+)`", lambda m: "`" + m.group(1).replace("|", "%%PIPE%%") + "`", inner)
+            cells = [c.replace("%%PIPE%%", "|") for c in re.split(r"(?<!\\)\|", inner_safe)]
+            table_rows.append(cells)
+            in_table = True
+            continue
+        else:
+            flush_table()
+
+        if not line.strip():
+            close_lists()
+            continue
+
+        if line.strip() == "---":
+            close_lists()
+            out.append("<hr />")
+            continue
+
+        if line.startswith("# "):
+            close_lists()
+            out.append(f"<h1>{_inline_md(line[2:].strip())}</h1>")
+            continue
+        if line.startswith("## "):
+            close_lists()
+            title = line[3:].strip()
+            slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+            toc.append((slug, title))
+            out.append(f'<h2 id="{slug}">{_inline_md(title)}</h2>')
+            continue
+        if line.startswith("### "):
+            close_lists()
+            out.append(f"<h3>{_inline_md(line[4:].strip())}</h3>")
+            continue
+        if line.startswith("> "):
+            close_lists()
+            out.append(f"<blockquote>{_inline_md(line[2:].strip())}</blockquote>")
+            continue
+        if line.lstrip().startswith("- "):
+            if in_ol:
+                out.append("</ol>")
+                in_ol = False
+            if not in_ul:
+                out.append("<ul>")
+                in_ul = True
+            out.append(f"<li>{_inline_md(line.lstrip()[2:].strip())}</li>")
+            continue
+        m_ol = re.match(r"^\s*\d+\.\s+(.*)$", line)
+        if m_ol:
+            if in_ul:
+                out.append("</ul>")
+                in_ul = False
+            if not in_ol:
+                out.append("<ol>")
+                in_ol = True
+            out.append(f"<li>{_inline_md(m_ol.group(1).strip())}</li>")
+            continue
+
+        close_lists()
+        out.append(f"<p>{_inline_md(line.strip())}</p>")
+
+    close_lists()
+    flush_table()
+    return "\n".join(out), toc
+
+
+SVG_LIFECYCLE_DIAGRAM = """
+<svg viewBox="0 0 1120 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:12px;margin:14px 0;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+  <text x="20" y="28" fill="#38bdf8" font-size="13" font-weight="700" font-family="system-ui,sans-serif">PRIME 2.0 — 6-STAGE UNIFIED COMPUTATIONAL LIFECYCLE &amp; MULTI-SUBSTRATE SIGNAL FLOW</text>
+  <g font-family="system-ui,sans-serif" font-size="11" fill="#e7eef8">
+    <rect x="20" y="48" width="155" height="92" rx="10" fill="#131e33" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="32" y="70" font-weight="700" fill="#38bdf8">1. FORMULATE</text>
+    <text x="32" y="90" fill="#9fb2cc">Problem (#1)</text>
+    <text x="32" y="106" fill="#9fb2cc">ObserverPatch (#3)</text>
+    <text x="32" y="122" fill="#9fb2cc">Observable (#13)</text>
+    <line x1="175" y1="94" x2="202" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="205" y="48" width="158" height="92" rx="10" fill="#131e33" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="217" y="70" font-weight="700" fill="#a78bfa">2. COMPRESS</text>
+    <text x="217" y="90" fill="#9fb2cc">Ho-Kalman (#14/#23)</text>
+    <text x="217" y="106" fill="#9fb2cc">Intertwiner RT=QR (#6)</text>
+    <text x="217" y="122" fill="#9fb2cc">256 → Rank 1 / 4 / 6</text>
+    <line x1="363" y1="94" x2="390" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="393" y="48" width="165" height="92" rx="10" fill="#131e33" stroke="#10b981" stroke-width="1.5"/>
+    <text x="405" y="70" font-weight="700" fill="#10b981">3. CHART &amp; ISA</text>
+    <text x="405" y="90" fill="#9fb2cc">PhysicalChart S (#21)</text>
+    <text x="405" y="106" fill="#9fb2cc">10-Op PRIME ISA</text>
+    <text x="405" y="122" fill="#9fb2cc">Chronos-VI Scheduler</text>
+    <line x1="558" y1="94" x2="585" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="588" y="48" width="160" height="92" rx="10" fill="#131e33" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="600" y="70" font-weight="700" fill="#f59e0b">4. EXECUTE</text>
+    <text x="600" y="90" fill="#9fb2cc">CPU / GPU / ANE</text>
+    <text x="600" y="106" fill="#9fb2cc">POT v2.7 (Live #419)</text>
+    <text x="600" y="122" fill="#9fb2cc">BATS / ZER (Read-Only)</text>
+    <line x1="748" y1="94" x2="775" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="778" y="48" width="150" height="92" rx="10" fill="#131e33" stroke="#10b981" stroke-width="1.5"/>
+    <text x="790" y="70" font-weight="700" fill="#10b981">5. VERIFY t=0</text>
+    <text x="790" y="90" fill="#9fb2cc">Witness Lift (#11/#16)</text>
+    <text x="790" y="106" fill="#9fb2cc">External Verifier (#12)</text>
+    <text x="790" y="122" fill="#9fb2cc">Counterfactual Gap</text>
+    <line x1="928" y1="94" x2="955" y2="94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+    <rect x="958" y="48" width="142" height="92" rx="10" fill="#131e33" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="970" y="70" font-weight="700" fill="#a78bfa">6. ACCUMULATE</text>
+    <text x="970" y="90" fill="#9fb2cc">5-Level Knowledge</text>
+    <text x="970" y="106" fill="#9fb2cc">D8/D9 Templates</text>
+    <text x="970" y="122" fill="#9fb2cc">OOD Safe Fallback</text>
+
+    <path d="M 1029 140 L 1029 178 L 284 178 L 284 144" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+    <text x="530" y="196" fill="#a78bfa" font-size="11">Cumulative Verified Knowledge Feedback Loop (Zero Unverified Smuggling — Lean BillAndTedVI/VII)</text>
+  </g>
+</svg>
+"""
+
+SVG_POT_ARCH_DIAGRAM = """
+<svg viewBox="0 0 1120 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#0a1120;border:1px solid #23324e;border-radius:12px;margin:14px 0;">
+  <defs>
+    <marker id="arr-pot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+    </marker>
+  </defs>
+  <text x="20" y="26" fill="#10b981" font-size="13" font-weight="700" font-family="system-ui,sans-serif">POT CHRONOS VI–VII — HOST COMPILER, RP2350-ZERO CONTROLLER &amp; 304SS STEEL SUBSTRATE SIGNAL FLOW</text>
+  <g font-family="system-ui,sans-serif" font-size="11" fill="#e7eef8">
+    <rect x="20" y="44" width="290" height="140" rx="10" fill="#131e33" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="34" y="66" font-weight="700" fill="#38bdf8">HOST OBSERVER &amp; PRIME COMPILER</text>
+    <text x="34" y="88" fill="#9fb2cc">• Ho-Kalman MinReal (256 → rank 4)</text>
+    <text x="34" y="106" fill="#9fb2cc">• PhysicalChart S &amp; MinPoly Synthesis</text>
+    <text x="34" y="124" fill="#9fb2cc">• Serial Firewall (POT 57420812DFD04E6F)</text>
+    <text x="34" y="142" fill="#9fb2cc">• Sovereign External t=0 Verifier</text>
+    <text x="34" y="162" fill="#6ee7b7">CPU_M5: 0.010 ms/inst (Exact Reference)</text>
+
+    <line x1="310" y1="95" x2="365" y2="95" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-pot)"/>
+    <text x="337" y="84" text-anchor="middle" fill="#9fb2cc" font-size="9">F, W, B</text>
+
+    <rect x="368" y="44" width="335" height="140" rx="10" fill="#131e33" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="382" y="66" font-weight="700" fill="#f59e0b">RP2350-ZERO (pot_v2_fw v2.7 | GP16 LOCKED)</text>
+    <text x="382" y="88" fill="#9fb2cc">• Core-0: USB CLI + PIO TX (L0..L4, L6..L8)</text>
+    <text x="382" y="106" fill="#9fb2cc">• Core-1: 250 kS/s DMA (MMODE / SW_MODE 1,4,6)</text>
+    <text x="382" y="124" fill="#9fb2cc">• 12-bit Diff ADC: L10 &amp; L11 @ 125 kS/s/ch</text>
+    <text x="382" y="142" fill="#9fb2cc">• Tier-2 Closed-Loop: 37.5k–195k MCU ops</text>
+    <text x="382" y="162" fill="#fde68a">• Tier-3 Autonomous 7E: 0 MCU loop ops!</text>
+
+    <line x1="703" y1="95" x2="758" y2="95" stroke="#10b981" stroke-width="1.8" marker-end="url(#arr-pot)"/>
+    <text x="708" y="86" fill="#9fb2cc" font-size="9.5">TX + Pump</text>
+
+    <rect x="762" y="44" width="338" height="140" rx="10" fill="#131e33" stroke="#10b981" stroke-width="1.5"/>
+    <text x="776" y="66" font-weight="700" fill="#10b981">PASSIVE 304SS STEEL LID (Ø275×0.5mm)</text>
+    <text x="776" y="88" fill="#9fb2cc">• 12× Ø15mm PZT-8 (7.1–41.5 kHz, Q=247–658)</text>
+    <text x="776" y="106" fill="#9fb2cc">• Native 2f / f0+f2 Parametric Conjugation</text>
+    <text x="776" y="124" fill="#9fb2cc">• Live 7A: 24/24 t=0 (Gap 0.9167) | 7C L2∘L1</text>
+    <text x="776" y="142" fill="#9fb2cc">• Live 7E Steel ODE: 0.0793 rel err (12 RHS)</text>
+    <text x="776" y="162" fill="#cbd5e1">• Tier-1 TMUX1108 ($18 BOM): PROPOSED_UNBUILT</text>
+
+    <path d="M 930 184 L 930 205 L 165 205 L 165 186" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr-pot)"/>
+    <text x="410" y="201" fill="#38bdf8" font-size="10.5">Coherent I/Q Demodulation → Chart Decode S → External t=0 Witness Verification (fifo=0, clip=0)</text>
+  </g>
+</svg>
+"""
+
+
+def build_handbook_html(
+    md_text: str,
+    registry: Dict[str, Any],
+    live419: Dict[str, Any],
+    changelog_md: str,
+) -> str:
+    body_html, toc = markdown_to_html_with_toc(md_text)
+    changelog_html, _ = markdown_to_html_with_toc(changelog_md)
+    toc_links = "\n".join(
+        f'<a class="toc-link" href="#{slug}">{html_lib.escape(title.replace("`", ""))}</a>'
+        for slug, title in toc
+    )
+
+    # Inject SVG diagram right after Section 1 heading
+    body_html = body_html.replace(
+        '<h2 id="1-architectural-vision-and-mathematical-foundations">',
+        '<h2 id="1-architectural-vision-and-mathematical-foundations">',
+    )
+    body_html = body_html.replace(
+        "<pre><code>[1. FORMULATE]",
+        SVG_LIFECYCLE_DIAGRAM + "\n<pre><code>[1. FORMULATE]",
+        1,
+    )
+
+    reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
+    live_json = json.dumps(live419, separators=(",", ":"), ensure_ascii=True)
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PRIME Engineering Handbook 2.0 — The Recursive Consistency Computer</title>
+<style>
+  :root {{
+    --bg: #070b12; --panel: #0f1624; --panel2: #151f33; --border: #23324e;
+    --text: #e7eef8; --muted: #93a7c4; --cyan: #38bdf8; --emerald: #10b981;
+    --amber: #f59e0b; --violet: #a78bfa; --rose: #f43f5e;
+  }}
+  * {{ box-sizing: border-box; }}
+  html, body {{ margin:0; padding:0; max-width:100%; overflow-x:hidden; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Inter","SF Pro Display",system-ui,sans-serif; line-height:1.58; }}
+  .layout {{ display:grid; grid-template-columns:290px minmax(0, 1fr); min-height:100vh; width:100%; }}
+  .layout > * {{ min-width:0; }}
+  aside {{ background:var(--panel); border-right:1px solid var(--border); padding:18px 14px; position:sticky; top:0; height:100vh; overflow-y:auto; max-width:100%; }}
+  .brand {{ font-size:1.05rem; font-weight:800; color:var(--cyan); margin-bottom:4px; }}
+  .ver {{ font-size:0.75rem; color:var(--muted); margin-bottom:12px; }}
+  .nav-actions {{ display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }}
+  .btn {{ display:inline-block; text-align:center; text-decoration:none; background:rgba(56,189,248,0.14); color:var(--cyan); border:1px solid rgba(56,189,248,0.45); padding:6px 10px; border-radius:8px; font-size:0.78rem; font-weight:700; }}
+  .btn.sec {{ background:rgba(167,139,250,0.14); color:var(--violet); border-color:rgba(167,139,250,0.45); }}
+  .toc-link {{ display:block; color:var(--muted); text-decoration:none; font-size:0.77rem; padding:4px 7px; border-radius:6px; margin:1px 0; overflow-wrap:anywhere; }}
+  .toc-link:hover {{ background:var(--panel2); color:var(--text); }}
+  main {{ max-width:1060px; padding:26px 36px 60px; margin:0 auto; width:100%; }}
+  h1 {{ font-size:1.95rem; margin:0 0 10px; letter-spacing:-0.02em; }}
+  h2 {{ font-size:1.32rem; margin:34px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border); color:var(--cyan); }}
+  h3 {{ font-size:1.02rem; margin:18px 0 8px; color:var(--violet); }}
+  p, li {{ font-size:0.93rem; color:#dbe6f5; }}
+  a {{ color:var(--cyan); }}
+  code {{ background:#111b2e; padding:1px 5px; border-radius:5px; font-family:ui-monospace,Menlo,monospace; font-size:0.83rem; color:#bae6fd; word-break:break-word; }}
+  .math {{ font-family:"STIX Two Math","Cambria Math",Georgia,serif; font-style:italic; color:#e0f2fe; padding:0 1px; }}
+  .math-block {{ background:#0a1120; border:1px solid var(--border); border-radius:8px; padding:10px 14px; margin:10px 0; text-align:center; overflow-x:auto; }}
+  .axis-grid {{ display:flex; flex-wrap:wrap; gap:3px; margin-top:4px; }}
+  .axis-chip {{ font-size:0.64rem; padding:1px 6px; border-radius:4px; background:#111b2e; border:1px solid #23324e; color:#cbd5e1; font-family:ui-monospace,Menlo,monospace; }}
+  pre {{ background:#0a1120; border:1px solid var(--border); border-radius:10px; padding:13px 15px; overflow-x:auto; }}
+  pre code {{ background:none; padding:0; color:#d8e7ff; }}
+  blockquote {{ margin:14px 0; padding:10px 16px; border-left:3px solid var(--cyan); background:var(--panel); border-radius:0 8px 8px 0; }}
+  .tbl-wrap {{ overflow-x:auto; margin:12px 0; -webkit-overflow-scrolling:touch; }}
+  table {{ width:100%; border-collapse:collapse; font-size:0.82rem; background:var(--panel); border:1px solid var(--border); }}
+  th, td {{ padding:7px 9px; border-bottom:1px solid #1c2a44; text-align:left; vertical-align:top; }}
+  th {{ color:var(--muted); font-size:0.73rem; text-transform:uppercase; background:var(--panel2); }}
+  .card {{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:15px 18px; margin:16px 0; }}
+  .pill {{ display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.69rem; font-weight:800; margin:2px; border:1px solid transparent; cursor:pointer; }}
+  .c-FORMALLY {{ background:rgba(167,139,250,0.16); color:var(--violet); border-color:rgba(167,139,250,0.45); }}
+  .c-IMPLEMENTED {{ background:rgba(56,189,248,0.16); color:var(--cyan); border-color:rgba(56,189,248,0.45); }}
+  .c-MEASURED {{ background:rgba(16,185,129,0.16); color:var(--emerald); border-color:rgba(16,185,129,0.45); }}
+  .c-LIVE {{ background:rgba(16,185,129,0.28); color:#6ee7b7; border-color:#10b981; }}
+  .c-INDEPENDENTLY {{ background:rgba(56,189,248,0.25); color:#7dd3fc; border-color:#38bdf8; }}
+  .c-SIMULATED {{ background:rgba(245,158,11,0.16); color:var(--amber); border-color:rgba(245,158,11,0.45); }}
+  .c-PROPOSED {{ background:rgba(148,163,184,0.16); color:#cbd5e1; border-color:rgba(148,163,184,0.4); }}
+  .c-SUPERSEDED {{ background:rgba(244,63,94,0.16); color:var(--rose); border-color:rgba(244,63,94,0.45); }}
+  .filter-bar {{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; align-items:center; }}
+  .filter-btn {{ background:var(--panel2); color:var(--text); border:1px solid var(--border); padding:4px 10px; border-radius:999px; font-size:0.74rem; cursor:pointer; font-weight:700; }}
+  .filter-btn.active {{ border-color:var(--cyan); color:var(--cyan); background:rgba(56,189,248,0.15); }}
+  @media (max-width: 960px) {{ .layout {{ display:block; width:100%; }} aside {{ position:static; height:auto; width:100%; border-right:none; border-bottom:1px solid var(--border); padding:14px 12px; }} main {{ display:block; padding:16px 12px 40px; width:100%; max-width:100%; }} h1 {{ font-size:1.4rem; }} table {{ font-size:0.75rem; }} }}
+  @page {{ size: A4; margin: 14mm 12mm; }}
+  @media print {{
+    body {{ background:#ffffff; color:#0f172a; font-size:9.2pt; }}
+    aside, .no-print {{ display:none !important; }}
+    .layout {{ display:block; width:100%; }}
+    main {{ max-width:100%; width:100%; padding:0; }}
+    h1, h2, h3 {{ color:#0f172a; border-color:#cbd5e1; break-after:avoid; page-break-after:avoid; }}
+    .card, svg, pre, blockquote {{ break-inside:avoid; page-break-inside:avoid; }}
+    table {{ width:100%; table-layout:auto; border-collapse:collapse; font-size:8.2pt; }}
+    th {{ white-space:nowrap; }}
+    td {{ overflow-wrap:break-word; }}
+    td:first-child {{ white-space:nowrap; }}
+    .tbl-wrap {{ overflow:visible; width:100%; }}
+    p, li, td {{ color:#1e293b; }}
+    .math {{ color:#0f172a; }}
+    .math-block {{ background:#f8fafc; border-color:#cbd5e1; }}
+    .axis-chip {{ background:#f1f5f9; border-color:#cbd5e1; color:#1e293b; }}
+    table, .card, pre, blockquote {{ background:#f8fafc; border-color:#cbd5e1; color:#0f172a; }}
+    code {{ background:#e2e8f0; color:#0f172a; }}
+  }}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="no-print">
+    <div class="brand">PRIME Handbook 2.0</div>
+    <div class="ver">Release v2.0.2 · 2026-12-10 · #401–#423</div>
+    <div class="nav-actions">
+      <a class="btn" href="architecture_explorer_v2.html">Open Interactive Explorer v2</a>
+      <a class="btn sec" href="PRIME_Engineering_Handbook_v2.0.pdf">Download PDF Edition</a>
+      <a class="btn sec" href="#live-registry">Jump to Capability Registry</a>
+      <a class="btn sec" href="#changelog">Versioned Changelog</a>
+    </div>
+    <div style="font-size:0.72rem;text-transform:uppercase;color:var(--muted);margin:8px 0 4px;font-weight:700;">20-Section Contents</div>
+    {toc_links}
+  </aside>
+  <main>
+    {body_html}
+
+    <h2 id="live-registry">Appendix A — Canonical Capability &amp; Evidence Registry (Dynamic)</h2>
+    <div class="card">
+      <div class="filter-bar no-print" id="reg-filters"></div>
+      <div class="tbl-wrap" id="reg-table"></div>
+    </div>
+
+    <h2 id="live-419-audit">Appendix B — Audited Live POT #419 Integration Summary</h2>
+    <div class="card" id="live-419-box"></div>
+
+    <h2 id="changelog">Appendix C — Versioned Changelog (v1.0 → v2.0.0)</h2>
+    {changelog_html}
+  </main>
+</div>
+<script>
+const REGISTRY = {reg_json};
+const LIVE419 = {live_json};
+
+function clsFor(tag) {{
+  const first = tag.split(" ")[0];
+  return "pill c-" + first;
+}}
+
+let activeFilter = "ALL";
+function renderRegistry() {{
+  const bar = document.getElementById("reg-filters");
+  const classes = ["ALL"].concat(REGISTRY.evidence_classifications_canonical);
+  bar.innerHTML = classes.map(c =>
+    `<button class="filter-btn ${{c === activeFilter ? "active" : ""}}" data-cls="${{c}}">${{c}}</button>`
+  ).join("");
+  bar.querySelectorAll("button").forEach(b => {{
+    b.onclick = () => {{ activeFilter = b.dataset.cls; renderRegistry(); }};
+  }});
+  const rows = REGISTRY.capabilities.filter(cap =>
+    activeFilter === "ALL" || cap.evidence_classifications.includes(activeFilter)
+  );
+  document.getElementById("reg-table").innerHTML = `<table>
+    <thead><tr><th>ID</th><th>Capability &amp; 8 Independent Evidence Axes</th><th>Class Badges</th><th>Substrate</th><th>Limitations &amp; Review</th></tr></thead>
+    <tbody>${{rows.map(r => {{
+      const ax = r.eight_axis_status || {{}};
+      const axHtml = Object.entries(ax).map(([k, v]) => `<span class="axis-chip"><strong>${{k.split("_")[0]}}:</strong> ${{v}}</span>`).join("");
+      return `<tr>
+      <td><code>${{r.capability_id}}</code></td>
+      <td><strong>${{r.name}}</strong><br/><span style="font-size:0.76rem;color:#93a7c4">${{r.mathematical_definition}}</span><div class="axis-grid">${{axHtml}}</div></td>
+      <td>${{r.evidence_classifications.map(c => `<span class="${{clsFor(c)}}">${{c}}</span>`).join("")}}</td>
+      <td><code>${{r.hardware_substrate}}</code></td>
+      <td style="font-size:0.77rem;">${{r.current_limitations}}<br/><em>Review: ${{r.independent_review_status}}</em></td>
+    </tr>`;
+    }}).join("")}}</tbody></table>`;
+}}
+
+function renderLive419() {{
+  const op = LIVE419.operator_contract_vs_witness_audit;
+  const ctrl = LIVE419.live_attribution_controls;
+  const sep = LIVE419.four_way_epistemic_separation;
+  document.getElementById("live-419-box").innerHTML = `
+    <div><strong>Job:</strong> <code>${{LIVE419.artifacts_and_hashes.public_job_packet_path}}</code> · <strong>Firmware:</strong> <code>${{LIVE419.artifacts_and_hashes.firmware_version}}</code> · <strong>Witnesses:</strong> <strong style="color:#10b981">${{op.witness_t0_verified_count}} t=0 verified</strong></div>
+    <div style="margin-top:6px;"><strong>Operator L1 Audit:</strong> max live L1 = <code>${{op.measured_live_max_l1}}</code> vs v2.4 ceiling <code>${{op.preregistered_v24_intertwining_l1_bound}}</code> (${{op.instances_strictly_within_v24_bound}} strictly inside; max exceedance +${{op.max_exceedance_over_v24_bound_pct}}%).</div>
+    <div style="margin-top:6px;"><strong>Attribution Controls:</strong> C=${{ctrl.C_LIVE_PHYSICAL.accuracy}} (L1=${{ctrl.C_LIVE_PHYSICAL.max_l1}}) vs D=${{ctrl.D_OFF_RESONANCE_BYPASS.accuracy}}, E=${{ctrl.E_WRONG_COUPLING.accuracy}}, F=${{ctrl.F_MATCHED_ENERGY_SHAM.accuracy}} (L1=${{ctrl.F_MATCHED_ENERGY_SHAM.max_l1}}) → <strong>Gap = +${{ctrl.counterfactual_accuracy_gap_min}}</strong>.</div>
+    <ul style="margin-top:8px;">
+      <li><strong>Commitment Integrity:</strong> ${{sep["1_commitment_integrity"]}}</li>
+      <li><strong>Experimental Blinding:</strong> ${{sep["2_experimental_blinding"]}}</li>
+      <li><strong>Physical Attribution:</strong> ${{sep["3_physical_attribution"]}}</li>
+      <li><strong>Computational Advantage:</strong> ${{sep["4_computational_advantage"]}}</li>
+    </ul>`;
+}}
+
+renderRegistry();
+renderLive419();
+</script>
+</body>
+</html>
+"""
+
+
+def build_registry_driven_explorer_html(
+    registry: Dict[str, Any],
+    rec422: Dict[str, Any],
+) -> str:
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json."""
+    reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
+    r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422)</title>
+<style>
+  :root {{
+    --bg:#070b12; --panel:#0f1624; --panel2:#151f33; --border:#23324e;
+    --text:#e7eef8; --muted:#93a7c4; --cyan:#38bdf8; --emerald:#10b981;
+    --amber:#f59e0b; --violet:#a78bfa; --rose:#f43f5e;
+  }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; padding:18px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif; line-height:1.48; }}
+  .wrap {{ max-width:1440px; margin:0 auto; }}
+  header {{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px; }}
+  h1 {{ margin:0; font-size:1.55rem; }}
+  .sub {{ color:var(--muted); font-size:0.86rem; margin-top:3px; }}
+  .tabs {{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }}
+  .tab-btn {{ background:var(--panel); color:var(--muted); border:1px solid var(--border); padding:8px 14px; border-radius:9px; font-weight:700; cursor:pointer; font-size:0.83rem; }}
+  .tab-btn.active {{ background:rgba(56,189,248,0.14); color:var(--cyan); border-color:var(--cyan); }}
+  .pane {{ display:none; }}
+  .pane.active {{ display:block; }}
+  .grid-2 {{ display:grid; grid-template-columns:1.35fr 1fr; gap:14px; align-items:start; }}
+  @media (max-width:1020px) {{ .grid-2 {{ grid-template-columns:1fr; }} }}
+  .card {{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:14px; }}
+  .card h2 {{ margin:0 0 10px; font-size:1rem; color:var(--cyan); }}
+  .cap-grid {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:9px; }}
+  .cap-node {{ background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:10px; cursor:pointer; }}
+  .cap-node.sel, .cap-node:hover {{ border-color:var(--cyan); }}
+  .pill {{ display:inline-block; padding:2px 7px; border-radius:999px; font-size:0.67rem; font-weight:800; margin:2px; border:1px solid transparent; }}
+  .c-FORMALLY {{ background:rgba(167,139,250,0.16); color:var(--violet); border-color:rgba(167,139,250,0.45); }}
+  .c-IMPLEMENTED {{ background:rgba(56,189,248,0.16); color:var(--cyan); border-color:rgba(56,189,248,0.45); }}
+  .c-MEASURED {{ background:rgba(16,185,129,0.16); color:var(--emerald); border-color:rgba(16,185,129,0.45); }}
+  .c-LIVE {{ background:rgba(16,185,129,0.28); color:#6ee7b7; border-color:#10b981; }}
+  .c-INDEPENDENTLY {{ background:rgba(56,189,248,0.25); color:#7dd3fc; border-color:#38bdf8; }}
+  .c-SIMULATED {{ background:rgba(245,158,11,0.16); color:var(--amber); border-color:rgba(245,158,11,0.45); }}
+  .c-PROPOSED {{ background:rgba(148,163,184,0.16); color:#cbd5e1; border-color:rgba(148,163,184,0.4); }}
+  .c-SUPERSEDED {{ background:rgba(244,63,94,0.16); color:var(--rose); border-color:rgba(244,63,94,0.45); }}
+  table {{ width:100%; border-collapse:collapse; font-size:0.8rem; }}
+  th, td {{ padding:6px 8px; border-bottom:1px solid #1c2a44; text-align:left; }}
+  th {{ color:var(--muted); font-size:0.72rem; text-transform:uppercase; }}
+  .mono {{ font-family:ui-monospace,Menlo,monospace; font-size:0.78rem; }}
+  .good {{ color:var(--emerald); font-weight:700; }}
+  .warn {{ color:var(--amber); font-weight:700; }}
+  .bad {{ color:var(--rose); font-weight:700; }}
+  a {{ color:var(--cyan); }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#423)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (8-axis single source) · Live POT #419 / Chronos VII · Minimal 5-Core/10-Macro ISA · <a href="index.html">Back to Handbook 2.0</a></div>
+    </div>
+    <div class="mono" id="hdr-sha"></div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16 Caps × 8 Classes)</button>
+    <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Pending Ledger</button>
+    <button class="tab-btn" data-t="isa">3. PRIME ISA, 6-Stage Lifecycle &amp; Chronos-VI Scheduler</button>
+    <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H) &amp; 5-Level Knowledge</button>
+  </div>
+
+  <div id="pane-reg" class="pane active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Canonical Capabilities (Click Any Card to Inspect)</h2>
+        <div id="exp-filters" style="margin-bottom:10px;"></div>
+        <div class="cap-grid" id="cap-grid"></div>
+      </div>
+      <div class="card" style="position:sticky;top:14px;">
+        <h2 id="insp-name">Select a capability</h2>
+        <div id="insp-body"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Five Mandatory Epistemic Distinctions</h2>
+      <div id="dist-table"></div>
+    </div>
+  </div>
+
+  <div id="pane-live" class="pane">
+    <div class="card">
+      <h2>Audited First Live Blinded PRIME–POT Computation (#419 Pilot)</h2>
+      <div id="live-detail"></div>
+    </div>
+    <div class="card">
+      <h2>Cross-Session Live Experimental Coordination Ledger (Section 5)</h2>
+      <div id="ledger-table"></div>
+    </div>
+  </div>
+
+  <div id="pane-isa" class="pane">
+    <div class="card">
+      <h2>28 Objects Consolidated Into 6 Lifecycle Stages + Live End-to-End Trace</h2>
+      <div id="lifecycle-box"></div>
+    </div>
+    <div class="card">
+      <h2>7 Chronos-VI-Updated Substrate Profiles &amp; 10 Typed PRIME ISA Primitives</h2>
+      <div id="sub-table"></div>
+    </div>
+  </div>
+
+  <div id="pane-scale" class="pane">
+    <div class="card">
+      <h2>8-Rung Compositional Computational Scaling Ladder (A–H)</h2>
+      <div id="ladder-table"></div>
+    </div>
+    <div class="card">
+      <h2>5-Level Cumulative Mathematical Knowledge (Frozen Independent Test + OOD Regressions)</h2>
+      <div id="k5-table"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const REGISTRY = {reg_json};
+const R422 = {r422_json};
+
+document.getElementById("hdr-sha").textContent =
+  "registry=" + REGISTRY.registry_sha256.slice(0, 12) + " | #422=" + R422.science_sha256.slice(0, 12);
+
+document.querySelectorAll(".tab-btn").forEach(b => {{
+  b.onclick = () => {{
+    document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".pane").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById("pane-" + b.dataset.t).classList.add("active");
+  }};
+}});
+
+function badge(c) {{
+  return `<span class="pill c-${{c.split(" ")[0]}}">${{c}}</span>`;
+}}
+
+let flt = "ALL";
+function selectCap(id) {{
+  const c = REGISTRY.capabilities.find(x => x.capability_id === id);
+  if (!c) return;
+  document.querySelectorAll(".cap-node").forEach(el => el.classList.toggle("sel", el.dataset.id === id));
+  document.getElementById("insp-name").textContent = c.capability_id + " — " + c.name;
+  const ax = c.eight_axis_status || {{}};
+  const axTable = Object.keys(ax).length
+    ? `<table style="margin:8px 0;"><thead><tr><th>Evidence Axis</th><th>Status</th></tr></thead><tbody>` +
+      Object.entries(ax).map(([k, v]) => `<tr><td class="mono">${{k}}</td><td class="mono">${{v}}</td></tr>`).join("") +
+      `</tbody></table>`
+    : "";
+  document.getElementById("insp-body").innerHTML = `
+    <div style="margin-bottom:8px;">${{c.evidence_classifications.map(badge).join("")}}</div>
+    ${{axTable}}
+    <p><strong>Math Definition:</strong> ${{c.mathematical_definition}}</p>
+    <p><strong>Implementation:</strong> <span class="mono">${{c.implementation_location}}</span></p>
+    <p><strong>Applicable Theorem:</strong> <span class="mono" style="color:var(--violet)">${{c.applicable_theorem}}</span></p>
+    <p><strong>Receipt:</strong> <span class="mono">${{c.experimental_receipt}}</span></p>
+    <p><strong>Substrate:</strong> <span class="mono">${{c.hardware_substrate}}</span></p>
+    <p><strong>Limitations:</strong> <span class="warn">${{c.current_limitations}}</span></p>
+    <p><strong>Reproduce:</strong> <span class="mono">${{c.reproduction_procedure}}</span></p>
+    <p><strong>Review Status:</strong> <span class="mono">${{c.independent_review_status}}</span></p>`;
+}}
+
+function renderCapTab() {{
+  const bar = document.getElementById("exp-filters");
+  const allCls = ["ALL"].concat(REGISTRY.evidence_classifications_canonical);
+  bar.innerHTML = allCls.map(c =>
+    `<button class="tab-btn ${{c === flt ? "active" : ""}}" style="padding:4px 9px;font-size:0.72rem;margin:2px;" data-c="${{c}}">${{c}}</button>`
+  ).join("");
+  bar.querySelectorAll("button").forEach(b => {{ b.onclick = () => {{ flt = b.dataset.c; renderCapTab(); }}; }});
+  const items = REGISTRY.capabilities.filter(x => flt === "ALL" || x.evidence_classifications.includes(flt));
+  document.getElementById("cap-grid").innerHTML = items.map(c => `
+    <div class="cap-node" data-id="${{c.capability_id}}">
+      <div class="mono" style="color:var(--cyan);font-weight:700;">${{c.capability_id}}</div>
+      <div style="font-weight:700;font-size:0.84rem;margin:3px 0;">${{c.name}}</div>
+      <div>${{c.evidence_classifications.map(badge).join("")}}</div>
+    </div>`).join("");
+  document.querySelectorAll(".cap-node").forEach(el => {{ el.onclick = () => selectCap(el.dataset.id); }});
+  if (items.length) selectCap(items[0].capability_id);
+}}
+
+renderCapTab();
+document.getElementById("dist-table").innerHTML = `<table>
+  <thead><tr><th>ID</th><th>Epistemic Distinction</th><th>Formal &amp; Empirical Grounding</th></tr></thead>
+  <tbody>${{REGISTRY.five_mandatory_epistemic_distinctions.map(d =>
+    `<tr><td class="mono">${{d.id}}</td><td><strong>${{d.distinction}}</strong></td><td>${{d.proof_and_evidence}}</td></tr>`
+  ).join("")}}</tbody></table>`;
+
+const p419 = R422.sec1_live_pot_419_integration_audit;
+document.getElementById("live-detail").innerHTML = `
+  <p><strong>Scope:</strong> <span class="warn">${{p419.pilot_scope_disclosure}}</span></p>
+  <table><thead><tr><th>Instance</th><th>Decoded / True</th><th>256-State Witness</th><th>t=0</th><th>Live L1</th><th>Inside v2.4 0.068655?</th></tr></thead>
+  <tbody>${{p419.operator_contract_vs_witness_audit.per_instance_breakdown.map(r => `<tr>
+    <td class="mono">${{r.instance_id}}</td>
+    <td class="mono">${{r.decoded_mode}} / ${{r.true_mode_unblinded}}</td>
+    <td class="mono">${{r.lifted_256_state}}</td>
+    <td class="good">${{r.t0_verified}}</td>
+    <td class="mono">${{r.measured_resolvent_l1_err}}</td>
+    <td class="${{r.within_v24_operator_bound_0p068655 ? "good" : "warn"}}">${{r.within_v24_operator_bound_0p068655 ? "YES" : "EXCEEDS (+" + ((r.ratio_to_v24_bound - 1)*100).toFixed(2) + "%)"}}</td>
+  </tr>`).join("")}}</tbody></table>`;
+
+document.getElementById("ledger-table").innerHTML = `<table>
+  <thead><tr><th>ID</th><th>Program</th><th>Owner</th><th>Status</th><th>Next Gate</th></tr></thead>
+  <tbody>${{R422.sec5_pending_live_experiments_ledger.programs.map(p => `<tr>
+    <td class="mono">${{p.id}}</td><td><strong>${{p.title}}</strong></td><td class="mono">${{p.owner_session}}</td>
+    <td class="mono">${{p.status || p.pilot_status}}</td><td>${{p.next_gate}}</td>
+  </tr>`).join("")}}</tbody></table>`;
+
+const lc = R422.sec2_eml420_consolidation_and_trace;
+document.getElementById("lifecycle-box").innerHTML = `
+  <div><strong>Consolidated:</strong> ${{lc.audit.total_objects_across_414_418_420}} objects → ${{lc.audit.consolidated_lifecycle_stages}} stages ·
+  <strong>R⁴→C² Iso Err:</strong> <span class="good">${{lc.end_to_end_trace.stage3_chart_and_wl.r4_to_c2_isomorphism_err.toExponential(2)}}</span> ·
+  <strong>Perf Schedule:</strong> <code>${{JSON.stringify(lc.end_to_end_trace.stage4_poly_and_schedules.schedule_min_latency_energy)}}</code> ·
+  <strong>Research Schedule:</strong> <code>${{JSON.stringify(lc.end_to_end_trace.stage4_poly_and_schedules.schedule_physical_wave_research)}}</code></div>
+  <table style="margin-top:8px;"><thead><tr><th>Stage</th><th>Name</th><th>Unified Objects</th></tr></thead>
+  <tbody>${{lc.audit.six_stage_lifecycle.map(s => `<tr><td class="mono">${{s.stage}}</td><td><strong>${{s.name}}</strong></td><td class="mono">${{s.objects.join(", ")}}</td></tr>`).join("")}}</tbody></table>`;
+
+const subs = Object.values(R422.sec3_sec4_prime_isa_and_chronos6_substrates.substrates);
+document.getElementById("sub-table").innerHTML = `<table>
+  <thead><tr><th>Substrate</th><th>Tag</th><th>Max Real / C Dim</th><th>Conj Ratio</th><th>Err Floor</th><th>Overhead ms</th><th>Energy mJ</th></tr></thead>
+  <tbody>${{subs.map(s => `<tr>
+    <td class="mono"><strong>${{s.substrate_id}}</strong></td>
+    <td>${{badge(s.evidence_tag.replace("_", " "))}}</td>
+    <td class="mono">${{s.max_real_dim}} / ${{s.max_complex_dim}}</td>
+    <td class="mono">${{s.native_conjugation_ratio}}</td>
+    <td class="mono">${{s.base_error_floor}}</td>
+    <td class="mono">${{s.fixed_overhead_ms}}</td>
+    <td class="mono">${{s.energy_per_shot_mJ}}</td>
+  </tr>`).join("")}}</tbody></table>`;
+
+document.getElementById("ladder-table").innerHTML = `<table>
+  <thead><tr><th>Rung</th><th>Benchmark</th><th>Verified</th><th>Key Metric / Audit Finding</th></tr></thead>
+  <tbody>${{R422.sec6_compositional_scaling_ladder.rungs.map(r => `<tr>
+    <td class="mono"><strong>${{r.rung}}</strong></td>
+    <td>${{r.name}}</td>
+    <td class="good">${{r.correct}}</td>
+    <td class="mono">${{JSON.stringify(r).slice(0, 145)}}</td>
+  </tr>`).join("")}}</tbody></table>`;
+
+document.getElementById("k5-table").innerHTML = `<table>
+  <thead><tr><th>Level</th><th>Upfront Learn Ops</th><th>Structured Speedup</th><th>Net Speedup</th><th>OOD Ratio</th><th>FP</th></tr></thead>
+  <tbody>${{R422.sec7_five_level_cumulative_knowledge.levels.map(l => `<tr>
+    <td class="mono"><strong>${{l.level}}</strong></td>
+    <td class="mono">${{l.upfront_learning_and_proof_ops.toLocaleString()}}</td>
+    <td class="good">${{l.structured_speedup_x}}×</td>
+    <td class="mono">${{l.all_test_ops_including_upfront_learning ? l.all_instance_net_speedup_x + "×" : "—"}}</td>
+    <td class="${{l.ood_regression_ratio > 1.0 ? "warn" : "mono"}}">${{l.ood_regression_ratio}}×</td>
+    <td class="good">${{l.false_positives}}</td>
+  </tr>`).join("")}}</tbody></table>`;
+</script>
+</body>
+</html>
+"""
+
+
+def _render_pdf_edition(html_path: Path, pdf_path: Path, md_text: str) -> str:
+    """Generate downloadable PDF edition using headless Chrome print-to-PDF, falling back to reportlab."""
+    chrome = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    if chrome.exists():
+        proc = subprocess.run(
+            [
+                str(chrome),
+                "--headless=new",
+                "--disable-gpu",
+                "--no-pdf-header-footer",
+                f"--print-to-pdf={pdf_path}",
+                html_path.resolve().as_uri(),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode == 0 and pdf_path.exists() and pdf_path.stat().st_size > 10_000:
+            return "google_chrome_headless_print_to_pdf"
+
+    # Fallback: reportlab clean PDF generator
+    from reportlab.lib.pagesizes import letter
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+
+    doc = SimpleDocTemplate(str(pdf_path), pagesize=letter, title="PRIME Engineering Handbook 2.0")
+    styles = getSampleStyleSheet()
+    story = []
+    for line in md_text.splitlines():
+        s = line.strip()
+        if not s:
+            story.append(Spacer(1, 6))
+        elif s.startswith("# "):
+            story.append(Paragraph(html_lib.escape(s[2:]), styles["Title"]))
+        elif s.startswith("## "):
+            story.append(Paragraph(html_lib.escape(s[3:]), styles["Heading2"]))
+        elif s.startswith("### "):
+            story.append(Paragraph(html_lib.escape(s[4:]), styles["Heading3"]))
+        else:
+            story.append(Paragraph(html_lib.escape(s[:800]), styles["BodyText"]))
+    doc.build(story)
+    return "reportlab_fallback"
+
+
+def audit_public_release_sanitization(files: List[Path]) -> Dict[str, Any]:
+    """Verify ZERO machine paths, credentials, sealed verifier secrets, or private terms leaked."""
+    violations: List[str] = []
+    rel_paths: List[str] = []
+    for fp in files:
+        try:
+            rel_paths.append(str(fp.relative_to(ROOT)))
+        except ValueError:
+            pass
+        if fp.suffix.lower() == ".pdf":
+            continue
+        txt = fp.read_text(encoding="utf-8")
+        for pat in FORBIDDEN_PUBLIC_PATTERNS:
+            if pat in txt:
+                violations.append(f"{fp.name}: contains forbidden pattern '{pat}'")
+    if rel_paths:
+        violations.extend(scan_privacy_violations(rel_paths))
+    return {"passed": len(violations) == 0, "violations": violations}
+
+
+def publish_handbook_v2() -> Dict[str, Any]:
+    PUB_DIR.mkdir(parents=True, exist_ok=True)
+    # Single source of truth: read DIRECTLY from canonical coordination/PRIME_ENGINEERING_HANDBOOK.md
+    # and mirror verbatim to papers/prime_handbook_v2/PRIME_ENGINEERING_HANDBOOK_v2.0.md so
+    # canonical Markdown and rendered HTML/PDF/Explorer CANNOT silently diverge.
+    md_text = CANONICAL_HANDBOOK_MD.read_text(encoding="utf-8")
+    HANDBOOK_MD_SRC.write_text(md_text, encoding="utf-8")
+    canonical_sha = _sha256_file(CANONICAL_HANDBOOK_MD)
+    mirror_sha = _sha256_file(HANDBOOK_MD_SRC)
+    if canonical_sha != mirror_sha:
+        raise RuntimeError("Canonical handbook source and release mirror diverged!")
+
+    registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    live419 = json.loads(LIVE_419_RECEIPT_PATH.read_text(encoding="utf-8"))
+    changelog_md = CHANGELOG_PATH.read_text(encoding="utf-8")
+    rec422 = json.loads(RECEIPT_422_PATH.read_text(encoding="utf-8"))
+    rec423 = json.loads(RECEIPT_423_PATH.read_text(encoding="utf-8")) if RECEIPT_423_PATH.exists() else {}
+
+    handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
+    OUT_HTML.write_text(handbook_html, encoding="utf-8")
+
+    explorer_html = build_registry_driven_explorer_html(registry, rec422)
+    OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
+
+    pdf_engine = _render_pdf_edition(OUT_HTML, OUT_PDF, md_text)
+
+    release_files = [HANDBOOK_MD_SRC, OUT_HTML, OUT_EXPLORER, OUT_PDF]
+    san = audit_public_release_sanitization(release_files)
+    if not san["passed"]:
+        raise RuntimeError(f"Public release sanitization FAILED: {san['violations']}")
+
+    # Validate JS syntax in BOTH HTML artifacts if node is installed
+    js_checked = False
+    if shutil.which("node"):
+        import tempfile
+        for hf in (OUT_HTML, OUT_EXPLORER):
+            m = re.search(r"<script>(.*)</script>", hf.read_text(encoding="utf-8"), re.DOTALL)
+            assert m is not None, f"Missing <script> in {hf}"
+            with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+                f.write(m.group(1))
+                tmp_js = Path(f.name)
+            try:
+                subprocess.check_call(["node", "--check", str(tmp_js)])
+            finally:
+                tmp_js.unlink(missing_ok=True)
+        js_checked = True
+
+    git_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=str(ROOT), text=True).strip()
+    git_remote = subprocess.check_output(["git", "remote", "get-url", "origin"], cwd=str(ROOT), text=True).strip()
+
+    manifest: Dict[str, Any] = {
+        "schema": "prime.handbook_release_manifest/v2.0",
+        "release_version": "2.0.0",
+        "edition_patch": "2.0.2",
+        "hub_task": 423,
+        "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
+        "canonical_handbook_sha256": canonical_sha,
+        "canonical_source_sync_verified": canonical_sha == mirror_sha,
+        "git_head_commit": git_head,
+        "authorized_repository": git_remote,
+        "external_push_performed": False,
+        "external_publication_note": (
+            "Offline deterministic build script never pushes automatically; authorized git/Pages "
+            "deployment is recorded in papers/prime_handbook_v2/PUBLICATION_RECEIPT_v2.0.json."
+        ),
+        "reproducible_build_command": "python3 -m holo.bill_and_ted.handbook_v2_publisher",
+        "pdf_engine": pdf_engine,
+        "js_node_check_passed": js_checked,
+        "public_sanitization_audit": san,
+        "registry_sha256": registry["registry_sha256"],
+        "receipt_422_sha256": rec422["science_sha256"],
+        "receipt_423_sha256": rec423.get("science_sha256", ""),
+        "artifacts": {
+            fp.name: {
+                "repo_rel_path": str(fp.relative_to(ROOT)),
+                "bytes": fp.stat().st_size,
+                "sha256": _sha256_file(fp),
+            }
+            for fp in release_files
+        },
+    }
+    OUT_MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+if __name__ == "__main__":
+    m = publish_handbook_v2()
+    print(json.dumps(m, indent=2))
