@@ -398,7 +398,7 @@ These are open. None is a claim.
 
 ## Where to look next
 
-- [PRIME Engineering Handbook 2.0](prime-engineering-handbook.html): the unified 32-object architecture, compositional widely-linear algebra, matrix-free projectors, Chronos VI blinded execution, and typed PRIME ISA (`v2.0.0`).
+- [PRIME Engineering Handbook 2.0](prime-engineering-handbook.html): the unified 32-object architecture, Chronos VII `604`-shot live POT (`N=24` blinded &amp; EML `#420`), compositional widely-linear algebra, matrix-free projectors, `$18.00` Tier-1 build package, and typed PRIME ISA (`v2.0.1`).
 - [Cadence, memory and wave compute](cadence-memory.html): the small network, chord memory and the substrate ladder.
 - [Observer Patch Holography](oph.html): twelve-port carriers, boundary agreement, and where wave consensus differs from discrete search.
 - [Thought before words](cadence-memory.html#how-prime-borrows-from-the-human-brain-silent-imagination-first-words-second): why the language model is kept separate.
