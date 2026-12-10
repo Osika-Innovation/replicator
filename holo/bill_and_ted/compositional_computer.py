@@ -1466,6 +1466,127 @@ class PrimeComputeGraph:
         self.pass_log.append(rec)
         return rec
 
+    def pass_vaughan_bilinear_factorize(
+        self, op_matrix: np.ndarray, *, sub_dim: Optional[int] = None, tol: float = 1e-9
+    ) -> Dict[str, Any]:
+        """Vaughan-inspired Operator Schmidt / bilinear factorization pass (#426 Spiral II Sec 2)."""
+        n = int(op_matrix.shape[0])
+        d = int(sub_dim) if sub_dim is not None else int(round(math.sqrt(n)))
+        if d * d != n:
+            rec = {
+                "pass": "vaughan_bilinear_factorize",
+                "applied": False,
+                "reason": f"dim {n} not a perfect square {d}^2",
+            }
+            self.pass_log.append(rec)
+            return rec
+        T4 = op_matrix.reshape(d, d, d, d).transpose(0, 2, 1, 3).reshape(d * d, d * d)
+        svals = np.linalg.svd(T4, compute_uv=False)
+        rank = int(np.sum(svals > tol * max(float(svals[0]), 1e-15)))
+        energy_ratio = float(np.sum(svals[:rank] ** 2) / max(float(np.sum(svals ** 2)), 1e-15))
+        rec = {
+            "pass": "vaughan_bilinear_factorize",
+            "applied": True,
+            "ambient_dim": n,
+            "subsystem_dim": d,
+            "operator_schmidt_rank": rank,
+            "captured_energy_ratio": round(energy_ratio, 8),
+            "compression_ratio_couplings": round((n * n) / max(1, rank * 2 * d * d), 3),
+        }
+        self.pass_log.append(rec)
+        return rec
+
+    def pass_compile_riesz_contour_feast(
+        self,
+        Q_compressed: np.ndarray,
+        *,
+        center: complex = 1.0,
+        radius: float = 0.12,
+        n_quad: int = 8,
+    ) -> Dict[str, Any]:
+        """Compile Riesz/FEAST Cauchy contour P_1 = (1/2pi i) oint (zI - Q)^{-1} dz with 2x conjugate halving (#426)."""
+        dim = int(Q_compressed.shape[0])
+        is_real = bool(np.max(np.abs(np.imag(Q_compressed))) < 1e-14)
+        halved = bool(is_real and abs(center.imag) < 1e-14 and (n_quad % 2 == 0))
+        n_phys = n_quad // 2 if halved else n_quad
+        I_d = np.eye(dim, dtype=np.complex128)
+        P = np.zeros((dim, dim), dtype=np.complex128)
+        naive_unstable = 0
+        for j in range(n_phys):
+            theta = (j + 0.5) * 2.0 * math.pi / n_quad
+            dz = radius * np.exp(1j * theta)
+            z = center + dz
+            if float(np.max(np.abs(np.linalg.eigvals(Q_compressed / z)))) >= 1.0:
+                naive_unstable += 1
+            term = dz * np.linalg.solve(z * I_d - Q_compressed, I_d)
+            P += (term + np.conj(term)) if halved else term
+        P /= float(n_quad)
+        idemp_err = float(np.max(np.abs(P @ P - P)))
+        stat_err = float(np.max(np.abs(Q_compressed @ P - P)))
+        rec = {
+            "pass": "compile_riesz_contour_feast",
+            "compressed_dim": dim,
+            "n_quad_nodes": n_quad,
+            "conjugate_halving_applied": halved,
+            "physical_shifts_required": n_phys,
+            "naive_inner_arc_unstable_shifts": naive_unstable,
+            "conjugate_adjoint_stabilization_required": bool(naive_unstable > 0),
+            "projector_idempotence_err": float(f"{idemp_err:.2e}"),
+            "deutsch_stationarity_err": float(f"{stat_err:.2e}"),
+            "lean_ref": "SpiralIICircularContour.conjugate_symmetric_contour_halves_physical_measurements",
+        }
+        self.pass_log.append(rec)
+        return rec
+
+    def pass_certify_major_minor_truncation(
+        self, *, major_best: float, major_alt: float, minor_error_bound: float
+    ) -> Dict[str, Any]:
+        """Enforce Lean Thm 4 certified major/minor-arc truncation contract: margin > 2 * eps_minor (#426)."""
+        margin = float(major_best - major_alt)
+        certified = bool(margin > 2.0 * float(minor_error_bound))
+        rec = {
+            "pass": "certify_major_minor_truncation",
+            "major_margin": round(margin, 6),
+            "minor_error_bound": round(float(minor_error_bound), 6),
+            "required_threshold_2eps": round(2.0 * float(minor_error_bound), 6),
+            "truncation_certified_sound": certified,
+            "lean_ref": "SpiralIICircularContour.certified_spectral_truncation_major_minor_bound",
+        }
+        self.pass_log.append(rec)
+        return rec
+
+    def pass_certify_noise_stable_chart(
+        self,
+        *,
+        orig_degree: int,
+        chart_degree: int,
+        rho: float,
+        physical_kappa: float,
+        encoded_pre_noise: bool,
+        is_balanced_observable: bool,
+    ) -> Dict[str, Any]:
+        """Certify hardware-aware noise-stable chart objective grounded in Javanmard-Mirrokni-Woodruff q-stability (#427)."""
+        orig_stab = float(rho ** (2 * orig_degree))
+        chart_stab = float(rho ** (2 * chart_degree)) if encoded_pre_noise else orig_stab
+        # Effective physical SNR score accounts for conditioning penalty kappa
+        eff_gain = (chart_stab / max(orig_stab, 1e-15)) / max(1.0, physical_kappa)
+        q_stab_applicable = bool(is_balanced_observable)
+        certified = bool(encoded_pre_noise and chart_degree < orig_degree and eff_gain > 1.0)
+        rec = {
+            "pass": "certify_noise_stable_chart",
+            "orig_fourier_degree": orig_degree,
+            "chart_fourier_degree": chart_degree,
+            "encoded_pre_noise": encoded_pre_noise,
+            "balanced_q_stability_theorem_applicable": q_stab_applicable,
+            "physical_kappa": round(float(physical_kappa), 4),
+            "raw_stability_gain_x": round(chart_stab / max(orig_stab, 1e-15), 3),
+            "kappa_adjusted_effective_gain_x": round(eff_gain, 3),
+            "chart_certified_beneficial": certified,
+            "lean_ref": "ProjectBreakerNoiseGeometry.pre_noise_chart_beats_post_noise_relabeling",
+        }
+        self.pass_log.append(rec)
+        return rec
+
 
 def run_unified_compute_graph_demo_and_framework_audit() -> Dict[str, Any]:
     """Execute end-to-end `PrimeComputeGraph` lifecycle and compare honestly vs XLA/MLIR/TVM/PyTorch FX/CasADi."""
