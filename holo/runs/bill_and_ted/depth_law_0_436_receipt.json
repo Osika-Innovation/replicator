@@ -1,0 +1,264 @@
+{
+  "dual_run_bit_identical": true,
+  "epistemic_contract": {
+    "automatization_barrier_closed": false,
+    "coherence_equals_truth": false,
+    "coordinated_with_project_logos_433": true,
+    "finite_numerical_agreement_equals_exact_cert": false,
+    "live_usb_touched": false,
+    "p_vs_np_claim": "NONE",
+    "retrocausality_claim": "NONE",
+    "reversibility_implies_fast_forwardability": false
+  },
+  "experiment_1_depth_law_0_crystallize_before_evict": {
+    "L_deep": 64,
+    "L_mega": 1000000,
+    "L_train": 6,
+    "baseline_comparison_and_cost_ledger": {
+      "binomial_checkpointing_revolve": {
+        "L1M_recompute_ops": 19931568,
+        "L64_recompute_ops": 384,
+        "fast_forwardable": false,
+        "memory_ints_L1M": 40,
+        "memory_ints_L64": 16
+      },
+      "bounded_moda_raw_S4": {
+        "L1M_forward_ops": "FAIL (evicted / no law)",
+        "L64_backward_exact": false,
+        "L64_step0_retained": false,
+        "memory_ints_L1M": 8,
+        "memory_ints_L64": 8,
+        "transfers_to_unseen_ic": false
+      },
+      "float64_ordinary_system_id_dmd": {
+        "proves_finite_numerical_agreement_neq_exact_cert": true,
+        "unwrapped_float64_integer_explosion_depth": 32,
+        "unwrapped_train_t0_to_t6_err": 1.798e-13,
+        "wrapped_mod1019_fails": true
+      },
+      "prime_crystallize_before_evict_tier_a": {
+        "L1M_forward_exact_unseen": "5/5 (100%)",
+        "L1M_forward_matmuls": 26,
+        "L64_backward_exact_unseen": "5/5 (100%)",
+        "L64_forward_matmuls": 7,
+        "compute_speedup_vs_revnet_at_L1M": 38461.5,
+        "discovery_and_cert_ops": 60,
+        "memory_ints_L1M": 4,
+        "memory_ints_L64": 4,
+        "memory_reduction_vs_unbounded_moda_at_L1M": 500000.0,
+        "precision_horizon": "EXACT_UNBOUNDED_MOD_N",
+        "transfers_to_unseen_ic": true
+      },
+      "revnet_reversible_layer": {
+        "L1M_forward_ops": 1000000,
+        "L64_backward_exact": true,
+        "L64_forward_ops": 64,
+        "fast_forwardable": false,
+        "memory_ints_L1M": 2,
+        "memory_ints_L64": 2
+      },
+      "unbounded_moda_raw_O_L": {
+        "L1M_forward_ops": "FAIL (snapshot lookup only, no jump)",
+        "L64_backward_exact": true,
+        "L64_step0_retained": true,
+        "memory_ints_L1M": 2000000,
+        "memory_ints_L64": 128,
+        "transfers_to_unseen_ic": false
+      }
+    },
+    "prime_modulus_N": 1019,
+    "six_operator_regimes": {
+      "1_golden_arnold_cat": {
+        "blind_law_certified_tier_a": true,
+        "discovery_and_cert_ops": 60,
+        "evicted_tier_b_snapshots": true,
+        "exact_recurrence_period": 509,
+        "fallback_to_tier_b_moda": false,
+        "fast_forward_L1M_matmuls": 26,
+        "fast_forward_L64_matmuls": 7,
+        "four_property_taxonomy": {
+          "O_log_L_fast_forwardable": true,
+          "certified_understanding": true,
+          "one_step_predictable": true,
+          "reversible": true
+        },
+        "modulus_N": 1019,
+        "period_gt_L_train": true,
+        "unseen_L1M_forward_exact": 5,
+        "unseen_L64_backward_exact": 5,
+        "unseen_L64_forward_exact": 5,
+        "unseen_ics_tested": 5
+      },
+      "2_nongolden_dyadic_sl2z": {
+        "blind_law_certified_tier_a": true,
+        "discovery_and_cert_ops": 60,
+        "evicted_tier_b_snapshots": true,
+        "exact_recurrence_period": 1018,
+        "fallback_to_tier_b_moda": false,
+        "fast_forward_L1M_matmuls": 26,
+        "fast_forward_L64_matmuls": 7,
+        "four_property_taxonomy": {
+          "O_log_L_fast_forwardable": true,
+          "certified_understanding": true,
+          "one_step_predictable": true,
+          "reversible": true
+        },
+        "modulus_N": 1019,
+        "period_gt_L_train": true,
+        "unseen_L1M_forward_exact": 5,
+        "unseen_L64_backward_exact": 5,
+        "unseen_L64_forward_exact": 5,
+        "unseen_ics_tested": 5
+      },
+      "3_elliptic_rotation": {
+        "blind_law_certified_tier_a": true,
+        "discovery_and_cert_ops": 60,
+        "evicted_tier_b_snapshots": true,
+        "exact_recurrence_period": 4,
+        "fallback_to_tier_b_moda": false,
+        "fast_forward_L1M_matmuls": 26,
+        "fast_forward_L64_matmuls": 7,
+        "four_property_taxonomy": {
+          "O_log_L_fast_forwardable": true,
+          "certified_understanding": true,
+          "one_step_predictable": true,
+          "reversible": true
+        },
+        "modulus_N": 1019,
+        "period_gt_L_train": false,
+        "unseen_L1M_forward_exact": 5,
+        "unseen_L64_backward_exact": 5,
+        "unseen_L64_forward_exact": 5,
+        "unseen_ics_tested": 5
+      },
+      "4_rank1_irreversible_quotient": {
+        "blind_law_certified_tier_a": true,
+        "discovery_and_cert_ops": 60,
+        "evicted_tier_b_snapshots": true,
+        "exact_recurrence_period": -1,
+        "fallback_to_tier_b_moda": false,
+        "fast_forward_L1M_matmuls": 26,
+        "fast_forward_L64_matmuls": 7,
+        "four_property_taxonomy": {
+          "O_log_L_fast_forwardable": true,
+          "certified_understanding": true,
+          "one_step_predictable": true,
+          "reversible": false
+        },
+        "modulus_N": 1019,
+        "period_gt_L_train": false,
+        "unseen_L1M_forward_exact": 5,
+        "unseen_L64_backward_exact": 0,
+        "unseen_L64_forward_exact": 5,
+        "unseen_ics_tested": 5
+      },
+      "5_nonlinear_reversible_feistel": {
+        "blind_law_certified_tier_a": false,
+        "discovery_and_cert_ops": 60,
+        "evicted_tier_b_snapshots": false,
+        "exact_recurrence_period": -1,
+        "fallback_to_tier_b_moda": true,
+        "fast_forward_L1M_matmuls": 0,
+        "fast_forward_L64_matmuls": 0,
+        "four_property_taxonomy": {
+          "O_log_L_fast_forwardable": false,
+          "certified_understanding": false,
+          "one_step_predictable": true,
+          "reversible": true
+        },
+        "modulus_N": 1019,
+        "period_gt_L_train": false,
+        "unseen_L1M_forward_exact": 0,
+        "unseen_L64_backward_exact": 5,
+        "unseen_L64_forward_exact": 0,
+        "unseen_ics_tested": 5
+      },
+      "6_noisy_unstructured_control": {
+        "blind_law_certified_tier_a": false,
+        "discovery_and_cert_ops": 60,
+        "evicted_tier_b_snapshots": false,
+        "exact_recurrence_period": -1,
+        "fallback_to_tier_b_moda": true,
+        "fast_forward_L1M_matmuls": 0,
+        "fast_forward_L64_matmuls": 0,
+        "four_property_taxonomy": {
+          "O_log_L_fast_forwardable": false,
+          "certified_understanding": false,
+          "one_step_predictable": false,
+          "reversible": false
+        },
+        "modulus_N": 1019,
+        "period_gt_L_train": false,
+        "unseen_L1M_forward_exact": 0,
+        "unseen_L64_backward_exact": 0,
+        "unseen_L64_forward_exact": 0,
+        "unseen_ics_tested": 5
+      }
+    },
+    "valid_hidden_torus_gauge": [
+      3,
+      5,
+      1,
+      2
+    ]
+  },
+  "experiment_2_valiant_holographic_green_dna": {
+    "case1_nonplanar_k33_and_cube_even_parity": {
+      "contraction_collapse_ratio_cube": 2048.0,
+      "cube_abs_err": 2.132e-14,
+      "cube_brute_configs": 4096,
+      "cube_brute_count": 32.0,
+      "cube_holographic_count": 32.0,
+      "cube_holographic_terms": 2,
+      "discovered_basis_angle_deg": 45.0,
+      "green_interior_edge_cancellation_err": 0.0,
+      "joint_vertex_and_edge_defect": 1.755e-16,
+      "k33_abs_err": 8.882e-15,
+      "k33_brute_configs": 512,
+      "k33_brute_count": 16.0,
+      "k33_holographic_count": 16.0,
+      "k33_holographic_terms": 2,
+      "transformed_product_defect": 1.755e-16
+    },
+    "case2_hidden_37deg_rotated_basis_discovery": {
+      "blind_discovered_basis_defect": 5.175e-17,
+      "joint_vertex_and_edge_defect": 5.175e-17,
+      "k33_abs_err": 6.573e-14,
+      "k33_brute_count": 16.0,
+      "k33_holographic_count": 16.0,
+      "standard_hadamard_defect_fails": 0.832477
+    },
+    "case3_sharp_p_hard_or3_negative_control": {
+      "holographic_cert_tol": 0.05,
+      "min_joint_vertex_and_edge_defect_GL2": 0.115027,
+      "no_local_holographic_collapse_abstained": true,
+      "project_logos_433_link": "Matches Cai-Lu-Xia Holant dichotomy & #433 Project Logos: diagonalizing OR_3 alone via M=[[0,1],[1,-1]] gives 0.0 vertex defect, BUT twists the complementary edge (M^{-1})^T M^{-1} into [[2,1],[1,1]] with scale-invariant entanglement 1/sqrt(2)=0.7071! True holographic collapse requires BOTH halves of Green's (M, M^{-1}) pair to be tractable.",
+      "scale_invariant_edge_entanglement_ratio": 0.707107,
+      "signature": "OR_3 = [0,1,1,1,1,1,1,1] (#3-SAT / non-affine)",
+      "twisted_complementary_edge_matrix": [
+        [
+          2.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "vertex_only_nonorthogonal_illusion_defect": 0.0
+    },
+    "reference": "Cai, Guo & Williams (arXiv:1307.7430) \u2014 Holographic Algorithms Beyond Matchgates"
+  },
+  "hub_task": 436,
+  "lean_audit": {
+    "lean_file": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+    "returncode": 0,
+    "theorem_count_checked": 22,
+    "verified": true,
+    "zero_classical_choice": true,
+    "zero_sorry": true,
+    "zero_stderr_warnings": true
+  },
+  "schema": "prime.depth_law_0_holographic_dna/v1",
+  "science_sha256": "6b7fd62eb45cd15590db5c0bff231bb85378b628abd4652b99ead4b6771b9bcd"
+}

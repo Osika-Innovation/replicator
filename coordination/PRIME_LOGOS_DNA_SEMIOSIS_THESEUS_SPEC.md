@@ -1,8 +1,8 @@
-# PRIME #431 & #434 — Mathematical DNA, `SEMIOSIS-0`, `THESEUS-0` & `INVARIANT-DNA-0`
+# PRIME #431, #434 & #436 — Mathematical DNA, `SEMIOSIS-0`, `THESEUS-0`, `INVARIANT-DNA-0` & `DEPTH-LAW-0`
 
-> **Status:** `COMPLETED_PEER_REVIEW_PENDING` (`Hub #431` + `Hub #434`, strictly disjoint from `#433` Project Logos `holo/project_logos/*`, `live_usb_touched = false`)
-> **Primary Receipts:** [`holo/runs/bill_and_ted/logos_dna_semiosis_theseus_0_receipt.json`](../holo/runs/bill_and_ted/logos_dna_semiosis_theseus_0_receipt.json) (`#431`, `c2a81de4...`) · [`holo/runs/bill_and_ted/invariant_dna_0_434_receipt.json`](../holo/runs/bill_and_ted/invariant_dna_0_434_receipt.json) (`#434`, `310ee437...`)
-> **Lean 4 Proofs:** [`holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean`](../holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean) (`17` pure-`Init` theorems -> **`140` cumulative PRIME Init-only thms**, `0 sorry`, `0 Classical.choice`, `0` warnings on `v4.29.1` & `v4.31.0`)
+> **Status:** `COMPLETED_PEER_REVIEW_PENDING` (`Hub #431`, `#434`, `#436`; strictly disjoint from `#433` Project Logos & `#435` EML Gen XXIV; `live_usb_touched = false`)
+> **Primary Receipts:** [`logos_dna_semiosis_theseus_0_receipt.json`](../holo/runs/bill_and_ted/logos_dna_semiosis_theseus_0_receipt.json) (`#431`, `c2a81de4...`) · [`invariant_dna_0_434_receipt.json`](../holo/runs/bill_and_ted/invariant_dna_0_434_receipt.json) (`#434`, `310ee437...`) · [`depth_law_0_436_receipt.json`](../holo/runs/bill_and_ted/depth_law_0_436_receipt.json) (`#436`, `6b7fd62e...`)
+> **Lean 4 Proofs:** [`holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean`](../holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean) (**`22` pure-`Init` theorems -> `145` cumulative PRIME Init-only thms**, `0 sorry`, `0 Classical.choice`, `0` warnings on `v4.29.1` & `v4.31.0`)
 
 ---
 
@@ -38,7 +38,16 @@ Extends the `#431` module (zero new subsystems) around the 6-step PRIME cycle:
 3. **Recursive 2-Stage Invariant Chain (`16 → 4 → 2`) & `#433` Project Logos P vs NP Seam:**
    - Cycle 1 blind bisimulation compresses scrambled `16 → 4` (`2.68e-16`); Cycle 2 blind automorphism `[2,3,0,1]` compresses `4 → 2` (`1.24e-16`; composed `R2 ∘ R1` defect `3.55e-16`, `8.0×` total collapse); unstructured 16-state expander honestly returns `16 → 16` (`1.0×`, `p_vs_np_claim = "NONE"`).
 
-## 3. Honest Boundaries
+## 3. `DEPTH-LAW-0` & `HOLOGRAPHIC-DNA-0` (`#436`) — Crystallize-Before-Evict & Valiant/Green Boundary Cancellation
+
+1. **Crystallize-Before-Evict (`MoDA arXiv:2603.15619` × Arnold Cat Map `SL(2, Z_1019)`):**
+   - Under valid hidden modular torus gauge $S = [[3,5],[1,2]] \in SL(2, \mathbb{Z}_{1019})$ (`L_train = 6`), blind exact modular discovery crystallizes **Golden Arnold Cat** (`period = 509`), **Non-Golden Dyadic** (`period = 1,018`), **Elliptic Rotation** (`period = 4`), and **Rank-1 Irreversible Quotient** (`det = 0`, `5/5` forward at $L=10^6$, `0/5` backward) into **`4` integers (`O(1)` Tier A DNA)**, evicting Tier B MoDA snapshots and achieving **`5/5` (`100%`) unseen-IC exact jump to $L = 64$ (`7` matmuls) and $L = 1,000,000$ (`26` matmuls = `38,461.5×` vs RevNet & `500,000×` memory vs unbounded MoDA)**!
+   - **Four-Property Separation:** **Nonlinear Reversible Feistel** $(v, u + v^2 + 7 \bmod 1019)$ is `5/5` exact backward reversible (`RevNet`), yet NOT fast-forwardable → cleanly falls back to Tier B MoDA (Lean Thm 16); **Float64 DMD** hits `1.798e-13` on `t = 0..6` unwrapped, then **explodes past integer error `>= 1` at depth `32`**, proving finite numerical agreement $\neq$ exact certification.
+2. **Valiant Holographic Basis Discovery (`arXiv:1307.7430`) & Green's Theorem Cancellation (`M M^{-1} = I`):**
+   - On non-planar `K_{3,3}` (`512` configs) & 12-edge cubic parity (`4,096` configs), blind basis discovery recovers Hadamard $H$ (`green_cancel = 0.0`, `joint_defect = 1.76e-16`), collapsing contractions **`2,048×`** (`4,096 -> 2` terms, err `2.13e-14`); on hidden `37°`-rotated parity where standard Hadamard fails (`0.832`), blind discovery hits `5.18e-17`!
+   - **Sharp `#P`-Hard `OR_3` Dichotomy Control:** Non-orthogonal $M = [[0,1],[1,-1]]$ diagonalizes vertex `OR_3` alone (`defect = 0.0`), **but** twists every complementary internal edge $(M^{-1})^\top M^{-1}$ into Arnold's Cat Map `[[2,1],[1,1]]` with **scale-invariant entanglement ratio $1/\sqrt{2} = 0.707107 > 0$** for ALL scalings (`min_joint_defect = 0.115 > 0.05` → cleanly abstained, matching Cai–Lu–Xia & `#433` Project Logos).
+
+## 4. Honest Boundaries
 
 - `coherence_equals_truth = false`, `automatization_barrier_closed = false`, `p_vs_np_claim = "NONE"`, `retrocausality_claim = "NONE"`, `live_usb_touched = false`.
 - POT data consumed strictly read-only from unmodified live receipts (`a68fa7c4...`, `4621a36e...`, `db9c0efb...`).

@@ -9,6 +9,7 @@ from typing import Any, Dict
 
 from holo.bill_and_ted.logos_dna_engine import (
     REPO_ROOT,
+    run_depth_law_0,
     run_invariant_dna_0,
     run_logos_dna_suite,
 )
@@ -18,6 +19,9 @@ RECEIPT_PATH = (
 )
 INVARIANT_RECEIPT_PATH = (
     REPO_ROOT / "holo" / "runs" / "bill_and_ted" / "invariant_dna_0_434_receipt.json"
+)
+DEPTH_RECEIPT_PATH = (
+    REPO_ROOT / "holo" / "runs" / "bill_and_ted" / "depth_law_0_436_receipt.json"
 )
 LEAN_PATH = REPO_ROOT / "holo" / "bill_and_ted" / "lean" / "LogosDnaSemiosisTheseus.lean"
 
@@ -62,9 +66,29 @@ def run_and_save_invariant_dna_0() -> Dict[str, Any]:
     return r1
 
 
+def run_and_save_depth_law_0() -> Dict[str, Any]:
+    r1 = run_depth_law_0()
+    r2 = run_depth_law_0()
+    if r1["science_sha256"] != r2["science_sha256"]:
+        raise RuntimeError(
+            f"Non-deterministic DEPTH-LAW-0 sha256: {r1['science_sha256']} != {r2['science_sha256']}"
+        )
+    r1["dual_run_bit_identical"] = True
+    r1["lean_audit"] = _check_lean_module()
+    DEPTH_RECEIPT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    DEPTH_RECEIPT_PATH.write_text(
+        json.dumps(r1, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return r1
+
+
 def main() -> int:
     import sys
 
+    if "--depth" in sys.argv:
+        out = run_and_save_depth_law_0()
+        print(json.dumps(out, indent=2, sort_keys=True))
+        return 0
     if "--invariant" in sys.argv:
         out = run_and_save_invariant_dna_0()
         print(json.dumps(out, indent=2, sort_keys=True))
