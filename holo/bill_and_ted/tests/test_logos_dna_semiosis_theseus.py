@@ -1,0 +1,219 @@
+"""Tests for PRIME #431: Mathematical DNA, SEMIOSIS-0 & THESEUS-0."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from holo.bill_and_ted.logos_dna_engine import (
+    EXPECTED_POT_SCIENCE_SHA256,
+    LogosDnaGermline,
+    LogosGene,
+    SubstrateIntertwiner,
+    exact_rational_nullspace,
+    run_invariant_dna_0,
+    run_logos_dna_suite,
+    run_semiosis_0,
+)
+from holo.bill_and_ted.logos_dna_lab import (
+    INVARIANT_RECEIPT_PATH,
+    LEAN_PATH,
+    RECEIPT_PATH,
+    _check_lean_module,
+)
+
+
+def test_lean_dna_module_zero_sorry_zero_classical() -> None:
+    assert LEAN_PATH.exists()
+    audit = _check_lean_module()
+    assert audit["verified"] is True
+    assert audit["returncode"] == 0
+    assert audit["theorem_count_checked"] == 17
+    assert audit["zero_sorry"] is True
+    assert audit["zero_classical_choice"] is True
+    assert audit["zero_stderr_warnings"] is True
+
+
+def test_weismann_mirage_firewall_and_apoptosis_unit() -> None:
+    germ = LogosDnaGermline()
+    mirage = LogosGene(
+        gene_id="G_TEST_MIRAGE",
+        definition="false_invariant",
+        domain_assumptions=("A1",),
+        cert_valid=False,
+        cert_method="FAILED_CHECK",
+        cert_sha256="deadbeef",
+        theorem_proved=False,
+        net_karma=999.0,
+    )
+    assert germ.admit(mirage, coherence_high=True) is False
+    assert len(germ.rejected_mirages) == 1
+
+    junk = LogosGene(
+        gene_id="G_TEST_JUNK",
+        definition="slow_tautology",
+        domain_assumptions=("A1",),
+        cert_valid=True,
+        cert_method="TRIVIAL",
+        cert_sha256="cafebabe",
+        theorem_proved=True,
+        net_karma=-5.0,
+    )
+    assert germ.admit(junk, coherence_high=True) is False
+    assert len(germ.pruned_apoptosis) == 1
+
+    good = LogosGene(
+        gene_id="G_TEST_VALID",
+        definition="x == x",
+        domain_assumptions=("WORLD_SYM",),
+        cert_valid=True,
+        cert_method="EXACT",
+        cert_sha256="0123456789abcdef",
+        expressions={
+            "CPU_EXACT": SubstrateIntertwiner("CPU_EXACT", "x", "x", 0.0, 1e-9, 1.0, True)
+        },
+        theorem_proved=True,
+        net_karma=50.0,
+    )
+    assert germ.admit(good) is True
+    assert good.can_express("CPU_EXACT") is True
+    affected = germ.invalidate_world_assumption("WORLD_SYM", "lid shifted")
+    assert affected == ["G_TEST_VALID"]
+    assert good.theorem_proved is True
+    assert good.can_express("CPU_EXACT") is False
+
+
+def test_semiosis_0_real_pot_probe_and_causal_transfer() -> None:
+    sem = run_semiosis_0()
+    assert sem["pot_receipt_science_sha256"] == EXPECTED_POT_SCIENCE_SHA256
+    assert sem["live_usb_touched"] is False
+
+    heart = sem["pot_unsupervised_heart"]
+    assert heart["live_shots_charged"] == 97
+    assert heart["probe_c1_accuracy"] == 1.0
+    assert heart["probe_c2_accuracy"] == 1.0
+    assert heart["probe_b_passive_lid_gauge_err"] > 0.20
+
+    fw = sem["mind_firewall_and_epigenetics"]
+    assert fw["admitted_parity_gene"] is True
+    assert fw["admitted_frustration_gene"] is True
+    assert fw["mirage_lid_gauge_blocked"] is True
+    assert fw["mirage_count_admitted"] == 0
+    assert fw["ideal_z2_theorem_still_proved"] is True
+    assert fw["ideal_z2_can_express_after_pot_lid_asymmetry"] is False
+    assert fw["spurious_3sat_pruned_by_apoptosis"] is True
+
+    tx = sem["unseen_causal_transfer_n8_to_n20"]
+    assert tx["arm_c_semiosis0_correct"] == tx["n_instances"] == 32
+    assert tx["arm_c_semiosis0_false_positives"] == 0
+    assert tx["arm_b_sham_false_positives"] > 0
+    assert tx["amortized_speedup_vs_fixed"] > 2.0
+    assert tx["net_karma_saved_ops"] > 0
+    assert tx["ood_crit_3sat_domain_applicable"] is False
+    assert tx["automatization_barrier_closed"] is False
+
+
+def test_theseus_0_and_persisted_receipt_parity() -> None:
+    assert RECEIPT_PATH.exists()
+    saved = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_logos_dna_suite()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+
+    ths = live["theseus_0"]
+    gates = ths["ins48_anti_sabotage_gates"]
+    assert gates["all_5_gates_passed"] is True
+    assert gates["gate1_overfit16_acc"] == 1.0
+    assert gates["gate2_grad_ratio"] < 50.0
+    assert gates["gate3_pr_z1"] > 3.0 and gates["gate3_pr_z2"] > 3.0
+    assert gates["gate4_beats_nulls_pass"] is True
+
+    prog = ths["progressive_plank_replacement"]
+    assert prog["stage_0_neural_3of3"]["id_acc"] == 1.0
+    assert prog["stage_0_neural_3of3"]["ood_acc"] < 0.5
+    assert prog["stage_1_plank1_symbolic_stitch"]["theseus_aligned_bridge_id_acc"] == 1.0
+    assert prog["stage_2_planks12_symbolic_stitch"]["theseus_aligned_bridge_id_acc"] == 1.0
+    assert prog["stage_3a_full_symbolic_cpu_organ"]["active_neural_params"] == 0
+    assert prog["stage_3a_full_symbolic_cpu_organ"]["ood_acc"] == 1.0
+    assert prog["stage_3b_live_pot_physical_intertwiner"]["exact_agreement_with_cpu_organ"] is True
+
+    plast = ths["plasticity_frontier_negative_control"]
+    assert plast["frozen_3of3_symbolic_novel_ood_acc"] < 0.6
+    assert plast["hybrid_certified_core_plus_plastic_frontier_novel_ood_acc"] >= 0.95
+    assert plast["zero_catastrophic_forgetting_verified"] is True
+    assert plast["proves_frontier_plasticity_necessary"] is True
+
+
+def test_invariant_dna_0_blind_oxigen_identifiability_and_fsa() -> None:
+    assert INVARIANT_RECEIPT_PATH.exists()
+    saved = json.loads(INVARIANT_RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_invariant_dna_0()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+
+    exp_a = live["experiment_a_blind_oxigen_conservation"]
+    assert exp_a["mixed_corpus_without_domain_split_nullspace_dim"] == 0
+    split = exp_a["blind_epigenetic_domain_split"]
+    assert split["domain_purity"] == 1.0
+    assert split["D1_true_ionic_captured"] == 16
+    assert split["D1_metallic_false_positives"] == 0
+    assert split["D2_metallic_correctly_abstained"] == 10
+
+    law = exp_a["discovered_conservation_law"]
+    assert law["identifiable_unique_ray"] is True
+    assert law["matches_true_oxidation_states_exact"] is True
+    assert law["unseen_heldout_crystals_zero_residual"] == 8
+
+    ctrl = exp_a["identifiability_vs_empirical_coincidence_controls"]
+    assert ctrl["underdetermined_rejected_by_mind"] is True
+    assert ctrl["underdetermined_unseen_heldout_hits"] == 0
+    assert ctrl["disconnected_components_dim_before_bridge"] == 2
+    assert ctrl["disconnected_dim_after_single_Na2O_bridge"] == 1
+    assert ctrl["overdetermined_random_16rows_nullspace_dim"] == 0
+
+    fsa = exp_a["auto_compiled_oxigen_doob_fsa"]
+    assert fsa["max_cut_conservation_drift"] < 1e-14
+    assert fsa["doob_fsa_neutral_rate"] == 1.0
+    assert fsa["unconstrained_neutral_rate"] < 0.25
+
+
+def test_invariant_dna_0_symmetry_pot_pleroma_and_recursive_chain() -> None:
+    live = run_invariant_dna_0()
+    exp_b = live["experiment_b_blind_symmetry_dna_0"]
+    b1 = exp_b["world_b1_scrambled_z6_vs_hardcoded_fft"]
+    assert b1["discovered_commutator_defect"] < 0.05
+    assert b1["schur_intertwiner_cert_err"] < 1e-12
+    assert b1["arm_symmetry_dna_theseus_ood_acc"] == 1.0
+    assert b1["dna_strictly_beats_hardcoded_fft_on_scrambled_ring"] is True
+
+    b2 = exp_b["world_b2_hidden_eisenstein_cubic"]
+    assert b2["pleroma_3way_unit_sum_abs"] < 1e-14
+    assert b2["eisenstein_dna_intertwiner_ood_acc"] == 1.0
+    assert b2["eisenstein_strictly_beats_raw_linear"] is True
+
+    b3 = exp_b["world_b3_real_pot_broken_symmetry_audit"]
+    assert b3["live_usb_touched"] is False
+    assert b3["unanchored_certified_at_5pct"] is False
+    assert b3["capacitive_anchored_mag_certified_at_5pct"] is True
+    assert b3["capacitive_anchored_complex_certified_at_5pct"] is False
+
+    b4 = exp_b["world_b4_asymmetry_abstention_and_pleroma_litmus"]
+    assert b4["asymmetry_abstained_zero_fake_genes"] is True
+    assert b4["pleroma_opposite_contradictions_plus1_minus1"]["signed_global_sum"] == 0.0
+    assert b4["pleroma_opposite_contradictions_plus1_minus1"]["parseval_orthogonal_power"] == 2.0
+    assert b4["pleroma_opposite_contradictions_plus1_minus1"]["genuine_pleroma_consistent"] is False
+    assert b4["pleroma_genuine_consistent_zero_nonzero_field"]["genuine_pleroma_consistent"] is True
+    assert b4["pleroma_dead_zero_activity_rejected"]["genuine_pleroma_consistent"] is False
+
+    exp_c = live["experiment_c_recursive_invariant_chain"]
+    assert exp_c["cycle_1_fiber_quotient"]["quotient_dim"] == 4
+    assert exp_c["cycle_1_fiber_quotient"]["intertwiner_defect"] < 1e-12
+    assert exp_c["cycle_2_quotient_symmetry_invariant"]["compressed_dim"] == 2
+    assert exp_c["cycle_2_quotient_symmetry_invariant"]["composed_R2_o_R1_defect"] < 1e-12
+    assert exp_c["cycle_2_quotient_symmetry_invariant"]["total_compression_ratio"] == 8.0
+    assert exp_c["p_vs_np_expander_negative_control"]["no_nontrivial_invariant_found"] is True
+
+
+def test_exact_rational_nullspace_unit() -> None:
+    ker = exact_rational_nullspace([[2, 1], [4, 2]])
+    assert ker == [[1, -2]]

@@ -1,0 +1,275 @@
+{
+  "dual_run_bit_identical": true,
+  "epistemic_contract": {
+    "automatization_barrier_closed": false,
+    "coherence_equals_truth": false,
+    "live_usb_touched": false,
+    "p_vs_np_claim": "NONE",
+    "retrocausality_claim": "NONE"
+  },
+  "hub_task": 431,
+  "lean_audit": {
+    "lean_file": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+    "returncode": 0,
+    "theorem_count_checked": 11,
+    "verified": true,
+    "zero_classical_choice": true,
+    "zero_sorry": true,
+    "zero_stderr_warnings": true
+  },
+  "schema": "prime.logos_dna_semiosis_theseus_0/v1",
+  "science_sha256": "c2a81de4447ee907b406f46a02266306b6ef7e90d45211b5ce9005ba1d747a5a",
+  "semiosis_0": {
+    "admitted_genes": {
+      "G_IDEAL_Z2_GAUGE_CONDITIONAL": {
+        "can_express_any": false,
+        "cert_cost": 0.0,
+        "cert_method": "EXACT_LINEAR_ALGEBRA_EVEN_NORM",
+        "cert_sha256": "bcf27e0a2d2603f59a28390b67c1baa45f0a4d88f61a8a3d39f6a964c4fac966",
+        "cert_valid": true,
+        "definition": "forall symmetric L, ||L(-x)|| == ||L(x)|| (conditional theorem)",
+        "discovery_cost": 0.0,
+        "domain_assumptions": [
+          "SYMMETRIC_LID_COUPLING"
+        ],
+        "expressions": {
+          "CPU_EXACT": {
+            "certified": true,
+            "cost_ops": 1.0,
+            "decoding": "||Lx||",
+            "defect_delta": 0.0,
+            "defect_tol": 0.0,
+            "encoding": "x",
+            "substrate": "CPU_EXACT"
+          }
+        },
+        "gene_id": "G_IDEAL_Z2_GAUGE_CONDITIONAL",
+        "net_karma": 10.0,
+        "theorem_proved": true,
+        "world_active": false
+      },
+      "G_SIGNED_CYCLE_FRUSTRATION_CUT": {
+        "can_express_any": true,
+        "cert_cost": 92.0,
+        "cert_method": "EXHAUSTIVE_FINITE_ALGEBRA_C6_AND_LEAN_INIT",
+        "cert_sha256": "ae538ee09bb032956603eba8a75a4db84b877828293579d7173cdd21ff5ddc30",
+        "cert_valid": true,
+        "definition": "consistent(G, sigma) :<-> no cycle has odd count of negative edges (O(V+E) spanning parity)",
+        "discovery_cost": 48.5,
+        "domain_assumptions": [
+          "BINARY_SPIN_DOMAIN",
+          "SIGNED_EDGE_GRAPH",
+          "BOUNDARY_COMB_REPEATABLE"
+        ],
+        "expressions": {
+          "CPU_EXACT": {
+            "certified": true,
+            "cost_ops": 2.0,
+            "decoding": "bfs_2color_or_odd_cycle_witness",
+            "defect_delta": 0.0,
+            "defect_tol": 0.0,
+            "encoding": "adjacency_list(V,E,sigma)",
+            "substrate": "CPU_EXACT"
+          },
+          "POT_B_COMB": {
+            "certified": true,
+            "cost_ops": 1.0,
+            "decoding": "l2_manifold_distance_to_bipartite_vs_defect",
+            "defect_delta": 0.01898,
+            "defect_tol": 0.05,
+            "encoding": "8freq_1shot_comb_boundary",
+            "substrate": "POT_LIVE_HW"
+          }
+        },
+        "gene_id": "G_SIGNED_CYCLE_FRUSTRATION_CUT",
+        "net_karma": 2663.5,
+        "theorem_proved": true,
+        "world_active": true
+      },
+      "G_SIGN_PARITY_CONSISTENCY": {
+        "can_express_any": true,
+        "cert_cost": 92.0,
+        "cert_method": "EXHAUSTIVE_FINITE_ALGEBRA_C6_AND_LEAN_INIT",
+        "cert_sha256": "ae538ee09bb032956603eba8a75a4db84b877828293579d7173cdd21ff5ddc30",
+        "cert_valid": true,
+        "definition": "consistent(s_i, s_j, sigma_ij) :<-> s_i * s_j == sigma_ij (GF(2) edge parity)",
+        "discovery_cost": 48.5,
+        "domain_assumptions": [
+          "BINARY_SPIN_DOMAIN",
+          "SIGNED_EQUALITY_CONSTRAINTS"
+        ],
+        "expressions": {
+          "CPU_EXACT": {
+            "certified": true,
+            "cost_ops": 1.0,
+            "decoding": "s1*s2==1",
+            "defect_delta": 0.0,
+            "defect_tol": 0.0,
+            "encoding": "bit_pair(s1,s2)",
+            "substrate": "CPU_EXACT"
+          },
+          "POT_C1_NULL": {
+            "certified": true,
+            "cost_ops": 1.0,
+            "decoding": "l11_mag_mv < 70.79",
+            "defect_delta": 0.055263,
+            "defect_tol": 0.1,
+            "encoding": "2port_antiphase_comb",
+            "substrate": "POT_LIVE_HW"
+          },
+          "POT_C2_REGEN": {
+            "certified": true,
+            "cost_ops": 1.0,
+            "decoding": "ss_rx_rms_mv < 26.76",
+            "defect_delta": 0.013627,
+            "defect_tol": 0.1,
+            "encoding": "deadzone_broadband_regen",
+            "substrate": "POT_LIVE_HW"
+          }
+        },
+        "gene_id": "G_SIGN_PARITY_CONSISTENCY",
+        "net_karma": 2663.5,
+        "theorem_proved": true,
+        "world_active": true
+      }
+    },
+    "live_usb_touched": false,
+    "mind_firewall_and_epigenetics": {
+      "admitted_frustration_gene": true,
+      "admitted_parity_gene": true,
+      "epigenetic_invalidated_genes": [
+        "G_IDEAL_Z2_GAUGE_CONDITIONAL"
+      ],
+      "ideal_z2_admitted_before_world_check": true,
+      "ideal_z2_can_express_after_pot_lid_asymmetry": false,
+      "ideal_z2_theorem_still_proved": true,
+      "mirage_count_admitted": 0,
+      "mirage_lid_gauge_blocked": true,
+      "pruned_apoptosis": [
+        {
+          "gene_id": "G_SPURIOUS_3SAT_PARITY_GUESS",
+          "net_karma": -200.0,
+          "reason": "KARMA_MDL_APOPTOSIS_NO_AMORTIZED_GAIN"
+        }
+      ],
+      "rejected_mirages": [
+        {
+          "cert_method": "REJECTED_BY_LIVE_POT_GAUGE_ERROR_0.25117_GT_0.05",
+          "coherence_high": true,
+          "gene_id": "G_POT_PASSIVE_LID_GAUGE_MIRAGE",
+          "reason": "MIND_CERT_FAILED_MIRAGE_BLOCKED"
+        }
+      ],
+      "spurious_3sat_pruned_by_apoptosis": true
+    },
+    "pot_receipt_science_sha256": "a68fa7c43bb8a96480d8d14b38a4e53bf0b5ee2464c52128374a4d87d7688f0d",
+    "pot_receipt_source": "holo/pot_hardware_lab/receipt_simplest_principle_probe_v1.json",
+    "pot_unsupervised_heart": {
+      "live_shots_charged": 97,
+      "probe_b_bipartite_vs_1defect_rel_dist": 0.69318,
+      "probe_b_complex_sign_inversion_err": 0.40802,
+      "probe_b_passive_lid_gauge_err": 0.251169,
+      "probe_b_pot_reported_rel_dist": 0.871,
+      "probe_b_repeat_rel_err": 0.01898,
+      "probe_c1_accuracy": 1.0,
+      "probe_c1_ratio": 18.1,
+      "probe_c1_unsupervised_split_mv": 70.7885,
+      "probe_c2_accuracy": 1.0,
+      "probe_c2_ratio": 73.42,
+      "probe_c2_unsupervised_split_mv": 26.761
+    },
+    "unseen_causal_transfer_n8_to_n20": {
+      "amortized_speedup_vs_fixed": 2.8843,
+      "arm_a_fixed_backtrack_correct": 32,
+      "arm_a_fixed_backtrack_timeouts": 0,
+      "arm_a_total_ops": 8154,
+      "arm_b_sham_false_positives": 5,
+      "arm_b_sham_symbol_correct": 17,
+      "arm_c_eval_ops": 2546,
+      "arm_c_semiosis0_correct": 32,
+      "arm_c_semiosis0_false_positives": 0,
+      "arm_c_total_amortized_ops": 2827.0,
+      "automatization_barrier_closed": false,
+      "karma_crossover_N_star": 2,
+      "n_instances": 32,
+      "net_karma_saved_ops": 5327.0,
+      "ood_crit_3sat_domain_applicable": false,
+      "upfront_discovery_plus_cert_ops": 281.0
+    }
+  },
+  "theseus_0": {
+    "ins48_anti_sabotage_gates": {
+      "all_5_gates_passed": true,
+      "gate1_overfit16_acc": 1.0,
+      "gate1_overfit16_pass": true,
+      "gate2_bounded_pass": true,
+      "gate2_grad_norm_cls": 0.258031,
+      "gate2_grad_norm_pred": 0.276528,
+      "gate2_grad_norm_sigreg": 0.354079,
+      "gate2_grad_ratio": 1.3722,
+      "gate3_noncollapse_pass": true,
+      "gate3_pr_z1": 7.5889,
+      "gate3_pr_z2": 3.4859,
+      "gate3_stepjepa_loops_M": 2,
+      "gate4_beats_nulls_pass": true,
+      "gate4_null_shuffled_ood_acc": 0.28125,
+      "gate4_null_untrained_ood_acc": 0.257812,
+      "gate5_peer_review_required": true
+    },
+    "mlx_device": "Device(gpu, 0)",
+    "plasticity_frontier_negative_control": {
+      "frozen_3of3_symbolic_novel_ood_acc": 0.375,
+      "hybrid_certified_core_plus_plastic_frontier_novel_id_acc": 1.0,
+      "hybrid_certified_core_plus_plastic_frontier_novel_ood_acc": 1.0,
+      "hybrid_inherited_parity_ood_retention": 1.0,
+      "novel_rule": "sum(s0,s1,s2_bits) mod 3 == 1 (outside GF(2) germline alphabet)",
+      "proves_frontier_plasticity_necessary": true,
+      "zero_catastrophic_forgetting_verified": true
+    },
+    "progressive_plank_replacement": {
+      "stage_0_neural_3of3": {
+        "active_neural_params": 1826,
+        "id_acc": 1.0,
+        "ood_acc": 0.101562,
+        "replaced_planks": "0/3"
+      },
+      "stage_1_plank1_symbolic_stitch": {
+        "active_neural_params": 1210,
+        "naive_linear_stitch_id_acc": 0.6875,
+        "replaced_planks": "1/3",
+        "theseus_aligned_bridge_id_acc": 1.0,
+        "theseus_aligned_bridge_ood_acc": 0.25
+      },
+      "stage_2_planks12_symbolic_stitch": {
+        "active_neural_params": 306,
+        "naive_linear_stitch_id_acc": 0.666667,
+        "replaced_planks": "2/3",
+        "theseus_aligned_bridge_id_acc": 1.0,
+        "theseus_aligned_bridge_ood_acc": 1.0
+      },
+      "stage_3a_full_symbolic_cpu_organ": {
+        "active_neural_params": 0,
+        "id_acc": 1.0,
+        "ood_acc": 1.0,
+        "replaced_planks": "3/3",
+        "substrate": "CPU_EXACT"
+      },
+      "stage_3b_live_pot_physical_intertwiner": {
+        "active_neural_params": 0,
+        "exact_agreement_with_cpu_organ": true,
+        "id_acc": 1.0,
+        "ood_acc_probe_c1": 1.0,
+        "ood_acc_probe_c2": 1.0,
+        "replaced_planks": "3/3",
+        "substrate": "POT_LIVE_HW (Probe C1 18.1x + Probe C2 73.4x)"
+      }
+    },
+    "split_audit": {
+      "interpretation": "S overlap=0 (strictly unseen initial states). Stage 2 jumps 25%->100% by compositional transport of unseen S into the familiar SN orbit via certified G_GAUGE_DECODE + G_OPERATOR_STEP; Stage 3 eliminates remaining 306 neural params and unlocks exact cross-substrate portability to live POT Probe C1 & C2.",
+      "ood_initial_state_overlap": 0,
+      "ood_initial_states": 4,
+      "ood_post_step_sn_overlap": 8,
+      "train_initial_states": 12
+    }
+  }
+}

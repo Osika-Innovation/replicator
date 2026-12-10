@@ -1,0 +1,88 @@
+"""PRIME #431 Lab Runner: Dual-Run Bit-Identical Receipt Generator for SEMIOSIS-0 + THESEUS-0."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+from typing import Any, Dict
+
+from holo.bill_and_ted.logos_dna_engine import (
+    REPO_ROOT,
+    run_invariant_dna_0,
+    run_logos_dna_suite,
+)
+
+RECEIPT_PATH = (
+    REPO_ROOT / "holo" / "runs" / "bill_and_ted" / "logos_dna_semiosis_theseus_0_receipt.json"
+)
+INVARIANT_RECEIPT_PATH = (
+    REPO_ROOT / "holo" / "runs" / "bill_and_ted" / "invariant_dna_0_434_receipt.json"
+)
+LEAN_PATH = REPO_ROOT / "holo" / "bill_and_ted" / "lean" / "LogosDnaSemiosisTheseus.lean"
+
+
+def _check_lean_module() -> Dict[str, Any]:
+    lean_bin = Path.home() / ".elan/toolchains/leanprover--lean4---v4.31.0/bin/lean"
+    if not lean_bin.exists():
+        return {"verified": False, "reason": "lean_v4.31.0_not_found"}
+    proc = subprocess.run(
+        [str(lean_bin), str(LEAN_PATH)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    axioms = [ln.strip() for ln in proc.stdout.splitlines() if "axioms" in ln]
+    has_classical = any("Classical.choice" in ln for ln in axioms)
+    has_sorry = any("sorryAx" in ln for ln in axioms)
+    return {
+        "lean_file": str(LEAN_PATH.relative_to(REPO_ROOT)),
+        "returncode": proc.returncode,
+        "theorem_count_checked": len(axioms),
+        "zero_sorry": not has_sorry,
+        "zero_classical_choice": not has_classical,
+        "zero_stderr_warnings": (proc.stderr.strip() == ""),
+        "verified": (proc.returncode == 0 and not has_sorry and not has_classical),
+    }
+
+
+def run_and_save_invariant_dna_0() -> Dict[str, Any]:
+    r1 = run_invariant_dna_0()
+    r2 = run_invariant_dna_0()
+    if r1["science_sha256"] != r2["science_sha256"]:
+        raise RuntimeError(
+            f"Non-deterministic INVARIANT-DNA-0 sha256: {r1['science_sha256']} != {r2['science_sha256']}"
+        )
+    r1["dual_run_bit_identical"] = True
+    r1["lean_audit"] = _check_lean_module()
+    INVARIANT_RECEIPT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    INVARIANT_RECEIPT_PATH.write_text(
+        json.dumps(r1, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return r1
+
+
+def main() -> int:
+    import sys
+
+    if "--invariant" in sys.argv:
+        out = run_and_save_invariant_dna_0()
+        print(json.dumps(out, indent=2, sort_keys=True))
+        return 0
+    run1 = run_logos_dna_suite()
+    run2 = run_logos_dna_suite()
+    bit_identical = run1["science_sha256"] == run2["science_sha256"]
+    if not bit_identical:
+        raise RuntimeError(
+            f"Non-deterministic science_sha256: {run1['science_sha256']} != {run2['science_sha256']}"
+        )
+    run1["dual_run_bit_identical"] = True
+    run1["lean_audit"] = _check_lean_module()
+    RECEIPT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RECEIPT_PATH.write_text(json.dumps(run1, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps(run1, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
