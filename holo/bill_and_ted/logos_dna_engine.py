@@ -4231,3 +4231,1021 @@ def run_hankel_atlas_0() -> Dict[str, Any]:
         **t23,
     }
     return payload
+
+
+# ===========================================================================
+# SECTION 7 (#443 MOLECULE-DNA-0):
+# Generative Mathematical Molecules (E8 Positive Control, Exact Theta Series
+# E_4(q), Blind Rotation/Permutation-Invariant Generator & Cartan Discovery,
+# Shape-DNA vs. Signed Chirality, 4-Complex-Mode Harmonia C^4 ≅ R^8 Bridge,
+# Construction-A [8,4,4] Error Correction & Equal-Resource Audit)
+# ===========================================================================
+
+_HAMMING_8_4_4_G = np.array(
+    [
+        [1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 0, 0, 0, 1, 1, 1, 1],
+        [0, 0, 1, 1, 0, 0, 1, 1],
+        [0, 1, 0, 1, 0, 1, 0, 1],
+    ],
+    dtype=np.int64,
+)
+
+
+def _e8_canonical_simple_roots() -> np.ndarray:
+    """Bourbaki simple roots of E8 (8x8, all norm^2 = 2, det(C) = 1, arms (2,3,5))."""
+    return np.array(
+        [
+            [0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5],
+            [1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            [-1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            [0.0, -1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+            [0.0, 0.0, 0.0, -1.0, 1.0, 0.0, 0.0, 0.0],
+            [0.0, 0.0, 0.0, 0.0, -1.0, 1.0, 0.0, 0.0],
+            [0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 1.0, 0.0],
+        ],
+        dtype=np.float64,
+    )
+
+
+def _d8_canonical_simple_roots() -> np.ndarray:
+    """Simple roots of D8 (8x8, norm^2 = 2, det(C) = 4, arms (2,2,6), 112 roots)."""
+    roots = np.zeros((8, 8), dtype=np.float64)
+    for i in range(7):
+        roots[i, i] = 1.0
+        roots[i, i + 1] = -1.0
+    roots[7, 6] = 1.0
+    roots[7, 7] = 1.0
+    return roots
+
+
+def _d4_canonical_simple_roots() -> np.ndarray:
+    """Simple roots of D4 (4x4, 24-cell triality star, arms (2,2,2), 24 roots)."""
+    return np.array(
+        [
+            [1.0, -1.0, 0.0, 0.0],
+            [0.0, 1.0, -1.0, 0.0],
+            [0.0, 0.0, 1.0, -1.0],
+            [0.0, 0.0, 1.0, 1.0],
+        ],
+        dtype=np.float64,
+    )
+
+
+def _a2_canonical_simple_roots() -> np.ndarray:
+    """Simple roots of A2 (2x2, hexagon, 6 roots)."""
+    s2 = math.sqrt(2.0)
+    return np.array(
+        [
+            [s2, 0.0],
+            [-0.5 * s2, math.sqrt(1.5)],
+        ],
+        dtype=np.float64,
+    )
+
+
+def _safe_matmul(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """Matrix multiply guarding macOS Apple Silicon Accelerate spurious FP flags + finiteness."""
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        out = a @ b
+    if not np.all(np.isfinite(out)):
+        raise RuntimeError("Non-finite value produced in _safe_matmul")
+    return out
+
+
+def _weyl_reflect_vec(alpha: np.ndarray, v: np.ndarray) -> np.ndarray:
+    """Simply-laced Weyl reflection s_alpha(v) = v - 2*(<v,a>/<a,a>)*a."""
+    aa = float(np.dot(alpha, alpha))
+    return v - (2.0 * float(np.dot(v, alpha)) / aa) * alpha
+
+
+def _weyl_reflection_matrix(alpha: np.ndarray) -> np.ndarray:
+    """Exact orthogonal reflection matrix S_alpha = I - 2 * a a^T / ||a||^2."""
+    d = alpha.shape[0]
+    aa = float(np.dot(alpha, alpha))
+    return np.eye(d, dtype=np.float64) - (2.0 / aa) * np.outer(alpha, alpha)
+
+
+def _quant_key(v: np.ndarray, decimals: int = 5) -> Tuple[int, ...]:
+    scale = 10 ** decimals
+    return tuple(int(round(float(x) * scale)) for x in v)
+
+
+def _generate_root_system_from_simple(
+    simple_roots: np.ndarray, max_roots: int = 512
+) -> Tuple[np.ndarray, int]:
+    """BFS closure under simple Weyl reflections starting strictly from simple_roots."""
+    queue: List[np.ndarray] = [simple_roots[i].copy() for i in range(simple_roots.shape[0])]
+    seen: Dict[Tuple[int, ...], np.ndarray] = {}
+    for v in queue:
+        seen[_quant_key(v)] = v
+    reflection_ops = 0
+    idx = 0
+    while idx < len(queue):
+        cur = queue[idx]
+        idx += 1
+        for i in range(simple_roots.shape[0]):
+            nxt = _weyl_reflect_vec(simple_roots[i], cur)
+            reflection_ops += 1
+            k = _quant_key(nxt)
+            if k not in seen:
+                seen[k] = nxt
+                queue.append(nxt)
+                if len(seen) > max_roots:
+                    raise RuntimeError("Root closure exceeded max_roots")
+    # Canonical lexicographic sort by rounded key for strict determinism
+    ordered = [seen[k] for k in sorted(seen.keys())]
+    return np.array(ordered, dtype=np.float64), reflection_ops
+
+
+def _sigma3(n: int) -> int:
+    """Exact divisor cube sum sigma_3(n) = sum_{d|n} d^3."""
+    return sum(d ** 3 for d in range(1, n + 1) if n % d == 0)
+
+
+def _enumerate_e8_shell_counts(max_m: int = 4) -> Dict[int, int]:
+    """Exact direct enumeration of E8 lattice vectors in shells ||v||^2 = 2*m (m = 1..max_m).
+
+    E8 = { v in Z^8 : sum(v) even } U { v in (Z + 1/2)^8 : sum(v) even }.
+    Working with doubled coordinates u = 2*v in Z^8:
+      - Integer branch: all u_i even (write v_i in Z), sum(v_i^2) = 2*m, sum(v_i) % 2 == 0
+      - Half-integer branch: all u_i odd, sum(u_i^2) = 8*m, sum(u_i) % 4 == 0
+    Uses exact recursive backtracking with norm pruning (zero approximation!).
+    """
+    counts: Dict[int, int] = {m: 0 for m in range(1, max_m + 1)}
+    max_norm2_int = 2 * max_m
+    max_norm2_half = 8 * max_m
+
+    # Branch 1: integer coordinates v in Z^8
+    def _rec_int(pos: int, rem: int, parity: int) -> None:
+        if pos == 8:
+            used = max_norm2_int - rem
+            if used > 0 and used % 2 == 0 and parity == 0:
+                counts[used // 2] += 1
+            return
+        max_abs = int(math.isqrt(rem))
+        for val in range(-max_abs, max_abs + 1):
+            _rec_int(pos + 1, rem - val * val, (parity + (val & 1)) & 1)
+
+    _rec_int(0, max_norm2_int, 0)
+
+    # Branch 2: odd doubled coordinates u in (2Z + 1)^8
+    # Note each remaining coordinate contributes at least 1 to sum(u_i^2)!
+    def _rec_half(pos: int, rem: int, sum_mod4: int) -> None:
+        if pos == 8:
+            used = max_norm2_half - rem
+            if used > 0 and used % 8 == 0 and sum_mod4 == 0:
+                counts[used // 8] += 1
+            return
+        min_rest = 7 - pos
+        avail = rem - min_rest
+        if avail < 1:
+            return
+        max_abs = int(math.isqrt(avail))
+        for val in range(-max_abs, max_abs + 1):
+            if val & 1:
+                _rec_half(pos + 1, rem - val * val, (sum_mod4 + val) & 3)
+
+    _rec_half(0, max_norm2_half, 0)
+    return counts
+
+
+def _classify_simply_laced_dynkin(cartan: np.ndarray) -> Dict[str, Any]:
+    """Graph-isomorphism classification of a simply-laced Cartan matrix purely from its bond graph."""
+    r = cartan.shape[0]
+    adj: List[List[int]] = [[] for _ in range(r)]
+    for i in range(r):
+        for j in range(i + 1, r):
+            if int(cartan[i, j]) == -1:
+                adj[i].append(j)
+                adj[j].append(i)
+    valences = sorted(len(nbrs) for nbrs in adj)
+    bonds = sum(valences) // 2
+    # Check connectivity via BFS
+    visited = {0}
+    stack = [0]
+    while stack:
+        u = stack.pop()
+        for w in adj[u]:
+            if w not in visited:
+                visited.add(w)
+                stack.append(w)
+    connected = len(visited) == r
+    is_tree = connected and (bonds == r - 1)
+    branch_nodes = [i for i in range(r) if len(adj[i]) >= 3]
+    arm_lengths: List[int] = []
+    family = "UNKNOWN"
+    if is_tree and len(branch_nodes) == 0:
+        family = f"A_{r}"
+        arm_lengths = [r]
+    elif is_tree and len(branch_nodes) == 1 and len(adj[branch_nodes[0]]) == 3:
+        b = branch_nodes[0]
+        for nxt in adj[b]:
+            length = 2  # includes branch node + nxt
+            prev, cur = b, nxt
+            while True:
+                others = [w for w in adj[cur] if w != prev]
+                if not others:
+                    break
+                prev, cur = cur, others[0]
+                length += 1
+            arm_lengths.append(length)
+        arm_lengths.sort()
+        if arm_lengths == [2, 2, r - 2]:
+            family = f"D_{r}"
+        elif arm_lengths == [2, 3, 3] and r == 6:
+            family = "E_6"
+        elif arm_lengths == [2, 3, 4] and r == 7:
+            family = "E_7"
+        elif arm_lengths == [2, 3, 5] and r == 8:
+            family = "E_8"
+    return {
+        "rank": r,
+        "bonds": bonds,
+        "connected": connected,
+        "is_tree": is_tree,
+        "sorted_valences": valences,
+        "arm_lengths": arm_lengths,
+        "cartan_det": int(round(float(np.linalg.det(cartan)))),
+        "dynkin_family": family,
+    }
+
+
+def _coxeter_number_from_simple(simple_roots: np.ndarray, max_order: int = 64) -> Tuple[int, float]:
+    """Compute exact order h of Coxeter element c = s_1 s_2 ... s_r (invariant across all tree orderings)."""
+    d = simple_roots.shape[1]
+    c_mat = np.eye(d, dtype=np.float64)
+    for i in range(simple_roots.shape[0]):
+        c_mat = _safe_matmul(c_mat, _weyl_reflection_matrix(simple_roots[i]))
+    cur = np.eye(d, dtype=np.float64)
+    for k in range(1, max_order + 1):
+        cur = _safe_matmul(cur, c_mat)
+        err = float(np.linalg.norm(cur - np.eye(d), "fro"))
+        if err < 1e-8:
+            return k, err
+    return -1, float("inf")
+
+
+def _discover_root_molecule_blind(
+    X_raw: np.ndarray, seed: int = 443
+) -> Dict[str, Any]:
+    """Blind, coordinate- and permutation-agnostic root-molecule generator discoverer.
+
+    Receives ONLY an unlabeled point cloud X_raw (N x d) with ZERO prior basis, rotation,
+    or label knowledge. Either:
+      (a) discovers minimal simple roots Delta, Cartan bond graph, Dynkin type, Coxeter
+          order h, and certifies exact Weyl-closure regeneration of X_raw (Hausdorff < 1e-11), OR
+      (b) honestly abstains when crystallographic / antipodal / closure gates fail!
+    """
+    t0 = time.perf_counter()
+    N, d = X_raw.shape
+    norms_sq = np.sum(X_raw * X_raw, axis=1)
+    r0_sq = float(np.mean(norms_sq))
+    norm_rel_spread = float(np.max(np.abs(norms_sq - r0_sq)) / max(r0_sq, 1e-12))
+    if norm_rel_spread > 1e-5 or r0_sq < 1e-12:
+        return {
+            "status": "CRYSTALLIZATION_REJECTED_NON_UNIFORM_SHELL",
+            "certified": False,
+            "input_vectors": N,
+            "ambient_dim": d,
+            "norm_rel_spread": round(norm_rel_spread, 8),
+            "discover_ms_non_hashed": round((time.perf_counter() - t0) * 1000.0, 3),
+        }
+
+    # Normalize to standard root norm^2 = 2
+    scale_factor = math.sqrt(2.0 / r0_sq)
+    X = X_raw * scale_factor
+    G = _safe_matmul(X, X.T)
+    # Crystallographic integrality gate for simply-laced root systems: G_ij in {-2, -1, 0, 1, 2}
+    G_round = np.round(G)
+    int_residual = float(np.max(np.abs(G - G_round)))
+    valid_vals = np.all(np.isin(G_round.astype(np.int64), [-2, -1, 0, 1, 2]))
+    if int_residual > 1e-4 or not valid_vals:
+        return {
+            "status": "CRYSTALLIZATION_REJECTED_NON_CRYSTALLOGRAPHIC",
+            "certified": False,
+            "input_vectors": N,
+            "ambient_dim": d,
+            "max_gram_integrality_residual": round(int_residual, 6),
+            "distinct_rounded_dots": sorted(int(v) for v in np.unique(G_round.astype(np.int64))[:12]),
+            "discover_ms_non_hashed": round((time.perf_counter() - t0) * 1000.0, 3),
+        }
+
+    # Verify exact antipodal symmetry (-x in X)
+    all_keys = {_quant_key(X[i], decimals=4) for i in range(N)}
+    antipodal_ok = all(_quant_key(-X[i], decimals=4) in all_keys for i in range(N))
+    if not antipodal_ok or (N % 2 != 0):
+        return {
+            "status": "CRYSTALLIZATION_REJECTED_NOT_ANTIPODAL",
+            "certified": False,
+            "input_vectors": N,
+            "ambient_dim": d,
+            "discover_ms_non_hashed": round((time.perf_counter() - t0) * 1000.0, 3),
+        }
+
+    # Generic deterministic separating hyperplane -> positive roots Phi^+
+    rng = np.random.default_rng(seed)
+    w = None
+    for _ in range(64):
+        cand = rng.normal(size=d)
+        cand /= float(np.linalg.norm(cand))
+        dots = _safe_matmul(X, cand)
+        if float(np.min(np.abs(dots))) > 1e-3:
+            w = cand
+            break
+    if w is None:
+        return {"status": "CRYSTALLIZATION_REJECTED_NO_GENERIC_HYPERPLANE", "certified": False}
+
+    pos_roots = X[_safe_matmul(X, w) > 0.0]
+    pos_keys = {_quant_key(v, decimals=4) for v in pos_roots}
+
+    # Indecomposable positive roots = simple roots Delta (alpha != beta + gamma in Phi^+)
+    simple_list: List[np.ndarray] = []
+    for i in range(pos_roots.shape[0]):
+        alpha = pos_roots[i]
+        decomposable = False
+        for j in range(pos_roots.shape[0]):
+            if i == j:
+                continue
+            if _quant_key(alpha - pos_roots[j], decimals=4) in pos_keys:
+                decomposable = True
+                break
+        if not decomposable:
+            simple_list.append(alpha)
+
+    Delta = np.array(simple_list, dtype=np.float64)
+    r = Delta.shape[0]
+    cartan_raw = _safe_matmul(Delta, Delta.T)
+    cartan_int = np.round(cartan_raw).astype(np.int64)
+    cartan_err = float(np.max(np.abs(cartan_raw - cartan_int)))
+
+    # Classify Dynkin graph + compute Coxeter order h
+    dynkin_info = _classify_simply_laced_dynkin(cartan_int)
+    coxeter_h, coxeter_err = _coxeter_number_from_simple(Delta)
+
+    # Crystallize-Before-Evict verification: discard X, regenerate ONLY from Delta!
+    regen_norm, weyl_ops = _generate_root_system_from_simple(Delta, max_roots=max(512, 2 * N))
+    regen_raw = regen_norm / scale_factor
+
+    # Exact symmetric Hausdorff error between original X_raw and regenerated set
+    dmat = np.linalg.norm(X_raw[:, None, :] - regen_raw[None, :, :], axis=2)
+    hausdorff_err = float(max(np.max(np.min(dmat, axis=1)), np.max(np.min(dmat, axis=0))))
+    card_match = regen_raw.shape[0] == N
+    certified = bool(card_match and hausdorff_err < 1e-10 and cartan_err < 1e-6)
+
+    # Kissing valence in root graph (inner product +1 => 60 degrees)
+    kissing_degrees = np.sum(np.abs(G - 1.0) < 1e-4, axis=1)
+    uniform_kissing_valence = int(kissing_degrees[0]) if np.all(kissing_degrees == kissing_degrees[0]) else -1
+
+    return {
+        "status": "CERTIFIED_GENERATIVE_MOLECULE" if certified else "CRYSTALLIZATION_FAILED_CLOSURE",
+        "certified": certified,
+        "input_vectors": N,
+        "ambient_dim": d,
+        "discovered_simple_root_count": r,
+        "discovered_dynkin": dynkin_info,
+        "discovered_coxeter_number_h": coxeter_h,
+        "coxeter_closure_err": float(f"{coxeter_err:.3e}"),
+        "cartan_integrality_err": float(f"{cartan_err:.3e}"),
+        "regenerated_vector_count": int(regen_raw.shape[0]),
+        "hausdorff_reconstruction_err": float(f"{hausdorff_err:.3e}"),
+        "uniform_kissing_valence": uniform_kissing_valence,
+        "generator_compression_ratio_x": round(N / max(r, 1), 2),
+        "weyl_closure_reflection_ops": weyl_ops,
+        "raw_storage_bytes_fp64": N * d * 8,
+        "dna_generator_bytes_fp64": r * d * 8,
+        "discover_ms_non_hashed": round((time.perf_counter() - t0) * 1000.0, 3),
+    }
+
+
+def _graph_laplacian_shape_dna(adj: np.ndarray) -> np.ndarray:
+    """Sorted eigenvalues of combinatorial graph Laplacian L = D - A (discrete Reuter 2006 Shape-DNA)."""
+    deg = np.diag(np.sum(adj, axis=1))
+    L = deg - adj
+    evals = np.linalg.eigvalsh(L)
+    evals[np.abs(evals) < 1e-12] = 0.0
+    return np.sort(evals)
+
+
+def _decode_d8_unit(x: np.ndarray) -> np.ndarray:
+    """Exact Conway-Sloane nearest point in standard D8 (even-sum integer lattice, det=2)."""
+    z = np.round(x)
+    s = int(np.sum(z))
+    if s & 1:
+        diff = x - z
+        j = int(np.argmax(np.abs(diff)))
+        z[j] += 1.0 if diff[j] >= 0.0 else -1.0
+    return z
+
+
+def _decode_e8_conway_sloane(x: np.ndarray) -> np.ndarray:
+    """Exact Conway-Sloane nearest point in E8 = D8 U (D8 + 1/2) (det = 1, ~50 ops)."""
+    z0 = _decode_d8_unit(x)
+    z1 = _decode_d8_unit(x - 0.5) + 0.5
+    d0 = float(np.sum((x - z0) ** 2))
+    d1 = float(np.sum((x - z1) ** 2))
+    return z0 if d0 <= d1 else z1
+
+
+def _decode_a2_4_unit_covol(x: np.ndarray) -> np.ndarray:
+    """Exact nearest point in unit-covolume A2^4 (4 copies of A2 scaled by sqrt(2/sqrt(3)), ~32 ops)."""
+    s = math.sqrt(2.0 / math.sqrt(3.0))  # scales standard A2 (det=sqrt(3)/2) to det=1
+    rt3 = math.sqrt(3.0)
+    u = x / s
+    out = np.empty(8, dtype=np.float64)
+    for k in range(4):
+        ux = float(u[2 * k])
+        uy = float(u[2 * k + 1])
+        # Grid 0: Z x (sqrt(3)*Z)
+        g0x = round(ux)
+        g0y = rt3 * round(uy / rt3)
+        # Grid 1: (Z + 0.5) x (sqrt(3)*(Z + 0.5))
+        g1x = round(ux - 0.5) + 0.5
+        g1y = rt3 * (round(uy / rt3 - 0.5) + 0.5)
+        if (ux - g0x) ** 2 + (uy - g0y) ** 2 <= (ux - g1x) ** 2 + (uy - g1y) ** 2:
+            out[2 * k] = g0x * s
+            out[2 * k + 1] = g0y * s
+        else:
+            out[2 * k] = g1x * s
+            out[2 * k + 1] = g1y * s
+    return out
+
+
+def _decode_construction_a_hamming(r: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """Exact 16-coset Construction-A decoder for Lambda = (1/sqrt(2)) {z in Z^8 : z mod 2 in H8}."""
+    codewords = np.array(
+        [((np.array([(m >> j) & 1 for j in range(4)], dtype=np.int64) @ _HAMMING_8_4_4_G) & 1) for m in range(16)],
+        dtype=np.float64,
+    )
+    y = r * math.sqrt(2.0)
+    best_z = None
+    best_c = None
+    best_d2 = float("inf")
+    for c in codewords:
+        z = c + 2.0 * np.round((y - c) / 2.0)
+        d2 = float(np.sum((y - z) ** 2))
+        if d2 < best_d2:
+            best_d2 = d2
+            best_z = z
+            best_c = c
+    assert best_z is not None and best_c is not None
+    return best_z / math.sqrt(2.0), best_c.astype(np.int64)
+
+
+def _run_prior_e8_archaeology() -> Dict[str, Any]:
+    """Part 1: Recover verified on-disk hashes and honest findings of all 6 prior E8 experiments."""
+    receipt_files = {
+        "hub_260_e8_hnp": "holo/rsi_prime/runs/e8_hnp/receipt.json",
+        "hub_261_e8_parity": "holo/rsi_prime/runs/e8_parity/result.json",
+        "hub_264_e8_eisenstein": "holo/rsi_prime/runs/e8_eisenstein/receipt.json",
+        "hub_394_e8_sealkv_a5": "holo/rsi_prime/runs/e8_sealkv_a5_fusion_receipt.json",
+    }
+    disk_digests: Dict[str, str] = {}
+    for label, rel in receipt_files.items():
+        p = REPO_ROOT / rel
+        if p.exists():
+            disk_digests[label] = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+        else:
+            disk_digests[label] = "ABSENT"
+
+    return {
+        "on_disk_receipt_sha256_prefixes": disk_digests,
+        "recovered_experiments": [
+            {
+                "hub_task": "#259",
+                "verdict": "FALSIFIED_ISOTROPIC_NULL",
+                "finding": "Fixed E8 root projection shows no magic advantage on unstructured isotropic noise without lattice shaping.",
+            },
+            {
+                "hub_task": "#260",
+                "verdict": "FALSIFIED_HNP_ISOMETRY",
+                "finding": "Toy secp256k1 HNP: E8-isometric fraction = 0.00 across b_leak=0..6; E8-Voronoi 0.42/0.50 vs exact-CVP 0.92/1.00 and BKZ-8 0.86/1.00.",
+            },
+            {
+                "hub_task": "#264",
+                "verdict": "FALSIFIED_EISENSTEIN_HNP_ISOMETRY",
+                "finding": "GLV-HNP in native A2^4 frame: E8-isometric = 0.00 and A2^4-isometric = 0.00; E8-Eisen 0.44/0.48 vs exact-CVP 1.00/1.00.",
+            },
+            {
+                "hub_task": "#261 (kimi-redteam PASS)",
+                "verdict": "MIXED_HOME_TURF_ONLY",
+                "finding": "Construction-A [8,4,4]->E8 wins P0 home turf (0.719 vs cube 0.156, sphere 0.188), ties 3-SAT (6.5 vs 6.5), loses cubic24 Tseitin to sphere (0.375 vs 0.75) with earlier ghosting (40.4 < 103.9 iters), and hits same SHA-256 R=12 wall.",
+            },
+            {
+                "hub_task": "#283 / #310 (Kimi D8 & W3)",
+                "verdict": "EXACT_ALGEBRA_FAILED_CODEBOOK_KILLTEST",
+                "finding": "Exact 2I (120 icosians) -> McKay E8-tilde & ideal-twisted Z[phi] det=1 form verified (vs untwisted Minkowski det=57600^2), but E8-R2 codebook kill-test FAILED (-0.0059/-0.0120). A5 steerable readout 0.873 vs info-matched rotated 12D basis 0.386 (NOT chance feat_scalar 0.252).",
+            },
+            {
+                "hub_task": "#394 Track 2",
+                "verdict": "VERIFIED_3BIT_VORONOI_WIN_2BIT_LOSS",
+                "finding": "Exact Conway-Sloane E8/2^b E8 beats SealKV_TCQ4 on all three 3-bit benchmarks (16.11-16.28 dB) at lower rate (3.25 vs 3.28125 bpd) and 3.49x fewer ops (2,016 vs 7,040), while honestly losing 0.25-0.56 dB at 2-bit.",
+            },
+        ],
+    }
+
+
+def _run_e8_molecule_and_blind_discovery() -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Parts 2 & 3: E8 generative molecule + exact Theta series E_4(q) + blind rotated discovery."""
+    # Part 2: Canonical E8 generative positive control & Theta series E_4(q)
+    t_gen0 = time.perf_counter()
+    e8_simple = _e8_canonical_simple_roots()
+    e8_roots, e8_weyl_ops = _generate_root_system_from_simple(e8_simple, max_roots=300)
+    t_gen_ms = round((time.perf_counter() - t_gen0) * 1000.0, 3)
+
+    cartan_e8 = np.round(_safe_matmul(e8_simple, e8_simple.T)).astype(np.int64)
+    dynkin_e8 = _classify_simply_laced_dynkin(cartan_e8)
+    coxeter_h, coxeter_err = _coxeter_number_from_simple(e8_simple)
+
+    # Verify Coxeter eigenvalues exp(2*pi*i*m_j / 30) match exact exponents {1,7,11,13,17,19,23,29}
+    c_mat = np.eye(8, dtype=np.float64)
+    for i in range(8):
+        c_mat = _safe_matmul(c_mat, _weyl_reflection_matrix(e8_simple[i]))
+    c_eigs = np.linalg.eigvals(c_mat)
+    angles_mod30 = sorted(int(round(((math.atan2(z.imag, z.real) % (2.0 * math.pi)) / (2.0 * math.pi)) * 30.0)) for z in c_eigs)
+
+    # Exact Theta series verification on shells m = 1, 2, 3, 4 (||v||^2 = 2, 4, 6, 8)
+    t_th0 = time.perf_counter()
+    enum_shells = _enumerate_e8_shell_counts(max_m=4)
+    t_th_ms = round((time.perf_counter() - t_th0) * 1000.0, 3)
+    theta_rows = []
+    cum_vectors = 0
+    for m in range(1, 5):
+        predicted = 240 * _sigma3(m)
+        enumerated = enum_shells[m]
+        cum_vectors += enumerated
+        theta_rows.append(
+            {
+                "shell_m": m,
+                "norm_sq": 2 * m,
+                "sigma_3_m": _sigma3(m),
+                "e4_predicted_count": predicted,
+                "direct_enumerated_count": enumerated,
+                "exact_match": bool(predicted == enumerated),
+                "cumulative_vectors_up_to_m": cum_vectors,
+                "cumulative_compression_vs_8_simple_roots_x": round(cum_vectors / 8.0, 1),
+            }
+        )
+
+    # Verify all pairwise Coxeter braid/commuting relations on E8 simple roots
+    braid_max_err = 0.0
+    comm_max_err = 0.0
+    S_mats = [_weyl_reflection_matrix(e8_simple[i]) for i in range(8)]
+    for i in range(8):
+        for j in range(i + 1, 8):
+            if cartan_e8[i, j] == -1:
+                lhs = _safe_matmul(_safe_matmul(S_mats[i], S_mats[j]), S_mats[i])
+                rhs = _safe_matmul(_safe_matmul(S_mats[j], S_mats[i]), S_mats[j])
+                braid_max_err = max(braid_max_err, float(np.linalg.norm(lhs - rhs, "fro")))
+            elif cartan_e8[i, j] == 0:
+                lhs = _safe_matmul(S_mats[i], S_mats[j])
+                rhs = _safe_matmul(S_mats[j], S_mats[i])
+                comm_max_err = max(comm_max_err, float(np.linalg.norm(lhs - rhs, "fro")))
+
+    # Part 3: Blind discovery across randomly rotated & shuffled objects + negative controls
+    rng_rot = np.random.default_rng(4430)
+
+    def _random_ortho(dim: int) -> np.ndarray:
+        A = rng_rot.normal(size=(dim, dim))
+        Q, R = np.linalg.qr(A)
+        signs = np.sign(np.diag(R))
+        signs[signs == 0] = 1.0
+        return Q * signs
+
+    def _scramble(roots: np.ndarray) -> np.ndarray:
+        Q = _random_ortho(roots.shape[1])
+        perm = rng_rot.permutation(roots.shape[0])
+        return _safe_matmul(roots, Q.T)[perm]
+
+    d8_roots, _ = _generate_root_system_from_simple(_d8_canonical_simple_roots(), max_roots=200)
+    d4_roots, _ = _generate_root_system_from_simple(_d4_canonical_simple_roots(), max_roots=64)
+    a2_roots, _ = _generate_root_system_from_simple(_a2_canonical_simple_roots(), max_roots=16)
+
+    # Negative Control 1: 120 random antipodal unit pairs scaled to norm^2 = 2 in R^8
+    rand_half = rng_rot.normal(size=(120, 8))
+    rand_half = rand_half / np.linalg.norm(rand_half, axis=1, keepdims=True) * math.sqrt(2.0)
+    rand_cloud = np.vstack([rand_half, -rand_half])
+
+    # Negative Control 2: E8 corrupted by sigma = 0.15 noise (pre-EC vs post-EC recovery!)
+    e8_noisy_unrotated = e8_roots + rng_rot.normal(scale=0.15, size=e8_roots.shape)
+    e8_denoised = np.array([_decode_e8_conway_sloane(v) for v in e8_noisy_unrotated], dtype=np.float64)
+    e8_denoised_exact_match = float(np.max(np.abs(e8_denoised - e8_roots)))
+
+    blind_cases = {
+        "POS_1_E8_ROTATED_SHUFFLED_240": _discover_root_molecule_blind(_scramble(e8_roots), seed=101),
+        "POS_2_D8_ROTATED_SHUFFLED_112": _discover_root_molecule_blind(_scramble(d8_roots), seed=102),
+        "POS_3_D4_ROTATED_SHUFFLED_24": _discover_root_molecule_blind(_scramble(d4_roots), seed=103),
+        "POS_4_A2_ROTATED_SHUFFLED_6": _discover_root_molecule_blind(_scramble(a2_roots), seed=104),
+        "NEG_1_RANDOM_ANTIPODAL_SPHERE_240": _discover_root_molecule_blind(rand_cloud, seed=105),
+        "NEG_2_NOISY_E8_SIGMA_015_RAW": _discover_root_molecule_blind(e8_noisy_unrotated, seed=106),
+        "POS_5_NOISY_E8_AFTER_CONWAY_SLOANE_EC": _discover_root_molecule_blind(_scramble(e8_denoised), seed=107),
+    }
+
+    # Separate timing keys cleanly from hashed science payload
+    timings = {
+        "e8_weyl_generation_ms": t_gen_ms,
+        "e8_theta_shells_1_to_4_enum_ms": t_th_ms,
+        "blind_discovery_ms": {
+            k: v.pop("discover_ms_non_hashed", 0.0) for k, v in blind_cases.items()
+        },
+    }
+
+    science = {
+        "part_2_e8_positive_control_and_theta_series": {
+            "simple_root_count": 8,
+            "generated_root_count": int(e8_roots.shape[0]),
+            "weyl_group_order": 696_729_600,
+            "weyl_closure_reflection_ops": e8_weyl_ops,
+            "dynkin_structure": dynkin_e8,
+            "coxeter_number_h": coxeter_h,
+            "coxeter_closure_err": float(f"{coxeter_err:.3e}"),
+            "coxeter_exponents_discovered": angles_mod30,
+            "coxeter_exponents_exact_match": bool(angles_mod30 == [1, 7, 11, 13, 17, 19, 23, 29]),
+            "braid_s_i_s_j_s_i_max_err": float(f"{braid_max_err:.3e}"),
+            "commuting_s_i_s_j_max_err": float(f"{comm_max_err:.3e}"),
+            "theta_series_E4_verification_shells_1_to_4": theta_rows,
+            "all_four_shells_exact_match": all(r["exact_match"] for r in theta_rows),
+        },
+        "part_3_blind_generator_discovery": blind_cases,
+        "noisy_e8_ec_recovery_maxabs_err": float(f"{e8_denoised_exact_match:.3e}"),
+    }
+    return science, timings
+
+
+def _run_shape_dna_chirality_and_harmonia_bridge() -> Dict[str, Any]:
+    """Part 4: Shape-DNA (Reuter 2006) vs. Signed Chirality + 4-Complex-Mode Harmonia C^4 ≅ R^8."""
+    # 1. Dynkin Tree Shape-DNA (A8 vs D8 vs E8: all 8 vertices, 7 edges — distinct spectra!)
+    def _dynkin_adj(edges: Sequence[Tuple[int, int]], n: int = 8) -> np.ndarray:
+        A = np.zeros((n, n), dtype=np.float64)
+        for u, v in edges:
+            A[u, v] = 1.0
+            A[v, u] = 1.0
+        return A
+
+    A_A8 = _dynkin_adj([(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7)])
+    A_D8 = _dynkin_adj([(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (5, 7)])
+    A_E8 = _dynkin_adj([(0, 2), (1, 3), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7)])
+
+    spec_A8 = _graph_laplacian_shape_dna(A_A8)
+    spec_D8 = _graph_laplacian_shape_dna(A_D8)
+    spec_E8 = _graph_laplacian_shape_dna(A_E8)
+
+    # Full E8 240-root kissing graph Shape-DNA summary
+    e8_roots, _ = _generate_root_system_from_simple(_e8_canonical_simple_roots(), max_roots=300)
+    G_e8 = _safe_matmul(e8_roots, e8_roots.T)
+    kiss_adj = (np.abs(G_e8 - 1.0) < 1e-4).astype(np.float64)
+    kiss_spec = _graph_laplacian_shape_dna(kiss_adj)
+    uniq_vals, uniq_mults = np.unique(np.round(kiss_spec, 4), return_counts=True)
+    e8_kiss_spectrum_summary = [
+        {"eigenvalue": float(v), "multiplicity": int(m)}
+        for v, m in zip(uniq_vals.tolist(), uniq_mults.tolist())
+    ]
+
+    # 2. Chiral 3D Enantiomer Pair (irregular asymmetric tetrahedral carbon center)
+    # 4 distinct bond lengths -> genuine chiral center (non-superimposable mirror image!)
+    M_L = np.array(
+        [
+            [0.0, 0.0, 0.0],
+            [1.0, 0.0, 0.0],
+            [0.2, 1.3, 0.0],
+            [0.3, 0.4, 1.6],
+        ],
+        dtype=np.float64,
+    )
+    R_mirror = np.diag([-1.0, 1.0, 1.0])
+    M_R = _safe_matmul(M_L, R_mirror.T)
+
+    def _dist_weighted_laplacian(pts: np.ndarray) -> np.ndarray:
+        D = np.linalg.norm(pts[:, None, :] - pts[None, :, :], axis=2)
+        W = np.where(D > 1e-12, np.exp(-D), 0.0)
+        return _graph_laplacian_shape_dna(W)
+
+    spec_ML = _dist_weighted_laplacian(M_L)
+    spec_MR = _dist_weighted_laplacian(M_R)
+    enantiomer_shape_dna_l2_diff = float(np.linalg.norm(spec_ML - spec_MR))
+
+    vol_ML = float(np.linalg.det(np.vstack([M_L[1] - M_L[0], M_L[2] - M_L[0], M_L[3] - M_L[0]])))
+    vol_MR = float(np.linalg.det(np.vstack([M_R[1] - M_R[0], M_R[2] - M_R[0], M_R[3] - M_R[0]])))
+
+    # 3. Chiral Peierls Magnetic Bond Loop (4-cycle with flux +Phi vs -Phi)
+    # Unsigned graph Laplacian L_0 is identical; complex Hermitian Peierls Laplacian
+    # L_Phi = D - A(Phi) separates flux +Phi vs 0, while signed loop holonomy Im(prod) separates +Phi vs -Phi!
+    phi_flux = math.pi / 3.0
+    def _peierls_4cycle_holonomy(phi: float) -> Tuple[np.ndarray, float]:
+        # Edge phases exp(+i*phi/4) around 4-cycle
+        u = complex(math.cos(phi / 4.0), math.sin(phi / 4.0))
+        L_p = np.zeros((4, 4), dtype=np.complex128)
+        for k in range(4):
+            L_p[k, k] = 2.0
+            nxt = (k + 1) % 4
+            L_p[k, nxt] = -u
+            L_p[nxt, k] = -u.conjugate()
+        evals = np.sort(np.linalg.eigvalsh(L_p).real)
+        loop_prod = u ** 4
+        return evals, float(loop_prod.imag)
+
+    peierls_spec_pos, holo_pos = _peierls_4cycle_holonomy(+phi_flux)
+    peierls_spec_neg, holo_neg = _peierls_4cycle_holonomy(-phi_flux)
+    peierls_unsigned_spec_diff = float(np.linalg.norm(peierls_spec_pos - peierls_spec_neg))
+
+    # 4. E8 Achirality Check (every Weyl reflection has det = -1 and preserves E8!)
+    S0 = _weyl_reflection_matrix(_e8_canonical_simple_roots()[0])
+    e8_reflection_det = int(round(float(np.linalg.det(S0))))
+    e8_keys = {_quant_key(r, decimals=4) for r in e8_roots}
+    e8_self_mirror = all(_quant_key(_safe_matmul(S0, r), decimals=4) in e8_keys for r in e8_roots)
+
+    # 5. Four-Complex-Mode Harmonia Bridge (C^4 ≅ R^8, connecting #391 H3 & #392 & #422!)
+    # Canonical #391 H3 4-mode toroidal chord: [(1,0), (0,1), (1,1), (2,-1)]
+    # Evaluate on 24-port Rev F2 ring (theta_p = 2*pi*p/24) for opposite chirality windings m=+2 vs m=-2
+    ports = np.arange(24, dtype=np.float64)
+    theta = 2.0 * math.pi * ports / 24.0
+    y_plus2 = np.exp(1j * (2.0 * theta + 0.5 * math.pi))
+    y_minus2 = np.exp(1j * (-2.0 * theta + 0.5 * math.pi))
+    intensity_diff_plus_vs_minus = float(np.max(np.abs(np.abs(y_plus2) ** 2 - np.abs(y_minus2) ** 2)))
+    # Signed consecutive-port winding area Im(y_p^* y_{p+1}) separates +2 vs -2 cleanly!
+    winding_area_plus2 = float(np.mean(np.imag(np.conj(y_plus2) * np.roll(y_plus2, -1))))
+    winding_area_minus2 = float(np.mean(np.imag(np.conj(y_minus2) * np.roll(y_minus2, -1))))
+
+    # Bijection C^4 <-> R^8 on an E8 root: z_k = r_{2k} + i * r_{2k+1}
+    sample_root = e8_roots[0]
+    z4 = np.array([complex(sample_root[2 * k], sample_root[2 * k + 1]) for k in range(4)])
+    r8_roundtrip = np.array([val for z in z4 for val in (z.real, z.imag)], dtype=np.float64)
+    c4_r8_norm_err = abs(float(np.sum(np.abs(z4) ** 2)) - float(np.dot(sample_root, sample_root)))
+    c4_r8_roundtrip_err = float(np.max(np.abs(r8_roundtrip - sample_root)))
+    # Single-mode conjugation (flipping winding m_0 -> -m_0) has det = -1 in R^8!
+    conj_mode0_mat = np.diag([1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+    single_mode_conj_det = int(round(float(np.linalg.det(conj_mode0_mat))))
+    # Full 4-mode conjugation z -> z* has det = (-1)^4 = +1!
+    full_4mode_conj_det = int(round(float(np.linalg.det(np.diag([1.0, -1.0] * 4)))))
+
+    return {
+        "dynkin_tree_shape_dna_reuter_2006": {
+            "A8_spec": [round(float(x), 4) for x in spec_A8],
+            "D8_spec": [round(float(x), 4) for x in spec_D8],
+            "E8_spec": [round(float(x), 4) for x in spec_E8],
+            "L2_dist_A8_vs_E8": round(float(np.linalg.norm(spec_A8 - spec_E8)), 6),
+            "L2_dist_D8_vs_E8": round(float(np.linalg.norm(spec_D8 - spec_E8)), 6),
+            "shape_dna_separates_dynkin_trees": bool(
+                np.linalg.norm(spec_D8 - spec_E8) > 0.1 and np.linalg.norm(spec_A8 - spec_E8) > 0.1
+            ),
+            "e8_240root_kissing_graph_spectrum": e8_kiss_spectrum_summary,
+        },
+        "chirality_blindness_audit": {
+            "enantiomer_shape_dna_l2_diff": float(f"{enantiomer_shape_dna_l2_diff:.3e}"),
+            "shape_dna_blind_to_3d_enantiomers": bool(enantiomer_shape_dna_l2_diff < 1e-12),
+            "enantiomer_signed_volume_L": round(vol_ML, 6),
+            "enantiomer_signed_volume_R": round(vol_MR, 6),
+            "signed_orientation_separates_enantiomers": bool(vol_ML * vol_MR < 0.0),
+            "peierls_loop_unsigned_spec_diff_plus_vs_minus_flux": float(f"{peierls_unsigned_spec_diff:.3e}"),
+            "peierls_signed_holonomy_pos_flux": round(holo_pos, 6),
+            "peierls_signed_holonomy_neg_flux": round(holo_neg, 6),
+            "e8_lattice_is_achiral_self_mirror": e8_self_mirror,
+            "e8_weyl_reflection_det": e8_reflection_det,
+        },
+        "four_complex_mode_harmonia_c4_r8_bridge": {
+            "harmonia_391_H3_chord": [[1, 0], [0, 1], [1, 1], [2, -1]],
+            "ambient_real_dim_of_C4": 8,
+            "c4_to_r8_norm_err": float(f"{c4_r8_norm_err:.3e}"),
+            "c4_to_r8_roundtrip_err": float(f"{c4_r8_roundtrip_err:.3e}"),
+            "single_mode_conjugation_det_mirror": single_mode_conj_det,
+            "full_4mode_conjugation_det_proper": full_4mode_conj_det,
+            "harmonia_392_plus2_vs_minus2_intensity_diff": float(f"{intensity_diff_plus_vs_minus:.3e}"),
+            "harmonia_392_signed_winding_area_plus2": round(winding_area_plus2, 6),
+            "harmonia_392_signed_winding_area_minus2": round(winding_area_minus2, 6),
+            "conclusion": "Unsigned Shape-DNA (and intensity-only Harmonia) cannot distinguish chirality; LOGOS Molecular DNA must pair Shape-DNA with a signed orientation / Peierls-holonomy chirality exon.",
+        },
+    }
+
+
+def _run_error_correction_and_equal_resource_audit() -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Part 5: Construction-A [8,4,4] EC + Equal-Covolume (det=1) & Equal-Byte (512B) Shootout."""
+    # 1. Verify exact [8,4,4] Hamming 1-bit correction & 2-bit detection via Construction-A
+    codewords = np.array(
+        [((np.array([(m >> j) & 1 for j in range(4)], dtype=np.int64) @ _HAMMING_8_4_4_G) & 1) for m in range(16)],
+        dtype=np.int64,
+    )
+    # Test all 16 codewords x 8 single-bit flips (128 cases) -> 100% exact syndrome recovery!
+    single_bit_corrected = 0
+    single_bit_total = 0
+    for cw in codewords:
+        for flip_pos in range(8):
+            corrupted = cw.copy()
+            corrupted[flip_pos] ^= 1
+            # Nearest codeword in Hamming distance
+            dists = np.sum(np.abs(codewords - corrupted[None, :]), axis=1)
+            recovered = codewords[int(np.argmin(dists))]
+            single_bit_total += 1
+            if np.array_equal(recovered, cw):
+                single_bit_corrected += 1
+
+    # Test all 28 double-bit flips on nonzero/zero codewords -> 100% detected (nonzero syndrome!)
+    double_bit_detected = 0
+    double_bit_total = 0
+    for i in range(8):
+        for j in range(i + 1, 8):
+            corrupted = codewords[0].copy()
+            corrupted[i] ^= 1
+            corrupted[j] ^= 1
+            syndrome = (_HAMMING_8_4_4_G @ corrupted) % 2
+            double_bit_total += 1
+            if int(np.sum(syndrome)) > 0:
+                double_bit_detected += 1
+
+    # Verify all 240 E8 roots self-decode to 0.0 under Conway-Sloane AND Construction-A!
+    e8_roots, _ = _generate_root_system_from_simple(_e8_canonical_simple_roots(), max_roots=300)
+    cs_self_err = max(float(np.linalg.norm(_decode_e8_conway_sloane(r) - r)) for r in e8_roots)
+
+    # Verify Construction-A lattice minimal shell has exact 240 vectors & 0.0 self-decode error
+    # Construction-A minimal vectors: 16*2^3 = 128 from weight-4 codewords (+/-1 on 4 coords) + 16 from +/-2*e_i... wait:
+    # Actually 14 weight-4 codewords * 2^4 sign choices = 224 + 8*2 = 16 (+/-2 e_i) = 240!
+    ca_roots_list: List[np.ndarray] = []
+    for i in range(8):
+        for sgn in (-2.0, 2.0):
+            v = np.zeros(8, dtype=np.float64)
+            v[i] = sgn / math.sqrt(2.0)
+            ca_roots_list.append(v)
+    for cw in codewords:
+        if int(np.sum(cw)) == 4:
+            ones = [idx for idx in range(8) if cw[idx] == 1]
+            for bits in range(16):
+                v = np.zeros(8, dtype=np.float64)
+                for b_idx, pos in enumerate(ones):
+                    v[pos] = (1.0 if ((bits >> b_idx) & 1) else -1.0) / math.sqrt(2.0)
+                ca_roots_list.append(v)
+    ca_roots = np.array(ca_roots_list, dtype=np.float64)
+    ca_self_err = max(float(np.linalg.norm(_decode_construction_a_hamming(r)[0] - r)) for r in ca_roots)
+
+    # 2. Equal-Covolume (det = 1 in R^8!) Error-Correction Benchmark: Z^8 vs A_2^4 vs D_8 vs E_8
+    # Since every lattice is linear and translation-invariant, decoding x = 0 + e tests exact
+    # Voronoi cell membership: error iff nearest_lattice(e) != 0!
+    s_d8 = 2.0 ** (-1.0 / 8.0)
+
+    def _dec_z8(v: np.ndarray) -> np.ndarray:
+        return np.round(v)
+
+    def _dec_d8_unit(v: np.ndarray) -> np.ndarray:
+        return _decode_d8_unit(v / s_d8) * s_d8
+
+    decoders = {
+        "Z8_Cubic": (_dec_z8, 8, 0.5, 16),
+        "A2_4_Hex4": (_decode_a2_4_unit_covol, 32, math.sqrt(2.0 / math.sqrt(3.0)) / 2.0, 24),
+        "D8_Checkerboard": (_dec_d8_unit, 24, 2.0 ** (-5.0 / 8.0), 112),
+        "E8_Gosset": (_decode_e8_conway_sloane, 50, math.sqrt(2.0) / 2.0, 240),
+    }
+
+    rng_ec = np.random.default_rng(4439)
+    n_trials = 2000
+    sigmas = [0.18, 0.22, 0.26, 0.30, 0.35]
+    iso_sweep: List[Dict[str, Any]] = []
+    decode_us: Dict[str, float] = {}
+
+    for sigma in sigmas:
+        noises = rng_ec.normal(scale=sigma, size=(n_trials, 8))
+        row: Dict[str, Any] = {"sigma_isotropic_L2": sigma}
+        for name, (fn, ops, rho, kiss) in decoders.items():
+            t0 = time.perf_counter()
+            errs = 0
+            for k in range(n_trials):
+                rec = fn(noises[k])
+                if float(np.dot(rec, rec)) > 1e-12:
+                    errs += 1
+            elapsed_us = ((time.perf_counter() - t0) * 1e6) / n_trials
+            if sigma == 0.22:
+                decode_us[name] = round(elapsed_us, 2)
+            row[f"{name}_FER"] = round(errs / n_trials, 4)
+        iso_sweep.append(row)
+
+    # Negative Control: Coordinate-wise Bounded L_inf Box Noise e_i ~ Uniform[-0.48, +0.48]
+    # Strictly inside Z^8's Voronoi hypercube [-0.5, 0.5]^8 (0.0% FER!), yet exceeds D8, A2^4, and E8!
+    box_noises = rng_ec.uniform(-0.48, 0.48, size=(n_trials, 8))
+    box_fer: Dict[str, float] = {}
+    for name, (fn, _, _, _) in decoders.items():
+        errs = 0
+        for k in range(n_trials):
+            rec = fn(box_noises[k])
+            if float(np.dot(rec, rec)) > 1e-12:
+                errs += 1
+        box_fer[name] = round(errs / n_trials, 4)
+
+    # 3. Equal-Memory-Budget (512 Bytes = 64 float64s) Representation Comparison
+    equal_memory_512B = [
+        {
+            "representation": "Explicit_Root_Lookup_Table",
+            "storage_bytes": 512,
+            "shell1_vectors_represented": 8,
+            "shell1_coverage_pct": 3.33,
+            "shells_1_to_4_total_represented": 8,
+            "query_lookup_ops": 1,
+            "symmetry_group_order": 1,
+            "note": "Zero expansion cost, but holds only 3.33% of E8 shell 1.",
+        },
+        {
+            "representation": "Z8_Cubic_Basis_DNA",
+            "storage_bytes": 512,
+            "shell1_vectors_represented": 16,
+            "shells_1_to_4_total_represented": 16 + 112 + 448 + 1136,
+            "det1_packing_radius_rho": 0.5,
+            "decode_ops": 8,
+            "symmetry_group_order": 10_321_920,
+            "note": "Fastest decode (8 ops) and 0.0% FER on L_inf box noise; weakest L2 packing.",
+        },
+        {
+            "representation": "D8_Checkerboard_Molecule_DNA",
+            "storage_bytes": 512,
+            "shell1_vectors_represented": 112,
+            "det1_packing_radius_rho": round(2.0 ** (-5.0 / 8.0), 4),
+            "decode_ops": 24,
+            "symmetry_group_order": 5_160_960,
+            "note": "Strong middle ground: 2x faster decode than E8 with +2.26 dB L2 gain over Z^8.",
+        },
+        {
+            "representation": "E8_Generative_Molecule_DNA",
+            "storage_bytes": 512,
+            "shell1_vectors_represented": 240,
+            "shell1_coverage_pct": 100.0,
+            "shells_1_to_4_total_represented": 240 + 2160 + 6720 + 17520,
+            "det1_packing_radius_rho": round(math.sqrt(2.0) / 2.0, 4),
+            "decode_ops": 50,
+            "symmetry_group_order": 696_729_600,
+            "note": "30x shell-1 & 3,330x shell-1..4 compression, +3.01 dB L2 gain; pays 50 decode ops & loses on L_inf box noise.",
+        },
+        {
+            "representation": "Unstructured_Random_240_Cloud",
+            "storage_bytes_required_lossless": 15_360,
+            "fits_512B_budget": False,
+            "note": "No compositional law exists; blind discoverer abstains honestly (1.0x compression).",
+        },
+    ]
+
+    science = {
+        "construction_a_hamming_8_4_4_verification": {
+            "codeword_count": 16,
+            "d_min": 4,
+            "single_bit_correction_exact": f"{single_bit_corrected}/{single_bit_total}",
+            "single_bit_correction_100pct": bool(single_bit_corrected == single_bit_total),
+            "double_bit_detection_exact": f"{double_bit_detected}/{double_bit_total}",
+            "double_bit_detection_100pct": bool(double_bit_detected == double_bit_total),
+            "construction_a_minimal_root_count": int(ca_roots.shape[0]),
+            "construction_a_self_decode_maxabs_err": float(f"{ca_self_err:.3e}"),
+            "conway_sloane_e8_self_decode_maxabs_err": float(f"{cs_self_err:.3e}"),
+        },
+        "equal_covolume_det1_geometry_table": {
+            name: {
+                "det": 1.0,
+                "packing_radius_rho": round(rho, 6),
+                "asymptotic_L2_gain_vs_Z8_dB": round(10.0 * math.log10((rho / 0.5) ** 2), 3),
+                "kissing_valence": kiss,
+                "exact_decode_ops": ops,
+            }
+            for name, (_, ops, rho, kiss) in decoders.items()
+        },
+        "regime_a_isotropic_L2_gaussian_sweep": iso_sweep,
+        "regime_b_negative_control_Linf_box_048_FER": box_fer,
+        "regime_b_z8_beats_e8_on_Linf_box": bool(
+            box_fer["Z8_Cubic"] == 0.0
+            and box_fer["E8_Gosset"] > 0.25
+            and box_fer["D8_Checkerboard"] > 0.0
+            and box_fer["A2_4_Hex4"] > 0.0
+        ),
+        "regime_c_ultra_low_compute_12ops_winner": "Z8_Cubic (8 ops <= 12; D8=24, A2^4=32, E8=50 exceed budget)",
+        "equal_memory_512B_comparison": equal_memory_512B,
+    }
+    return science, {"equal_covolume_mean_decode_us_at_sigma_022": decode_us}
+
+
+def run_molecule_dna_0() -> Dict[str, Any]:
+    """Run complete CPU-only MOLECULE-DNA-0 (#443) experiment."""
+    arch = _run_prior_e8_archaeology()
+    mol_disc, t_mol = _run_e8_molecule_and_blind_discovery()
+    shape_chiral = _run_shape_dna_chirality_and_harmonia_bridge()
+    ec_budget, t_ec = _run_error_correction_and_equal_resource_audit()
+
+    payload: Dict[str, Any] = {
+        "schema": "prime.molecule_dna_0/v1",
+        "hub_task": 443,
+        "references": [
+            "Reuter, Wolter & Peinecke, Computer-Aided Design 38(4):342-366 (2006) — Laplace-Beltrami 'Shape-DNA'",
+            "Conway & Sloane, Sphere Packings, Lattices and Groups (1988) — E8 Construction-A & Voronoi Decoding",
+            "coordination/PROJECT_HARMONIA_SPEC.md (#391 H3 4-mode chord) & PROJECT_HARMONIA_ACTIVE_INQUIRY_SPEC.md (#392)",
+            "Prior PRIME E8 receipts: #259, #260, #261, #264, #283, #310 (Kimi D8/W3), #394 Track 2",
+        ],
+        "epistemic_contract": {
+            "cpu_only_no_gpu": True,
+            "live_usb_touched": False,
+            "e8_universally_superior": False,
+            "shape_dna_detects_chirality_alone": False,
+            "generative_molecule_compresses_unstructured_random_clouds": False,
+            "p_vs_np_claim": "NONE",
+        },
+        "part_1_prior_e8_archaeology": arch,
+        **mol_disc,
+        "part_4_shape_dna_chirality_and_harmonia_bridge": shape_chiral,
+        "part_5_error_correction_and_equal_resource_audit": ec_budget,
+    }
+    payload["science_sha256"] = stable_digest(payload)
+    payload["cpu_timing_telemetry_non_hashed"] = {
+        **t_mol,
+        **t_ec,
+    }
+    return payload

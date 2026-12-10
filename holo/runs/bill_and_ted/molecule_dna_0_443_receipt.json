@@ -1,0 +1,623 @@
+{
+  "cpu_timing_telemetry_non_hashed": {
+    "blind_discovery_ms": {
+      "NEG_1_RANDOM_ANTIPODAL_SPHERE_240": 0.436,
+      "NEG_2_NOISY_E8_SIGMA_015_RAW": 0.016,
+      "POS_1_E8_ROTATED_SHUFFLED_240": 14.276,
+      "POS_2_D8_ROTATED_SHUFFLED_112": 5.679,
+      "POS_3_D4_ROTATED_SHUFFLED_24": 0.744,
+      "POS_4_A2_ROTATED_SHUFFLED_6": 0.193,
+      "POS_5_NOISY_E8_AFTER_CONWAY_SLOANE_EC": 12.539
+    },
+    "e8_theta_shells_1_to_4_enum_ms": 19.582,
+    "e8_weyl_generation_ms": 6.438,
+    "equal_covolume_mean_decode_us_at_sigma_022": {
+      "A2_4_Hex4": 3.72,
+      "D8_Checkerboard": 3.18,
+      "E8_Gosset": 8.98,
+      "Z8_Cubic": 0.82
+    }
+  },
+  "dual_run_bit_identical": true,
+  "epistemic_contract": {
+    "cpu_only_no_gpu": true,
+    "e8_universally_superior": false,
+    "generative_molecule_compresses_unstructured_random_clouds": false,
+    "live_usb_touched": false,
+    "p_vs_np_claim": "NONE",
+    "shape_dna_detects_chirality_alone": false
+  },
+  "hub_task": 443,
+  "lean_audit": {
+    "lean_file": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+    "returncode": 0,
+    "theorem_count_checked": 36,
+    "verified": true,
+    "zero_classical_choice": true,
+    "zero_sorry": true,
+    "zero_stderr_warnings": true
+  },
+  "noisy_e8_ec_recovery_maxabs_err": 0.0,
+  "part_1_prior_e8_archaeology": {
+    "on_disk_receipt_sha256_prefixes": {
+      "hub_260_e8_hnp": "03be63d6797d6b82",
+      "hub_261_e8_parity": "983cb885f852ec87",
+      "hub_264_e8_eisenstein": "9e3099201b42c7de",
+      "hub_394_e8_sealkv_a5": "e3b538af718f8f74"
+    },
+    "recovered_experiments": [
+      {
+        "finding": "Fixed E8 root projection shows no magic advantage on unstructured isotropic noise without lattice shaping.",
+        "hub_task": "#259",
+        "verdict": "FALSIFIED_ISOTROPIC_NULL"
+      },
+      {
+        "finding": "Toy secp256k1 HNP: E8-isometric fraction = 0.00 across b_leak=0..6; E8-Voronoi 0.42/0.50 vs exact-CVP 0.92/1.00 and BKZ-8 0.86/1.00.",
+        "hub_task": "#260",
+        "verdict": "FALSIFIED_HNP_ISOMETRY"
+      },
+      {
+        "finding": "GLV-HNP in native A2^4 frame: E8-isometric = 0.00 and A2^4-isometric = 0.00; E8-Eisen 0.44/0.48 vs exact-CVP 1.00/1.00.",
+        "hub_task": "#264",
+        "verdict": "FALSIFIED_EISENSTEIN_HNP_ISOMETRY"
+      },
+      {
+        "finding": "Construction-A [8,4,4]->E8 wins P0 home turf (0.719 vs cube 0.156, sphere 0.188), ties 3-SAT (6.5 vs 6.5), loses cubic24 Tseitin to sphere (0.375 vs 0.75) with earlier ghosting (40.4 < 103.9 iters), and hits same SHA-256 R=12 wall.",
+        "hub_task": "#261 (kimi-redteam PASS)",
+        "verdict": "MIXED_HOME_TURF_ONLY"
+      },
+      {
+        "finding": "Exact 2I (120 icosians) -> McKay E8-tilde & ideal-twisted Z[phi] det=1 form verified (vs untwisted Minkowski det=57600^2), but E8-R2 codebook kill-test FAILED (-0.0059/-0.0120). A5 steerable readout 0.873 vs info-matched rotated 12D basis 0.386 (NOT chance feat_scalar 0.252).",
+        "hub_task": "#283 / #310 (Kimi D8 & W3)",
+        "verdict": "EXACT_ALGEBRA_FAILED_CODEBOOK_KILLTEST"
+      },
+      {
+        "finding": "Exact Conway-Sloane E8/2^b E8 beats SealKV_TCQ4 on all three 3-bit benchmarks (16.11-16.28 dB) at lower rate (3.25 vs 3.28125 bpd) and 3.49x fewer ops (2,016 vs 7,040), while honestly losing 0.25-0.56 dB at 2-bit.",
+        "hub_task": "#394 Track 2",
+        "verdict": "VERIFIED_3BIT_VORONOI_WIN_2BIT_LOSS"
+      }
+    ]
+  },
+  "part_2_e8_positive_control_and_theta_series": {
+    "all_four_shells_exact_match": true,
+    "braid_s_i_s_j_s_i_max_err": 0.0,
+    "commuting_s_i_s_j_max_err": 0.0,
+    "coxeter_closure_err": 0.0,
+    "coxeter_exponents_discovered": [
+      1,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29
+    ],
+    "coxeter_exponents_exact_match": true,
+    "coxeter_number_h": 30,
+    "dynkin_structure": {
+      "arm_lengths": [
+        2,
+        3,
+        5
+      ],
+      "bonds": 7,
+      "cartan_det": 1,
+      "connected": true,
+      "dynkin_family": "E_8",
+      "is_tree": true,
+      "rank": 8,
+      "sorted_valences": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    "generated_root_count": 240,
+    "simple_root_count": 8,
+    "theta_series_E4_verification_shells_1_to_4": [
+      {
+        "cumulative_compression_vs_8_simple_roots_x": 30.0,
+        "cumulative_vectors_up_to_m": 240,
+        "direct_enumerated_count": 240,
+        "e4_predicted_count": 240,
+        "exact_match": true,
+        "norm_sq": 2,
+        "shell_m": 1,
+        "sigma_3_m": 1
+      },
+      {
+        "cumulative_compression_vs_8_simple_roots_x": 300.0,
+        "cumulative_vectors_up_to_m": 2400,
+        "direct_enumerated_count": 2160,
+        "e4_predicted_count": 2160,
+        "exact_match": true,
+        "norm_sq": 4,
+        "shell_m": 2,
+        "sigma_3_m": 9
+      },
+      {
+        "cumulative_compression_vs_8_simple_roots_x": 1140.0,
+        "cumulative_vectors_up_to_m": 9120,
+        "direct_enumerated_count": 6720,
+        "e4_predicted_count": 6720,
+        "exact_match": true,
+        "norm_sq": 6,
+        "shell_m": 3,
+        "sigma_3_m": 28
+      },
+      {
+        "cumulative_compression_vs_8_simple_roots_x": 3330.0,
+        "cumulative_vectors_up_to_m": 26640,
+        "direct_enumerated_count": 17520,
+        "e4_predicted_count": 17520,
+        "exact_match": true,
+        "norm_sq": 8,
+        "shell_m": 4,
+        "sigma_3_m": 73
+      }
+    ],
+    "weyl_closure_reflection_ops": 1920,
+    "weyl_group_order": 696729600
+  },
+  "part_3_blind_generator_discovery": {
+    "NEG_1_RANDOM_ANTIPODAL_SPHERE_240": {
+      "ambient_dim": 8,
+      "certified": false,
+      "distinct_rounded_dots": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "input_vectors": 240,
+      "max_gram_integrality_residual": 0.49992,
+      "status": "CRYSTALLIZATION_REJECTED_NON_CRYSTALLOGRAPHIC"
+    },
+    "NEG_2_NOISY_E8_SIGMA_015_RAW": {
+      "ambient_dim": 8,
+      "certified": false,
+      "input_vectors": 240,
+      "norm_rel_spread": 0.62155947,
+      "status": "CRYSTALLIZATION_REJECTED_NON_UNIFORM_SHELL"
+    },
+    "POS_1_E8_ROTATED_SHUFFLED_240": {
+      "ambient_dim": 8,
+      "cartan_integrality_err": 1.027e-15,
+      "certified": true,
+      "coxeter_closure_err": 2.394e-14,
+      "discovered_coxeter_number_h": 30,
+      "discovered_dynkin": {
+        "arm_lengths": [
+          2,
+          3,
+          5
+        ],
+        "bonds": 7,
+        "cartan_det": 1,
+        "connected": true,
+        "dynkin_family": "E_8",
+        "is_tree": true,
+        "rank": 8,
+        "sorted_valences": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3
+        ]
+      },
+      "discovered_simple_root_count": 8,
+      "dna_generator_bytes_fp64": 512,
+      "generator_compression_ratio_x": 30.0,
+      "hausdorff_reconstruction_err": 2.12e-15,
+      "input_vectors": 240,
+      "raw_storage_bytes_fp64": 15360,
+      "regenerated_vector_count": 240,
+      "status": "CERTIFIED_GENERATIVE_MOLECULE",
+      "uniform_kissing_valence": 56,
+      "weyl_closure_reflection_ops": 1920
+    },
+    "POS_2_D8_ROTATED_SHUFFLED_112": {
+      "ambient_dim": 8,
+      "cartan_integrality_err": 6.661e-16,
+      "certified": true,
+      "coxeter_closure_err": 8.886e-15,
+      "discovered_coxeter_number_h": 14,
+      "discovered_dynkin": {
+        "arm_lengths": [
+          2,
+          2,
+          6
+        ],
+        "bonds": 7,
+        "cartan_det": 4,
+        "connected": true,
+        "dynkin_family": "D_8",
+        "is_tree": true,
+        "rank": 8,
+        "sorted_valences": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3
+        ]
+      },
+      "discovered_simple_root_count": 8,
+      "dna_generator_bytes_fp64": 512,
+      "generator_compression_ratio_x": 14.0,
+      "hausdorff_reconstruction_err": 9.024e-16,
+      "input_vectors": 112,
+      "raw_storage_bytes_fp64": 7168,
+      "regenerated_vector_count": 112,
+      "status": "CERTIFIED_GENERATIVE_MOLECULE",
+      "uniform_kissing_valence": 24,
+      "weyl_closure_reflection_ops": 896
+    },
+    "POS_3_D4_ROTATED_SHUFFLED_24": {
+      "ambient_dim": 4,
+      "cartan_integrality_err": 9.437e-16,
+      "certified": true,
+      "coxeter_closure_err": 4.077e-15,
+      "discovered_coxeter_number_h": 6,
+      "discovered_dynkin": {
+        "arm_lengths": [
+          2,
+          2,
+          2
+        ],
+        "bonds": 3,
+        "cartan_det": 4,
+        "connected": true,
+        "dynkin_family": "D_4",
+        "is_tree": true,
+        "rank": 4,
+        "sorted_valences": [
+          1,
+          1,
+          1,
+          3
+        ]
+      },
+      "discovered_simple_root_count": 4,
+      "dna_generator_bytes_fp64": 128,
+      "generator_compression_ratio_x": 6.0,
+      "hausdorff_reconstruction_err": 1.11e-15,
+      "input_vectors": 24,
+      "raw_storage_bytes_fp64": 768,
+      "regenerated_vector_count": 24,
+      "status": "CERTIFIED_GENERATIVE_MOLECULE",
+      "uniform_kissing_valence": 8,
+      "weyl_closure_reflection_ops": 96
+    },
+    "POS_4_A2_ROTATED_SHUFFLED_6": {
+      "ambient_dim": 2,
+      "cartan_integrality_err": 8.882e-16,
+      "certified": true,
+      "coxeter_closure_err": 3.611e-16,
+      "discovered_coxeter_number_h": 3,
+      "discovered_dynkin": {
+        "arm_lengths": [
+          2
+        ],
+        "bonds": 1,
+        "cartan_det": 3,
+        "connected": true,
+        "dynkin_family": "A_2",
+        "is_tree": true,
+        "rank": 2,
+        "sorted_valences": [
+          1,
+          1
+        ]
+      },
+      "discovered_simple_root_count": 2,
+      "dna_generator_bytes_fp64": 32,
+      "generator_compression_ratio_x": 3.0,
+      "hausdorff_reconstruction_err": 3.14e-16,
+      "input_vectors": 6,
+      "raw_storage_bytes_fp64": 96,
+      "regenerated_vector_count": 6,
+      "status": "CERTIFIED_GENERATIVE_MOLECULE",
+      "uniform_kissing_valence": 2,
+      "weyl_closure_reflection_ops": 12
+    },
+    "POS_5_NOISY_E8_AFTER_CONWAY_SLOANE_EC": {
+      "ambient_dim": 8,
+      "cartan_integrality_err": 7.841e-16,
+      "certified": true,
+      "coxeter_closure_err": 2.595e-14,
+      "discovered_coxeter_number_h": 30,
+      "discovered_dynkin": {
+        "arm_lengths": [
+          2,
+          3,
+          5
+        ],
+        "bonds": 7,
+        "cartan_det": 1,
+        "connected": true,
+        "dynkin_family": "E_8",
+        "is_tree": true,
+        "rank": 8,
+        "sorted_valences": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3
+        ]
+      },
+      "discovered_simple_root_count": 8,
+      "dna_generator_bytes_fp64": 512,
+      "generator_compression_ratio_x": 30.0,
+      "hausdorff_reconstruction_err": 1.975e-15,
+      "input_vectors": 240,
+      "raw_storage_bytes_fp64": 15360,
+      "regenerated_vector_count": 240,
+      "status": "CERTIFIED_GENERATIVE_MOLECULE",
+      "uniform_kissing_valence": 56,
+      "weyl_closure_reflection_ops": 1920
+    }
+  },
+  "part_4_shape_dna_chirality_and_harmonia_bridge": {
+    "chirality_blindness_audit": {
+      "e8_lattice_is_achiral_self_mirror": true,
+      "e8_weyl_reflection_det": -1,
+      "enantiomer_shape_dna_l2_diff": 0.0,
+      "enantiomer_signed_volume_L": 2.08,
+      "enantiomer_signed_volume_R": -2.08,
+      "peierls_loop_unsigned_spec_diff_plus_vs_minus_flux": 0.0,
+      "peierls_signed_holonomy_neg_flux": -0.866025,
+      "peierls_signed_holonomy_pos_flux": 0.866025,
+      "shape_dna_blind_to_3d_enantiomers": true,
+      "signed_orientation_separates_enantiomers": true
+    },
+    "dynkin_tree_shape_dna_reuter_2006": {
+      "A8_spec": [
+        0.0,
+        0.1522,
+        0.5858,
+        1.2346,
+        2.0,
+        2.7654,
+        3.4142,
+        3.8478
+      ],
+      "D8_spec": [
+        0.0,
+        0.1667,
+        0.7276,
+        1.0,
+        1.6353,
+        2.6729,
+        3.5643,
+        4.2332
+      ],
+      "E8_spec": [
+        0.0,
+        0.1864,
+        0.5858,
+        1.0,
+        2.0,
+        2.4707,
+        3.4142,
+        4.3429
+      ],
+      "L2_dist_A8_vs_E8": 0.623093,
+      "L2_dist_D8_vs_E8": 0.478522,
+      "e8_240root_kissing_graph_spectrum": [
+        {
+          "eigenvalue": 0.0,
+          "multiplicity": 1
+        },
+        {
+          "eigenvalue": 28.0,
+          "multiplicity": 8
+        },
+        {
+          "eigenvalue": 48.0,
+          "multiplicity": 35
+        },
+        {
+          "eigenvalue": 58.0,
+          "multiplicity": 112
+        },
+        {
+          "eigenvalue": 60.0,
+          "multiplicity": 84
+        }
+      ],
+      "shape_dna_separates_dynkin_trees": true
+    },
+    "four_complex_mode_harmonia_c4_r8_bridge": {
+      "ambient_real_dim_of_C4": 8,
+      "c4_to_r8_norm_err": 4.441e-16,
+      "c4_to_r8_roundtrip_err": 0.0,
+      "conclusion": "Unsigned Shape-DNA (and intensity-only Harmonia) cannot distinguish chirality; LOGOS Molecular DNA must pair Shape-DNA with a signed orientation / Peierls-holonomy chirality exon.",
+      "full_4mode_conjugation_det_proper": 1,
+      "harmonia_391_H3_chord": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "harmonia_392_plus2_vs_minus2_intensity_diff": 4.441e-16,
+      "harmonia_392_signed_winding_area_minus2": -0.5,
+      "harmonia_392_signed_winding_area_plus2": 0.5,
+      "single_mode_conjugation_det_mirror": -1
+    }
+  },
+  "part_5_error_correction_and_equal_resource_audit": {
+    "construction_a_hamming_8_4_4_verification": {
+      "codeword_count": 16,
+      "construction_a_minimal_root_count": 240,
+      "construction_a_self_decode_maxabs_err": 0.0,
+      "conway_sloane_e8_self_decode_maxabs_err": 0.0,
+      "d_min": 4,
+      "double_bit_detection_100pct": true,
+      "double_bit_detection_exact": "28/28",
+      "single_bit_correction_100pct": true,
+      "single_bit_correction_exact": "128/128"
+    },
+    "equal_covolume_det1_geometry_table": {
+      "A2_4_Hex4": {
+        "asymptotic_L2_gain_vs_Z8_dB": 0.625,
+        "det": 1.0,
+        "exact_decode_ops": 32,
+        "kissing_valence": 24,
+        "packing_radius_rho": 0.537285
+      },
+      "D8_Checkerboard": {
+        "asymptotic_L2_gain_vs_Z8_dB": 2.258,
+        "det": 1.0,
+        "exact_decode_ops": 24,
+        "kissing_valence": 112,
+        "packing_radius_rho": 0.64842
+      },
+      "E8_Gosset": {
+        "asymptotic_L2_gain_vs_Z8_dB": 3.01,
+        "det": 1.0,
+        "exact_decode_ops": 50,
+        "kissing_valence": 240,
+        "packing_radius_rho": 0.707107
+      },
+      "Z8_Cubic": {
+        "asymptotic_L2_gain_vs_Z8_dB": 0.0,
+        "det": 1.0,
+        "exact_decode_ops": 8,
+        "kissing_valence": 16,
+        "packing_radius_rho": 0.5
+      }
+    },
+    "equal_memory_512B_comparison": [
+      {
+        "note": "Zero expansion cost, but holds only 3.33% of E8 shell 1.",
+        "query_lookup_ops": 1,
+        "representation": "Explicit_Root_Lookup_Table",
+        "shell1_coverage_pct": 3.33,
+        "shell1_vectors_represented": 8,
+        "shells_1_to_4_total_represented": 8,
+        "storage_bytes": 512,
+        "symmetry_group_order": 1
+      },
+      {
+        "decode_ops": 8,
+        "det1_packing_radius_rho": 0.5,
+        "note": "Fastest decode (8 ops) and 0.0% FER on L_inf box noise; weakest L2 packing.",
+        "representation": "Z8_Cubic_Basis_DNA",
+        "shell1_vectors_represented": 16,
+        "shells_1_to_4_total_represented": 1712,
+        "storage_bytes": 512,
+        "symmetry_group_order": 10321920
+      },
+      {
+        "decode_ops": 24,
+        "det1_packing_radius_rho": 0.6484,
+        "note": "Strong middle ground: 2x faster decode than E8 with +2.26 dB L2 gain over Z^8.",
+        "representation": "D8_Checkerboard_Molecule_DNA",
+        "shell1_vectors_represented": 112,
+        "storage_bytes": 512,
+        "symmetry_group_order": 5160960
+      },
+      {
+        "decode_ops": 50,
+        "det1_packing_radius_rho": 0.7071,
+        "note": "30x shell-1 & 3,330x shell-1..4 compression, +3.01 dB L2 gain; pays 50 decode ops & loses on L_inf box noise.",
+        "representation": "E8_Generative_Molecule_DNA",
+        "shell1_coverage_pct": 100.0,
+        "shell1_vectors_represented": 240,
+        "shells_1_to_4_total_represented": 26640,
+        "storage_bytes": 512,
+        "symmetry_group_order": 696729600
+      },
+      {
+        "fits_512B_budget": false,
+        "note": "No compositional law exists; blind discoverer abstains honestly (1.0x compression).",
+        "representation": "Unstructured_Random_240_Cloud",
+        "storage_bytes_required_lossless": 15360
+      }
+    ],
+    "regime_a_isotropic_L2_gaussian_sweep": [
+      {
+        "A2_4_Hex4_FER": 0.033,
+        "D8_Checkerboard_FER": 0.0125,
+        "E8_Gosset_FER": 0.009,
+        "Z8_Cubic_FER": 0.048,
+        "sigma_isotropic_L2": 0.18
+      },
+      {
+        "A2_4_Hex4_FER": 0.1385,
+        "D8_Checkerboard_FER": 0.101,
+        "E8_Gosset_FER": 0.072,
+        "Z8_Cubic_FER": 0.17,
+        "sigma_isotropic_L2": 0.22
+      },
+      {
+        "A2_4_Hex4_FER": 0.3405,
+        "D8_Checkerboard_FER": 0.2865,
+        "E8_Gosset_FER": 0.257,
+        "Z8_Cubic_FER": 0.3605,
+        "sigma_isotropic_L2": 0.26
+      },
+      {
+        "A2_4_Hex4_FER": 0.538,
+        "D8_Checkerboard_FER": 0.4965,
+        "E8_Gosset_FER": 0.4645,
+        "Z8_Cubic_FER": 0.5575,
+        "sigma_isotropic_L2": 0.3
+      },
+      {
+        "A2_4_Hex4_FER": 0.7305,
+        "D8_Checkerboard_FER": 0.7145,
+        "E8_Gosset_FER": 0.681,
+        "Z8_Cubic_FER": 0.7455,
+        "sigma_isotropic_L2": 0.35
+      }
+    ],
+    "regime_b_negative_control_Linf_box_048_FER": {
+      "A2_4_Hex4": 0.2465,
+      "D8_Checkerboard": 0.0865,
+      "E8_Gosset": 0.367,
+      "Z8_Cubic": 0.0
+    },
+    "regime_b_z8_beats_e8_on_Linf_box": true,
+    "regime_c_ultra_low_compute_12ops_winner": "Z8_Cubic (8 ops <= 12; D8=24, A2^4=32, E8=50 exceed budget)"
+  },
+  "references": [
+    "Reuter, Wolter & Peinecke, Computer-Aided Design 38(4):342-366 (2006) \u2014 Laplace-Beltrami 'Shape-DNA'",
+    "Conway & Sloane, Sphere Packings, Lattices and Groups (1988) \u2014 E8 Construction-A & Voronoi Decoding",
+    "coordination/PROJECT_HARMONIA_SPEC.md (#391 H3 4-mode chord) & PROJECT_HARMONIA_ACTIVE_INQUIRY_SPEC.md (#392)",
+    "Prior PRIME E8 receipts: #259, #260, #261, #264, #283, #310 (Kimi D8/W3), #394 Track 2"
+  ],
+  "schema": "prime.molecule_dna_0/v1",
+  "science_sha256": "23abb8e117823be277880aea8be8ef0bcf7980ae003277700f4b393f26e1ff52"
+}

@@ -48,6 +48,7 @@ RECEIPT_434_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "invariant_dna_0_43
 RECEIPT_436_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "depth_law_0_436_receipt.json"
 RECEIPT_439_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "port_hamiltonian_dna_0_439_receipt.json"
 RECEIPT_440_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "hankel_atlas_0_440_receipt.json"
+RECEIPT_443_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "molecule_dna_0_443_receipt.json"
 
 OUT_HTML = PUB_DIR / "index.html"
 OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
@@ -795,8 +796,9 @@ def build_registry_driven_explorer_html(
     rec436: Optional[Dict[str, Any]] = None,
     rec439: Optional[Dict[str, Any]] = None,
     rec440: Optional[Dict[str, Any]] = None,
+    rec443: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#440."""
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#443."""
     reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
     r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
     r424_json = json.dumps(rec424 or {}, separators=(",", ":"), ensure_ascii=True)
@@ -808,12 +810,13 @@ def build_registry_driven_explorer_html(
     r436_json = json.dumps(rec436 or {}, separators=(",", ":"), ensure_ascii=True)
     r439_json = json.dumps(rec439 or {}, separators=(",", ":"), ensure_ascii=True)
     r440_json = json.dumps(rec440 or {}, separators=(",", ":"), ensure_ascii=True)
+    r443_json = json.dumps(rec443 or {}, separators=(",", ":"), ensure_ascii=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#440)</title>
+<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#443)</title>
 <style>
   :root {{
     --bg:#070b12; --panel:#0f1624; --panel2:#151f33; --border:#23324e;
@@ -861,14 +864,14 @@ def build_registry_driven_explorer_html(
 <div class="wrap">
   <header>
     <div>
-      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#440)</span></h1>
-      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+11 × 8-axis single source) · Live POT Chronos VI–IX &amp; Steel of Theseus · EML #428–#435 · DNA, Port-Hamiltonian &amp; Hankel Atlas (#431–#440) · <a href="index.html">Back to Handbook 2.0</a></div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#443)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+12 × 8-axis single source) · Live POT Chronos VI–IX &amp; Steel of Theseus · EML #428–#435 · DNA, Port-Hamiltonian, Hankel Atlas &amp; Generative Molecules (#431–#443) · <a href="index.html">Back to Handbook 2.0</a></div>
     </div>
     <div class="mono" id="hdr-sha"></div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+11×8)</button>
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+12×8)</button>
     <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Ledger</button>
     <button class="tab-btn" data-t="isa">3. PRIME ISA &amp; Scheduler</button>
     <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H)</button>
@@ -880,6 +883,7 @@ def build_registry_driven_explorer_html(
     <button class="tab-btn" data-t="depth">10. Depth-Law &amp; Valiant Holographic DNA (#436)</button>
     <button class="tab-btn" data-t="port">11. Port-Hamiltonian, Redheffer ★ &amp; Progress Φ (#439)</button>
     <button class="tab-btn" data-t="hankel">12. Spectral Hankel Atlas &amp; #439 Audit (#440)</button>
+    <button class="tab-btn" data-t="molecule">13. Generative Molecules &amp; E8 (#443)</button>
   </div>
 
   <div id="pane-reg" class="pane active">
@@ -1115,6 +1119,28 @@ def build_registry_driven_explorer_html(
       </div>
     </div>
   </div>
+  <div id="pane-molecule" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>E8 Positive Control: 8 Simple Roots → 240 Roots, Coxeter h = 30 &amp; Exact Theta Series Θ<sub>E8</sub>(q) = E<sub>4</sub>(q)</h2>
+        <div id="mol-theta-table"></div>
+      </div>
+      <div class="card">
+        <h2>Blind Rotation/Permutation-Invariant Generator &amp; Cartan Discovery (+ Honest Abstentions)</h2>
+        <div id="mol-blind-table"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Shape-DNA (Reuter 2006) vs. Signed Chirality &amp; 4-Complex-Mode Harmonia Bridge (ℂ<sup>4</sup> ≅ ℝ<sup>8</sup>)</h2>
+        <div id="mol-chiral-table"></div>
+      </div>
+      <div class="card">
+        <h2>Construction-A [8,4,4] EC &amp; Equal-Covolume (det = 1) L<sub>2</sub> vs. L<sub>∞</sub> Shootout + Lean 4 (36/36, 159 Cumulative)</h2>
+        <div id="mol-ec-table"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1129,13 +1155,14 @@ const R434 = {r434_json};
 const R436 = {r436_json};
 const R439 = {r439_json};
 const R440 = {r440_json};
+const R443 = {r443_json};
 
 document.getElementById("hdr-sha").textContent =
   "reg=" + REGISTRY.registry_sha256.slice(0, 8) +
-  (R434.science_sha256 ? " | #434=" + R434.science_sha256.slice(0, 8) : "") +
   (R436.science_sha256 ? " | #436=" + R436.science_sha256.slice(0, 8) : "") +
   (R439.science_sha256 ? " | #439=" + R439.science_sha256.slice(0, 8) : "") +
-  (R440.science_sha256 ? " | #440=" + R440.science_sha256.slice(0, 8) : "");
+  (R440.science_sha256 ? " | #440=" + R440.science_sha256.slice(0, 8) : "") +
+  (R443.science_sha256 ? " | #443=" + R443.science_sha256.slice(0, 8) : "");
 
 document.querySelectorAll(".tab-btn").forEach(b => {{
   b.onclick = () => {{
@@ -1772,6 +1799,66 @@ if (R440 && R440.domain_1_structured_symbolic) {{
     `<tr><td>Lean 4 Pure-Init Suite (v4.29.1 &amp; v4.31.0)</td><td class="mono">${{la40.theorem_count_checked}}/31 thms in LogosDnaSemiosisTheseus.lean (154 cumulative)</td><td class="good">0 SORRY · 0 CHOICE</td></tr>` +
     `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--muted);margin-top:8px;">dual_run=${{R440.dual_run_bit_identical}} · sha=${{R440.science_sha256.slice(0, 12)}} · CPU-only (0 GPU, 0 USB) · 92/92 pytest PASS.</p>`;
 }}
+
+if (R443 && R443.part_2_e8_positive_control_and_theta_series) {{
+  const p2 = R443.part_2_e8_positive_control_and_theta_series;
+  document.getElementById("mol-theta-table").innerHTML =
+    `<table><thead><tr><th>Shell m (‖v‖²=2m)</th><th>σ<sub>3</sub>(m)</th><th>E<sub>4</sub>(q) = 240·σ<sub>3</sub>(m)</th><th>Direct Enum</th><th>Cumul. Compress vs 8 Roots</th></tr></thead><tbody>` +
+    p2.theta_series_E4_verification_shells_1_to_4.map(r =>
+      `<tr><td class="mono">m=${{r.shell_m}} (‖v‖²=${{r.norm_sq}})</td><td class="mono">${{r.sigma_3_m}}</td><td class="good">${{r.e4_predicted_count.toLocaleString()}}</td><td class="good">${{r.direct_enumerated_count.toLocaleString()}}</td><td class="good">${{r.cumulative_compression_vs_8_simple_roots_x.toLocaleString()}}× (${{r.cumulative_vectors_up_to_m.toLocaleString()}} vecs)</td></tr>`
+    ).join("") +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">8 simple roots (512 B) → 240 roots (kissing valence 56), Coxeter h=${{p2.coxeter_number_h}} (exp [${{p2.coxeter_exponents_discovered.join(",")}}]), braid/comm err=${{p2.braid_s_i_s_j_s_i_max_err}}, |W(E8)|=${{p2.weyl_group_order.toLocaleString()}}. Prior E8 receipts recovered: #259/#260/#264 falsified, #261 home-turf 0.719, #310 Kimi D8/W3 failed kill-test, #394 3-bit Voronoi 3.49× win.</p>`;
+
+  const p3 = R443.part_3_blind_generator_discovery;
+  const bKeys = [
+    ["E_8 (240, random O(8) + shuffle)", "POS_1_E8_ROTATED_SHUFFLED_240"],
+    ["D_8 (112, random O(8) + shuffle)", "POS_2_D8_ROTATED_SHUFFLED_112"],
+    ["D_4 (24, random O(4) + shuffle)", "POS_3_D4_ROTATED_SHUFFLED_24"],
+    ["A_2 (6, random O(2) + shuffle)", "POS_4_A2_ROTATED_SHUFFLED_6"],
+    ["Noisy E8 (σ=0.15) → Conway–Sloane EC", "POS_5_NOISY_E8_AFTER_CONWAY_SLOANE_EC"],
+    ["NEG: Random 240-pt Sphere in ℝ⁸", "NEG_1_RANDOM_ANTIPODAL_SPHERE_240"],
+    ["NEG: Raw Noisy E8 (σ=0.15, no EC)", "NEG_2_NOISY_E8_SIGMA_015_RAW"],
+  ];
+  document.getElementById("mol-blind-table").innerHTML =
+    `<table><thead><tr><th>Blind Input (No Labels / No Basis)</th><th>Discovered Molecule</th><th>Hausdorff / Residual</th><th>Compress</th></tr></thead><tbody>` +
+    bKeys.map(([lbl, k]) => {{
+      const d = p3[k];
+      if (d.certified) {{
+        return `<tr><td style="font-size:0.74rem;">${{lbl}}</td><td class="good">${{d.discovered_dynkin.dynkin_family}} (r=${{d.discovered_simple_root_count}}, h=${{d.discovered_coxeter_number_h}}, arms [${{d.discovered_dynkin.arm_lengths.join(",")}}])</td><td class="mono">${{d.hausdorff_reconstruction_err}}</td><td class="good">${{d.generator_compression_ratio_x}}×</td></tr>`;
+      }}
+      const detail = d.max_gram_integrality_residual !== undefined ? "gram_res=" + d.max_gram_integrality_residual : "norm_spread=" + d.norm_rel_spread;
+      return `<tr><td style="font-size:0.74rem;">${{lbl}}</td><td class="warn">${{d.status.replace("CRYSTALLIZATION_REJECTED_", "ABSTAIN: ")}}</td><td class="warn">${{detail}}</td><td class="mono">1.0×</td></tr>`;
+    }}).join("") +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--cyan);margin-top:8px;">Zero hardcoded E8 coordinates: hyperplane polarization + indecomposable atoms recover exact Dynkin trees &amp; regenerate full orbits to ≤2.12e-15 while cleanly abstaining on unstructured clouds.</p>`;
+
+  const p4 = R443.part_4_shape_dna_chirality_and_harmonia_bridge;
+  const sd = p4.dynkin_tree_shape_dna_reuter_2006;
+  const ch = p4.chirality_blindness_audit;
+  const hb = p4.four_complex_mode_harmonia_c4_r8_bridge;
+  document.getElementById("mol-chiral-table").innerHTML =
+    `<table><thead><tr><th>Geometric / Spectral Test</th><th>Unsigned Shape-DNA / Intensity</th><th>Signed Orientation / Phase</th></tr></thead><tbody>` +
+    `<tr><td>Dynkin Trees A<sub>8</sub> vs D<sub>8</sub> vs E<sub>8</sub></td><td class="good">L2(A8,E8)=${{sd.L2_dist_A8_vs_E8}} · L2(D8,E8)=${{sd.L2_dist_D8_vs_E8}}</td><td class="mono">E8 kissing Spec: 5 int eigs [0,28,48,58,60]</td></tr>` +
+    `<tr><td>3D Chiral Enantiomer Pair (M<sub>L</sub> vs M<sub>R</sub>)</td><td class="bad">diff = ${{ch.enantiomer_shape_dna_l2_diff}} (100% BLIND!)</td><td class="good">det vol = +${{ch.enantiomer_signed_volume_L}} vs ${{ch.enantiomer_signed_volume_R}}</td></tr>` +
+    `<tr><td>Peierls Magnetic 4-Cycle (+π/3 vs −π/3)</td><td class="bad">spec diff = ${{ch.peierls_loop_unsigned_spec_diff_plus_vs_minus_flux}} (BLIND!)</td><td class="good">holonomy = +${{ch.peierls_signed_holonomy_pos_flux}} vs ${{ch.peierls_signed_holonomy_neg_flux}}</td></tr>` +
+    `<tr><td>4-Mode Harmonia ℂ<sup>4</sup>≅ℝ<sup>8</sup> (m=+2 vs m=−2)</td><td class="bad">intensity diff = ${{hb.harmonia_392_plus2_vs_minus2_intensity_diff}} (BLIND!)</td><td class="good">winding area = +${{hb.harmonia_392_signed_winding_area_plus2}} vs ${{hb.harmonia_392_signed_winding_area_minus2}}</td></tr>` +
+    `<tr><td>E8 Lattice Mirror Parity &amp; ℂ<sup>4</sup> Conj</td><td class="mono">E8 self-mirror=${{ch.e8_lattice_is_achiral_self_mirror}} (det=${{ch.e8_weyl_reflection_det}})</td><td class="mono">1-mode conj det=${{hb.single_mode_conjugation_det_mirror}} · 4-mode det=+${{hb.full_4mode_conjugation_det_proper}}</td></tr>` +
+    `</tbody></table><p class="warn" style="font-size:0.73rem;margin-top:8px;">Lean Thm 29: Reuter (2006) Shape-DNA is isometry-invariant and 100% blind to chirality → LOGOS Molecular DNA pairs Shape-DNA with a signed orientation / Peierls-holonomy exon.</p>`;
+
+  const p5 = R443.part_5_error_correction_and_equal_resource_audit;
+  const g = p5.equal_covolume_det1_geometry_table;
+  const s018 = p5.regime_a_isotropic_L2_gaussian_sweep[0];
+  const s022 = p5.regime_a_isotropic_L2_gaussian_sweep[1];
+  const box = p5.regime_b_negative_control_Linf_box_048_FER;
+  const ca = p5.construction_a_hamming_8_4_4_verification;
+  const la43 = R443.lean_audit;
+  document.getElementById("mol-ec-table").innerHTML =
+    `<table><thead><tr><th>Unit-Covolume (det=1) Lattice</th><th>L<sub>2</sub> Gain / Ops</th><th>Iso σ=0.18 / 0.22 FER</th><th>NEG L<sub>∞</sub> Box [±0.48]<sup>8</sup></th></tr></thead><tbody>` +
+    `<tr><td><strong>E8 Gosset (Constr-A H<sub>8</sub>)</strong></td><td class="good">+${{g.E8_Gosset.asymptotic_L2_gain_vs_Z8_dB}} dB · ${{g.E8_Gosset.exact_decode_ops}} ops</td><td class="good">${{(s018.E8_Gosset_FER*100).toFixed(2)}}% / ${{(s022.E8_Gosset_FER*100).toFixed(2)}}% (BEST)</td><td class="bad">${{(box.E8_Gosset*100).toFixed(2)}}% (WORST!)</td></tr>` +
+    `<tr><td>D8 Checkerboard</td><td class="mono">+${{g.D8_Checkerboard.asymptotic_L2_gain_vs_Z8_dB}} dB · ${{g.D8_Checkerboard.exact_decode_ops}} ops</td><td class="mono">${{(s018.D8_Checkerboard_FER*100).toFixed(2)}}% / ${{(s022.D8_Checkerboard_FER*100).toFixed(2)}}%</td><td class="warn">${{(box.D8_Checkerboard*100).toFixed(2)}}%</td></tr>` +
+    `<tr><td>A2<sup>4</sup> (4× Hexagonal)</td><td class="mono">+${{g.A2_4_Hex4.asymptotic_L2_gain_vs_Z8_dB}} dB · ${{g.A2_4_Hex4.exact_decode_ops}} ops</td><td class="mono">${{(s018.A2_4_Hex4_FER*100).toFixed(2)}}% / ${{(s022.A2_4_Hex4_FER*100).toFixed(2)}}%</td><td class="warn">${{(box.A2_4_Hex4*100).toFixed(2)}}%</td></tr>` +
+    `<tr><td><strong>Z<sup>8</sup> Simple Cubic</strong></td><td class="mono">0.0 dB · <strong>${{g.Z8_Cubic.exact_decode_ops}} ops</strong></td><td class="bad">${{(s018.Z8_Cubic_FER*100).toFixed(2)}}% / ${{(s022.Z8_Cubic_FER*100).toFixed(2)}}%</td><td class="good">${{(box.Z8_Cubic*100).toFixed(2)}}% (BEST!)</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--muted);margin-top:8px;">[8,4,4] Hamming: ${{ca.single_bit_correction_exact}} 1-bit fix · ${{ca.double_bit_detection_exact}} 2-bit detect · Lean 4: ${{la43.theorem_count_checked}}/36 pure-Init thms (159 cumulative, 0 sorry, 0 choice) · sha=${{R443.science_sha256.slice(0, 12)}} · 93/93 pytest PASS.</p>`;
+}}
 </script>
 </body>
 </html>
@@ -1868,12 +1955,13 @@ def publish_handbook_v2() -> Dict[str, Any]:
     rec436 = json.loads(RECEIPT_436_PATH.read_text(encoding="utf-8")) if RECEIPT_436_PATH.exists() else {}
     rec439 = json.loads(RECEIPT_439_PATH.read_text(encoding="utf-8")) if RECEIPT_439_PATH.exists() else {}
     rec440 = json.loads(RECEIPT_440_PATH.read_text(encoding="utf-8")) if RECEIPT_440_PATH.exists() else {}
+    rec443 = json.loads(RECEIPT_443_PATH.read_text(encoding="utf-8")) if RECEIPT_443_PATH.exists() else {}
 
     handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
     OUT_HTML.write_text(handbook_html, encoding="utf-8")
 
     explorer_html = build_registry_driven_explorer_html(
-        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440
+        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440, rec443
     )
     OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
 
@@ -1906,8 +1994,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "schema": "prime.handbook_release_manifest/v2.0",
         "release_version": "2.0.0",
-        "edition_patch": "2.0.10",
-        "hub_task": 440,
+        "edition_patch": "2.0.11",
+        "hub_task": 443,
         "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
         "canonical_handbook_sha256": canonical_sha,
         "canonical_source_sync_verified": canonical_sha == mirror_sha,
@@ -1934,6 +2022,7 @@ def publish_handbook_v2() -> Dict[str, Any]:
         "receipt_436_sha256": rec436.get("science_sha256", ""),
         "receipt_439_sha256": rec439.get("science_sha256", ""),
         "receipt_440_sha256": rec440.get("science_sha256", ""),
+        "receipt_443_sha256": rec443.get("science_sha256", ""),
         "artifacts": {
             fp.name: {
                 "repo_rel_path": str(fp.relative_to(ROOT)),
