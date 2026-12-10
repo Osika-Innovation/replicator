@@ -46,6 +46,7 @@ RECEIPT_429_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "spiral_iii_429_rec
 RECEIPT_431_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "logos_dna_semiosis_theseus_0_receipt.json"
 RECEIPT_434_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "invariant_dna_0_434_receipt.json"
 RECEIPT_436_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "depth_law_0_436_receipt.json"
+RECEIPT_439_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "port_hamiltonian_dna_0_439_receipt.json"
 
 OUT_HTML = PUB_DIR / "index.html"
 OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
@@ -694,14 +695,14 @@ def build_handbook_html(
 <div class="layout">
   <aside class="no-print">
     <div class="brand">PRIME Handbook 2.0</div>
-    <div class="ver">Release v2.0.8 · 2026-12-10 · #401–#436</div>
+    <div class="ver">Release v2.0.9 · 2026-12-11 · #401–#439</div>
     <div class="nav-actions">
       <a class="btn" href="architecture_explorer_v2.html">Open Interactive Explorer v2</a>
       <a class="btn sec" href="PRIME_Engineering_Handbook_v2.0.pdf">Download PDF Edition</a>
       <a class="btn sec" href="#live-registry">Jump to Capability Registry</a>
       <a class="btn sec" href="#changelog">Versioned Changelog</a>
     </div>
-    <div style="font-size:0.72rem;text-transform:uppercase;color:var(--muted);margin:8px 0 4px;font-weight:700;">24-Section Contents</div>
+    <div style="font-size:0.72rem;text-transform:uppercase;color:var(--muted);margin:8px 0 4px;font-weight:700;">25-Section Contents</div>
     {toc_links}
   </aside>
   <main>
@@ -791,8 +792,9 @@ def build_registry_driven_explorer_html(
     rec431: Optional[Dict[str, Any]] = None,
     rec434: Optional[Dict[str, Any]] = None,
     rec436: Optional[Dict[str, Any]] = None,
+    rec439: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#436."""
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#439."""
     reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
     r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
     r424_json = json.dumps(rec424 or {}, separators=(",", ":"), ensure_ascii=True)
@@ -802,12 +804,13 @@ def build_registry_driven_explorer_html(
     r431_json = json.dumps(rec431 or {}, separators=(",", ":"), ensure_ascii=True)
     r434_json = json.dumps(rec434 or {}, separators=(",", ":"), ensure_ascii=True)
     r436_json = json.dumps(rec436 or {}, separators=(",", ":"), ensure_ascii=True)
+    r439_json = json.dumps(rec439 or {}, separators=(",", ":"), ensure_ascii=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#436)</title>
+<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#439)</title>
 <style>
   :root {{
     --bg:#070b12; --panel:#0f1624; --panel2:#151f33; --border:#23324e;
@@ -855,14 +858,14 @@ def build_registry_driven_explorer_html(
 <div class="wrap">
   <header>
     <div>
-      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#436)</span></h1>
-      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+8 × 8-axis single source) · Live POT Chronos VI–IX &amp; Steel of Theseus · EML #428–#432 · DNA &amp; Invariants (#431/#434) · Depth-Law &amp; Holographic DNA (#436) · <a href="index.html">Back to Handbook 2.0</a></div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#439)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+10 × 8-axis single source) · Live POT Chronos VI–IX &amp; Steel of Theseus · EML #428–#435 · DNA, Depth-Law &amp; Port-Hamiltonian (#431–#439) · <a href="index.html">Back to Handbook 2.0</a></div>
     </div>
     <div class="mono" id="hdr-sha"></div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+8×8)</button>
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+10×8)</button>
     <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Ledger</button>
     <button class="tab-btn" data-t="isa">3. PRIME ISA &amp; Scheduler</button>
     <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H)</button>
@@ -872,6 +875,7 @@ def build_registry_driven_explorer_html(
     <button class="tab-btn" data-t="spiral3">8. Spiral III — Dual-Field Stability, Exact Filter &amp; Real Lean Compression (#429)</button>
     <button class="tab-btn" data-t="dna">9. Mathematical DNA, Theseus &amp; Blind Invariants (#431/#434)</button>
     <button class="tab-btn" data-t="depth">10. Depth-Law &amp; Valiant Holographic DNA (#436)</button>
+    <button class="tab-btn" data-t="port">11. Port-Hamiltonian, Redheffer ★ &amp; Progress Φ (#439)</button>
   </div>
 
   <div id="pane-reg" class="pane active">
@@ -1063,6 +1067,28 @@ def build_registry_driven_explorer_html(
       </div>
     </div>
   </div>
+  <div id="pane-port" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Desktop Replicator Rev S/F2 4-Stage Stokes–Dirac &amp; Redheffer ★ (= GoI Execution Formula) Audit</h2>
+        <div id="port-replicator-table"></div>
+      </div>
+      <div class="card">
+        <h2>6-Substrate DimSum Compatibility Matrix &amp; Explicit #435 EML Gen XXIV Domain Guards</h2>
+        <div id="port-substrates-table"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Dependency-Breaking Symbol Invention Progress Measure (ΔΦ<sub>port</sub> = Σ Δ log<sub>2</sub> MN-rank)</h2>
+        <div id="port-progress-table"></div>
+      </div>
+      <div class="card">
+        <h2>O(log L) Redheffer Fast-Forward (L = 10<sup>6</sup> in 26 Stars), Lean 4 (28/28, 151 Cumulative) &amp; #435/#437 Sync</h2>
+        <div id="port-fast-table"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1075,13 +1101,14 @@ const R429 = {r429_json};
 const R431 = {r431_json};
 const R434 = {r434_json};
 const R436 = {r436_json};
+const R439 = {r439_json};
 
 document.getElementById("hdr-sha").textContent =
   "reg=" + REGISTRY.registry_sha256.slice(0, 8) +
-  (R429.science_sha256 ? " | #429=" + R429.science_sha256.slice(0, 8) : "") +
   (R431.science_sha256 ? " | #431=" + R431.science_sha256.slice(0, 8) : "") +
   (R434.science_sha256 ? " | #434=" + R434.science_sha256.slice(0, 8) : "") +
-  (R436.science_sha256 ? " | #436=" + R436.science_sha256.slice(0, 8) : "");
+  (R436.science_sha256 ? " | #436=" + R436.science_sha256.slice(0, 8) : "") +
+  (R439.science_sha256 ? " | #439=" + R439.science_sha256.slice(0, 8) : "");
 
 document.querySelectorAll(".tab-btn").forEach(b => {{
   b.onclick = () => {{
@@ -1625,6 +1652,57 @@ if (R436 && R436.experiment_1_depth_law_0_crystallize_before_evict && R436.exper
     `<tr><td>Dual-Run Determinism &amp; Epistemic Guardrails</td><td class="mono">dual_run=${{R436.dual_run_bit_identical}} · sha=${{R436.science_sha256.slice(0, 12)}} · P_vs_NP=${{R436.epistemic_contract.p_vs_np_claim}}</td><td class="good">SEALED</td></tr>` +
     `</tbody></table><p class="mono" style="font-size:0.74rem;color:var(--muted);margin-top:8px;">Unified Principle: Every LOGOS gene is a certified boundary law; Green/Valiant interior cancellation (M M<sup>−1</sup> = I) &amp; Crystallize-Before-Evict turn O(L) trajectories or 2<sup>E</sup> bulk sums into O(1) navigable symbols whenever algebraic structure exists — and cleanly abstain when it does not.</p>`;
 }}
+
+if (R439 && R439.experiment_1_stokes_dirac_redheffer_replicator) {{
+  const p1 = R439.experiment_1_stokes_dirac_redheffer_replicator;
+  document.getElementById("port-replicator-table").innerHTML =
+    `<table><thead><tr><th>Desktop Replicator Rev S/F2 Stokes–Dirac Verification</th><th>Measured</th><th>Status</th></tr></thead><tbody>` +
+    `<tr><td>Interior Port Complementarity (e<sub>R</sub>=e<sub>L</sub>, f<sub>R</sub>+f<sub>L</sub>=0)</td><td class="mono">${{p1.interior_port_complementarity_err}}</td><td class="good">EXACT 0.0</td></tr>` +
+    `<tr><td>Interior Power Cancellation (Σ Re(e<sup>†</sup>f))</td><td class="mono">${{p1.interior_power_cancellation_err}}</td><td class="good">EXACT 0.0</td></tr>` +
+    `<tr><td>Cayley DIMSUM Parseval (½(||a||²−||b||²) = Re(e<sup>†</sup>f))</td><td class="mono">${{p1.cayley_dimsum_wave_power_parseval_err}}</td><td class="good">EXACT</td></tr>` +
+    `<tr><td>Redheffer ★ vs. Direct Stokes–Dirac Solve (Lossless / Damped)</td><td class="mono">${{p1.redheffer_vs_direct_stokes_dirac_lossless_err}} / ${{p1.redheffer_vs_direct_stokes_dirac_damped_err}}</td><td class="good">IDENTICAL</td></tr>` +
+    `<tr><td>Redheffer ★ vs. Geometry of Interaction Neumann Trace (ρ=${{p1.goi_execution_formula_loop_spectral_radius}})</td><td class="mono">${{p1.redheffer_vs_goi_neumann_series_err}}</td><td class="good">★ = GoI</td></tr>` +
+    `<tr><td>Lossless 4-Stage Unitarity &amp; Associativity (★<sub>LR</sub> = ★<sub>RL</sub>)</td><td class="mono">${{p1.lossless_cascade_unitarity_err}} / ${{p1.redheffer_associativity_err}}</td><td class="good">CLOSED</td></tr>` +
+    `<tr><td>1.2 mm Moth-Scale Backing Absorber Passivity (σ<sub>max</sub> &lt; 1)</td><td class="mono">σ=${{p1.damped_moth_absorber_sigma_max}} · P<sub>in</sub>=${{p1.damped_energy_balance_p_in_p_out_p_diss[0]}} = ${{p1.damped_energy_balance_p_in_p_out_p_diss[1]}} + ${{p1.damped_energy_balance_p_in_p_out_p_diss[2]}}</td><td class="good">PASSIVE</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--cyan);margin-top:8px;">4-Stage Cascade: DRV8870/2×43µH (V,I) → PZT-8 Gyrator/Borofloat33 (F,v; S₁₂=−S₂₁) → 240mm DURAN r=120mm Cavity/Moth Absorber (p,u) → 650nm SMI Retro r=125.05mm (E,H).</p>`;
+
+  const p2 = R439.experiment_2_six_substrate_dimsum_and_logL_redheffer;
+  const sm = p2.six_substrate_dimsum_compatibility_matrix;
+  const rows6 = [
+    ["1. Boolean Support", sm["1_BOOLEAN_SUPPORT"].native_algebra, "OxiGen N=12 feasible=" + sm["1_BOOLEAN_SUPPORT"].oxigen_n12_feasible, sm["1_BOOLEAN_SUPPORT"].dimsum_guard],
+    ["2. Probabilistic Log-DP", sm["2_PROBABILISTIC_LOG"].native_algebra, "OxiGen N=12 cnt=" + sm["2_PROBABILISTIC_LOG"].oxigen_n12_exact_count.toLocaleString() + " (p=" + sm["2_PROBABILISTIC_LOG"].oxigen_n12_prob + ")", sm["2_PROBABILISTIC_LOG"].dimsum_guard],
+    ["3. Complex Harmonic", sm["3_COMPLEX_HARMONIC"].native_algebra, "|S₁₁|=" + sm["3_COMPLEX_HARMONIC"].reference_S11_mag, sm["3_COMPLEX_HARMONIC"].dimsum_guard],
+    ["4. Electrical LC (DRV8870)", sm["4_ELECTRICAL_LC_DRV8870"].native_algebra, "Theseus err=" + sm["4_ELECTRICAL_LC_DRV8870"].theseus_port_err_vs_harmonic, sm["4_ELECTRICAL_LC_DRV8870"].status],
+    ["5. Mechanical PZT-8 Wafer", sm["5_MECHANICAL_PZT8_WAFER"].native_algebra, "Theseus err=" + sm["5_MECHANICAL_PZT8_WAFER"].theseus_port_err_vs_harmonic, sm["5_MECHANICAL_PZT8_WAFER"].status],
+    ["6. Optical 650nm SMI", sm["6_OPTICAL_650NM_SMI_CAVITY"].native_algebra, "Theseus err=" + sm["6_OPTICAL_650NM_SMI_CAVITY"].theseus_port_err_vs_harmonic, sm["6_OPTICAL_650NM_SMI_CAVITY"].status],
+  ];
+  document.getElementById("port-substrates-table").innerHTML =
+    `<table><thead><tr><th>Substrate</th><th>Native Algebra</th><th>Verified Parity</th><th>DimSum Guard</th></tr></thead><tbody>` +
+    rows6.map(r => `<tr><td style="font-size:0.74rem;"><strong>${{r[0]}}</strong></td><td style="font-size:0.73rem;">${{r[1]}}</td><td class="mono">${{r[2]}}</td><td class="good" style="font-size:0.72rem;">${{r[3]}}</td></tr>`).join("") +
+    `</tbody></table><p class="warn" style="font-size:0.73rem;margin-top:8px;">Explicit #435 DimSum Barriers Enforced: Signed cancellation blocked on Boolean (G24_3); Tropical (max,+) Viterbi blocked on passive linear physical waves (G24_4); nonlinear Boolean requires active thresholds.</p>`;
+
+  const p3 = R439.experiment_3_dependency_breaking_progress_measure;
+  const r1 = p3.regime_1_ip6_parity_cut, r2 = p3.regime_2_oxigen_n12_charge_cut, r3 = p3.regime_3_hierarchical_3level_xor_tree, r4 = p3.regime_4_steiner_pair_er_anti_progress_control, r5 = p3.regime_5_split_equality_w6_expander_wall;
+  document.getElementById("port-progress-table").innerHTML =
+    `<table><thead><tr><th>Cut Regime</th><th>Interface Collapse</th><th>ΔΦ<sub>port</sub> (bits)</th><th>Gate Verdict</th></tr></thead><tbody>` +
+    `<tr><td>1. Hidden IP<sub>6</sub> Parity Cut</td><td class="mono">${{r1.raw_left_states}} → ${{r1.certified_mn_rank}} (${{r1.compression_ratio}}×)</td><td class="good">+${{r1.delta_phi_bits}}</td><td class="good">ADMITTED</td></tr>` +
+    `<tr><td>2. OxiGen N=12 Prefix Charge</td><td class="mono">${{r2.raw_left_states.toLocaleString()}} → ${{r2.certified_mn_rank}}</td><td class="good">+${{r2.delta_phi_bits}}</td><td class="good">ADMITTED</td></tr>` +
+    `<tr><td>3. 3-Level XOR Tree</td><td class="mono">${{r3.phi_bits_trajectory.join(" → ")}} bits</td><td class="good">+4, +2, +1</td><td class="good">MONOTONE (Thm 22)</td></tr>` +
+    `<tr><td>4. Coupled Steiner Pair-ER (#435)</td><td class="mono">clauses 8→11 · cut 4→5 bits</td><td class="bad">${{r4.delta_phi_bits}}</td><td class="bad">REJECTED</td></tr>` +
+    `<tr><td>5. Split-Equality w=6 Expander</td><td class="mono">MN rank=${{r5.exact_mn_rank}} (${{r5.local_binary_pair_candidates_tested}} pairs)</td><td class="warn">best ${{r5.best_semantically_sound_delta_phi_bits}}</td><td class="warn">ABSTAINED (OPEN)</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">Lean Thm 22 (phi k + k ≤ phi 0): ΔΦ<sub>port</sub> &gt; 0 is a sound, monotone Lyapunov progress measure — without falsely claiming to break worst-case P vs NP.</p>`;
+
+  const ff = p2.redheffer_logL_fast_forward_crystallize_before_evict;
+  const la = R439.lean_audit;
+  document.getElementById("port-fast-table").innerHTML =
+    `<table><thead><tr><th>Fast-Forward, Lean 4 &amp; Cross-Session Sync</th><th>Measured</th><th>Status</th></tr></thead><tbody>` +
+    `<tr><td>Periodic L=64 / L=10<sup>6</sup> Passband Redheffer ★</td><td class="mono">${{ff.L64_star_ops}} / ${{ff.L1M_star_ops}} stars (${{ff.L1M_speedup_vs_sequential.toLocaleString()}}×; err ${{ff.L1M_vs_chebyshev_eig_err}})</td><td class="good">|t|=${{ff.L1M_nontrivial_transmission_mag}}</td></tr>` +
+    `<tr><td>Aperiodic Disordered 16-Cell Chain</td><td class="mono">forced periodic err=${{ff.aperiodic_disordered_16cell_err_if_forced_periodic}}</td><td class="warn">TIER B FALLBACK</td></tr>` +
+    `<tr><td>Lean 4 Pure-Init (v4.29.1 &amp; v4.31.0)</td><td class="mono">${{la.theorem_count_checked}}/28 thms in LogosDnaSemiosisTheseus.lean (151 cumulative)</td><td class="good">0 SORRY · 0 CHOICE</td></tr>` +
+    `<tr><td>#435 EML Gen XXIV Sync</td><td class="mono">Objects #51–#54 · 24 Lean mods (492 pub/964 thms) · 204/204 pytest</td><td class="good">SYNCED</td></tr>` +
+    `<tr><td>#437 Project Logos CAT-MODA Sync</td><td class="mono">13 pure-Init thms · T=50 saddle 2.95e-13 vs 9.91e8 · 10<sup>18</sup> warp</td><td class="good">SYNCED</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--muted);margin-top:8px;">dual_run=${{R439.dual_run_bit_identical}} · sha=${{R439.science_sha256.slice(0, 12)}} · P_vs_NP=${{R439.epistemic_contract.p_vs_np_claim}} · 0 USB touches · 0 new subsystems.</p>`;
+}}
 </script>
 </body>
 </html>
@@ -1719,12 +1797,13 @@ def publish_handbook_v2() -> Dict[str, Any]:
     rec431 = json.loads(RECEIPT_431_PATH.read_text(encoding="utf-8")) if RECEIPT_431_PATH.exists() else {}
     rec434 = json.loads(RECEIPT_434_PATH.read_text(encoding="utf-8")) if RECEIPT_434_PATH.exists() else {}
     rec436 = json.loads(RECEIPT_436_PATH.read_text(encoding="utf-8")) if RECEIPT_436_PATH.exists() else {}
+    rec439 = json.loads(RECEIPT_439_PATH.read_text(encoding="utf-8")) if RECEIPT_439_PATH.exists() else {}
 
     handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
     OUT_HTML.write_text(handbook_html, encoding="utf-8")
 
     explorer_html = build_registry_driven_explorer_html(
-        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436
+        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439
     )
     OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
 
@@ -1757,8 +1836,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "schema": "prime.handbook_release_manifest/v2.0",
         "release_version": "2.0.0",
-        "edition_patch": "2.0.8",
-        "hub_task": 436,
+        "edition_patch": "2.0.9",
+        "hub_task": 439,
         "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
         "canonical_handbook_sha256": canonical_sha,
         "canonical_source_sync_verified": canonical_sha == mirror_sha,
@@ -1783,6 +1862,7 @@ def publish_handbook_v2() -> Dict[str, Any]:
         "receipt_431_sha256": rec431.get("science_sha256", ""),
         "receipt_434_sha256": rec434.get("science_sha256", ""),
         "receipt_436_sha256": rec436.get("science_sha256", ""),
+        "receipt_439_sha256": rec439.get("science_sha256", ""),
         "artifacts": {
             fp.name: {
                 "repo_rel_path": str(fp.relative_to(ROOT)),

@@ -14,12 +14,14 @@ from holo.bill_and_ted.logos_dna_engine import (
     run_depth_law_0,
     run_invariant_dna_0,
     run_logos_dna_suite,
+    run_port_hamiltonian_dna_0,
     run_semiosis_0,
 )
 from holo.bill_and_ted.logos_dna_lab import (
     DEPTH_RECEIPT_PATH,
     INVARIANT_RECEIPT_PATH,
     LEAN_PATH,
+    PORT_RECEIPT_PATH,
     RECEIPT_PATH,
     _check_lean_module,
 )
@@ -30,7 +32,7 @@ def test_lean_dna_module_zero_sorry_zero_classical() -> None:
     audit = _check_lean_module()
     assert audit["verified"] is True
     assert audit["returncode"] == 0
-    assert audit["theorem_count_checked"] == 22
+    assert audit["theorem_count_checked"] == 28
     assert audit["zero_sorry"] is True
     assert audit["zero_classical_choice"] is True
     assert audit["zero_stderr_warnings"] is True
@@ -288,3 +290,55 @@ def test_holographic_valiant_green_basis_discovery() -> None:
     assert c3["vertex_only_nonorthogonal_illusion_defect"] < 1e-14
     assert abs(c3["scale_invariant_edge_entanglement_ratio"] - (2.0 ** -0.5)) < 1e-5
     assert c3["no_local_holographic_collapse_abstained"] is True
+
+
+def test_port_hamiltonian_redheffer_six_substrates_and_progress() -> None:
+    assert PORT_RECEIPT_PATH.exists()
+    saved = json.loads(PORT_RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_port_hamiltonian_dna_0()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+    assert saved["lean_audit"]["theorem_count_checked"] == 28
+
+    e1 = live["experiment_1_stokes_dirac_redheffer_replicator"]
+    assert e1["lossless_cascade_unitarity_err"] < 1e-13
+    assert e1["redheffer_associativity_err"] < 1e-13
+    assert e1["redheffer_vs_direct_stokes_dirac_lossless_err"] < 1e-13
+    assert e1["redheffer_vs_direct_stokes_dirac_damped_err"] < 1e-13
+    assert e1["interior_port_complementarity_err"] < 1e-13
+    assert e1["interior_power_cancellation_err"] < 1e-13
+    assert e1["cayley_dimsum_wave_power_parseval_err"] < 1e-13
+    assert e1["redheffer_vs_goi_neumann_series_err"] < 1e-12
+    assert e1["damped_strictly_passive"] is True
+    assert e1["damped_moth_absorber_sigma_max"] < 1.0
+
+    e2 = live["experiment_2_six_substrate_dimsum_and_logL_redheffer"]
+    mat = e2["six_substrate_dimsum_compatibility_matrix"]
+    assert mat["1_BOOLEAN_SUPPORT"]["oxigen_n12_feasible"] is True
+    assert mat["2_PROBABILISTIC_LOG"]["oxigen_n12_exact_count"] == 1_203_246
+    assert mat["4_ELECTRICAL_LC_DRV8870"]["theseus_port_err_vs_harmonic"] < 1e-14
+    assert mat["5_MECHANICAL_PZT8_WAFER"]["theseus_port_err_vs_harmonic"] < 1e-14
+    assert mat["6_OPTICAL_650NM_SMI_CAVITY"]["theseus_port_err_vs_harmonic"] < 1e-14
+    bar = e2["explicit_eml24_dimsum_barriers_enforced"]
+    assert bar["g24_3_signed_cancellation_breaks_boolean_blocked"] is True
+    assert bar["g24_4_tropical_viterbi_blocked_on_passive_linear_physical"] is True
+
+    ff = e2["redheffer_logL_fast_forward_crystallize_before_evict"]
+    assert ff["in_propagating_passband"] is True
+    assert ff["L64_vs_chebyshev_eig_err"] < 1e-11
+    assert ff["L1M_vs_chebyshev_eig_err"] < 1e-8
+    assert ff["L1M_unitarity_err"] < 1e-8
+    assert ff["L1M_speedup_vs_sequential"] > 10000.0
+    assert ff["aperiodic_disordered_honestly_abstained_to_tier_b"] is True
+
+    e3 = live["experiment_3_dependency_breaking_progress_measure"]
+    assert e3["regime_1_ip6_parity_cut"]["certified_mn_rank"] == 2
+    assert e3["regime_1_ip6_parity_cut"]["delta_phi_bits"] == 5.0
+    assert e3["regime_1_ip6_parity_cut"]["admitted"] is True
+    assert e3["regime_2_oxigen_n12_charge_cut"]["certified_mn_rank"] == 25
+    assert e3["regime_2_oxigen_n12_charge_cut"]["delta_phi_bits"] > 7.3
+    assert e3["regime_3_hierarchical_3level_xor_tree"]["strictly_monotone_lyapunov_descent"] is True
+    assert e3["regime_4_steiner_pair_er_anti_progress_control"]["delta_phi_bits"] == -1.0
+    assert e3["regime_4_steiner_pair_er_anti_progress_control"]["rejected_by_progress_gate"] is True
+    assert e3["regime_5_split_equality_w6_expander_wall"]["exact_mn_rank"] == 64
+    assert e3["regime_5_split_equality_w6_expander_wall"]["honestly_abstained_no_false_progress"] is True

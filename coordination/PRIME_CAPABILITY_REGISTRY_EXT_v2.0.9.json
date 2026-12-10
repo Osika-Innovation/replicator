@@ -1,0 +1,57 @@
+{
+  "schema": "prime.capability_registry_extension/v2.0.9",
+  "base_registry": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+  "base_registry_sha256": "13e2b6b42009a5230f3d0b3a4f78bf3a3a00b7e15861b41e779434f212cd9f0e",
+  "previous_extension": "coordination/PRIME_CAPABILITY_REGISTRY_EXT_v2.0.8.json",
+  "hub_tasks": [435, 437, 439],
+  "new_capabilities": [
+    {
+      "id": "CAP-25",
+      "name": "Port-Hamiltonian Stokes-Dirac Interconnection, Redheffer Star Product (=GoI) & 6-Substrate DimSum Compositional DNA",
+      "hub_tasks": [435, 439],
+      "receipt": "holo/runs/bill_and_ted/port_hamiltonian_dna_0_439_receipt.json",
+      "science_sha256": "42e583ed2a8e473703e9ed2bbab1ee229cbc7e75607e8b349612a35e39cf30d2",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (28/28 thms, 151 cumulative PRIME thms, 0 sorry, 0 Classical.choice: dirac_port_interconnection_power_balance, gyrator_transformer_power_conserving, cayley_dimsum_power_parseval, redheffer_star_preserves_lossless_1d, stokes_dirac_discrete_telescoping)",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (extends logos_dna_engine.py, 0 new subsystems)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (91/91 pytest -W error; 4-stage Desktop Replicator Rev S/F2 cascade interior power cancel=0.0, Cayley DIMSUM Parseval=1.94e-16, Redheffer vs direct Stokes-Dirac=1.84e-16, Redheffer vs GoI Neumann=2.26e-16, damped moth absorber sigma_max=0.9114 < 1.0; Electrical/Mechanical/Optical vs Harmonic Theseus port err <=3.43e-16; O(log L) L=1M periodic Bragg stack in 26 star ops = 38,461.5x speedup err 4.24e-10 vs aperiodic abstention err 1.926)",
+        "physical_implementation": "SIMULATED_CANONICAL_DESKTOP_REPLICATOR_REV_SF2_PORTS (DRV8870/43uH -> PZT-8 gyrator -> 240mm DURAN cavity/1.2mm moth absorber -> 650nm SMI; 0 USB touches)",
+        "live_integration": "COORDINATED_WITH_EML_435_AND_LOGOS_437",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "DEMONSTRATED_ON_PERIODIC_AND_BOUNDED_PORT_CHAINS (38,461.5x vs sequential L=1M; honest aperiodic Tier B fallback)",
+        "generalization": "EXACT_6_SUBSTRATE_DIMSUM_MATRIX_WITH_G24_3_AND_G24_4_GUARDS (blocks signed->Boolean & passive-linear->Tropical)"
+      }
+    },
+    {
+      "id": "CAP-26",
+      "name": "Dependency-Breaking Symbol Invention Constructive Progress Functional (DeltaPhi_port)",
+      "hub_tasks": [435, 439],
+      "receipt": "holo/runs/bill_and_ted/port_hamiltonian_dna_0_439_receipt.json",
+      "science_sha256": "42e583ed2a8e473703e9ed2bbab1ee229cbc7e75607e8b349612a35e39cf30d2",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (dependency_breaking_progress_strict_descent: phi k + k <= phi 0 monotone Lyapunov termination)",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (exact Myhill-Nerode row-equivalence interface potential)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (IP_6 64->2 DeltaPhi=+5.0 bits admitted; OxiGen N=12 4096->25 DeltaPhi=+7.3561 bits admitted; 3-level XOR tree 8->4->2->1 strictly monotone; Coupled Steiner Pair-ER 4->5 bits DeltaPhi=-1.0 rejected; Split-Equality w=6 rank 64 all 30 local binary pairs DeltaPhi=-1.0 cleanly abstained)",
+        "physical_implementation": "SOFTWARE_MATHEMATICAL_COMPILER_ONLY",
+        "live_integration": "COORDINATED_WITH_EML_435_G24_11_AND_LOGOS_438_MN_QUOTIENTS",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "MONOTONE_CONSTRUCTIVE_PROGRESS_WHERE_CUTS_FACTOR (P vs NP & worst-case expander automatization remain strictly OPEN)",
+        "generalization": "EXACT_SEPARATION_OF_DEPENDENCY_BREAKING_VS_CUT_WIDENING_SYMBOLS"
+      }
+    }
+  ],
+  "sister_session_coordination": {
+    "eml_gen24_435_completed": {
+      "receipt": "holo/rsi_prime/runs/additive_invariant_logos_receipt.json",
+      "science_sha256": "74baa8e43d3620409bbfe00cfa5007d4da906a753c8299496445c07a90a28d1b",
+      "highlights": "Objects #51-#54 (5-exon additive LOGOS gene, 6-semiring polymorphism, shared-var coupling, MN ops closure), Lean Module 24 (24 modules / 492 pub / 964 total thms, 0 sorry), 204/204 pytest, M5 MLX parity 8.08e-8, OxiGen N=16 exact 267,498,660 + rare-event float64 FFT/Circle crash & 1-prime NTT overflow at N=18, zero-leak Chronos X packet"
+    },
+    "project_logos_437_completed": {
+      "receipt": "holo/project_logos/runs/arnold_cat_moda_receipt.json",
+      "science_sha256": "c39dea36609b789fa5a75f2b734587a33cd413ce4f7a6afb2c7d37198eef1e17",
+      "highlights": "ArnoldCatKoopmanMoDA.lean (13 pure-Init thms, 0 sorry, 0 Classical.choice), Z[phi] chiral intertwiners & Pleroma conservation, two-boundary chiral saddle 2.95e-13 vs 9.91e8 forward shooting at T=50, blind 10^18 composition discovery on degree-9 warped cat map, Bennett involutive 3-SAT gate 4-level separation, parity-switched even/odd dichotomy (4-state at N=60 vs 3,461/3,481 at N=59), MoDA depth-KV retention"
+    }
+  }
+}

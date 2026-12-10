@@ -555,6 +555,178 @@ theorem reversibility_does_not_imply_linear_fast_forward :
       rw [h]
   · decide
 
+-- ===========================================================================
+-- SECTION 5 (#439 PORT-HAMILTONIAN-DNA-0):
+-- Stokes-Dirac Port Conservation, Cayley DIMSUM Scattering, Redheffer Star
+-- Unitarity Closure & Dependency-Breaking Constructive Progress Potential
+-- ===========================================================================
+
+/-- Theorem 17 (Stokes-Dirac Complementary Port Interconnection Power Balance):
+    When two power-balanced subsystems are wired across a shared complementary port
+    (`e1 = e2`, `f1 + f2 = 0`), internal port power cancels identically and total
+    external boundary power remains conserved (`pExt1 + pExt2 = 0`). -/
+theorem dirac_port_interconnection_power_balance
+    (e1 f1 pExt1 e2 f2 pExt2 : Int)
+    (hBal1 : e1 * f1 + pExt1 = 0)
+    (hBal2 : e2 * f2 + pExt2 = 0)
+    (hEqE : e1 = e2)
+    (hSumF : f1 + f2 = 0) :
+    pExt1 + pExt2 = 0 := by
+  have hTot : (e1 * f1 + pExt1) + (e2 * f2 + pExt2) = 0 := by
+    rw [hBal1, hBal2]; rfl
+  rw [hEqE] at hTot
+  have hRearr : (e2 * f1 + pExt1) + (e2 * f2 + pExt2) =
+      e2 * (f1 + f2) + (pExt1 + pExt2) := by
+    rw [Int.mul_add]
+    rw [Int.add_assoc (e2 * f1) pExt1 (e2 * f2 + pExt2)]
+    rw [← Int.add_assoc pExt1 (e2 * f2) pExt2]
+    rw [Int.add_comm pExt1 (e2 * f2)]
+    rw [Int.add_assoc (e2 * f2) pExt1 pExt2]
+    rw [← Int.add_assoc (e2 * f1) (e2 * f2) (pExt1 + pExt2)]
+  rw [hRearr, hSumF, Int.mul_zero, Int.zero_add] at hTot
+  exact hTot
+
+/-- Theorem 18 (Power-Conserving Electromechanical Gyrator & Ideal Transformer):
+    Models Desktop Replicator PZT-8 coupling (`F = α V`, `I = -α v`) and ideal
+    mechanical/electrical/optical impedance transformers (`e2 = n e1`, `f1 = -n f2`):
+    instantaneous net power across the transducer vanishes identically. -/
+theorem gyrator_transformer_power_conserving (α n V v e1 f2 : Int) :
+    V * (-(α * v)) + (α * V) * v = 0 ∧
+    e1 * (-(n * f2)) + (n * e1) * f2 = 0 := by
+  constructor
+  · rw [Int.mul_neg, ← Int.mul_assoc V α v, Int.mul_comm V α, Int.add_left_neg]
+  · rw [Int.mul_neg, ← Int.mul_assoc e1 n f2, Int.mul_comm e1 n, Int.add_left_neg]
+
+/-- Theorem 19 (Cayley DIMSUM Wave-Power Parseval Equivalence):
+    Under the normalized DIMSUM scattering split (`a = e + f`, `b = e - f`),
+    `a² - b² = 4 e f` identically: lossless Dirac balance (`e f = 0`) is equivalent
+    to unitary wave conservation (`a² = b²`), and passivity (`e f ≥ 0`) to contraction. -/
+theorem cayley_dimsum_power_parseval (e f : Int) :
+    (e + f) * (e + f) - (e - f) * (e - f) = 4 * (e * f) := by
+  have hPlus : (e + f) * (e + f) = e * e + f * f + 2 * (e * f) := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add, Int.mul_comm f e]
+    have h2 : e * f + e * f = 2 * (e * f) := by
+      have : (2 : Int) = 1 + 1 := rfl
+      rw [this, Int.add_mul, Int.one_mul]
+    rw [Int.add_assoc (e * e) (e * f) (e * f + f * f)]
+    rw [← Int.add_assoc (e * f) (e * f) (f * f), h2]
+    rw [Int.add_comm (2 * (e * f)) (f * f), ← Int.add_assoc]
+  have hMinus : (e - f) * (e - f) = e * e + f * f - 2 * (e * f) := by
+    rw [Int.sub_eq_add_neg, Int.add_mul, Int.mul_add, Int.mul_add]
+    rw [Int.mul_neg, Int.neg_mul, Int.neg_mul, Int.mul_neg, Int.neg_neg, Int.mul_comm f e]
+    have h2 : -(e * f) + -(e * f) = -(2 * (e * f)) := by
+      have : (2 : Int) = 1 + 1 := rfl
+      rw [this, Int.add_mul, Int.one_mul, Int.neg_add]
+    rw [Int.add_assoc (e * e) (-(e * f)) (-(e * f) + f * f)]
+    rw [← Int.add_assoc (-(e * f)) (-(e * f)) (f * f), h2]
+    rw [Int.add_comm (-(2 * (e * f))) (f * f), ← Int.add_assoc, ← Int.sub_eq_add_neg]
+  rw [hPlus, hMinus, Int.sub_eq_add_neg, Int.sub_eq_add_neg, Int.neg_add, Int.neg_neg]
+  rw [Int.add_assoc (e * e + f * f) (2 * (e * f)) (-(e * e + f * f) + 2 * (e * f))]
+  rw [← Int.add_assoc (2 * (e * f)) (-(e * e + f * f)) (2 * (e * f))]
+  rw [Int.add_comm (2 * (e * f)) (-(e * e + f * f))]
+  rw [Int.add_assoc (-(e * e + f * f)) (2 * (e * f)) (2 * (e * f))]
+  rw [← Int.add_assoc (e * e + f * f) (-(e * e + f * f)), Int.add_right_neg, Int.zero_add]
+  have h4 : (2 : Int) * (e * f) + 2 * (e * f) = 4 * (e * f) := by
+    rw [← Int.add_mul]; rfl
+  exact h4
+
+/-- Theorem 20 (Redheffer Star Product Preserves Lossless Unitarity — Exact Algebraic Closure):
+    For any two lossless 2-port scattering blocks parametrized over `Int` with
+    `r₁² + t₁² = d₁²` and `r₂² + t₂² = d₂²`, their Redheffer star composition
+    `R_AB = r₁ d₂ + d₁ r₂`, `T_AB = t₁ t₂`, `D_AB = d₁ d₂ + r₁ r₂` satisfies exact
+    energy conservation `R_AB² + T_AB² = D_AB²` identically (pure-Init, zero axioms!). -/
+theorem redheffer_star_preserves_lossless_1d
+    (r1 t1 d1 r2 t2 d2 : Int)
+    (h1 : r1 * r1 + t1 * t1 = d1 * d1)
+    (h2 : r2 * r2 + t2 * t2 = d2 * d2) :
+    (r1 * d2 + d1 * r2) * (r1 * d2 + d1 * r2) + (t1 * t2) * (t1 * t2) =
+    (d1 * d2 + r1 * r2) * (d1 * d2 + r1 * r2) := by
+  have hsq : ∀ x y : Int, (x * y) * (x * y) = (x * x) * (y * y) := by
+    intro x y
+    rw [Int.mul_assoc x y (x * y), ← Int.mul_assoc y x y, Int.mul_comm y x,
+        Int.mul_assoc x y y, ← Int.mul_assoc x x (y * y)]
+  have hcross1 : (r1 * d2) * (d1 * r2) = (d1 * d2) * (r1 * r2) := by
+    rw [Int.mul_assoc r1 d2 (d1 * r2), ← Int.mul_assoc d2 d1 r2, Int.mul_comm d2 d1,
+        Int.mul_assoc d1 d2 r2, ← Int.mul_assoc r1 d1 (d2 * r2), Int.mul_comm r1 d1,
+        Int.mul_assoc d1 r1 (d2 * r2), ← Int.mul_assoc r1 d2 r2, Int.mul_comm r1 d2,
+        Int.mul_assoc d2 r1 r2, ← Int.mul_assoc d1 d2 (r1 * r2)]
+  have hRe4 : ∀ A B C X : Int, (A + X + (X + B)) + C = A + B + C + (X + X) := by
+    intro A B C X
+    rw [Int.add_assoc A X (X + B), ← Int.add_assoc X X B, Int.add_comm (X + X) B,
+        ← Int.add_assoc A B (X + X), Int.add_assoc (A + B) (X + X) C,
+        Int.add_comm (X + X) C, ← Int.add_assoc (A + B) C (X + X)]
+  have hRe3 : ∀ P Q X : Int, P + X + (X + Q) = P + Q + (X + X) := by
+    intro P Q X
+    rw [Int.add_assoc P X (X + Q), ← Int.add_assoc X X Q, Int.add_comm (X + X) Q,
+        ← Int.add_assoc P Q (X + X)]
+  have hRe5 : ∀ p1 p2 p3 p4 : Int, ((p1 + p2) + (p1 + p3)) + p4 = ((p1 + p2) + (p3 + p4)) + p1 := by
+    intro p1 p2 p3 p4
+    rw [Int.add_assoc (p1 + p2) (p1 + p3) p4, Int.add_assoc p1 p3 p4,
+        Int.add_comm p1 (p3 + p4), ← Int.add_assoc (p1 + p2) (p3 + p4) p1]
+  have hL : (r1 * d2 + d1 * r2) * (r1 * d2 + d1 * r2) + (t1 * t2) * (t1 * t2) =
+      (r1 * r1) * (d2 * d2) + (d1 * d1) * (r2 * r2) + (t1 * t1) * (t2 * t2) +
+      ((d1 * d2) * (r1 * r2) + (d1 * d2) * (r1 * r2)) := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add, hsq r1 d2, hsq d1 r2, hsq t1 t2]
+    rw [Int.mul_comm (d1 * r2) (r1 * d2), hcross1]
+    exact hRe4 _ _ _ _
+  have hR : (d1 * d2 + r1 * r2) * (d1 * d2 + r1 * r2) =
+      (d1 * d1) * (d2 * d2) + (r1 * r1) * (r2 * r2) +
+      ((d1 * d2) * (r1 * r2) + (d1 * d2) * (r1 * r2)) := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add, hsq d1 d2, hsq r1 r2]
+    rw [Int.mul_comm (r1 * r2) (d1 * d2)]
+    exact hRe3 _ _ _
+  rw [hL, hR]
+  have hCore : (r1 * r1) * (d2 * d2) + (d1 * d1) * (r2 * r2) + (t1 * t1) * (t2 * t2) =
+      (d1 * d1) * (d2 * d2) + (r1 * r1) * (r2 * r2) := by
+    rw [← h1, ← h2]
+    rw [Int.mul_add, Int.add_mul, Int.add_mul, Int.mul_add, Int.mul_add]
+    exact hRe5 _ _ _ _
+  rw [hCore]
+
+/-- Theorem 21 (Discrete Stokes-Dirac Integration by Parts / Boundary Telescoping):
+    Summing effort differences against constant flow across an `N`-cell chain
+    cancels all `N - 1` interior ports identically, leaving only the boundary `(e 0, e N)`. -/
+def chainFluxSum (e : Nat → Int) (f : Int) : Nat → Int
+  | 0 => 0
+  | k + 1 => chainFluxSum e f k + (e (k + 1) - e k) * f
+
+theorem stokes_dirac_discrete_telescoping (e : Nat → Int) (f : Int) (N : Nat) :
+    chainFluxSum e f N = (e N - e 0) * f := by
+  induction N with
+  | zero =>
+    show 0 = (e 0 - e 0) * f
+    rw [Int.sub_self, Int.zero_mul]
+  | succ k ih =>
+    show chainFluxSum e f k + (e (k + 1) - e k) * f = (e (k + 1) - e 0) * f
+    rw [ih, ← Int.add_mul]
+    have hTel : (e k - e 0) + (e (k + 1) - e k) = e (k + 1) - e 0 := by
+      rw [Int.sub_eq_add_neg, Int.sub_eq_add_neg, Int.sub_eq_add_neg]
+      rw [Int.add_comm (e k) (-(e 0)), Int.add_assoc (-(e 0)) (e k) (e (k + 1) + -(e k))]
+      rw [Int.add_comm (e (k + 1)) (-(e k)), ← Int.add_assoc (e k) (-(e k)) (e (k + 1))]
+      rw [Int.add_right_neg, Int.zero_add, Int.add_comm]
+    rw [hTel]
+
+/-- Theorem 22 (Dependency-Breaking Symbol Invention Monotone Lyapunov Progress):
+    If every admitted symbol strictly lowers the nonnegative interface-rank potential
+    `phi (i + 1) < phi i` (rejecting non-breaking symbols with `ΔΦ ≤ 0`), then
+    `phi k + k ≤ phi 0`: total constructive steps cannot exceed `phi 0`! -/
+theorem dependency_breaking_progress_strict_descent
+    (phi : Nat → Nat) (k : Nat)
+    (hStep : ∀ i, i < k → phi (i + 1) < phi i) :
+    phi k + k ≤ phi 0 := by
+  induction k with
+  | zero =>
+    rw [Nat.add_zero]
+    exact Nat.le_refl (phi 0)
+  | succ m ih =>
+    have hm : phi m + m ≤ phi 0 := ih (fun i hi => hStep i (Nat.lt_succ_of_lt hi))
+    have hlt : phi (m + 1) < phi m := hStep m (Nat.lt_succ_self m)
+    have hle : phi (m + 1) + 1 ≤ phi m := hlt
+    have h1 : phi (m + 1) + (m + 1) = (phi (m + 1) + 1) + m := by
+      rw [Nat.add_comm m 1, ← Nat.add_assoc]
+    rw [h1]
+    exact Nat.le_trans (Nat.add_le_add_right hle m) hm
+
 #print axioms intertwiner_iterate_sound
 #print axioms intertwiner_substrate_portability
 #print axioms cross_substrate_gene_equivalence
@@ -577,5 +749,11 @@ theorem reversibility_does_not_imply_linear_fast_forward :
 #print axioms holographic_edge_cancellation_sound
 #print axioms crystallize_before_evict_dominates_snapshot_cache
 #print axioms reversibility_does_not_imply_linear_fast_forward
+#print axioms dirac_port_interconnection_power_balance
+#print axioms gyrator_transformer_power_conserving
+#print axioms cayley_dimsum_power_parseval
+#print axioms redheffer_star_preserves_lossless_1d
+#print axioms stokes_dirac_discrete_telescoping
+#print axioms dependency_breaking_progress_strict_descent
 
 end LogosDnaSemiosisTheseus
