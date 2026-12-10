@@ -1,10 +1,10 @@
 {
   "schema": "prime.handbook_release_manifest/v2.0",
   "release_version": "2.0.0",
-  "edition_patch": "2.0.2",
-  "hub_task": 423,
+  "edition_patch": "2.0.3",
+  "hub_task": 424,
   "canonical_source_path": "coordination/PRIME_ENGINEERING_HANDBOOK.md",
-  "canonical_handbook_sha256": "06eea880b960bfceaca56efc913b9a5e561011b28b63a5348f71835471872b70",
+  "canonical_handbook_sha256": "f6cbc553c3ea79ed949df3ed2ca40d929976b4a41c503578bfc08cb642ec1849",
   "canonical_source_sync_verified": true,
   "git_head_commit": "1e203cd49c729235e9ad352523bb7243e8c4129e",
   "authorized_repository": "https://github.com/Osika-Innovation/replicator.git",
@@ -20,26 +20,27 @@
   "registry_sha256": "13e2b6b4fc11092312d7b977d715069b7eed05993a7fca1cb5ab92f2deac86bf",
   "receipt_422_sha256": "03b1ecf92dc7685ee50d8b1c788c2e88b31ab7373ba43c70f44d4a627ca9a606",
   "receipt_423_sha256": "a958e8740aca9371e80d9ed7a64c8675a084281a2ed7f96e23d3ac7684464e73",
+  "receipt_424_sha256": "80068582ca16fe642057561d2cdd70ab380e09b83a58790393a61f74745f64b5",
   "artifacts": {
     "PRIME_ENGINEERING_HANDBOOK_v2.0.md": {
       "repo_rel_path": "papers/prime_handbook_v2/PRIME_ENGINEERING_HANDBOOK_v2.0.md",
-      "bytes": 64352,
-      "sha256": "06eea880b960bfceaca56efc913b9a5e561011b28b63a5348f71835471872b70"
+      "bytes": 68750,
+      "sha256": "f6cbc553c3ea79ed949df3ed2ca40d929976b4a41c503578bfc08cb642ec1849"
     },
     "index.html": {
       "repo_rel_path": "papers/prime_handbook_v2/index.html",
-      "bytes": 164397,
-      "sha256": "ae7b98a90e48dd937909e6c4ae089ebecaeda84969da580c20488f0d154fdca9"
+      "bytes": 176044,
+      "sha256": "19480084ca89887a1df62621d2d66b051c8ed08a201dd692ee5ef157fdfee563"
     },
     "architecture_explorer_v2.html": {
       "repo_rel_path": "papers/prime_handbook_v2/architecture_explorer_v2.html",
-      "bytes": 68728,
-      "sha256": "b6ef489a211204cb249fcae4fddeb349fc9d78834bacba13a680d22292536280"
+      "bytes": 109905,
+      "sha256": "a4f9210135e48e301c8ac867d45e23649a4e52132ddc20c3aa63b4839c72431a"
     },
     "PRIME_Engineering_Handbook_v2.0.pdf": {
       "repo_rel_path": "papers/prime_handbook_v2/PRIME_Engineering_Handbook_v2.0.pdf",
-      "bytes": 2921786,
-      "sha256": "2578376384373621500b74d250ea9e72ac2bf9f815dc26112b5b3d3ca6084ca2"
+      "bytes": 3160925,
+      "sha256": "818cc9d60f33f129f6872f846028bfff94dcb62fa4474ea3d36978defb7cdf53"
     }
   }
 }
