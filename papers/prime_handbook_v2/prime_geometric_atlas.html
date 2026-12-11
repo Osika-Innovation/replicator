@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Geometry of PRIME — A Visual Guide to Toroids, Vortices, Intertwiners &amp; Proof-Carrying Computation</title>
+<style>
+  :root {
+    --bg: #f8f6f1;
+    --bg-alt: #f0ece2;
+    --card: #ffffff;
+    --card-border: #ddd6c7;
+    --ink: #1a1f24;
+    --ink-soft: #4c5661;
+    --ink-muted: #707b87;
+    --accent: #0f6e64;
+    --accent-soft: #e4f3f0;
+    --gold: #b8811c;
+    --gold-soft: #fbf3e1;
+    --coral: #c4473a;
+    --coral-soft: #fbeae8;
+    --indigo: #3949ab;
+    --indigo-soft: #eaedfb;
+    --canvas-bg: #10181f;
+    --canvas-grid: rgba(130, 175, 200, 0.12);
+    --shadow: 0 8px 28px rgba(20, 28, 36, 0.06);
+    --radius: 14px;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0c1218;
+    --bg-alt: #121b24;
+    --card: #141f29;
+    --card-border: #253646;
+    --ink: #e8eef4;
+    --ink-soft: #b2c0ce;
+    --ink-muted: #7f91a3;
+    --accent: #4ad9c2;
+    --accent-soft: rgba(74, 217, 194, 0.12);
+    --gold: #f0b952;
+    --gold-soft: rgba(240, 185, 82, 0.12);
+    --coral: #ff796b;
+    --coral-soft: rgba(255, 121, 107, 0.12);
+    --indigo: #8fa2ff;
+    --indigo-soft: rgba(143, 162, 255, 0.14);
+    --canvas-bg: #091017;
+    --canvas-grid: rgba(120, 180, 210, 0.11);
+    --shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17.5px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 24px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    font-family: var(--sans);
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .topbar-badge {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .theme-btn {
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  /* Layout */
+  .layout {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 42px;
+    padding: 36px 28px 96px;
+  }
+  @media (max-width: 1020px) {
+    .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 18px 64px; }
+    .toc { position: static !important; max-height: none !important; }
+  }
+
+  /* Sidebar TOC */
+  .toc {
+    position: sticky;
+    top: 72px;
+    align-self: start;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    padding: 18px 16px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-family: var(--sans);
+  }
+  .toc-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 12px;
+  }
+  .toc a {
+    display: block;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 6px 9px;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc a:hover, .toc a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .toc-meta {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-border);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* Main Paper */
+  main { max-width: 880px; min-width: 0; }
+
+  /* Hero */
+  .hero {
+    padding: 34px 36px 32px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent), var(--gold), var(--indigo), var(--coral));
+  }
+  .kicker {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.15;
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .subtitle {
+    font-size: 18.5px;
+    color: var(--ink-soft);
+    margin: 0 0 22px;
+    line-height: 1.55;
+  }
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  @media (max-width: 680px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
+  .stat-box {
+    background: var(--bg-alt);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-family: var(--sans);
+  }
+  .stat-val {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .stat-lbl {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+
+  /* Chapters */
+  section.chapter {
+    margin-bottom: 48px;
+    padding-top: 6px;
+  }
+  .chapter-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-size: 27px;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    letter-spacing: -0.015em;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 22px 0 8px;
+    color: var(--ink);
+  }
+  p { margin: 0 0 14px; color: var(--ink); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--bg-alt);
+    padding: 1.5px 5px;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--card-border) 70%, transparent);
+  }
+
+  /* Interactive Figure Frame */
+  .figure-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 22px 0 24px;
+    overflow: hidden;
+  }
+  .figure-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 18px;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--card-border);
+    font-family: var(--sans);
+  }
+  .figure-title {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .figure-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .pill-btn {
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink-soft);
+    transition: all 0.14s ease;
+  }
+  .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .pill-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  [data-theme="dark"] .pill-btn.active { color: #071216; }
+  .slider-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    background: var(--card);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+  }
+  input[type="range"] {
+    accent-color: var(--accent);
+    width: 112px;
+    cursor: pointer;
+  }
+
+  .canvas-stage {
+    background: var(--canvas-bg);
+    position: relative;
+    width: 100%;
+  }
+  canvas.viz {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .svg-stage {
+    background: var(--canvas-bg);
+    padding: 14px;
+  }
+  .figure-caption {
+    padding: 13px 18px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--card-border);
+    background: var(--card);
+  }
+  .figure-caption strong { color: var(--ink); }
+
+  /* Callouts & Epistemic Badges */
+  .callout {
+    margin: 18px 0;
+    padding: 15px 18px;
+    border-radius: 11px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.58;
+  }
+  .callout.sentinel {
+    border-left-color: var(--coral);
+    background: var(--coral-soft);
+  }
+  .callout.gold {
+    border-left-color: var(--gold);
+    background: var(--gold-soft);
+  }
+  .callout-title {
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .callout .callout-title { color: var(--accent); }
+  .callout.sentinel .callout-title { color: var(--coral); }
+  .callout.gold .callout-title { color: var(--gold); }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0 22px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--bg-alt);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tag.proved { background: var(--accent-soft); color: var(--accent); }
+  .tag.measured { background: var(--indigo-soft); color: var(--indigo); }
+  .tag.null { background: var(--coral-soft); color: var(--coral); }
+  .tag.open { background: var(--gold-soft); color: var(--gold); }
+
+  /* Formula display */
+  .eq-box {
+    margin: 16px 0;
+    padding: 14px 18px;
+    background: var(--bg-alt);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    font-family: var(--mono);
+    font-size: 14px;
+    text-align: center;
+    color: var(--ink);
+    overflow-x: auto;
+  }
+
+  /* Two-column mini cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0 22px;
+  }
+  @media (max-width: 720px) { .card-grid { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 15px 17px;
+    box-shadow: var(--shadow);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .mini-card h4 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    color: var(--accent);
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--card-border);
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand">
+    <span>PRIME Geometric Atlas</span>
+    <span class="topbar-badge">Handbook v2.0.16 Companion</span>
+  </div>
+  <div class="topbar-actions">
+    <span class="topbar-badge">Interactive · Offline · Verified</span>
+    <button class="theme-btn" id="themeToggle" type="button">Dark Observatory</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Geometric Atlas</div>
+    <a href="#ch1">1. The Big Picture: Three Concentric Rings</a>
+    <a href="#ch2">2. Toroids, Cuts &amp; Arnold's Cat Map</a>
+    <a href="#ch3">3. Dual-Field Vortices &amp; The Chiral Tick</a>
+    <a href="#ch4">4. Chart Discovery &amp; Plato's Key (RT = QR)</a>
+    <a href="#ch5">5. Hexagonal Z[&omega;], Rodin 3-6-9, PhiQ &amp; E8</a>
+    <a href="#ch6">6. Signed Crossing &amp; Regeneration (CRBC)</a>
+    <a href="#ch7">7. The Living Hopf Observer &amp; Company Brain</a>
+    <a href="#ch8">8. Epistemic Ledger: Proved vs. Quarantined</a>
+    <div class="toc-meta">
+      <strong>Verified Anchors:</strong><br/>
+      Lean 4: <code>62/62</code> PRIME (<code>185</code> cum.) + <code>35</code> EML mods (<code>1,282</code> thms)<br/>
+      Hardware: <code>2,942</code> live POT shots<br/>
+      Diffo: <code>362/362</code> Lean &harr; Python<br/>
+      Claims: <code>P vs NP = NONE</code> · <code>Retrocausality = NONE</code>
+    </div>
+  </nav>
+
+  <main>
+    <article class="hero">
+      <div class="kicker">Visual Architecture Explainer &middot; Replicator / PRIME</div>
+      <h1>The Geometry of PRIME</h1>
+      <p class="subtitle">
+        A high-level visual guide to how PRIME unifies <strong>toroids</strong>, <strong>counter-rotating vortices</strong>,
+        <strong>chiral twists</strong>, <strong>coordinate rotations (intertwiners)</strong>, <strong>exact algebraic rings</strong>,
+        and <strong>Hopf bifurcation observers</strong> into one proof-carrying computational engine &mdash; with zero mystery and zero unverified claims.
+      </p>
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="stat-val">62 / 62</div>
+          <div class="stat-lbl">Pure-Init Lean 4 Theorems (0 sorry, 0 Classical.choice)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">362 / 362</div>
+          <div class="stat-lbl">Live Diffo Lean &harr; Python Parity (4/4 mutants caught)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">2,942</div>
+          <div class="stat-lbl">Live POT Steel-Plate Shots (16/16 signed crossing)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">1,920&times;</div>
+          <div class="stat-lbl">Adaptive Hopf+BIRD Wire Compression (F1 = 1.000)</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 1                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch1">
+      <div class="chapter-num">Chapter 01 &middot; Master Blueprint</div>
+      <h2>The Big Picture: Three Concentric Rings, One Simple Principle</h2>
+      <p>
+        Conventional computing treats intelligence as either <em>brute-force sequential search</em> (digital CPUs enumerating billions of branches)
+        or <em>opaque gradient-descent memorization</em> (giant neural networks retraining weights whenever reality shifts).
+        PRIME is built on a cleaner geometric premise:
+      </p>
+      <div class="callout">
+        <div class="callout-title">Central Operating Principle (Geometry of Computation)</div>
+        Instead of forcing one substrate to brute-force a tangled problem in its original notation, PRIME separates computation into
+        <strong>three nested geometric shells</strong>: an <strong>Outer Associative Manifold</strong> that connects ideas in sub-milliseconds,
+        a <strong>Middle Dual-Field Vortex</strong> that discovers the coordinate system where constraints collapse, and an
+        <strong>Inner Proof-Carrying Algebraic Core</strong> that enforces exact truth with Lean 4 certificates.
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <span class="figure-title">Figure 1.1 &mdash; The Three Concentric Shells of PRIME (Nested Sphere / Toroid / Exact Core)</span>
+          <div class="figure-controls">
+            <span style="color:var(--ink-muted);font-family:var(--mono);font-size:11.5px;">Click a shell to inspect</span>
+            <button class="pill-btn active" type="button" data-shell="all">All Shells</button>
+            <button class="pill-btn" type="button" data-shell="outer">1. Outer Manifold</button>
+            <button class="pill-btn" type="button" data-shell="middle">2. Vortex &amp; Charts</button>
+            <button class="pill-btn" type="button" data-shell="core">3. Certified Core</button>
+          </div>
+        </div>
+        <div class="svg-stage">
+          <svg id="masterRingsSvg" viewBox="0 0 860 440" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+            <defs>
+              <radialGradient id="bgGlow" cx="50%" cy="50%" r="52%">
+                <stop offset="0%" stop-color="#1a3444" stop-opacity="0.9"/>
+                <stop offset="65%" stop-color="#0f1d28" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#091017" stop-opacity="1"/>
+              </radialGradient>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#53f0d4" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#116e63" stop-opacity="0.06"/>
+              </radialGradient>
+              <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ad9c2"/>
+              </marker>
+              <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f0b952"/>
+              </marker>
+              <marker id="arrCoral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff796b"/>
+              </marker>
+            </defs>
+
+            <rect width="860" height="440" fill="url(#bgGlow)" rx="8"/>
+
+            <!-- Subtle polar blueprint grid -->
+            <g stroke="rgba(120,185,215,0.10)" fill="none">
+              <circle cx="300" cy="220" r="196" stroke-dasharray="4 5"/>
+              <circle cx="300" cy="220" r="134" stroke-dasharray="4 5"/>
+              <circle cx="300" cy="220" r="72" stroke-dasharray="3 4"/>
+              <line x1="90" y1="220" x2="510" y2="220"/>
+              <line x1="300" y1="16" x2="300" y2="424"/>
+            </g>
+
+            <!-- Shell 1: Outer Associative Sphere / Platonic Manifold -->
+            <g class="shell-group" data-group="outer">
+              <circle cx="300" cy="224" r="182" fill="rgba(143,162,255,0.06)" stroke="#8fa2ff" stroke-width="2.4"/>
+              <ellipse cx="300" cy="224" rx="182" ry="50" fill="none" stroke="rgba(143,162,255,0.42)" stroke-width="1.3" stroke-dasharray="5 5"/>
+              <path d="M 142 132 A 182 182 0 0 1 458 132" fill="none" stroke="#8fa2ff" stroke-width="2" marker-end="url(#arrGold)"/>
+              <rect x="114" y="12" width="372" height="22" rx="11" fill="rgba(9,16,23,0.92)" stroke="rgba(143,162,255,0.45)" stroke-width="1"/>
+              <text x="300" y="27" text-anchor="middle" fill="#b7c3ff" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.9">OUTER SHELL: PLATONIC MANIFOLD &amp; HUB OBSERVER</text>
+              <!-- Sample settled concept nodes on sphere -->
+              <g fill="#b7c3ff">
+                <circle cx="152" cy="140" r="4.5"/><circle cx="445" cy="138" r="4.5"/>
+                <circle cx="132" cy="285" r="4.5"/><circle cx="468" cy="276" r="4.5"/>
+                <circle cx="215" cy="382" r="4.5"/><circle cx="395" cy="378" r="4.5"/>
+              </g>
+            </g>
+
+            <!-- Shell 2: Middle Dual-Field Toroidal Vortex & Chart Engine -->
+            <g class="shell-group" data-group="middle">
+              <circle cx="300" cy="224" r="122" fill="rgba(240,185,82,0.07)" stroke="#f0b952" stroke-width="2.4"/>
+              <!-- Counter-rotating vortex arcs -->
+              <path d="M 194 182 A 110 110 0 0 1 393 158" fill="none" stroke="#4ad9c2" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+              <path d="M 406 266 A 110 110 0 0 1 207 290" fill="none" stroke="#ff796b" stroke-width="2.2" marker-end="url(#arrCoral)"/>
+              <!-- Equatorial cut collar -->
+              <line x1="178" y1="224" x2="232" y2="224" stroke="#f0b952" stroke-width="3"/>
+              <line x1="368" y1="224" x2="422" y2="224" stroke="#f0b952" stroke-width="3"/>
+              <rect x="148" y="88" width="304" height="20" rx="10" fill="rgba(9,16,23,0.92)" stroke="rgba(240,185,82,0.5)" stroke-width="1"/>
+              <text x="300" y="102" text-anchor="middle" fill="#f7cf7e" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">MIDDLE VORTEX: DUAL-FIELD + CHARTS (RT = QR)</text>
+              <text x="196" y="150" text-anchor="end" fill="#4ad9c2" font-family="ui-monospace,monospace" font-size="10.5">Forward x</text>
+              <text x="404" y="302" text-anchor="start" fill="#ff796b" font-family="ui-monospace,monospace" font-size="10.5">Adjoint A&dagger;</text>
+            </g>
+
+            <!-- Shell 3: Inner Exact Algebraic & Lean 4 Core -->
+            <g class="shell-group" data-group="core">
+              <circle cx="300" cy="224" r="64" fill="url(#coreGlow)" stroke="#4ad9c2" stroke-width="2.6"/>
+              <!-- Inscribed hexagon (Z[omega] / 6-fold exact symmetry) -->
+              <polygon points="300,168 348,196 348,252 300,280 252,252 252,196" fill="rgba(74,217,194,0.12)" stroke="#4ad9c2" stroke-width="1.6"/>
+              <!-- Inner square void (exact witness / zero contradiction) -->
+              <rect x="282" y="206" width="36" height="36" fill="rgba(9,16,23,0.88)" stroke="#f0b952" stroke-width="1.8" transform="rotate(15 300 224)"/>
+              <text x="300" y="220" text-anchor="middle" fill="#e8eef4" font-family="ui-monospace,monospace" font-size="11" font-weight="800">LOGOS</text>
+              <text x="300" y="235" text-anchor="middle" fill="#4ad9c2" font-family="ui-monospace,monospace" font-size="10" font-weight="700">LEAN 4</text>
+            </g>
+
+            <!-- Right-side annotated legend panel -->
+            <g font-family="-apple-system,sans-serif">
+              <rect x="528" y="36" width="308" height="108" rx="10" fill="rgba(20,31,41,0.9)" stroke="#8fa2ff" stroke-width="1.4" class="shell-group" data-group="outer"/>
+              <text x="544" y="60" fill="#b7c3ff" font-size="12.5" font-weight="800">1. Outer Associative Skin (Sub-ms)</text>
+              <text x="544" y="80" fill="#d3dce6" font-size="11.5">&bull; Zero-drift spherical settling (S^(d-1))</text>
+              <text x="544" y="98" fill="#d3dce6" font-size="11.5">&bull; Adaptive Hopf + BIRD novelty gating</text>
+              <text x="544" y="116" fill="#d3dce6" font-size="11.5">&bull; Company Brain hub recall &amp; routing</text>
+              <text x="544" y="133" fill="#8fa2ff" font-family="ui-monospace,monospace" font-size="10.5">Plato's Key Q &middot; F1=1.000 &middot; 1,920&times; wire cut</text>
+
+              <rect x="528" y="164" width="308" height="112" rx="10" fill="rgba(20,31,41,0.9)" stroke="#f0b952" stroke-width="1.4" class="shell-group" data-group="middle"/>
+              <text x="544" y="188" fill="#f7cf7e" font-size="12.5" font-weight="800">2. Middle Vortex &amp; Chart Engine</text>
+              <text x="544" y="208" fill="#d3dce6" font-size="11.5">&bull; Forward generative + backward adjoint</text>
+              <text x="544" y="226" fill="#d3dce6" font-size="11.5">&bull; Toroidal Arnold cat map &amp; collar cuts</text>
+              <text x="544" y="244" fill="#d3dce6" font-size="11.5">&bull; Compiles to CPU, GPU, POT, BATS, ZER</text>
+              <text x="544" y="263" fill="#f0b952" font-family="ui-monospace,monospace" font-size="10.5">RT = QR &middot; 256&rarr;Rank 4 &middot; 2,942 POT shots</text>
+
+              <rect x="528" y="296" width="308" height="108" rx="10" fill="rgba(20,31,41,0.9)" stroke="#4ad9c2" stroke-width="1.4" class="shell-group" data-group="core"/>
+              <text x="544" y="320" fill="#4ad9c2" font-size="12.5" font-weight="800">3. Inner Certified Core (Zero Drift)</text>
+              <text x="544" y="340" fill="#d3dce6" font-size="11.5">&bull; Exact rings: Z, Z[&omega;], Z[&phi;], Z/mZ</text>
+              <text x="544" y="358" fill="#d3dce6" font-size="11.5">&bull; CRBC regeneration only at certified walls</text>
+              <text x="544" y="376" fill="#d3dce6" font-size="11.5">&bull; Live executable Diffo + EpistemicGenome</text>
+              <text x="544" y="393" fill="#4ad9c2" font-family="ui-monospace,monospace" font-size="10.5">62/62 Lean 4 &middot; 362/362 Diffo &middot; 0 sorry</text>
+            </g>
+
+            <!-- Connector lines from rings to legend -->
+            <g stroke-width="1.3" stroke-dasharray="3 3" opacity="0.65">
+              <line x1="482" y1="168" x2="528" y2="90" stroke="#8fa2ff"/>
+              <line x1="426" y1="220" x2="528" y2="220" stroke="#f0b952"/>
+              <line x1="362" y1="244" x2="528" y2="350" stroke="#4ad9c2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="figure-caption">
+          <strong>Why three shells instead of one giant neural net?</strong> Pure associative manifolds connect concepts instantaneously
+          but fail exact multi-step deduction; pure theorem provers are 100% rigorous but cannot intuitively sense cross-domain analogies;
+          physical wave substrates execute linear/harmonic operators effortlessly but need exact algebraic boundaries so noise and premature saturation do not destroy signed cancellations.
+        </div>
+      </div>
+
+      <h3>Visual Resonance Map: From Geometric Intuition to Verified PRIME Mathematics</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Geometric Motif</th>
+              <th>What You See Visually</th>
+              <th>Exact Verified PRIME Counterpart</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Toroid &amp; Cut Collar</strong></td>
+              <td>Periodic donut with two winding loops sliced open at an equatorial ring</td>
+              <td>Arnold's Cat Map on <code>T^2</code> (<code>#391/#436</code>) + OPH Observer Patch / Redheffer <code>&#9733;</code> port-Hamiltonian collar (<code>#439</code>)</td>
+              <td><span class="tag proved">LEAN PROVED</span></td>
+            </tr>
+            <tr>
+              <td><strong>Opposing Hemispheric Twist (+30&deg;)</strong></td>
+              <td>Upper &amp; lower hemispheres twisting in opposite directions around an equatorial plane</td>
+              <td>Dual-field forward-generative &amp; backward-adjoint consistency (<code>RT &minus; QR = 0</code>, <code>dx/dt = A_z&dagger;(b &minus; A_z x)</code>, <code>#389/#429/#431</code>)</td>
+              <td><span class="tag proved">LEAN PROVED</span></td>
+            </tr>
+            <tr>
+              <td><strong>Chiral Pinwheel Tick (Void &harr; Contact)</strong></td>
+              <td>4 blades cycling between open expansion (<em>Relaxing</em>) and central pinch (<em>Clamping</em>)</td>
+              <td><code>EXPAND &rarr; RESOLVE &rarr; CONTRACT &rarr; ADVANCE</code> + CRBC: expand/cancel inside exact rings first, clamp/regenerate strictly at certified boundaries (<code>#456/#464</code>)</td>
+              <td><span class="tag proved">LEAN PROVED</span></td>
+            </tr>
+            <tr>
+              <td><strong>1&ndash;2&ndash;&radic;5 Pinwheel &amp; Golden Ratio &phi;</strong></td>
+              <td>Four 1&times;2 right triangles framing a unit square void (generating <code>(1+&radic;5)/2</code>)</td>
+              <td>Bounded 4-state Dyck walk (<code>#385</code>, eigenvalues <code>&plusmn;&phi;, &plusmn;&phi;<sup>&minus;1</sup></code>) + exact <code>PhiQ</code> golden ring <code>Z[&phi;]</code> avoiding <code>float64</code> drift (<code>#464</code>)</td>
+              <td><span class="tag proved">LEAN PROVED</span></td>
+            </tr>
+            <tr>
+              <td><strong>6-Fold Kites &amp; 12-Hour Vortex Wheel</strong></td>
+              <td>Hexagonal <code>D_6</code> kite tiling &amp; 6/12-sector rotational clock</td>
+              <td>Pleccative Eisenstein ring <code>Z[&omega;]</code> (<code>1+&omega;+&omega;&sup2;=0</code>) vs. Rodin <code>Z/9Z</code> unit wheel (<code>36/36</code> unit iso, strict ring non-iso, <code>#464</code>)</td>
+              <td><span class="tag proved">LEAN PROVED</span></td>
+            </tr>
+            <tr>
+              <td><strong>Chiral Yin-Yang &amp; Hyperbolic Cone</strong></td>
+              <td>Counter-rotating <code>+ / &minus;</code> chirality + reciprocal flare (Gabriel's horn)</td>
+              <td>Signed tensor crossing (<code>+1</code> vs <code>&minus;1</code> interference, <code>POT</code> Sec 12 <code>16/16</code>) + hyperbolic branch elimination <code>(E&minus;U)&sup2;&minus;V&sup2;=g&sup2;</code> (<code>#454</code>)</td>
+              <td><span class="tag measured">LIVE HARDWARE</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 2                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch2">
+      <div class="chapter-num">Chapter 02 &middot; Periodic Phase Space &amp; Law Crystallization</div>
+      <h2>Toroids, Cuts &amp; Arnold's Cat Map: Why Chaos Can Hide a 4-Number Law</h2>
+      <p>
+        Why do toroids show up everywhere in PRIME? Because a <strong>torus</strong> (<code>T&sup2; = R&sup2;/Z&sup2;</code>) is the natural home
+        of <strong>coupled phases</strong>: when two oscillators or waves wrap around modulo <code>1</code> (or <code>2&pi;</code>), their joint state
+        lives on a donut surface with <em>no artificial walls</em>. Better still, a single hyperbolic automorphism on that torus &mdash;
+        <strong>Arnold's Cat Map</strong> &mdash; links four seemingly separate parts of PRIME into one matrix:
+      </p>
+      <div class="eq-box">
+        B = [[1, 1], [1, 2]] = F&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; det(B) = 1 &nbsp;&nbsp;|&nbsp;&nbsp; eigenvalues: &lambda;<sub>+</sub> = &phi;&sup2; &approx; 2.618, &nbsp; &lambda;<sub>&minus;</sub> = &phi;<sup>&minus;2</sup> &approx; 0.382
+      </div>
+      <p>
+        Look closely at what <code>B</code> does every step: it <strong>stretches</strong> along one diagonal by <code>&phi;&sup2;</code> while
+        <strong>compressing</strong> along the orthogonal diagonal by <code>&phi;<sup>&minus;2</sup></code>, then folds back across the toroidal cut.
+        Visually, a tidy shape explodes into unrecognizable scatter after just 3 steps. Yet <strong>not a single bit of information is lost</strong>:
+        the entire chaotic history is generated by four integers <code>(1, 1, 1, 2)</code>.
+      </p>
+      <p>
+        That is PRIME's <strong>Crystallize-Before-Evict</strong> principle (<code>#436 DEPTH-LAW-0</code>): instead of hoarding massive neural activation caches
+        (which suffer "amnesia at depth"), PRIME uses plastic memory only long enough to discover the underlying generator law (<code>B</code>), certifies it,
+        and stores the law as heritable <code>LOGOS DNA</code> &mdash; fast-forwarding to step <code>t = 10,000</code> without storing <code>10,000</code> snapshots.
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <span class="figure-title">Figure 2.1 &mdash; Interactive Arnold Cat Map on the Cut Torus T&sup2; (Period 24 on 16&times;16 Grid)</span>
+          <div class="figure-controls">
+            <span class="slider-wrap">
+              Step t = <strong id="catStepLbl">2</strong>
+              <input id="catSlider" type="range" min="0" max="24" value="2" />
+            </span>
+            <button class="pill-btn" id="catPlayBtn" type="button">Animate</button>
+            <button class="pill-btn" id="catResetBtn" type="button">Reset t=0</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="catCanvas" class="viz" width="840" height="330"></canvas>
+        </div>
+        <div class="figure-caption">
+          <strong>Left:</strong> The cut-open torus <code>[0,1)&sup2;</code> where the exact matrix <code>B = [[1,1],[1,2]]</code> scrambles a clean geometric emblem into apparent noise at <code>t = 2..22</code> and snaps it back perfectly at recurrence period <code>t = 24</code> (modulo 16).
+          <strong>Right:</strong> The exact same matrix embedded on a 3D wireframe torus showing the <em>expanding unstable spiral</em> (<code>&phi;&sup2;</code>, teal) and <em>contracting stable spiral</em> (<code>&phi;<sup>&minus;2</sup></code>, coral) crossing at the equatorial cut collar.
+        </div>
+      </div>
+
+      <div class="callout sentinel">
+        <div class="callout-title">Epistemic Sentinel Note &mdash; What We Falsified (#384 vs. #385)</div>
+        In <code>#384</code>, we tested whether arbitrary EML expression circuits spontaneously evolve golden-ratio Fibonacci structure &mdash; and <strong>falsified it</strong>.
+        Then in <code>#385</code>, we found the true source: golden eigenvalues <code>&plusmn;&phi;, &plusmn;&phi;<sup>&minus;1</sup></code> emerge strictly from <strong>bounded 4-state transition constraints</strong> (whose even-step matrix is literally Arnold's Cat Map <code>B</code>), while general <code>m</code>-state constraints yield <code>2 cos(k&pi;/(m+1))</code>. PRIME discovers the problem's actual geometry rather than forcing <code>&phi;</code> everywhere.
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 3                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch3">
+      <div class="chapter-num">Chapter 03 &middot; Opposing Boundaries &amp; Chiral Dynamics</div>
+      <h2>Dual-Field Vortices &amp; The Chiral Tick: Zero Contradiction, Not Zero Motion</h2>
+      <p>
+        Think of how natural lightning actually strikes (<code>#389 PROJECT LIGHTNING</code>): it is not a blind downward search.
+        A downward stepped leader propagates from the cloud while an upward connecting leader rises from the ground, meeting through an adaptive medium.
+        PRIME translates that intuition into exact linear and nonlinear operator dynamics:
+      </p>
+      <div class="eq-box">
+        Forward State: x<sub>k+1</sub> = F<sub>&theta;</sub>(x<sub>k</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; Dual-Field Resolvent: dx/dt = A<sub>z</sub><sup>&dagger;</sup>(b &minus; A<sub>z</sub>x) &nbsp;&nbsp;|&nbsp;&nbsp; Intertwiner Equilibrium: RT &minus; QR = 0
+      </div>
+      <p>
+        This also clarifies the visual beauty of the <strong>opposing hemispheric twist</strong> and <strong>4-blade chiral pinwheel tick</strong>:
+        each computational revolution alternates between two complementary phases:
+      </p>
+      <div class="card-grid">
+        <div class="mini-card">
+          <h4>1. Relaxing Phase (Open Void / Expansion)</h4>
+          <p style="margin:0;">
+            Forward generative waves explore candidate structures inside an exact algebraic space (or analog wave field) <em>without</em> collapsing signs prematurely.
+            The central "void" stays open so opposing paths can interfere cleanly.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>2. Clamping Phase (Center Contact / Verification)</h4>
+          <p style="margin:0;">
+            The backward adjoint &amp; boundary verifier pinch inconsistent states to zero while locking surviving solutions into certified discrete bits &mdash;
+            and updating the medium (<code>&theta;<sub>k+1</sub> = G(&theta;<sub>k</sub>, obs)</code>) so the next spiral revolution converges faster.
+          </p>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <span class="figure-title">Figure 3.1 &mdash; Interactive Chiral Twist (+30&deg; Pinwheel Tick) &amp; Regenerative Spiral Convergence</span>
+          <div class="figure-controls">
+            <span class="slider-wrap">
+              Twist &theta; = <strong id="twistDegLbl">18&deg;</strong>
+              <input id="twistSlider" type="range" min="0" max="60" value="18" />
+            </span>
+            <button class="pill-btn" id="twistPlayBtn" type="button">Cycle Tick</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="vortexCanvas" class="viz" width="840" height="330"></canvas>
+        </div>
+        <div class="figure-caption">
+          <strong>Left (Chiral Pinwheel Tick):</strong> Four <code>1&times;2&times;&radic;5</code> right-triangle blades pivot smoothly as the upper and lower boundary fields apply opposing twist <code>&plusmn;&theta;</code>. At <code>&theta; = 0&deg;</code> the central void is maximally open (<em>Relaxing / Expansion</em>); at <code>&theta; = 30&deg;&ndash;45&deg;</code> the blades pinch into central contact (<em>Clamping / Verification</em>).
+          <strong>Right (Project Spiral #424/#429):</strong> Unlike unitary Grover rotation (dashed gray circle that overshoots the solution), PRIME's dual-field forward+adjoint spiral (teal &amp; coral) converges directly onto the certified attractor without overshooting.
+        </div>
+      </div>
+
+      <div class="callout sentinel">
+        <div class="callout-title">Epistemic Sentinel Note &mdash; No Retrocausality Claimed</div>
+        Backward-adjoint propagation in PRIME means <strong>spatial/mathematical goal-boundary propagation</strong> (like time-reversal mirrors and adjoint PDEs) and iterative spiral refinement across computational steps &mdash; <strong>never</strong> literal signaling backward in physical time (<code>retrocausality_claim = "NONE"</code>).
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 4                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch4">
+      <div class="chapter-num">Chapter 04 &middot; Coordinate Discovery &amp; Intertwiners</div>
+      <h2>Chart Discovery &amp; Plato's Key: Rotating a Hard Problem Until It Collapses</h2>
+      <p>
+        Here is the deepest single equation in PRIME's entire architecture (<code>#414&ndash;#422</code>):
+      </p>
+      <div class="eq-box">
+        R &middot; T = Q &middot; R &nbsp;&nbsp;&rArr;&nbsp;&nbsp; R &middot; &Lambda;<sub>&epsilon;</sub>(T) = &Lambda;<sub>&epsilon;</sub>(Q) &middot; R &nbsp;&nbsp;|&nbsp;&nbsp; Physical Chart: &nbsp; min<sub>&theta;, S</sub> &Vert; S<sup>&minus;1</sup> H(&theta;) S &minus; Q &Vert;
+      </div>
+      <p>
+        Suppose a system has <code>T</code> acting on <code>256</code> states (or <code>2<sup>n</sup></code> Boolean configurations).
+        Instead of simulating all <code>256</code> states, PRIME asks: <em>does there exist a smaller shadow operator <code>Q</code> and a certified intertwining map <code>R</code>
+        that preserves every observable needed to answer our exact question?</em>
+      </p>
+      <p>
+        When the answer is yes, the payoff is dramatic:
+        in <code>#416</code>, a <strong>256-state non-lumpable system collapsed to a rank-4 backward Krylov realization</strong>;
+        in <code>#417</code>, direct tuning of physical resonator parameters stalled at <code>0.9051</code> relative error, while introducing the discovered similarity chart <code>S</code> dropped error to <code>2.67&times;10<sup>&minus;16</sup></code>;
+        and on the hypersphere <code>S<sup>d&minus;1</sup></code> (<code>Plato's Key</code> / <code>Project 89</code>), a single orthogonal rotation aligns independently constructed semantic spaces with zero drift when new concepts settle locally in under a millisecond.
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <span class="figure-title">Figure 4.1 &mdash; Interactive Chart Rotation: Watch an Apparent Web Collapse in the Right Coordinates</span>
+          <div class="figure-controls">
+            <button class="pill-btn active" type="button" data-chart="tangled">Original Coordinates</button>
+            <button class="pill-btn" type="button" data-chart="gf2">GF(2) Parity Chart</button>
+            <button class="pill-btn" type="button" data-chart="krylov">Rank-4 Krylov Shadow</button>
+            <button class="pill-btn" type="button" data-chart="expander">Expander Wall (No Shortcut)</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="chartCanvas" class="viz" width="840" height="310"></canvas>
+        </div>
+        <div class="figure-caption" id="chartCaption">
+          <strong>Original Tangled Coordinates:</strong> A high-degree coupled parity &amp; transition network looks densely interconnected and noise-sensitive (Bonami&ndash;Beckner decay <code>&rho;<sup>n</sup></code> suppresses degree-<code>n</code> observables exponentially under physical noise). Switch charts above to watch PRIME's intertwiner transform the exact same system!
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 5                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch5">
+      <div class="chapter-num">Chapter 05 &middot; Exact Number Geometries</div>
+      <h2>Hexagonal Z[&omega;], Toroidal 3-6-9, Golden PhiQ Z[&phi;] &amp; E8</h2>
+      <p>
+        One of PRIME's most practical breakthroughs in <code>#443</code> and <code>#464</code> was auditing unconventional and classical number geometries
+        <strong>strictly inside Lean 4</strong> &mdash; keeping every exact algebraic jewel and quarantining every subtle misconception.
+      </p>
+      <p>
+        Look at what happens when you compare four iconic geometries side by side:
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <span class="figure-title">Figure 5.1 &mdash; Interactive Algebraic Geometry Explorer (Lean 4 Theorem 60 &amp; #443 E8)</span>
+          <div class="figure-controls">
+            <button class="pill-btn active" type="button" data-ring="eisenstein">Pleccative Z[&omega;] (6-Fold)</button>
+            <button class="pill-btn" type="button" data-ring="rodin">Rodin 3-6-9 (Z/9Z)</button>
+            <button class="pill-btn" type="button" data-ring="phiq">PhiQ Golden Z[&phi;]</button>
+            <button class="pill-btn" type="button" data-ring="e8">E8 Root Molecule</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="ringCanvas" class="viz" width="840" height="330"></canvas>
+        </div>
+        <div class="figure-caption" id="ringCaption">
+          <strong>Pleccative Eisenstein Integers Z[&omega;] (Lean Thm 60):</strong> Six unit directions separated by <code>60&deg;</code> tile the plane into equilateral triangles &amp; <code>D_6</code> kites. Crucially, the three cube roots sum to <strong>exact zero</strong>: <code>1 + &omega; + &omega;&sup2; = 0</code>, giving exact 3-way cancellation for 3-coloring and chiral wave interference without floating-point error.
+        </div>
+      </div>
+
+      <div class="callout gold">
+        <div class="callout-title">Key Discovery in #464 (Lean Theorem 60) &mdash; Why Units Match Yet Rings Split!</div>
+        Everyone noticed that Rodin's <code>3-6-9</code> doubling loop <code>{1 &rarr; 2 &rarr; 4 &rarr; 8 &rarr; 7 &rarr; 5}</code> has period <code>6</code>, just like the six units of Eisenstein's <code>Z[&omega;]</code>.
+        Our Lean 4 theorem proved the exact truth: their <strong>multiplicative unit groups ARE isomorphic</strong> (<code>(Z/9Z)&times; &cong; C_6 &cong; Z[&omega;]&times;</code>, <code>36/36</code> Cayley table exact via <code>2 &mapsto; &minus;&omega;&sup2;</code>),
+        <strong>YET the rings are strictly NON-isomorphic</strong>: in <code>Z[&omega;]</code>, <code>1 + &omega; + &omega;&sup2; = 0</code>, whereas in <code>Z/9Z</code>, <code>1 + 4 + 7 = 12 &equiv; 3 &ne; 0 (mod 9)</code> &mdash; landing inside the <code>3-6-9</code> ideal <code>(3)</code>!
+        And in <code>PhiQ</code> (<code>Z[&phi;]</code>), exact integer norm arithmetic keeps <code>N<sub>&phi;</sub>((&phi;<sup>&minus;1</sup>)<sup>72</sup>) = 1</code> with <strong>zero drift</strong> where IEEE <code>float64</code> suffers a catastrophic <code>0.02708</code> absolute error.
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 6                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch6">
+      <div class="chapter-num">Chapter 06 &middot; The Regeneration Boundary Calculus (CRBC)</div>
+      <h2>Signed Crossing: Why Premature Clamping Kills Truth &mdash; And How M = (lift, op, regen) Fixes It</h2>
+      <p>
+        Physical waves and signed algebraic tensors compute by letting <code>+1</code> and <code>&minus;1</code> paths <strong>cancel each other</strong>.
+        Digital hardware wants compact 1-bit or 2-bit digits so wires don't blow up exponentially with depth.
+        So when is it mathematically legal to regenerate (clamp) a continuous or signed value back into discrete digits?
+      </p>
+      <p>
+        In <code>#464</code> (Lean Theorems <code>58&ndash;61</code>), PRIME established the <strong>Certified Regeneration-Boundary Calculus (CRBC)</strong> and the smallest unified truth-preserving computational primitive:
+      </p>
+      <div class="eq-box">
+        M = ( lift<sub>E</sub> : A &rarr; R, &nbsp; op<sub>R</sub> : R &rarr; R, &nbsp; regen<sub>G</sub> : R &rarr; Bool )
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <span class="figure-title">Figure 6.1 &mdash; Interactive CRBC Simulator: Premature Clamping vs. Exact Ring-Boundary Regeneration</span>
+          <div class="figure-controls">
+            <button class="pill-btn active" type="button" data-crbc="premature">Premature Ternary sat3 (FAILS)</button>
+            <button class="pill-btn" type="button" data-crbc="exact">Exact Ring &rarr; Boundary sat3 (EXACT)</button>
+            <button class="pill-btn" type="button" data-crbc="mult">Multiplicative POT Cascade (EXACT)</button>
+            <button class="pill-btn" type="button" data-crbc="pn">Two-Channel (P,N) Tension (EXACT)</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="crbcCanvas" class="viz" width="840" height="305"></canvas>
+        </div>
+        <div class="figure-caption" id="crbcCaption">
+          <strong>Premature Ternary Clamping Breaks Addition (Lean Thm 58):</strong> Evaluating <code>(1 + 1) + (&minus;1)</code> by applying <code>sat3</code> after the first addition clips <code>2 &rarr; +1</code>, so the final <code>&minus;1</code> wipes the answer to <code>0</code> instead of <code>+1</code>! Across 500 random multi-term signed sums, premature <code>sat3</code> fails <strong>34.6% (173/500)</strong> of the time.
+        </div>
+      </div>
+
+      <p>
+        This single theorem cleanly explains <strong>both</strong> our live steel-plate hardware results and our unseen mixed-algebra breakthroughs:
+        on <code>POT</code> Section 12, a depth-<code>12</code> <em>multiplicative</em> signed cascade got <strong>0/36 ternary errors</strong> because <code>sat3(a&middot;b) = sat3(a)&middot;sat3(b)</code> IS an exact homomorphism &mdash; whereas <em>additive</em> signed crossing must accumulate inside an exact ring (<code>Z</code>, <code>Z[&omega;]</code>, <code>Z[&phi;]</code>, <code>Z/M Z</code>) until cancellation finishes.
+        On unseen mixed-algebra benchmarks (<code>MIX-1/2/3</code>, zero parity-only shortcuts), <code>M = (lift_E, op_R, regen_G)</code> scored <strong>36/36 (100%)</strong> with up to <strong>288&times;</strong> operation reduction while honestly abstaining <strong>6/6</strong> on unstructured random 3-SAT + mod-7.
+      </p>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 7                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch7">
+      <div class="chapter-num">Chapter 07 &middot; Active Listening &amp; Living Intelligence</div>
+      <h2>The Event-Driven Hopf Observer &amp; PRIME as a Hub Teammate</h2>
+      <p>
+        How should an intelligent observer listen to either a <strong>physical vibrating plate</strong> (<code>POT</code> Section 12, Loihi 2 resonate-and-fire)
+        or a <strong>24/7 engineering hub</strong> (<code>467</code> tasks, <code>2,262</code> messages, <code>1,500+</code> Lean theorems)?
+        If it listens passively at low gain, it misses subtle weak anomalies. If it amplifies everything indiscriminately, it drowns in false alarms and spam.
+      </p>
+      <p>
+        PRIME solves both with the exact same dynamical law (<code>Lean Thm 62, ZERO axioms</code>):
+        couple a <strong>supercritical Hopf resonator</strong> (<code>g<sub>crit</sub> = 1.29, &alpha;<sub>Hopf</sub> = 0.5594</code>, calibrated directly to <code>POT</code> Section 12)
+        with a <strong>BIRD + Inferential Memory Gate</strong>. When incoming signals are already entailed by what PRIME knows (<code>info_miss = 0</code>),
+        the observer stays in quiet passive mode; the moment hidden tension or missing information appears (<code>info_miss &gt; 0</code>),
+        it boosts gain across the Hopf threshold, rescues weak signals cleanly, and emits a tiny <code>16</code>-byte <code>nerve-descriptor/v1</code> event.
+      </p>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <span class="figure-title">Figure 7.1 &mdash; Interactive Event-Driven Hopf/RF Observer Benchmark (120 Slots, POT Sec 12 Calibrated)</span>
+          <div class="figure-controls">
+            <button class="pill-btn" type="button" data-obs="stream">1. Raw Stream (1&times;)</button>
+            <button class="pill-btn" type="button" data-obs="linear">2. Fixed Linear (F1=0.72)</button>
+            <button class="pill-btn" type="button" data-obs="ungated">3. Ungated Hopf (30 FPs)</button>
+            <button class="pill-btn active" type="button" data-obs="prime">4. PRIME Hopf+BIRD (F1=1.000)</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="hopfCanvas" class="viz" width="840" height="310"></canvas>
+        </div>
+        <div class="figure-caption" id="hopfCaption">
+          <strong>Policy 4 &mdash; PRIME Adaptive Hopf/RF + BIRD + Hidden Tension + Inferon Memory:</strong> Rescues all <strong>14/14 weak sub-threshold anomalies</strong> (gold peaks) while emitting <strong>0/88 false positives</strong> on routine entailed background chatter &mdash; achieving <strong>F1 = 1.000</strong> at <strong>1,920&times; raw ADC compression</strong> (<code>15&times;</code> slot compression, <code>187.8&times;</code> at Loihi 2 <code>2.13%</code> duty).
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Next Architectural Frontier &mdash; PRIME as a Live Hub Teammate ("Company Brain")</div>
+        Every piece in Chapters 1&ndash;7 now snaps into one live operational role:
+        an <strong>Outer Zero-Drift Spherical Manifold</strong> ingests every hub task, message, paper, and Lean theorem in sub-milliseconds;
+        the <strong>Hopf + BIRD Observer</strong> keeps PRIME quiet on routine chatter and wakes it only for genuine cross-lane connections or contradictions;
+        and the <strong>Inner Lean 4 + Diffo Core</strong> verifies every proposed bridge theorem before PRIME speaks &mdash; turning real company engineering into PRIME's compounding Wake-Sleep RSI curriculum.
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CHAPTER 8                                                           -->
+    <!-- =================================================================== -->
+    <section class="chapter" id="ch8">
+      <div class="chapter-num">Chapter 08 &middot; Epistemic Integrity Ledger</div>
+      <h2>What Is Proved, What Is Measured, What Was Falsified &amp; What Remains Open</h2>
+      <p>
+        Beauty in geometry is dangerous if you let aesthetics outrun proof. Every chapter of PRIME is bound to an explicit
+        <strong>Epistemic Integrity Ledger</strong> enforced by automated Lean 4 compilation, live executable Diffo auditing (<code>arXiv:2612.15219</code>),
+        and frozen holdout receipts:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component / Claim</th>
+              <th>Classification</th>
+              <th>Exact Verified Evidence / Receipt Anchor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PRIME Core Lean 4 Suite (CRBC, Rings, Hopf, DNA, Key-Join, Inferons)</strong></td>
+              <td><span class="tag proved">LEAN 4 PROVED</span></td>
+              <td><code>62/62</code> pure-<code>Init</code> thms (<code>185</code> cum. PRIME, <code>0 sorry</code>, <code>0 Classical.choice</code>, <code>0 warnings</code> on Lean <code>v4.29.1</code> &amp; <code>v4.31.0</code>); EML <code>35</code> mods / <code>1,282</code> total thms.</td>
+            </tr>
+            <tr>
+              <td><strong>Live Executable Diffo Audit (Lean &harr; Python)</strong></td>
+              <td><span class="tag proved">DIFFO VERIFIED</span></td>
+              <td><code>362/362</code> exact bit-for-bit matches executing live Lean <code>v4.31.0</code> definitions + <code>4/4</code> adversarial drift mutants killed (<code>#464</code>, <code>a7488094...</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Live Physical Wave &amp; Signed-Crossing Hardware (POT Plate)</strong></td>
+              <td><span class="tag measured">MEASURED LIVE</span></td>
+              <td><code>2,942</code> cumulative live shots (<code>POT</code> Sec 12 <code>51835da1...</code>): <code>16/16</code> native signed crossing (<code>8,166.9&times;</code> strained/relaxed), <code>d=1..12</code> ternary <code>0/36</code>, Loihi 2 RF/Hopf <code>F1=1.000</code>, <code>1,228.8&times;</code> wire cut.</td>
+            </tr>
+            <tr>
+              <td><strong>Unseen Mixed-Algebra Discovery (MIX-1/2/3 vs. MIX-4)</strong></td>
+              <td><span class="tag proved">VERIFIED CPU</span></td>
+              <td><code>36/36 (100%)</code> across Horn+<code>Z[&omega;]</code>+Crossing (<code>288&times;</code>), Rodin+KeyJoin+<code>(P,N)</code> (<code>162&times;</code>), and <code>PhiQ</code>+Collar+Inferon (<code>0</code> drift); <code>6/6</code> honest abstention on random 3-SAT+mod-7.</td>
+            </tr>
+            <tr>
+              <td><strong>Rodin 3-6-9 Basis-Independent Speedup (#274)</strong></td>
+              <td><span class="tag null">FALSIFIED NULL</span></td>
+              <td><code>bd16abd8...</code> (<code>clean_null = True</code>). Unit wheel isomorphism <code>(Z/9Z)&times; &cong; Z[&omega;]&times;</code> is real, but ring non-isomorphism &amp; zero radix-9 speedup are preserved honestly.</td>
+            </tr>
+            <tr>
+              <td><strong>Spontaneous Fibonacci Topology (#384) &amp; Finite-Rank Dyck-1 (#440)</strong></td>
+              <td><span class="tag null">FALSIFIED NULL</span></td>
+              <td>Arbitrary EML trees do NOT spontaneously turn golden; Dyck-1 has infinite linear Hankel rank (requiring counter/grammar meta-types, <code>#444</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Premature Ternary Additive Clamping &amp; Non-Standard &pi; Numerology</strong></td>
+              <td><span class="tag null">QUARANTINED</span></td>
+              <td>Premature <code>sat3</code> fails <code>34.6%</code> on signed sums (<code>Thm 58</code>); speculative non-Euclidean <code>&pi;_N = 4/&radic;&phi;</code> &amp; pleccative meme claims remain strictly outside PRIME math &amp; CAD.</td>
+            </tr>
+            <tr>
+              <td><strong>Unconditional P vs NP, Physical Retrocausality &amp; Expander Walls</strong></td>
+              <td><span class="tag open">OPEN / UNCLAIMED</span></td>
+              <td><code>p_vs_np_claim = "NONE"</code>, <code>retrocausality_claim = "NONE"</code>, <code>coherence_equals_truth = False</code>. Independent cross-vendor <code>INS-48</code> peer review pending on recent wave.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <strong>PRIME Geometric Visual Atlas</strong> &mdash; Companion monograph to <strong>PRIME Engineering Handbook v2.0.16</strong> (<code>PR #43</code>, <code>#464</code>).
+      Self-contained interactive HTML with zero external dependencies, deterministic HiDPI canvas rendering, and full epistemic source traceability.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------------------
+  // 0. Theme Toggle & Active TOC Highlighting
+  // ---------------------------------------------------------------------------
+  var rootEl = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  themeBtn.addEventListener("click", function () {
+    var next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    rootEl.setAttribute("data-theme", next);
+    themeBtn.textContent = next === "dark" ? "Paper Monograph" : "Dark Observatory";
+  });
+
+  // HiDPI canvas helper
+  function setupCanvas(canvas) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var logicalW = parseInt(canvas.getAttribute("width"), 10);
+    var logicalH = parseInt(canvas.getAttribute("height"), 10);
+    if (canvas._logicalW !== logicalW || canvas._logicalH !== logicalH || canvas._dpr !== dpr) {
+      canvas._logicalW = logicalW;
+      canvas._logicalH = logicalH;
+      canvas._dpr = dpr;
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      canvas.style.aspectRatio = logicalW + " / " + logicalH;
+    }
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: logicalW, h: logicalH };
+  }
+
+  function clearStage(ctx, w, h) {
+    var g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#0c151e");
+    g.addColorStop(1, "#12212e");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 1. Master Concentric Rings Interactive Filter
+  // ---------------------------------------------------------------------------
+  var shellBtns = document.querySelectorAll("button[data-shell]");
+  var shellGroups = document.querySelectorAll("#masterRingsSvg .shell-group");
+  shellBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-shell");
+      shellBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      shellGroups.forEach(function (g) {
+        var grp = g.getAttribute("data-group");
+        g.style.opacity = (target === "all" || target === grp) ? "1" : "0.18";
+        g.style.transition = "opacity 0.22s ease";
+      });
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // 2. Arnold Cat Map + 3D Cut Torus Visualizer
+  // ---------------------------------------------------------------------------
+  var catCanvas = document.getElementById("catCanvas");
+  var catSlider = document.getElementById("catSlider");
+  var catStepLbl = document.getElementById("catStepLbl");
+  var catPlayBtn = document.getElementById("catPlayBtn");
+  var catResetBtn = document.getElementById("catResetBtn");
+  var catTimer = null;
+
+  var CAT_N = 16;
+  // Build a crisp geometric "P + diamond" emblem on 16x16 grid
+  var basePixels = [];
+  for (var y = 0; y < CAT_N; y++) {
+    for (var x = 0; x < CAT_N; x++) {
+      var dx = x - 7.5;
+      var dy = y - 7.5;
+      var dist = Math.abs(dx) + Math.abs(dy);
+      var isRing = dist >= 3.2 && dist <= 5.6;
+      var isCore = Math.abs(dx) <= 1.6 && Math.abs(dy) <= 1.6;
+      if (isRing) {
+        basePixels.push({ x: x, y: y, color: dx >= 0 ? "#4ad9c2" : "#f0b952" });
+      } else if (isCore) {
+        basePixels.push({ x: x, y: y, color: "#ff796b" });
+      }
+    }
+  }
+
+  function catForward(x, y, steps) {
+    var cx = x, cy = y;
+    for (var s = 0; s < steps; s++) {
+      var nx = (cx + cy) % CAT_N;
+      var ny = (cx + 2 * cy) % CAT_N;
+      cx = nx;
+      cy = ny;
+    }
+    return [cx, cy];
+  }
+
+  function drawCatMap(step) {
+    var s = setupCanvas(catCanvas);
+    var ctx = s.ctx, w = s.w, h = s.h;
+    clearStage(ctx, w, h);
+
+    // Left panel: Cut-open torus [0,1)^2
+    var gx = 42, gy = 48, gSize = 232;
+    var cell = gSize / CAT_N;
+
+    ctx.fillStyle = "rgba(7, 13, 19, 0.85)";
+    ctx.fillRect(gx, gy, gSize, gSize);
+
+    // Grid lines
+    ctx.strokeStyle = "rgba(130, 180, 210, 0.14)";
+    ctx.lineWidth = 1;
+    for (var i = 0; i <= CAT_N; i++) {
+      ctx.beginPath();
+      ctx.moveTo(gx + i * cell, gy);
+      ctx.lineTo(gx + i * cell, gy + gSize);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(gx, gy + i * cell);
+      ctx.lineTo(gx + gSize, gy + i * cell);
+      ctx.stroke();
+    }
+
+    // Plot transformed points
+    for (var k = 0; k < basePixels.length; k++) {
+      var p = basePixels[k];
+      var pos = catForward(p.x, p.y, step);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(gx + pos[0] * cell + 1.5, gy + pos[1] * cell + 1.5, cell - 3, cell - 3);
+    }
+
+    // Border & cut arrows
+    ctx.strokeStyle = "#4ad9c2";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(gx, gy, gSize, gSize);
+
+    ctx.fillStyle = "#e8eef4";
+    ctx.font = "700 12.5px -apple-system, sans-serif";
+    ctx.fillText("Cut Torus [0,1)\u00b2  \u2014  B^" + step + " mod 16", gx, 28);
+    ctx.fillStyle = "#9bb2c6";
+    ctx.font = "11px ui-monospace, monospace";
+    var statusTxt = (step === 0 || step === 24)
+      ? "EXACT RECONSTRUCTION (0 bits lost!)"
+      : "Apparent chaos, yet det(B^" + step + ") = 1";
+    ctx.fillText(statusTxt, gx, gy + gSize + 24);
+
+    // Center divider arrow
+    ctx.strokeStyle = "rgba(240, 185, 82, 0.5)";
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(306, 165);
+    ctx.lineTo(392, 165);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#f0b952";
+    ctx.font = "700 11px ui-monospace, monospace";
+    ctx.fillText("glue edges", 314, 156);
+    ctx.fillText("T\u00b2 = R\u00b2/Z\u00b2", 314, 181);
+
+    // Right panel: 3D Wireframe Torus + Expanding/Contracting Eigen-Spirals
+    var cx = 610, cy = 172;
+    var R = 112, r = 46;
+    var tilt = 0.56;
+    var phaseShift = step * 0.24;
+
+    function projTorus(u, v) {
+      var x3 = (R + r * Math.cos(v)) * Math.cos(u);
+      var y3 = (R + r * Math.cos(v)) * Math.sin(u);
+      var z3 = r * Math.sin(v);
+      var yp = y3 * Math.cos(tilt) - z3 * Math.sin(tilt);
+      var zp = y3 * Math.sin(tilt) + z3 * Math.cos(tilt);
+      return { x: cx + x3, y: cy + yp * 0.88, z: zp };
+    }
+
+    // Wireframe meridians
+    ctx.strokeStyle = "rgba(143, 162, 255, 0.22)";
+    ctx.lineWidth = 1;
+    for (var m = 0; m < 24; m++) {
+      var u0 = (m / 24) * Math.PI * 2;
+      ctx.beginPath();
+      for (var j = 0; j <= 36; j++) {
+        var v0 = (j / 36) * Math.PI * 2;
+        var pt = projTorus(u0, v0);
+        if (j === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+    }
+    // Wireframe parallels
+    for (var pIdx = 0; pIdx < 10; pIdx++) {
+      var vp = (pIdx / 10) * Math.PI * 2;
+      ctx.beginPath();
+      for (var j2 = 0; j2 <= 64; j2++) {
+        var up = (j2 / 64) * Math.PI * 2;
+        var pt2 = projTorus(up, vp);
+        if (j2 === 0) ctx.moveTo(pt2.x, pt2.y);
+        else ctx.lineTo(pt2.x, pt2.y);
+      }
+      ctx.stroke();
+    }
+
+    // Highlight OPH Cut Collar at u = 0
+    ctx.strokeStyle = "#f0b952";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (var jc = 0; jc <= 40; jc++) {
+      var vc = (jc / 40) * Math.PI * 2;
+      var ptc = projTorus(0, vc);
+      if (jc === 0) ctx.moveTo(ptc.x, ptc.y);
+      else ctx.lineTo(ptc.x, ptc.y);
+    }
+    ctx.stroke();
+
+    // Expanding eigen-spiral (slope phi = 1.618, teal)
+    ctx.strokeStyle = "#4ad9c2";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (var t = 0; t <= 160; t++) {
+      var uE = (t / 160) * Math.PI * 4 + phaseShift;
+      var vE = uE * 1.6180339;
+      var pe = projTorus(uE, vE);
+      if (t === 0) ctx.moveTo(pe.x, pe.y);
+      else ctx.lineTo(pe.x, pe.y);
+    }
+    ctx.stroke();
+
+    // Contracting dual eigen-spiral (slope -1/phi = -0.618, coral)
+    ctx.strokeStyle = "#ff796b";
+    ctx.lineWidth = 1.9;
+    ctx.beginPath();
+    for (var t2 = 0; t2 <= 160; t2++) {
+      var uC = (t2 / 160) * Math.PI * 4 - phaseShift;
+      var vC = -uC * 0.6180339;
+      var pc = projTorus(uC, vC);
+      if (t2 === 0) ctx.moveTo(pc.x, pc.y);
+      else ctx.lineTo(pc.x, pc.y);
+    }
+    ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = "#e8eef4";
+    ctx.font = "700 12.5px -apple-system, sans-serif";
+    ctx.fillText("3D Torus T\u00b2: Complementary Eigen-Spirals & Cut Collar", 432, 28);
+    ctx.font = "11px ui-monospace, monospace";
+    ctx.fillStyle = "#4ad9c2";
+    ctx.fillText("\u25ac Expanding (\u03c6\u00b2 = 2.618)", 432, 304);
+    ctx.fillStyle = "#ff796b";
+    ctx.fillText("\u25ac Contracting (\u03c6\u207b\u00b2 = 0.382)", 602, 304);
+    ctx.fillStyle = "#f0b952";
+    ctx.fillText("Cut Collar", 740, 174);
+  }
+
+  catSlider.addEventListener("input", function () {
+    var st = parseInt(catSlider.value, 10);
+    catStepLbl.textContent = String(st);
+    drawCatMap(st);
+  });
+  catResetBtn.addEventListener("click", function () {
+    if (catTimer) { clearInterval(catTimer); catTimer = null; catPlayBtn.textContent = "Animate"; }
+    catSlider.value = "0";
+    catStepLbl.textContent = "0";
+    drawCatMap(0);
+  });
+  catPlayBtn.addEventListener("click", function () {
+    if (catTimer) {
+      clearInterval(catTimer);
+      catTimer = null;
+      catPlayBtn.textContent = "Animate";
+    } else {
+      catPlayBtn.textContent = "Pause";
+      catTimer = setInterval(function () {
+        var next = (parseInt(catSlider.value, 10) + 1) % 25;
+        catSlider.value = String(next);
+        catStepLbl.textContent = String(next);
+        drawCatMap(next);
+      }, 420);
+    }
+  });
+  drawCatMap(2);
+
+  // ---------------------------------------------------------------------------
+  // 3. Chiral Pinwheel Twist (+30 deg) & Dual-Field Spiral Convergence
+  // ---------------------------------------------------------------------------
+  var vortexCanvas = document.getElementById("vortexCanvas");
+  var twistSlider = document.getElementById("twistSlider");
+  var twistDegLbl = document.getElementById("twistDegLbl");
+  var twistPlayBtn = document.getElementById("twistPlayBtn");
+  var twistTimer = null;
+
+  function drawVortex(deg) {
+    var s = setupCanvas(vortexCanvas);
+    var ctx = s.ctx, w = s.w, h = s.h;
+    clearStage(ctx, w, h);
+
+    // Left: 4-blade 1-2-sqrt(5) chiral pinwheel inside opposing twist sphere
+    var cx = 212, cy = 172, R = 114;
+    var rad = (deg * Math.PI) / 180;
+    // Void radius shrinks from open (0.38*R) at 0 deg to pinch (0.04*R) at 45 deg, re-opens toward 60
+    var clampFrac = Math.sin((deg / 45) * (Math.PI / 2));
+    if (deg > 45) clampFrac = Math.cos(((deg - 45) / 30) * (Math.PI / 2));
+    clampFrac = Math.max(0, Math.min(1, clampFrac));
+    var voidR = R * (0.36 * (1 - 0.88 * clampFrac));
+
+    // Outer sphere + opposing red/teal twist arrows
+    ctx.strokeStyle = "rgba(143, 162, 255, 0.35)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(cx, cy, R + 16, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.strokeStyle = "#4ad9c2";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(cx, cy, R + 24, -Math.PI * 0.78, -Math.PI * 0.22); ctx.stroke();
+    ctx.strokeStyle = "#ff796b";
+    ctx.beginPath(); ctx.arc(cx, cy, R + 24, Math.PI * 0.22, Math.PI * 0.78); ctx.stroke();
+
+    // Centroid static ring
+    ctx.strokeStyle = "rgba(240, 185, 82, 0.45)";
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.74, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 4 chiral right-triangle blades
+    var baseRot = rad * 0.85;
+    for (var i = 0; i < 4; i++) {
+      var a0 = baseRot + (i * Math.PI) / 2;
+      var a1 = a0 + Math.PI / 2;
+      // Outer tip on circle R, pivot on centroid ring, inner corner on void square
+      var tipX = cx + R * Math.cos(a0);
+      var tipY = cy + R * Math.sin(a0);
+      var midX = cx + (R * 0.74) * Math.cos(a0 + 0.56);
+      var midY = cy + (R * 0.74) * Math.sin(a0 + 0.56);
+      var inX = cx + voidR * Math.cos(a1 + 0.25);
+      var inY = cy + voidR * Math.sin(a1 + 0.25);
+
+      ctx.fillStyle = (i % 2 === 0) ? "rgba(74, 217, 194, 0.22)" : "rgba(240, 185, 82, 0.20)";
+      ctx.strokeStyle = (i % 2 === 0) ? "#4ad9c2" : "#f0b952";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(tipX, tipY);
+      ctx.lineTo(midX, midY);
+      ctx.lineTo(inX, inY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Pivot dot on centroid ring
+      ctx.fillStyle = "#ff796b";
+      ctx.beginPath(); ctx.arc(midX, midY, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Center void / contact indicator
+    if (clampFrac > 0.78) {
+      ctx.fillStyle = "rgba(255, 121, 107, 0.45)";
+      ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ff796b";
+      ctx.font = "800 10px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("CLAMP / VERIFY", cx, cy + 28);
+    } else {
+      ctx.strokeStyle = "#e8eef4";
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.arc(cx, cy, Math.max(8, voidR), 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#e8eef4";
+      ctx.font = "700 10px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("OPEN VOID", cx, cy + 4);
+    }
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#e8eef4";
+    ctx.font = "700 12.5px -apple-system, sans-serif";
+    ctx.fillText("Chiral Pinwheel Tick (\u00b1" + deg + "\u00b0 Opposing Twist)", 26, 26);
+    ctx.fillStyle = "#9bb2c6";
+    ctx.font = "11px ui-monospace, monospace";
+    ctx.fillText(clampFrac > 0.72 ? "Phase: CLAMPING (Constraint Lock)" : "Phase: RELAXING (Exact Exploration)", 26, 314);
+
+    // Right: Project Spiral Dual-Field Convergence vs Grover Overshoot
+    var sx = 626, sy = 172, SR = 112;
+    ctx.fillStyle = "#e8eef4";
+    ctx.font = "700 12.5px -apple-system, sans-serif";
+    ctx.fillText("Dual-Field Spiral vs. Unitary Grover Overshoot", 448, 26);
+
+    // Unitary Grover circle (rotates past solution!)
+    ctx.strokeStyle = "rgba(180, 195, 210, 0.34)";
+    ctx.setLineDash([5, 5]);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(sx, sy, SR, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Forward generative spiral (teal, converging inward)
+    ctx.strokeStyle = "#4ad9c2";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (var j = 0; j <= 140; j++) {
+      var u = j / 140;
+      var ang = u * Math.PI * 3.6 + rad * 0.5;
+      var radCur = SR * Math.exp(-2.3 * u);
+      var px = sx + radCur * Math.cos(ang);
+      var py = sy + radCur * Math.sin(ang);
+      if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Backward adjoint corrective spiral (coral, opposing chirality)
+    ctx.strokeStyle = "#ff796b";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (var j2 = 0; j2 <= 140; j2++) {
+      var u2 = j2 / 140;
+      var ang2 = Math.PI + u2 * Math.PI * 3.6 + rad * 0.5;
+      var radCur2 = SR * Math.exp(-2.3 * u2);
+      var px2 = sx + radCur2 * Math.cos(ang2);
+      var py2 = sy + radCur2 * Math.sin(ang2);
+      if (j2 === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2);
+    }
+    ctx.stroke();
+
+    // Certified Fixed-Point Attractor at center
+    ctx.fillStyle = "#f0b952";
+    ctx.beginPath(); ctx.arc(sx, sy, 7.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(sx, sy, 12 + 3 * Math.sin(rad * 4), 0, Math.PI * 2); ctx.stroke();
+
+    // Moving Grover dot on outer circle
+    var gAng = -Math.PI / 2 + rad * 3.2;
+    ctx.fillStyle = "#c8d4e0";
+    ctx.beginPath(); ctx.arc(sx + SR * Math.cos(gAng), sy + SR * Math.sin(gAng), 5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.font = "11px ui-monospace, monospace";
+    ctx.fillStyle = "#4ad9c2"; ctx.fillText("\u25ac Forward x_k", 448, 300);
+    ctx.fillStyle = "#ff796b"; ctx.fillText("\u25ac Adjoint A_z\u2020", 564, 300);
+    ctx.fillStyle = "#f0b952"; ctx.fillText("\u25cf Fixed Point (RT=QR)", 680, 300);
+    ctx.fillStyle = "#9bb2c6"; ctx.fillText("Dashed: Grover circle (rotates past target)", 448, 316);
+  }
+
+  twistSlider.addEventListener("input", function () {
+    var d = parseInt(twistSlider.value, 10);
+    twistDegLbl.textContent = d + "\u00b0";
+    drawVortex(d);
+  });
+  twistPlayBtn.addEventListener("click", function () {
+    if (twistTimer) {
+      clearInterval(twistTimer);
+      twistTimer = null;
+      twistPlayBtn.textContent = "Cycle Tick";
+    } else {
+      twistPlayBtn.textContent = "Pause";
+      twistTimer = setInterval(function () {
+        var next = (parseInt(twistSlider.value, 10) + 2) % 61;
+        twistSlider.value = String(next);
+        twistDegLbl.textContent = next + "\u00b0";
+        drawVortex(next);
+      }, 80);
+    }
+  });
+  drawVortex(18);
+
+  // ---------------------------------------------------------------------------
+  // 4. Interactive Chart Discovery & Intertwiner Collapse
+  // ---------------------------------------------------------------------------
+  var chartCanvas = document.getElementById("chartCanvas");
+  var chartCaption = document.getElementById("chartCaption");
+  var chartBtns = document.querySelectorAll("button[data-chart]");
+
+  var CHART_META = {
+    tangled: "<strong>Original Tangled Coordinates:</strong> A high-degree coupled parity &amp; transition network looks densely interconnected and noise-sensitive (Bonami&ndash;Beckner decay <code>&rho;<sup>n</sup></code> suppresses degree-<code>n</code> observables exponentially under physical noise). Switch charts above to watch PRIME's intertwiner transform the exact same system!",
+    gf2: "<strong>GF(2) Linear Chart (<code>#427 PROJECT BREAKER</code>):</strong> An invertible coordinate transform maps the global degree-<code>n</code> parity <code>x_1 x_2 &hellip; x_n</code> onto a <strong>single degree-1 coordinate <code>y_1</code></strong>! Physical noise sensitivity collapses from exponential <code>&rho;<sup>n</sup></code> to linear <code>&rho;</code>, and 13 gates replace 8,192 flat CNF clauses.",
+    krylov: "<strong>Rank-4 Answer-Relevant Krylov Shadow (<code>#416/#419</code>):</strong> Even when a 256-state universe is NOT globally lumpable, projecting onto the observables needed for one specific question yields a <strong>4-node exact realization <code>Q</code></strong> (<code>RT = QR</code>) that compiles directly onto 4 coupled physical modes on the POT steel plate!",
+    expander: "<strong>Honest Wall &mdash; Expander / Random 3-SAT (<code>p_vs_np_claim = NONE</code>):</strong> PRIME never fakes a shortcut. On rigid expanders and critical random 3-SAT, no low-rank linear or local chart separates the tangled web; PRIME detects high operator/Hankel rank and <strong>honestly abstains</strong> to exact solver fallback."
+  };
+
+  function drawChart(mode) {
+    var s = setupCanvas(chartCanvas);
+    var ctx = s.ctx, w = s.w, h = s.h;
+    clearStage(ctx, w, h);
+
+    // Left: Original 12-node tangled graph
+    var lx = 178, ly = 160, lr = 94;
+    var nodes = [];
+    for (var i = 0; i < 12; i++) {
+      var a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+      nodes.push({ x: lx + lr * Math.cos(a), y: ly + lr * Math.sin(a) });
+    }
+    ctx.strokeStyle = "rgba(255, 121, 107, 0.34)";
+    ctx.lineWidth = 1.2;
+    for (var i2 = 0; i2 < 12; i2++) {
+      for (var step = 1; step <= 5; step += 2) {
+        var j2 = (i2 + step) % 12;
+        ctx.beginPath();
+        ctx.moveTo(nodes[i2].x, nodes[i2].y);
+        ctx.lineTo(nodes[j2].x, nodes[j2].y);
+        ctx.stroke();
+      }
+    }
+    for (var i3 = 0; i3 < 12; i3++) {
+      ctx.fillStyle = "#ff796b";
+      ctx.beginPath(); ctx.arc(nodes[i3].x, nodes[i3].y, 5.5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = "#e8eef4";
+    ctx.font = "700 12.5px -apple-system, sans-serif";
+    ctx.fillText("Input Problem Space (T)", 96, 30);
+    ctx.fillStyle = "#9bb2c6";
+    ctx.font = "11px ui-monospace, monospace";
+    ctx.fillText("High-degree / 256-state web", 84, 286);
+
+    // Middle Intertwiner Arrow R
+    ctx.strokeStyle = "#f0b952";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(318, 160); ctx.lineTo(448, 160); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(438, 152); ctx.lineTo(450, 160); ctx.lineTo(438, 168); ctx.stroke();
+    ctx.fillStyle = "#f0b952";
+    ctx.font = "700 12px ui-monospace, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(mode === "expander" ? "R = ABSTAIN" : "Intertwiner R", 384, 146);
+    ctx.fillStyle = "#9bb2c6";
+    ctx.font = "11px ui-monospace, monospace";
+    ctx.fillText(mode === "expander" ? "No low-rank chart!" : "RT = QR", 384, 180);
+    ctx.textAlign = "left";
+
+    // Right: Transformed Chart View
+    var rx = 642, ry = 160;
+    ctx.fillStyle = "#e8eef4";
+    ctx.font = "700 12.5px -apple-system, sans-serif";
+
+    if (mode === "tangled") {
+      ctx.fillText("Unrotated Output (No Chart Applied)", 524, 30);
+      ctx.strokeStyle = "rgba(255, 121, 107, 0.4)";
+      ctx.lineWidth = 1.2;
+      for (var t = 0; t < 12; t++) {
+        var aA = (t / 12) * Math.PI * 2;
+        var aB = ((t + 5) / 12) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(rx + 88 * Math.cos(aA), ry + 88 * Math.sin(aA));
+        ctx.lineTo(rx + 88 * Math.cos(aB), ry + 88 * Math.sin(aB));
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#ff796b";
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText("Error = 0.9051  |  Noise decay = \u03c1^n", 518, 286);
+    } else if (mode === "gf2") {
+      ctx.fillText("Discovered GF(2) Basis (Degree 1!)", 526, 30);
+      // Clean decoupled single active parity coordinate + quiet orthogonal coordinates
+      ctx.strokeStyle = "rgba(74, 217, 194, 0.35)";
+      ctx.lineWidth = 1.6;
+      for (var row = 0; row < 5; row++) {
+        var yy = 88 + row * 36;
+        ctx.beginPath(); ctx.moveTo(520, yy); ctx.lineTo(765, yy); ctx.stroke();
+        ctx.fillStyle = row === 0 ? "#4ad9c2" : "rgba(155, 178, 198, 0.45)";
+        ctx.beginPath(); ctx.arc(548, yy, row === 0 ? 10 : 5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "700 11.5px ui-monospace, monospace";
+        ctx.fillText(row === 0 ? "y_1 = x_1 \u2295 ... \u2295 x_n  (ACTIVE)" : "y_" + (row + 1) + "  (decoupled)", 570, yy + 4);
+      }
+      ctx.fillStyle = "#4ad9c2";
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText("Noise decay: \u03c1^n \u2192 \u03c1  |  630\u00d7 gate cut", 514, 286);
+    } else if (mode === "krylov") {
+      ctx.fillText("Answer-Relevant Rank-4 Realization Q", 516, 30);
+      var kPts = [
+        { x: 560, y: 112, l: "q1" },
+        { x: 724, y: 112, l: "q2" },
+        { x: 724, y: 212, l: "q3" },
+        { x: 560, y: 212, l: "q4" }
+      ];
+      ctx.strokeStyle = "#4ad9c2";
+      ctx.lineWidth = 2.4;
+      for (var k = 0; k < 4; k++) {
+        var kn = kPts[(k + 1) % 4];
+        ctx.beginPath(); ctx.moveTo(kPts[k].x, kPts[k].y); ctx.lineTo(kn.x, kn.y); ctx.stroke();
+      }
+      ctx.strokeStyle = "#f0b952";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(560, 112); ctx.lineTo(724, 212); ctx.stroke();
+      ctx.setLineDash([]);
+      for (var k2 = 0; k2 < 4; k2++) {
+        ctx.fillStyle = "#0e1d28";
+        ctx.strokeStyle = "#4ad9c2";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(kPts[k2].x, kPts[k2].y, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#e8eef4";
+        ctx.font = "800 12px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(kPts[k2].l, kPts[k2].x, kPts[k2].y + 4);
+      }
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#4ad9c2";
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText("256 states \u2192 4 modes  |  err = 2.67e-16", 514, 286);
+    } else {
+      ctx.fillText("Irreducible Expander Wall (Abstains!)", 518, 30);
+      // Rigid dense cage
+      ctx.strokeStyle = "rgba(255, 121, 107, 0.55)";
+      ctx.lineWidth = 1.5;
+      for (var e = 0; e < 14; e++) {
+        var ea1 = (e / 14) * Math.PI * 2;
+        var ea2 = ((e + 4) / 14) * Math.PI * 2;
+        var ea3 = ((e + 6) / 14) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(rx + 84 * Math.cos(ea1), ry + 84 * Math.sin(ea1));
+        ctx.lineTo(rx + 84 * Math.cos(ea2), ry + 84 * Math.sin(ea2));
+        ctx.lineTo(rx + 84 * Math.cos(ea3), ry + 84 * Math.sin(ea3));
+        ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(20, 12, 14, 0.85)";
+      ctx.strokeStyle = "#ff796b";
+      ctx.lineWidth = 2;
+      ctx.fillRect(548, 134, 188, 52);
+      ctx.strokeRect(548, 134, 188, 52);
+      ctx.fillStyle = "#ff796b";
+      ctx.font = "800 12px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("HONEST ABSTENTION", rx, 156);
+      ctx.fillStyle = "#e8eef4";
+      ctx.font = "11px ui-monospace, monospace";
+      ctx.fillText("0 fake shortcuts", rx, 174);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ff796b";
+      ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText("p_vs_np_claim = NONE  |  Fallback CDCL", 514, 286);
+    }
+  }
+
+  chartBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var mode = btn.getAttribute("data-chart");
+      chartBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      chartCaption.innerHTML = CHART_META[mode];
+      drawChart(mode);
+    });
+  });
+  drawChart("tangled");
+
+  // ---------------------------------------------------------------------------
+  // 5. Algebraic Geometries Explorer: Z[omega], Rodin Z/9Z, PhiQ Z[phi], E8
+  // ---------------------------------------------------------------------------
+  var ringCanvas = document.getElementById("ringCanvas");
+  var ringCaption = document.getElementById("ringCaption");
+  var ringBtns = document.querySelectorAll("button[data-ring]");
+
+  var RING_META = {
+    eisenstein: "<strong>Pleccative Eisenstein Integers Z[&omega;] (Lean Thm 60):</strong> Six unit directions separated by <code>60&deg;</code> tile the plane into equilateral triangles &amp; <code>D_6</code> kites. Crucially, the three cube roots sum to <strong>exact zero</strong>: <code>1 + &omega; + &omega;&sup2; = 0</code>, giving exact 3-way cancellation for 3-coloring and chiral wave interference without floating-point error.",
+    rodin: "<strong>Toroidal 3-6-9 (Z/9Z, #274 &amp; Lean Thm 60):</strong> Doubling mod 9 traces the iconic 6-step figure-8 loop <code>1 &rarr; 2 &rarr; 4 &rarr; 8 &rarr; 7 &rarr; 5 &rarr; 1</code>, which IS group-isomorphic to the 6 units of <code>Z[&omega;]</code> (<code>36/36</code> exact!). <strong>Yet the ring splits:</strong> <code>1 + 4 + 7 = 12 &equiv; 3 &ne; 0 (mod 9)</code> drops into the separated <code>{3, 6, 9}</code> ideal. Zero basis-independent speedup over radix-9 (<code>#274</code> clean null preserved).",
+    phiq: "<strong>PhiQ Golden Ring Z[&phi;] (arXiv:2610.12494, Lean Thm 60):</strong> Built from the <code>1&times;2&times;&radic;5</code> golden pinwheel (<code>&phi; = (1+&radic;5)/2</code>), every element <code>a + b&phi;</code> is stored as two exact integers with multiplicative norm <code>N_&phi; = a&sup2; + ab &minus; b&sup2;</code>. At depth <code>k = 72</code>, exact <code>Z[&phi;]</code> keeps <code>N_&phi; = 1</code> with <code>0</code> drift while <code>float64</code> blows up by <code>0.02708</code>!",
+    e8: "<strong>E8 Root System as a Generative Molecule (#443):</strong> Just <strong>8 simple root vectors</strong> (the Dynkin blueprint) recursively generate all <strong>240 roots</strong> (projected here onto the 30-fold Coxeter plane) &mdash; a <code>30&times;</code> exact generator compression demonstrating how <code>LOGOS DNA</code> stores generative rules rather than flat tables."
+  };
+
+  function drawRing(mode) {
+    var s = setupCanvas(ringCanvas);
+    var ctx = s.ctx, w = s.w, h = s.h;
+    clearStage(ctx, w, h);
+
+    var cx = 230, cy = 168;
+
+    if (mode === "eisenstein") {
+      // Hexagonal lattice background
+      var scale = 42;
+      ctx.strokeStyle = "rgba(74, 217, 194, 0.22)";
+      ctx.lineWidth = 1;
+      for (var a = -3; a <= 3; a++) {
+        for (var b = -3; b <= 3; b++) {
+          var px = cx + (a - 0.5 * b) * scale;
+          var py = cy - (Math.sqrt(3) / 2) * b * scale;
+          if (Math.hypot(px - cx, py - cy) < 126) {
+            ctx.fillStyle = "rgba(74, 217, 194, 0.4)";
+            ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+      // 6 unit vectors
+      var uAngles = [0, 60, 120, 180, 240, 300];
+      var uLabels = ["1", "-\u03c9\u00b2", "\u03c9", "-1", "\u03c9\u00b2", "-\u03c9"];
+      var uR = 96;
+      ctx.strokeStyle = "#4ad9c2";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (var i = 0; i < 6; i++) {
+        var rA = (uAngles[i] * Math.PI) / 180;
+        var ux = cx + uR * Math.cos(rA);
+        var uy = cy - uR * Math.sin(rA);
+        if (i === 0) ctx.moveTo(ux, uy); else ctx.lineTo(ux, uy);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "rgba(74, 217, 194, 0.09)";
+      ctx.fill();
+      ctx.stroke();
+
+      // Highlight 1 + omega + omega^2 = 0 closed triangle
+      var triIdx = [0, 2, 4];
+      ctx.strokeStyle = "#f0b952";
+      ctx.lineWidth = 2.8;
+      for (var t = 0; t < 3; t++) {
+        var trA = (uAngles[triIdx[t]] * Math.PI) / 180;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + uR * Math.cos(trA), cy - uR * Math.sin(trA));
+        ctx.stroke();
+      }
+      for (var i2 = 0; i2 < 6; i2++) {
+        var rA2 = (uAngles[i2] * Math.PI) / 180;
+        var ux2 = cx + uR * Math.cos(rA2);
+        var uy2 = cy - uR * Math.sin(rA2);
+        ctx.fillStyle = (i2 % 2 === 0) ? "#f0b952" : "#4ad9c2";
+        ctx.beginPath(); ctx.arc(ux2, uy2, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#e8eef4";
+        ctx.font = "700 12px ui-monospace, monospace";
+        ctx.fillText(uLabels[i2], cx + (uR + 20) * Math.cos(rA2) - 8, cy - (uR + 20) * Math.sin(rA2) + 4);
+      }
+
+      // Right info panel
+      ctx.fillStyle = "#e8eef4"; ctx.font = "700 15px -apple-system, sans-serif";
+      ctx.fillText("Eisenstein Ring Z[\u03c9] (6-Fold Exact)", 442, 72);
+      ctx.fillStyle = "#4ad9c2"; ctx.font = "700 13px ui-monospace, monospace";
+      ctx.fillText("1 + \u03c9 + \u03c9\u00b2 = 0   (EXACT ZERO!)", 442, 108);
+      ctx.fillStyle = "#c8d6e3"; ctx.font = "13px -apple-system, sans-serif";
+      ctx.fillText("\u2022 Exact multiplicative norm: N(a+b\u03c9) = a\u00b2 - ab + b\u00b2", 442, 144);
+      ctx.fillText("\u2022 Native 3-way cancellation for 3-COL & phase", 442, 172);
+      ctx.fillText("\u2022 6-element unit group Z[\u03c9]\u00d7 \u2245 C_6", 442, 200);
+      ctx.fillText("\u2022 Used in MIX-1: 12/12 exact (288\u00d7 op cut)", 442, 228);
+      ctx.fillStyle = "#9bb2c6"; ctx.font = "11.5px ui-monospace, monospace";
+      ctx.fillText("Lean Thm 60: eisenstein_pleccative_and_golden_phiq", 442, 272);
+
+    } else if (mode === "rodin") {
+      var R = 112;
+      var pts = {};
+      for (var d = 1; d <= 9; d++) {
+        var ang = -Math.PI / 2 + ((d === 9 ? 0 : d) / 9) * Math.PI * 2;
+        pts[d] = { x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) };
+      }
+      ctx.strokeStyle = "rgba(143, 162, 255, 0.3)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+      // 3-6-9 Ideal Triangle (gold)
+      ctx.strokeStyle = "#f0b952";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(pts[9].x, pts[9].y);
+      ctx.lineTo(pts[3].x, pts[3].y);
+      ctx.lineTo(pts[6].x, pts[6].y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(240, 185, 82, 0.10)";
+      ctx.fill();
+      ctx.stroke();
+
+      // Doubling circuit 1 -> 2 -> 4 -> 8 -> 7 -> 5 -> 1 (teal)
+      var loop = [1, 2, 4, 8, 7, 5, 1];
+      ctx.strokeStyle = "#4ad9c2";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (var l = 0; l < loop.length; l++) {
+        var p = pts[loop[l]];
+        if (l === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+
+      for (var d2 = 1; d2 <= 9; d2++) {
+        var isIdeal = (d2 % 3 === 0);
+        ctx.fillStyle = isIdeal ? "#f0b952" : "#4ad9c2";
+        ctx.beginPath(); ctx.arc(pts[d2].x, pts[d2].y, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0a1218";
+        ctx.font = "800 12px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(String(d2), pts[d2].x, pts[d2].y + 4);
+      }
+      ctx.textAlign = "left";
+
+      ctx.fillStyle = "#e8eef4"; ctx.font = "700 15px -apple-system, sans-serif";
+      ctx.fillText("Toroidal 3-6-9 Wheel (Z/9Z)", 442, 72);
+      ctx.fillStyle = "#4ad9c2"; ctx.font = "700 13px ui-monospace, monospace";
+      ctx.fillText("Units: (Z/9Z)\u00d7 \u2245 Z[\u03c9]\u00d7  (36/36 EXACT ISO)", 442, 108);
+      ctx.fillStyle = "#ff796b"; ctx.font = "700 13px ui-monospace, monospace";
+      ctx.fillText("Ring: 1 + 4 + 7 = 12 \u2261 3 \u2260 0 (mod 9)!", 442, 136);
+      ctx.fillStyle = "#c8d6e3"; ctx.font = "13px -apple-system, sans-serif";
+      ctx.fillText("\u2022 Doubling orbit: 1 \u2192 2 \u2192 4 \u2192 8 \u2192 7 \u2192 5 (period 6)", 442, 172);
+      ctx.fillText("\u2022 {3, 6, 9} is the non-unit ideal (3) \u2282 Z/9Z", 442, 200);
+      ctx.fillText("\u2022 #274 clean null preserved: no magic radix-9 speedup", 442, 228);
+      ctx.fillStyle = "#9bb2c6"; ctx.font = "11.5px ui-monospace, monospace";
+      ctx.fillText("Receipt #274: bd16abd8  |  Lean Thm 60 (#464)", 442, 272);
+
+    } else if (mode === "phiq") {
+      // Draw 1-2-sqrt(5) Golden Pinwheel + Drift Comparison Bar Chart
+      var gx = 195, gy = 172, sc = 56;
+      // Outer square of side sqrt(5) rotated, or upright 3x3 square containing 4 (1x2) triangles + 1x1 void
+      var ox = gx - 1.5 * sc, oy = gy - 1.5 * sc;
+      var tris = [
+        [[0,0],[2,0],[0,1]],
+        [[2,0],[3,0],[3,2]],
+        [[3,2],[3,3],[1,3]],
+        [[1,3],[0,3],[0,1]]
+      ];
+      for (var t2 = 0; t2 < 4; t2++) {
+        ctx.fillStyle = (t2 % 2 === 0) ? "rgba(240, 185, 82, 0.28)" : "rgba(74, 217, 194, 0.22)";
+        ctx.strokeStyle = "#f0b952";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(ox + tris[t2][0][0] * sc, oy + tris[t2][0][1] * sc);
+        ctx.lineTo(ox + tris[t2][1][0] * sc, oy + tris[t2][1][1] * sc);
+        ctx.lineTo(ox + tris[t2][2][0] * sc, oy + tris[t2][2][1] * sc);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      }
+      // Unit square void in center
+      ctx.fillStyle = "#0c151e";
+      ctx.strokeStyle = "#4ad9c2";
+      ctx.lineWidth = 2;
+      ctx.fillRect(ox + sc, oy + sc, sc, sc);
+      ctx.strokeRect(ox + sc, oy + sc, sc, sc);
+      ctx.fillStyle = "#e8eef4"; ctx.font = "700 11px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("1\u00d71", gx, gy + 4);
+      ctx.fillText("1-2-\u221a5 Pinwheel \u2192 \u03c6 = (1+\u221a5)/2", gx, gy + 114);
+      ctx.textAlign = "left";
+
+      // Right: Depth k=72 precision comparison
+      ctx.fillStyle = "#e8eef4"; ctx.font = "700 15px -apple-system, sans-serif";
+      ctx.fillText("PhiQ Exact Golden Ring Z[\u03c6] (Depth k = 72)", 424, 68);
+      ctx.fillStyle = "#4ad9c2"; ctx.font = "700 13px ui-monospace, monospace";
+      ctx.fillText("N_\u03c6(a + b\u03c6) = a\u00b2 + ab - b\u00b2   (500/500 mult exact)", 424, 100);
+
+      // Visual error bars
+      ctx.fillStyle = "#9bb2c6"; ctx.font = "12px ui-monospace, monospace";
+      ctx.fillText("Exact Z[\u03c6] recurrence drift:", 424, 142);
+      ctx.fillStyle = "#4ad9c2";
+      ctx.fillRect(424, 152, 6, 22);
+      ctx.fillText("0.0000000000  (N_\u03c6 = 1 exact!)", 440, 168);
+
+      ctx.fillStyle = "#9bb2c6";
+      ctx.fillText("IEEE float64 recurrence drift at k=72:", 424, 206);
+      ctx.fillStyle = "#ff796b";
+      ctx.fillRect(424, 216, 310, 22);
+      ctx.fillStyle = "#0a1218"; ctx.font = "800 12px ui-monospace, monospace";
+      ctx.fillText("CATASTROPHIC: 0.02708 (>10^13\u00d7 rel err!)", 434, 232);
+
+      ctx.fillStyle = "#c8d6e3"; ctx.font = "12.5px -apple-system, sans-serif";
+      ctx.fillText("MIX-3 unseen benchmark: PhiQ 12/12 (100%) vs float64 6/12 (50%).", 424, 276);
+
+    } else {
+      // E8 240-root Coxeter projection (concentric 30-fold rings)
+      var ringRadii = [38, 62, 82, 98, 114, 126];
+      var ringCols = ["#4ad9c2", "#f0b952", "#8fa2ff", "#ff796b", "#4ad9c2", "#f0b952"];
+      var allPts = [];
+      for (var ri = 0; ri < ringRadii.length; ri++) {
+        var rr = ringRadii[ri];
+        for (var k = 0; k < 30; k++) {
+          var ka = ((k + (ri % 2) * 0.5) / 30) * Math.PI * 2;
+          allPts.push({ x: cx + rr * Math.cos(ka), y: cy + rr * Math.sin(ka), c: ringCols[ri] });
+        }
+      }
+      // Subtle symmetry chords
+      ctx.strokeStyle = "rgba(143, 162, 255, 0.14)";
+      ctx.lineWidth = 0.8;
+      for (var p1 = 0; p1 < 30; p1++) {
+        var pA = allPts[p1 + 150];
+        var pB = allPts[((p1 + 11) % 30) + 150];
+        ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+        var pC = allPts[((p1 + 7) % 30) + 90];
+        ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pC.x, pC.y); ctx.stroke();
+      }
+      for (var pi = 0; pi < allPts.length; pi++) {
+        ctx.fillStyle = allPts[pi].c;
+        ctx.beginPath(); ctx.arc(allPts[pi].x, allPts[pi].y, 2.7, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#e8eef4"; ctx.font = "700 15px -apple-system, sans-serif";
+      ctx.fillText("E8 Generative Molecule (#443)", 442, 72);
+      ctx.fillStyle = "#4ad9c2"; ctx.font = "700 13px ui-monospace, monospace";
+      ctx.fillText("8 Simple Roots  \u2192  240 Exact Roots (30\u00d7)", 442, 108);
+      ctx.fillStyle = "#c8d6e3"; ctx.font = "13px -apple-system, sans-serif";
+      ctx.fillText("\u2022 Positive control for generative LOGOS DNA", 442, 144);
+      ctx.fillText("\u2022 Store generators & composition laws, not tables", 442, 172);
+      ctx.fillText("\u2022 Theta series compresses infinite radial shells", 442, 200);
+      ctx.fillText("\u2022 Certified Weyl reflection closure verified", 442, 228);
+      ctx.fillStyle = "#9bb2c6"; ctx.font = "11.5px ui-monospace, monospace";
+      ctx.fillText("Receipt #443: molecule_dna_0_443_receipt.json", 442, 272);
+    }
+  }
+
+  ringBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var mode = btn.getAttribute("data-ring");
+      ringBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      ringCaption.innerHTML = RING_META[mode];
+      drawRing(mode);
+    });
+  });
+  drawRing("eisenstein");
+
+  // ---------------------------------------------------------------------------
+  // 6. CRBC Signed Crossing & Regeneration Boundary Simulator
+  // ---------------------------------------------------------------------------
+  var crbcCanvas = document.getElementById("crbcCanvas");
+  var crbcCaption = document.getElementById("crbcCaption");
+  var crbcBtns = document.querySelectorAll("button[data-crbc]");
+
+  var CRBC_META = {
+    premature: "<strong>Premature Ternary Clamping Breaks Addition (Lean Thm 58):</strong> Evaluating <code>(1 + 1) + (&minus;1)</code> by applying <code>sat3</code> after the first addition clips <code>2 &rarr; +1</code>, so the final <code>&minus;1</code> wipes the answer to <code>0</code> instead of <code>+1</code>! Across 500 random multi-term signed sums, premature <code>sat3</code> fails <strong>34.6% (173/500)</strong> of the time.",
+    exact: "<strong>Unified Primitive M = (lift_E, op_R, regen_G) (Lean Thm 61):</strong> Accumulating inside the exact ring <code>Z</code> preserves the intermediate sum <code>1 + 1 = +2</code>; adding <code>&minus;1</code> cancels cleanly to <code>+1</code>; only <em>then</em> does boundary regeneration <code>sat3(+1) = +1</code> fire with <strong>100% (500/500)</strong> exactness!",
+    mult: "<strong>Why POT Sec 12 Depth-12 Ternary Worked (Lean Thm 58):</strong> Unlike addition, <code>sat3(a &middot; b) = sat3(a) &middot; sat3(b)</code> IS an <strong>exact multiplicative homomorphism</strong> (<code>500/500</code>)! That formally explains why <code>POT</code>'s live multiplicative cascade achieved <strong>0/36 ternary errors</strong> from <code>d = 1..12</code> while 1-bit clamping failed at <code>d = 1</code>.",
+    pn: "<strong>Two-Channel Nonnegative Bridge (P, N) (#456/#460):</strong> Separating positive mass <code>P &ge; 0</code> and negative mass <code>N &ge; 0</code> exposes hidden overlap tension <code>&Delta; = 2&middot;min(P, N)</code>. On nonnegative channels, <code>1-bit clamp01</code> IS an exact monoid homomorphism for both <code>+</code> and <code>&times;</code>, pinning wire width to <code>1 bit</code> without losing zero-sets!"
+  };
+
+  function drawBox(ctx, x, y, w, h, title, val, stroke, fill) {
+    ctx.fillStyle = fill || "rgba(18, 30, 42, 0.95)";
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 10);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#9bb2c6";
+    ctx.font = "700 10.5px ui-monospace, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(title, x + w / 2, y + 22);
+    ctx.fillStyle = "#e8eef4";
+    ctx.font = "800 18px ui-monospace, monospace";
+    ctx.fillText(val, x + w / 2, y + 52);
+    ctx.textAlign = "left";
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, lbl) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2 - 9, y2 - 6); ctx.lineTo(x2, y2); ctx.lineTo(x2 - 9, y2 + 6); ctx.stroke();
+    if (lbl) {
+      ctx.fillStyle = color;
+      ctx.font = "700 11px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(lbl, (x1 + x2) / 2, y1 - 10);
+      ctx.textAlign = "left";
+    }
+  }
+
+  function drawCRBC(mode) {
+    var s = setupCanvas(crbcCanvas);
+    var ctx = s.ctx, w = s.w, h = s.h;
+    clearStage(ctx, w, h);
+
+    if (mode === "premature") {
+      ctx.fillStyle = "#ff796b"; ctx.font = "800 13.5px -apple-system, sans-serif";
+      ctx.fillText("BROKEN PIPELINE: Premature Ternary Saturation Mid-Addition", 34, 34);
+      drawBox(ctx, 34, 88, 134, 76, "INPUTS", "+1  +  +1", "#8fa2ff");
+      drawArrow(ctx, 168, 126, 232, 126, "#ff796b", "sat3!");
+      drawBox(ctx, 232, 88, 160, 76, "CLIPPED MID-SUM", "+2 \u2192 +1", "#ff796b", "rgba(255,121,107,0.14)");
+      drawArrow(ctx, 392, 126, 464, 126, "#ff796b", "+ (-1)");
+      drawBox(ctx, 464, 88, 150, 76, "CORRUPTED", "1 - 1 = 0", "#ff796b", "rgba(255,121,107,0.18)");
+      drawArrow(ctx, 614, 126, 668, 126, "#ff796b", "WRONG");
+      drawBox(ctx, 668, 88, 136, 76, "TRUE ANSWER", "+1 (\u2260 0!)", "#4ad9c2");
+
+      ctx.fillStyle = "#ff796b"; ctx.font = "700 12.5px ui-monospace, monospace";
+      ctx.fillText("Lean Thm 58 Witness: sat3(sat3(1 + 1) + (-1)) = 0 \u2260 +1  |  34.6% (173/500) random sum failure", 34, 234);
+      ctx.fillStyle = "#9bb2c6"; ctx.font = "12px -apple-system, sans-serif";
+      ctx.fillText("Once +2 is clipped to +1, the second unit of evidence is permanently erased before -1 arrives.", 34, 264);
+
+    } else if (mode === "exact") {
+      ctx.fillStyle = "#4ad9c2"; ctx.font = "800 13.5px -apple-system, sans-serif";
+      ctx.fillText("CERTIFIED PIPELINE: Unified Primitive M = (lift_E, op_R, regen_G)", 34, 34);
+      drawBox(ctx, 34, 88, 140, 76, "1. LIFT TO RING R", "+1, +1, -1 \u2208 Z", "#8fa2ff");
+      drawArrow(ctx, 174, 126, 236, 126, "#4ad9c2", "exact +");
+      drawBox(ctx, 236, 88, 164, 76, "2. ACCUMULATE IN R", "1 + 1 = +2", "#4ad9c2", "rgba(74,217,194,0.12)");
+      drawArrow(ctx, 400, 126, 468, 126, "#4ad9c2", "cancel -1");
+      drawBox(ctx, 468, 88, 146, 76, "NET SIGNED", "2 - 1 = +1", "#f0b952", "rgba(240,185,82,0.12)");
+      drawArrow(ctx, 614, 126, 672, 126, "#4ad9c2", "regen_G");
+      drawBox(ctx, 672, 88, 134, 76, "3. BOUNDARY OUT", "sat3 = +1", "#4ad9c2", "rgba(74,217,194,0.2)");
+
+      ctx.fillStyle = "#4ad9c2"; ctx.font = "700 12.5px ui-monospace, monospace";
+      ctx.fillText("Lean Thms 59-61: Exact on Z, Z[\u03c9], Z[\u03c6], and CRT (|S| < M = 1,155)  |  500/500 exact!", 34, 234);
+      ctx.fillStyle = "#9bb2c6"; ctx.font = "12px -apple-system, sans-serif";
+      ctx.fillText("Regeneration fires ONLY at the certified exit boundary after all opposing signed paths have finished cancelling.", 34, 264);
+
+    } else if (mode === "mult") {
+      ctx.fillStyle = "#f0b952"; ctx.font = "800 13.5px -apple-system, sans-serif";
+      ctx.fillText("MULTIPLICATIVE CASCADE: sat3(a \u00b7 b) = sat3(a) \u00b7 sat3(b) IS EXACT!", 34, 34);
+      var vals = ["d=1 (+)", "d=4 (-)", "d=8 (+)", "d=12 (-)"];
+      for (var m = 0; m < 4; m++) {
+        var bx = 38 + m * 200;
+        drawBox(ctx, bx, 88, 144, 76, "STAGE " + (m + 1), vals[m], "#f0b952", "rgba(240,185,82,0.12)");
+        if (m < 3) drawArrow(ctx, bx + 144, 126, bx + 200, 126, "#4ad9c2", "\u00d7 sat3");
+      }
+      ctx.fillStyle = "#4ad9c2"; ctx.font = "700 12.5px ui-monospace, monospace";
+      ctx.fillText("POT Sec 12 Live Steel Plate: 0/36 ternary errors across d=1..12 (vs 1-bit fail at d=1!)", 34, 234);
+      ctx.fillStyle = "#9bb2c6"; ctx.font = "12px -apple-system, sans-serif";
+      ctx.fillText("Because sign(a*b) = sign(a)*sign(b), repeated ternary regeneration preserves pure multiplicative chains indefinitely.", 34, 264);
+
+    } else {
+      ctx.fillStyle = "#8fa2ff"; ctx.font = "800 13.5px -apple-system, sans-serif";
+      ctx.fillText("TWO-CHANNEL NONNEGATIVE BRIDGE: (P, N) Separates Net Signal from Hidden Tension", 34, 34);
+      drawBox(ctx, 42, 72, 160, 68, "POSITIVE CHANNEL P", "P = +2 \u2208 N", "#4ad9c2");
+      drawBox(ctx, 42, 162, 160, 68, "NEGATIVE CHANNEL N", "N = +1 \u2208 N", "#ff796b");
+      drawArrow(ctx, 202, 106, 306, 128, "#4ad9c2", "");
+      drawArrow(ctx, 202, 196, 306, 174, "#ff796b", "");
+      drawBox(ctx, 306, 98, 210, 104, "EXACT DECOMPOSITION", "Net = +1 | \u0394 = 2", "#f0b952", "rgba(240,185,82,0.12)");
+      drawArrow(ctx, 516, 150, 588, 150, "#4ad9c2", "clamp01");
+      drawBox(ctx, 588, 98, 214, 104, "ZERO-PRESERVING 1-BIT", "min(P,N)=0 \u21d4 0", "#4ad9c2", "rgba(74,217,194,0.16)");
+
+      ctx.fillStyle = "#8fa2ff"; ctx.font = "700 12px ui-monospace, monospace";
+      ctx.fillText("\u0394_overlap = P + N - |P - N| = 2\u00b7min(P, N)  |  Live POT R\u00b2 = 0.996  |  1-bit depth-16 width!", 34, 268);
+    }
+  }
+
+  crbcBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var mode = btn.getAttribute("data-crbc");
+      crbcBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      crbcCaption.innerHTML = CRBC_META[mode];
+      drawCRBC(mode);
+    });
+  });
+  drawCRBC("premature");
+
+  // ---------------------------------------------------------------------------
+  // 7. Event-Driven Hopf/RF + BIRD + Inferon Observer Visualizer (120 Slots)
+  // ---------------------------------------------------------------------------
+  var hopfCanvas = document.getElementById("hopfCanvas");
+  var hopfCaption = document.getElementById("hopfCaption");
+  var hopfBtns = document.querySelectorAll("button[data-obs]");
+
+  // Deterministic 120-slot waveform matching #464 Part 3 exact counts:
+  // 18 strong anomalies, 14 weak anomalies, 30 routine entailed nonzero, 58 quiet
+  var SLOTS = [];
+  for (var idx = 0; idx < 120; idx++) {
+    var kind = "quiet";
+    var amp = 0.04;
+    var infoMiss = false;
+    if (idx % 7 === 2 && SLOTS.filter(function (z) { return z.kind === "strong"; }).length < 18) {
+      kind = "strong"; amp = 0.88; infoMiss = true;
+    } else if (idx % 9 === 5 && SLOTS.filter(function (z) { return z.kind === "weak"; }).length < 14) {
+      kind = "weak"; amp = 0.24; infoMiss = true;
+    } else if (idx % 4 === 1 && SLOTS.filter(function (z) { return z.kind === "routine"; }).length < 30) {
+      kind = "routine"; amp = 0.22; infoMiss = false;
+    }
+    SLOTS.push({ i: idx, kind: kind, amp: amp, infoMiss: infoMiss });
+  }
+
+  var OBS_META = {
+    stream: "<strong>Policy 1 &mdash; Continuous Raw Streaming:</strong> Transmits every ADC sample regardless of novelty. Achieves <code>F1 = 1.000</code>, but wastes <strong>983 kB (1.0&times;)</strong> streaming 88 routine/quiet slots.",
+    linear: "<strong>Policy 2 &mdash; Fixed Passive Linear (&alpha; = 0.937):</strong> High threshold avoids false alarms on routine chatter, but <strong>misses all 14/14 weak sub-threshold anomalies</strong> (<code>F1 = 0.720</code>).",
+    ungated: "<strong>Policy 3 &mdash; Always-On Ungated Hopf (No BIRD Gate):</strong> Boosting resonator sensitivity everywhere rescues the 14 weak signals, but fires <strong>30 redundant false alarms</strong> on routine inferentially-entailed background slots (<code>F1 = 0.6809</code>).",
+    prime: "<strong>Policy 4 &mdash; PRIME Adaptive Hopf/RF + BIRD + Hidden Tension + Inferon Memory:</strong> Rescues all <strong>14/14 weak sub-threshold anomalies</strong> (gold peaks) while emitting <strong>0/88 false positives</strong> on routine entailed background chatter &mdash; achieving <strong>F1 = 1.000</strong> at <strong>1,920&times; raw ADC compression</strong> (<code>15&times;</code> slot compression, <code>187.8&times;</code> at Loihi 2 <code>2.13%</code> duty)."
+  };
+
+  function drawHopf(policy) {
+    var s = setupCanvas(hopfCanvas);
+    var ctx = s.ctx, w = s.w, h = s.h;
+    clearStage(ctx, w, h);
+
+    var padL = 44, padR = 26, topY = 58, baseY = 236;
+    var plotW = w - padL - padR;
+    var barW = plotW / 120;
+
+    // Plot header & metric pill
+    var stats = {
+      stream: { lbl: "Policy 1: Raw Stream", f1: "F1 = 1.000", tp: "32/32 TP", fp: "0 FP", comp: "1.0\u00d7 wire (983 kB)", col: "#8fa2ff" },
+      linear: { lbl: "Policy 2: Fixed Linear", f1: "F1 = 0.720", tp: "18/32 TP", fp: "14 MISSED!", comp: "34.1\u00d7 wire", col: "#ff796b" },
+      ungated: { lbl: "Policy 3: Ungated Hopf", f1: "F1 = 0.681", tp: "32/32 TP", fp: "30 FALSE ALARMS!", comp: "9.9\u00d7 wire", col: "#f0b952" },
+      prime: { lbl: "Policy 4: PRIME Hopf + BIRD", f1: "F1 = 1.000", tp: "32/32 TP", fp: "0/88 FP", comp: "1,920\u00d7 raw / 187.8\u00d7 Loihi2", col: "#4ad9c2" }
+    }[policy];
+
+    ctx.fillStyle = "#e8eef4"; ctx.font = "700 13px -apple-system, sans-serif";
+    ctx.fillText(stats.lbl + "  (120 Time Slots)", padL, 28);
+    ctx.fillStyle = stats.col; ctx.font = "800 12px ui-monospace, monospace";
+    ctx.textAlign = "right";
+    ctx.fillText(stats.f1 + "  |  " + stats.tp + "  |  " + stats.fp + "  |  " + stats.comp, w - padR, 28);
+    ctx.textAlign = "left";
+
+    // Threshold line + clean dark label pill drawn after bars
+    var threshY = baseY - (baseY - topY) * 0.45;
+    ctx.strokeStyle = "rgba(240, 185, 82, 0.55)";
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(padL, threshY); ctx.lineTo(w - padR, threshY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Baseline axis
+    ctx.strokeStyle = "rgba(155, 178, 198, 0.35)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(padL, baseY); ctx.lineTo(w - padR, baseY); ctx.stroke();
+
+    // Draw each of 120 slots
+    for (var k = 0; k < SLOTS.length; k++) {
+      var sl = SLOTS[k];
+      var x = padL + k * barW;
+      var effectiveAmp = sl.amp;
+      var fired = false;
+
+      if (policy === "stream") {
+        fired = true;
+      } else if (policy === "linear") {
+        fired = (sl.kind === "strong");
+      } else if (policy === "ungated") {
+        if (sl.kind === "weak" || sl.kind === "routine") effectiveAmp = 0.66;
+        fired = (sl.kind !== "quiet");
+      } else {
+        // PRIME adaptive Hopf + BIRD gate: boosts ONLY when infoMiss is true!
+        if (sl.kind === "weak" && sl.infoMiss) effectiveAmp = 0.72;
+        fired = sl.infoMiss;
+      }
+
+      var bh = effectiveAmp * (baseY - topY);
+      var col = "rgba(120, 150, 175, 0.25)";
+      if (sl.kind === "strong") col = "#4ad9c2";
+      else if (sl.kind === "weak") col = fired ? "#f0b952" : "rgba(255, 121, 107, 0.55)";
+      else if (sl.kind === "routine") col = (policy === "ungated") ? "#ff796b" : "rgba(143, 162, 255, 0.38)";
+
+      ctx.fillStyle = col;
+      ctx.fillRect(x + 1, baseY - bh, Math.max(2, barW - 2), bh);
+
+      // Mark missed or FP dots above bars
+      if (policy === "linear" && sl.kind === "weak") {
+        ctx.fillStyle = "#ff796b";
+        ctx.beginPath(); ctx.arc(x + barW / 2, baseY - bh - 7, 2.5, 0, Math.PI * 2); ctx.fill();
+      } else if (policy === "ungated" && sl.kind === "routine") {
+        ctx.fillStyle = "#ff796b";
+        ctx.beginPath(); ctx.arc(x + barW / 2, baseY - bh - 7, 2.5, 0, Math.PI * 2); ctx.fill();
+      } else if (policy === "prime" && sl.kind === "weak") {
+        ctx.fillStyle = "#f0b952";
+        ctx.beginPath(); ctx.arc(x + barW / 2, baseY - bh - 7, 2.8, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Crisp threshold pill on top of bars
+    ctx.fillStyle = "rgba(11, 20, 29, 0.90)";
+    ctx.strokeStyle = "rgba(240, 185, 82, 0.5)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(padL + 8, threshY - 22, 214, 18, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#f0b952"; ctx.font = "700 10.5px ui-monospace, monospace";
+    ctx.fillText("Detection Threshold (g_crit = 1.29)", padL + 15, threshY - 9);
+
+    // Legend row (generous right margin)
+    ctx.font = "11px ui-monospace, monospace";
+    ctx.fillStyle = "#4ad9c2"; ctx.fillText("\u25a0 Strong anomaly (18)", padL, 276);
+    ctx.fillStyle = "#f0b952"; ctx.fillText("\u25a0 Weak boosted by Hopf (14)", padL + 168, 276);
+    ctx.fillStyle = "#8fa2ff"; ctx.fillText("\u25a0 Routine entailed (30)", padL + 394, 276);
+    ctx.fillStyle = "#ff796b"; ctx.fillText("\u25cf Miss / False Alarm", padL + 592, 276);
+  }
+
+  hopfBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var p = btn.getAttribute("data-obs");
+      hopfBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      hopfCaption.innerHTML = OBS_META[p];
+      drawHopf(p);
+    });
+  });
+  drawHopf("prime");
+
+  // Re-render canvases on resize for crispness
+  window.addEventListener("resize", function () {
+    drawCatMap(parseInt(catSlider.value, 10));
+    drawVortex(parseInt(twistSlider.value, 10));
+    var activeChart = document.querySelector("button[data-chart].active");
+    if (activeChart) drawChart(activeChart.getAttribute("data-chart"));
+    var activeRing = document.querySelector("button[data-ring].active");
+    if (activeRing) drawRing(activeRing.getAttribute("data-ring"));
+    var activeCrbc = document.querySelector("button[data-crbc].active");
+    if (activeCrbc) drawCRBC(activeCrbc.getAttribute("data-crbc"));
+    var activeObs = document.querySelector("button[data-obs].active");
+    if (activeObs) drawHopf(activeObs.getAttribute("data-obs"));
+  });
+})();
+</script>
+</body>
+</html>

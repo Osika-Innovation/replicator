@@ -21,6 +21,7 @@ from holo.bill_and_ted.logos_dna_engine import (
     run_molecule_dna_0,
     run_port_hamiltonian_dna_0,
     run_regeneration_calculus_observer_0,
+    run_schur_farkas_brain_0,
     run_semiosis_0,
     run_zero_param_delta_dna_0,
 )
@@ -36,6 +37,7 @@ from holo.bill_and_ted.logos_dna_lab import (
     PORT_RECEIPT_PATH,
     RECEIPT_PATH,
     REGENERATION_RECEIPT_PATH,
+    SCHUR_BRAIN_RECEIPT_PATH,
     ZERO_PARAM_RECEIPT_PATH,
     _check_lean_module,
 )
@@ -46,7 +48,7 @@ def test_lean_dna_module_zero_sorry_zero_classical() -> None:
     audit = _check_lean_module()
     assert audit["verified"] is True
     assert audit["returncode"] == 0
-    assert audit["theorem_count_checked"] == 62
+    assert audit["theorem_count_checked"] == 67
     assert audit["zero_sorry"] is True
     assert audit["zero_classical_choice"] is True
     assert audit["zero_stderr_warnings"] is True
@@ -741,4 +743,50 @@ def test_regeneration_calculus_observer_0_crbc_mixed_hopf_and_diffo() -> None:
     # Part 5: Verified sister receipts (POT Sec 12, EML #461, Boss #462, #274)
     p5 = live["part_5_sister_session_receipt_integrity_audit"]
     assert p5["all_4_sister_and_historical_receipts_verified_on_disk"] is True
+    assert p5["receipts_verified_count"] == 4
+
+
+def test_schur_farkas_brain_0_sec8_and_company_brain() -> None:
+    assert SCHUR_BRAIN_RECEIPT_PATH.exists()
+    saved = json.loads(SCHUR_BRAIN_RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_schur_farkas_brain_0()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+    assert saved["lean_audit"]["theorem_count_checked"] == 67
+    assert saved["lean_audit"]["zero_sorry"] is True
+    assert saved["lean_audit"]["zero_classical_choice"] is True
+    assert saved["epistemic_contract"]["p_vs_np_claim"] == "NONE"
+    assert saved["epistemic_contract"]["magic_pi_n_numerology_claimed"] is False
+
+    # Part 1: Non-adiabatic 2x2 Schur contour, d=4 Maj_3-edge, Putnam D1 coboundary
+    p1 = live["part_1_schur_contour_maj3_and_putnam_d1"]
+    assert p1["all_part1_checks_passed"] is True
+    assert p1["d4_maj3_edge_16of16_exact"] == 16
+    assert p1["v_squared_deg2_16of16_exact"] == 16
+    assert p1["max_conditioning_advantage_vs_normal_eq_x"] > 5.0
+
+    # Part 2: Farkas + CS amplitude defect D_CS & matched irrational vs rational period-6 controls
+    p2 = live["part_2_farkas_cs_defect_and_auxetic_controls"]
+    assert p2["all_part2_checks_passed"] is True
+    assert p2["cs_integer_identity_256of256"] == 256
+    assert p2["farkas_unsat_false_positives"] == 0
+    assert p2["magic_pi_n_numerology_claimed"] is False
+
+    # Part 3: Live executable Diffo (Section 13 Lean v4.31.0 <-> Python)
+    p3 = live["part_3_sec13_diffo_executable_lean_python_audit"]
+    assert p3["all_part3_checks_passed"] is True
+    assert p3["lean_returncode"] == 0
+    assert p3["discrepancies_found"] == 0
+    assert p3["differential_test_vectors_matched"] == p3["differential_test_vectors_total"]
+    assert p3["adversarial_mutants_killed"] == 4
+
+    # Part 4: Zero-drift spherical settling Company Brain benchmark
+    p4 = live["part_4_zero_drift_company_brain_benchmark"]
+    assert p4["all_part4_checks_passed"] is True
+    assert p4["zero_drift_exact"] is True
+    assert p4["svd_shatters_frozen_key"] is True
+
+    # Part 5: Verified v2.0.17 sister receipts (POT Sec 14, EML #467/#468, Logos #454)
+    p5 = live["part_5_sister_session_receipt_integrity_audit"]
+    assert p5["all_4_v2_0_17_sister_receipts_verified_on_disk"] is True
     assert p5["receipts_verified_count"] == 4

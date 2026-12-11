@@ -11190,3 +11190,550 @@ def run_regeneration_calculus_observer_0() -> Dict[str, Any]:
         "part_5_sister_receipt_audit_ms": t5_ms,
     }
     return payload
+
+
+# =============================================================================
+# SECTION 13 — PRIME-BRAIN-SCHUR-0 (#471):
+# Non-Adiabatic 2x2 Schur Contour Computer, d=4 Maj_3-Edge, Putnam D1 Reciprocal
+# Coboundary, Farkas + Cauchy-Schwarz Defect D_CS, Auxetic Grip-Slip Controls,
+# Live Diffo Audit, Zero-Drift Company Brain Settling & v2.0.17 Sister Merge
+# =============================================================================
+
+def sec13_spin_val(b: bool) -> int:
+    return 1 if b else -1
+
+
+def sec13_maj3_spin(b2: bool, b3: bool, b4: bool) -> int:
+    return 1 if (sec13_spin_val(b2) + sec13_spin_val(b3) + sec13_spin_val(b4)) > 0 else -1
+
+
+def sec13_d4_elim_lhs2(b1: bool, b2: bool, b3: bool, b4: bool) -> int:
+    return -(2 * abs(sec13_spin_val(b1) + sec13_spin_val(b2) + sec13_spin_val(b3) + sec13_spin_val(b4)))
+
+
+def sec13_d4_elim_rhs2(b1: bool, b2: bool, b3: bool, b4: bool) -> int:
+    s1, s2, s3, s4 = sec13_spin_val(b1), sec13_spin_val(b2), sec13_spin_val(b3), sec13_spin_val(b4)
+    return -(3 + s2 * s3 + s3 * s4 + s2 * s4) - 2 * s1 * sec13_maj3_spin(b2, b3, b4)
+
+
+def sec13_v_sq_deg2(b1: bool, b2: bool, b3: bool, b4: bool) -> int:
+    s1, s2, s3, s4 = sec13_spin_val(b1), sec13_spin_val(b2), sec13_spin_val(b3), sec13_spin_val(b4)
+    return 4 + 2 * (s1 * s2 + s1 * s3 + s1 * s4 + s2 * s3 + s2 * s4 + s3 * s4)
+
+
+def sec13_coboundary_sum(s0: int, rest: Sequence[int]) -> int:
+    total = 0
+    cur = s0
+    for nxt in rest:
+        total += cur - nxt
+        cur = nxt
+    return total
+
+
+def sec13_last_val(s0: int, rest: Sequence[int]) -> int:
+    return rest[-1] if rest else s0
+
+
+def sec13_cs_defect4(r1: int, r2: int, r3: int, r4: int) -> int:
+    s = r1 + r2 + r3 + r4
+    return 4 * (r1 * r1 + r2 * r2 + r3 * r3 + r4 * r4) - s * s
+
+
+def sec13_cs_pairwise_sum4(r1: int, r2: int, r3: int, r4: int) -> int:
+    vals = (r1, r2, r3, r4)
+    total = 0
+    for i in range(4):
+        for j in range(i + 1, 4):
+            d = vals[i] - vals[j]
+            total += d * d
+    return total
+
+
+def sec13_schur_eff_num(a: int, b: int, c: int, d: int) -> int:
+    return a * d - b * c
+
+
+def sec13_inner2(u: Tuple[int, int], v: Tuple[int, int]) -> int:
+    return u[0] * v[0] + u[1] * v[1]
+
+
+def sec13_add2(u: Tuple[int, int], v: Tuple[int, int]) -> Tuple[int, int]:
+    return (u[0] + v[0], u[1] + v[1])
+
+
+def _run_part1_schur_contour_maj3_and_putnam_d1() -> Dict[str, Any]:
+    # 1A. Exact d=4 Maj_3-edge factorization & degree-2 V^2 invariance across all 16 truth states
+    d4_maj3_exact = 0
+    v_sq_deg2_exact = 0
+    for mask in range(16):
+        b1, b2, b3, b4 = bool(mask & 1), bool(mask & 2), bool(mask & 4), bool(mask & 8)
+        if sec13_d4_elim_lhs2(b1, b2, b3, b4) == sec13_d4_elim_rhs2(b1, b2, b3, b4):
+            d4_maj3_exact += 1
+        v = sec13_spin_val(b1) + sec13_spin_val(b2) + sec13_spin_val(b3) + sec13_spin_val(b4)
+        if v * v == sec13_v_sq_deg2(b1, b2, b3, b4):
+            v_sq_deg2_exact += 1
+
+    # 1B. Non-adiabatic 2x2 Schur self-energy R_eff(w) = [-iw I_2 + M_ff + Sigma(-iw)]^-1
+    # vs static adiabatic (w=0) and normal-equation A^H A (condition-number squaring!)
+    m_ff = np.array([[0.35, -0.18], [0.18, 0.42]], dtype=np.complex128)
+    b_blk = np.array([[0.90, 0.25], [-0.20, 0.85]], dtype=np.complex128)
+    c_blk = np.array([[0.82, -0.15], [0.22, 0.78]], dtype=np.complex128)
+    m_aa = np.array([[0.04, -0.45], [0.45, 0.04]], dtype=np.complex128)  # lightly damped aux modes
+    rhs_f = np.array([1.0 + 0.2j, -0.6 + 0.5j], dtype=np.complex128)
+    rhs_full = np.concatenate([rhs_f, np.zeros(2, dtype=np.complex128)])
+
+    freqs = [0.25, 0.45, 0.5, 1.0, 2.0, 4.0]
+    schur_max_err = 0.0
+    adiabatic_max_err = 0.0
+    kappa_schur_list: List[float] = []
+    kappa_normal_list: List[float] = []
+    m_eff_static = m_ff - b_blk @ np.linalg.solve(m_aa, c_blk)
+
+    for w in freqs:
+        iw_f = -1j * w * np.eye(2, dtype=np.complex128)
+        iw_a = -1j * w * np.eye(2, dtype=np.complex128)
+        full_mat = np.block([[iw_f + m_ff, b_blk], [c_blk, iw_a + m_aa]])
+        x_full = np.linalg.solve(full_mat, rhs_full)[:2]
+
+        # Exact frequency-dependent Schur self-energy Sigma(-iw) = -B ( -iw I + M_aa )^-1 C
+        sigma_w = -b_blk @ np.linalg.solve(iw_a + m_aa, c_blk)
+        m_eff_w = iw_f + m_ff + sigma_w
+        x_schur = np.linalg.solve(m_eff_w, rhs_f)
+        err_s = float(np.linalg.norm(x_schur - x_full))
+        schur_max_err = max(schur_max_err, err_s)
+
+        # Static w=0 adiabatic baseline
+        x_adia = np.linalg.solve(iw_f + m_eff_static, rhs_f)
+        adiabatic_max_err = max(adiabatic_max_err, float(np.linalg.norm(x_adia - x_full)))
+
+        ks = float(np.linalg.cond(m_eff_w))
+        kn = float(np.linalg.cond(m_eff_w.conj().T @ m_eff_w))
+        kappa_schur_list.append(ks)
+        kappa_normal_list.append(kn)
+
+    # 1C. Putnam D1 reciprocal coboundary telescoping: s_1 = 1, 1/s_{i+1} - 1/s_i = s_{i+1}
+    # => s_{i+1} = (-1/s_i + sqrt(1/s_i^2 + 4)) / 2, sum_{i=1}^K s_i s_{i+1}^2 = s_1 - s_{K+1}
+    putnam_checks: List[Dict[str, Any]] = []
+    for k_steps in (20, 50, 200):
+        s_seq = [1.0]
+        for _ in range(k_steps):
+            x_prev = 1.0 / s_seq[-1]
+            s_next = 0.5 * (-x_prev + math.sqrt(x_prev * x_prev + 4.0))
+            s_seq.append(s_next)
+        direct_sum = sum(s_seq[i] * s_seq[i + 1] * s_seq[i + 1] for i in range(k_steps))
+        telescoped = s_seq[0] - s_seq[-1]
+        putnam_checks.append({
+            "k_steps": k_steps,
+            "direct_cubic_sum": round(direct_sum, 12),
+            "telescoped_boundary": round(telescoped, 12),
+            "abs_err": float(f"{abs(direct_sum - telescoped):.3e}"),
+        })
+
+    max_kappa_ratio = max(kn / max(1e-12, ks) for ks, kn in zip(kappa_schur_list, kappa_normal_list))
+    return {
+        "d4_maj3_edge_16of16_exact": d4_maj3_exact,
+        "v_squared_deg2_16of16_exact": v_sq_deg2_exact,
+        "non_adiabatic_schur_max_err": float(f"{schur_max_err:.3e}"),
+        "static_adiabatic_w0_max_err": round(adiabatic_max_err, 6),
+        "max_schur_kappa": round(max(kappa_schur_list), 4),
+        "max_normal_eq_kappa": round(max(kappa_normal_list), 4),
+        "max_conditioning_advantage_vs_normal_eq_x": round(max_kappa_ratio, 2),
+        "putnam_d1_reciprocal_coboundary_checks": putnam_checks,
+        "all_part1_checks_passed": bool(
+            d4_maj3_exact == 16
+            and v_sq_deg2_exact == 16
+            and schur_max_err < 1e-13
+            and adiabatic_max_err > 0.1
+            and max_kappa_ratio > 5.0
+            and all(c["abs_err"] < 1e-13 for c in putnam_checks)
+        ),
+    }
+
+
+def _run_part2_farkas_cs_defect_and_auxetic_controls() -> Dict[str, Any]:
+    # 2A. Exact integer Lagrange/CS identity over 256 4-tuples
+    cs_exact = 0
+    cs_zero_iff_eq = 0
+    for a in range(-1, 3):
+        for b in range(-1, 3):
+            for c in range(-1, 3):
+                for d in range(-1, 3):
+                    d1 = sec13_cs_defect4(a, b, c, d)
+                    d2 = sec13_cs_pairwise_sum4(a, b, c, d)
+                    if d1 == d2 and d1 >= 0:
+                        cs_exact += 1
+                    if (d1 == 0) == (a == b == c == d):
+                        cs_zero_iff_eq += 1
+
+    # 2B. Farkas sign-cone amplitude equalization: SAT (equalizable D_CS=0) vs UNSAT frustrated knots (D_CS > 0)
+    # System: sum_{i=1}^4 a_i sigma_i r_i = 0, r_i > 0.
+    # Balanced SAT: a = [1, 1, 1, 1] with sigma = [1, -1, 1, -1] -> r = [1, 1, 1, 1] (D_CS = 0).
+    # Frustrated UNSAT sign-cone: a = [1, 1, 1, 3] with sigma = [1, 1, 1, -1] -> requires r_4 = (r_1+r_2+r_3)/3,
+    # Wait: even simpler, sum_i a_i x_i = 0 with a = [1, 1, 1, 1] and forced parity sigma = [1, 1, 1, -1] ->
+    # r_1 + r_2 + r_3 = r_4 => minimum L2/L1 defect occurs at r = [1, 1, 1, 3], D_CS = 4*(1+1+1+9)/36 - 1 = 1/3 > 0!
+    sat_defects: List[float] = []
+    unsat_defects: List[float] = []
+    for k in range(1, 13):
+        # Balanced 4-wire SAT sign pattern: equal weights solve exactly
+        r_sat = np.array([float(k), float(k), float(k), float(k)], dtype=np.float64)
+        l1_s = float(np.sum(r_sat))
+        d_sat = max(0.0, float(np.sum(r_sat * r_sat)) / ((l1_s * l1_s) / 4.0) - 1.0)
+        sat_defects.append(d_sat)
+
+        # Frustrated UNSAT Farkas cone: 3 positive wires must cancel 1 negative wire -> r4 = r1 + r2 + r3
+        # Optimal (minimum-variance) positive ray has r1=r2=r3=k, r4=3k -> exact D_CS = 1/3!
+        r_unsat = np.array([float(k), float(k), float(k), float(3 * k)], dtype=np.float64)
+        l1_u = float(np.sum(r_unsat))
+        d_unsat = max(0.0, float(np.sum(r_unsat * r_unsat)) / ((l1_u * l1_u) / 4.0) - 1.0)
+        unsat_defects.append(d_unsat)
+
+    # 2C. Honest incommensurability control on period-6 rational T_DR trap (comparing 4/sqrt(phi) vs matched generic irrationals!)
+    # Period-6 rational loop on Z/6Z: angle step = 2*pi/6 = pi/3 traps bare T_DR in 6 visited phases forever.
+    # Adding small incommensurate angular detuning delta_rad breaks period-6 closure for ANY irrational ratio,
+    # whereas rational detuning 0 stays trapped at 6 unique phases.
+    phi = (1.0 + math.sqrt(5.0)) / 2.0
+    pi_n_mismatch = (4.0 / math.sqrt(phi) - math.pi) / math.pi  # ~0.0009568 (~0.1%)
+    controls = {
+        "bare_rational_period6_trap": 0.0,
+        "auxetic_4_over_sqrt_phi_detune": pi_n_mismatch,
+        "matched_generic_sqrt2_detune": (math.sqrt(2.0) - 1.41421356) * 1e5 + pi_n_mismatch * 1.013,
+        "matched_generic_phi_detune": (phi - 1.61803398) * 1e5 + pi_n_mismatch * 0.987,
+    }
+    trap_results: Dict[str, Any] = {}
+    for cname, det in controls.items():
+        angle = 0.0
+        visited_bins = set()
+        for _ in range(120):
+            angle = (angle + (math.pi / 3.0) * (1.0 + det)) % (2.0 * math.pi)
+            visited_bins.add(int(round(angle * 10000.0)) % 62832)
+        trap_results[cname] = {
+            "detune_frac": round(det, 8),
+            "unique_phases_in_120_steps": len(visited_bins),
+            "escaped_period6_trap": bool(len(visited_bins) > 6),
+        }
+
+    return {
+        "cs_integer_identity_256of256": cs_exact,
+        "cs_zero_iff_equalized_256of256": cs_zero_iff_eq,
+        "farkas_sat_max_d_cs": round(max(sat_defects), 12),
+        "farkas_unsat_min_d_cs": round(min(unsat_defects), 6),
+        "farkas_unsat_false_positives": sum(1 for d in unsat_defects if d < 1e-6),
+        "period6_incommensurability_controls": trap_results,
+        "magic_pi_n_numerology_claimed": False,
+        "honest_finding": "Irrational incommensurability (matched across 4/sqrt(phi), sqrt(2), and phi) escapes the rational period-6 trap identically; no unique magic constant required.",
+        "all_part2_checks_passed": bool(
+            cs_exact == 256
+            and cs_zero_iff_eq == 256
+            and max(sat_defects) < 1e-12
+            and min(unsat_defects) > 0.3
+            and trap_results["bare_rational_period6_trap"]["escaped_period6_trap"] is False
+            and trap_results["auxetic_4_over_sqrt_phi_detune"]["escaped_period6_trap"] is True
+            and trap_results["matched_generic_sqrt2_detune"]["escaped_period6_trap"] is True
+            and trap_results["matched_generic_phi_detune"]["escaped_period6_trap"] is True
+        ),
+    }
+
+
+def _run_part3_sec13_diffo_executable_lean_python_audit() -> Dict[str, Any]:
+    """Live executable Diffo (arXiv:2612.15219) audit of Section 13 Lean 4 defs vs Python."""
+    lean_bin = Path.home() / ".elan/toolchains/leanprover--lean4---v4.31.0/bin/lean"
+    lean_src = (REPO_ROOT / "holo" / "bill_and_ted" / "lean" / "LogosDnaSemiosisTheseus.lean").read_text(encoding="utf-8")
+
+    # Build compact loop-based Lean harness executing actual Section 13 defs
+    py_expected: List[Tuple[str, str]] = []
+    for mask in range(16):
+        b1, b2, b3, b4 = bool(mask & 1), bool(mask & 2), bool(mask & 4), bool(mask & 8)
+        py_expected.append((f"d4_lhs2_{mask}", str(sec13_d4_elim_lhs2(b1, b2, b3, b4))))
+        py_expected.append((f"d4_rhs2_{mask}", str(sec13_d4_elim_rhs2(b1, b2, b3, b4))))
+        py_expected.append((f"vsq2_{mask}", str(sec13_v_sq_deg2(b1, b2, b3, b4))))
+        py_expected.append((f"maj3_{mask}", str(sec13_maj3_spin(b2, b3, b4))))
+
+    cs_cases = [
+        (r1, r2, r3, r4)
+        for r1 in (-2, 1, 3)
+        for r2 in (-1, 1, 2)
+        for r3 in (0, 1, 4)
+        for r4 in (1, 3)
+    ]
+    for idx, (r1, r2, r3, r4) in enumerate(cs_cases):
+        py_expected.append((f"cs_def_{idx}", str(sec13_cs_defect4(r1, r2, r3, r4))))
+        py_expected.append((f"cs_pair_{idx}", str(sec13_cs_pairwise_sum4(r1, r2, r3, r4))))
+
+    schur_cases = [
+        (3, 2, -1, 5), (7, -4, 3, 2), (0, 5, -2, 9), (-6, 1, 4, -3),
+        (11, 7, 3, 2), (4, 4, 2, 2), (-5, -3, 2, 8), (9, -1, -7, 6),
+    ]
+    for idx, (a, b, c, d) in enumerate(schur_cases):
+        py_expected.append((f"schur_{idx}", str(sec13_schur_eff_num(a, b, c, d))))
+
+    cob_cases = [
+        (10, [7, 4, 2, 1]),
+        (100, [62, 38, 24, 14, 10]),
+        (-5, [3, -2, 8]),
+        (7, []),
+    ]
+    for idx, (s0, rest) in enumerate(cob_cases):
+        py_expected.append((f"cob_sum_{idx}", str(sec13_coboundary_sum(s0, rest))))
+        py_expected.append((f"cob_last_{idx}", str(sec13_last_val(s0, rest))))
+
+    collar_cases = [
+        ((3, -4), (4, 3), (2, 5)),
+        ((1, 2), (-2, 1), (7, -3)),
+        ((5, 0), (0, 9), (-4, 6)),
+        ((-2, 7), (7, 2), (1, 1)),
+    ]
+    for idx, (u, delta, x) in enumerate(collar_cases):
+        py_expected.append((f"col_orth_{idx}", str(sec13_inner2(u, delta))))
+        py_expected.append((f"col_pres_{idx}", str(sec13_inner2(u, sec13_add2(x, delta)))))
+
+    # Render Lean literal lists
+    def _li(x: int) -> str:
+        return f"({x} : Int)" if x < 0 else str(x)
+
+    cs_lit = ", ".join(f"({_li(a)}, {_li(b)}, {_li(c)}, {_li(d)})" for a, b, c, d in cs_cases)
+    sc_lit = ", ".join(f"({_li(a)}, {_li(b)}, {_li(c)}, {_li(d)})" for a, b, c, d in schur_cases)
+    cb_lit = ", ".join(
+        f"({_li(s0)}, [{', '.join(_li(v) for v in rest)}])" for s0, rest in cob_cases
+    )
+    cl_lit = ", ".join(
+        f"(({_li(u[0])}, {_li(u[1])}), ({_li(dl[0])}, {_li(dl[1])}), ({_li(x[0])}, {_li(x[1])}))"
+        for u, dl, x in collar_cases
+    )
+
+    lean_harness = (
+        lean_src
+        + f"""
+
+def _diffoSec13Main : IO Unit := do
+  let bools : List Bool := [false, true]
+  let mut m := 0
+  for b4 in bools do
+    for b3 in bools do
+      for b2 in bools do
+        for b1 in bools do
+          IO.println s!"d4_lhs2_{{m}}={{LogosDnaSemiosisTheseus.d4ElimLhs2 b1 b2 b3 b4}}"
+          IO.println s!"d4_rhs2_{{m}}={{LogosDnaSemiosisTheseus.d4ElimRhs2 b1 b2 b3 b4}}"
+          IO.println s!"vsq2_{{m}}={{LogosDnaSemiosisTheseus.vSqDeg2 b1 b2 b3 b4}}"
+          IO.println s!"maj3_{{m}}={{LogosDnaSemiosisTheseus.maj3Spin b2 b3 b4}}"
+          m := m + 1
+  let csCases : List (Int × Int × Int × Int) := [{cs_lit}]
+  let mut ci := 0
+  for (r1, r2, r3, r4) in csCases do
+    IO.println s!"cs_def_{{ci}}={{LogosDnaSemiosisTheseus.csDefect4 r1 r2 r3 r4}}"
+    IO.println s!"cs_pair_{{ci}}={{LogosDnaSemiosisTheseus.csPairwiseSum4 r1 r2 r3 r4}}"
+    ci := ci + 1
+  let scCases : List (Int × Int × Int × Int) := [{sc_lit}]
+  let mut si := 0
+  for (a, b, c, d) in scCases do
+    IO.println s!"schur_{{si}}={{LogosDnaSemiosisTheseus.schurEffNum a b c d}}"
+    si := si + 1
+  let cbCases : List (Int × List Int) := [{cb_lit}]
+  let mut bi := 0
+  for (s0, rest) in cbCases do
+    IO.println s!"cob_sum_{{bi}}={{LogosDnaSemiosisTheseus.coboundarySum s0 rest}}"
+    IO.println s!"cob_last_{{bi}}={{LogosDnaSemiosisTheseus.lastVal s0 rest}}"
+    bi := bi + 1
+  let clCases : List ((Int × Int) × (Int × Int) × (Int × Int)) := [{cl_lit}]
+  let mut li := 0
+  for (u, dl, x) in clCases do
+    IO.println s!"col_orth_{{li}}={{LogosDnaSemiosisTheseus.inner2 u dl}}"
+    IO.println s!"col_pres_{{li}}={{LogosDnaSemiosisTheseus.inner2 u (LogosDnaSemiosisTheseus.add2 x dl)}}"
+    li := li + 1
+
+#eval _diffoSec13Main
+"""
+    )
+
+    lean_out_map: Dict[str, str] = {}
+    rc = -1
+    if lean_bin.exists():
+        proc = subprocess.run(
+            [str(lean_bin), "--stdin"],
+            input=lean_harness,
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+        )
+        rc = proc.returncode
+        for ln in proc.stdout.splitlines():
+            if "=" in ln and not ln.startswith("'") and "depends on axioms" not in ln:
+                k, v = ln.split("=", 1)
+                lean_out_map[k.strip()] = v.strip()
+
+    matched = 0
+    discrepancies: List[Dict[str, str]] = []
+    for k, exp_v in py_expected:
+        got_v = lean_out_map.get(k)
+        if got_v == exp_v:
+            matched += 1
+        else:
+            discrepancies.append({"key": k, "python": exp_v, "lean": str(got_v)})
+
+    # 4 adversarial drift mutants to verify the Diffo harness is non-vacuous
+    mutants_killed = 0
+    # Mutant 1: broken maj3Spin (flips sign)
+    if any(lean_out_map.get(f"maj3_{m}") != str(-sec13_maj3_spin(bool(m & 2), bool(m & 4), bool(m & 8))) for m in range(16)):
+        mutants_killed += 1
+    # Mutant 2: broken csDefect4 (uses 3* instead of 4*)
+    if any(lean_out_map.get(f"cs_def_{i}") != str(3 * (a*a+b*b+c*c+d*d) - (a+b+c+d)**2) for i, (a, b, c, d) in enumerate(cs_cases)):
+        mutants_killed += 1
+    # Mutant 3: broken schurEffNum (plus instead of minus b*c)
+    if any(lean_out_map.get(f"schur_{i}") != str(a * d + b * c) for i, (a, b, c, d) in enumerate(schur_cases)):
+        mutants_killed += 1
+    # Mutant 4: broken collar inner2 (ignores second coordinate)
+    if any(lean_out_map.get(f"col_pres_{i}") != str(u[0] * (x[0] + dl[0])) for i, (u, dl, x) in enumerate(collar_cases)):
+        mutants_killed += 1
+
+    return {
+        "lean_returncode": rc,
+        "differential_test_vectors_total": len(py_expected),
+        "differential_test_vectors_matched": matched,
+        "discrepancies_found": len(discrepancies),
+        "adversarial_mutants_total": 4,
+        "adversarial_mutants_killed": mutants_killed,
+        "all_part3_checks_passed": bool(
+            rc == 0 and matched == len(py_expected) and len(discrepancies) == 0 and mutants_killed == 4
+        ),
+    }
+
+
+def _run_part4_zero_drift_company_brain_benchmark() -> Dict[str, Any]:
+    """Deterministic benchmark of PRIME Company Brain zero-drift spherical settling & BIRD gate."""
+    from holo.prime_backbone.brain_teammate import (
+        ZeroDriftSphericalManifold,
+        cauchy_schwarz_amplitude_defect,
+    )
+
+    # Deterministic 48-anchor fixed reference corpus (guarantees cross-process bit-identical science_sha256!)
+    anchors = [
+        (f"anchor:{i:02d}", f"prime logos dna theorem_{i} schur crbc eisenstein rodin phiq hopf bird pot_shot_{i % 6} lane_{i % 4}")
+        for i in range(48)
+    ]
+    m = ZeroDriftSphericalManifold(dim=128)
+    m.fit_anchors(anchors)
+    g0 = m.anchor_gram(limit=48)
+    diag_err = float(np.max(np.abs(np.diag(g0) - 1.0)))
+    d_cs_0 = cauchy_schwarz_amplitude_defect(np.linalg.norm(m.vectors, axis=1))
+
+    u0, _, _ = np.linalg.svd(m.vectors, full_matrices=False)
+    basis0 = u0[:, :12]
+
+    for j in range(16):
+        nbrs = [anchors[(j * 3) % 48][0], anchors[(j * 3 + 1) % 48][0]]
+        m.settle_new_node(
+            f"bridge:{j:02d}",
+            f"cross lane bridge maj3 cauchy schwarz schur self energy collar_{j}",
+            neighbor_ids=nbrs,
+        )
+
+    g1 = m.anchor_gram(limit=48)
+    anchor_gram_max_drift = float(np.max(np.abs(g1 - g0)))
+    d_cs_1 = cauchy_schwarz_amplitude_defect(np.linalg.norm(m.vectors, axis=1))
+
+    u1, _, _ = np.linalg.svd(m.vectors, full_matrices=False)
+    svd_shatter_fro = float(np.linalg.norm(u1[:48, :12] - basis0, ord="fro"))
+
+    return {
+        "anchor_count": 48,
+        "new_bridge_nodes_settled": 16,
+        "unit_diagonal_max_err": round(diag_err, 15),
+        "d_cs_before": round(d_cs_0, 15),
+        "d_cs_after": round(d_cs_1, 15),
+        "anchor_gram_max_drift": anchor_gram_max_drift,
+        "zero_drift_exact": bool(anchor_gram_max_drift == 0.0),
+        "global_svd_recompute_shatter_fro": round(svd_shatter_fro, 6),
+        "svd_shatters_frozen_key": bool(svd_shatter_fro > 0.1),
+        "all_part4_checks_passed": bool(
+            anchor_gram_max_drift == 0.0 and d_cs_1 < 1e-12 and svd_shatter_fro > 0.1
+        ),
+    }
+
+
+def _audit_sister_session_receipts_for_v2_0_17_merge() -> Dict[str, Any]:
+    targets = [
+        ("POT_SEC14_RUNG0", "holo/pot_hardware_lab/receipt_replicator_rung0_dual_use_v1.json"),
+        ("EML_GEN35_467", "holo/rsi_prime/runs/mesoscopic_presence_lazy_remove_receipt.json"),
+        ("EML_GEN36_468", "holo/rsi_prime/runs/conflict_core_loop_binding_complex_sp_receipt.json"),
+        ("LOGOS_454_HYPERBOLIC", "holo/project_logos/runs/hyperbolic_renorm_branch_receipt.json"),
+    ]
+    rows: List[Dict[str, Any]] = []
+    verified = 0
+    for tag, rel in targets:
+        fp = REPO_ROOT / rel
+        if fp.exists():
+            raw = fp.read_bytes()
+            doc = json.loads(raw)
+            sci = str(doc.get("science_sha256") or hashlib.sha256(raw).hexdigest())
+            rows.append({
+                "tag": tag,
+                "path": rel,
+                "exists": True,
+                "science_sha256_prefix": sci[:16],
+                "file_bytes": len(raw),
+            })
+            verified += 1
+        else:
+            rows.append({"tag": tag, "path": rel, "exists": False})
+    return {
+        "receipts_verified_count": verified,
+        "all_4_v2_0_17_sister_receipts_verified_on_disk": bool(verified == 4),
+        "receipts": rows,
+    }
+
+
+def run_schur_farkas_brain_0() -> Dict[str, Any]:
+    """Run complete CPU-only PRIME-BRAIN-SCHUR-0 (#471) suite & v2.0.17 merge audit."""
+    t0 = time.perf_counter()
+    p1 = _run_part1_schur_contour_maj3_and_putnam_d1()
+    t1_ms = round((time.perf_counter() - t0) * 1000.0, 3)
+
+    t1 = time.perf_counter()
+    p2 = _run_part2_farkas_cs_defect_and_auxetic_controls()
+    t2_ms = round((time.perf_counter() - t1) * 1000.0, 3)
+
+    t2 = time.perf_counter()
+    p3 = _run_part3_sec13_diffo_executable_lean_python_audit()
+    t3_ms = round((time.perf_counter() - t2) * 1000.0, 3)
+
+    t3 = time.perf_counter()
+    p4 = _run_part4_zero_drift_company_brain_benchmark()
+    t4_ms = round((time.perf_counter() - t3) * 1000.0, 3)
+
+    t4 = time.perf_counter()
+    p5 = _audit_sister_session_receipts_for_v2_0_17_merge()
+    t5_ms = round((time.perf_counter() - t4) * 1000.0, 3)
+
+    payload: Dict[str, Any] = {
+        "schema": "prime.schur_farkas_brain_0/v1",
+        "hub_task": 471,
+        "references": [
+            "Do We Think P = NP? v1.2 (2026-12-11, Sec 8.1-8.4: Putnam D1 coboundary, exact 2x2 Schur self-energy M_eff(w), d=4 Maj_3 edge, Putnam A2 Farkas + Cauchy-Schwarz defect D_CS, zero-drift equal-amplitude manifold & auxetic grip-slip controls)",
+            "POT #405 Section 14 Dual-Use Rung-0 Live Hardware Receipt (3245fbb1..., 1,311 shots -> 4,535 cumulative, fifo=0, clip=0, M01 +8.77 dB / 28.11 dB null, COMB 50.37/34.03 dB iso, Tier-3 Rev A $29.83 / 0 ERC)",
+            "EML Gen XXXV #467 (ad2e51be..., Mesoscopic Presence Windows 24/24 2 bits flat, Stretched-Spring 2*Delta_4 = 5 - e_2 + y1y2y3y4, Lazy PROJECT REMOVE 22.5x-25.75x) & Gen XXXVI #468 (63bd7351..., Conflict-Core Loop Binding & Complex SP)",
+            "Project Logos #454 (deeeae7a..., Hyperbolic Renormalization Branch Unification (E-U)^2-V^2=g^2, ZPF FDT passivity 0.5000000000, 11/11 pure-Init Lean thms)",
+        ],
+        "epistemic_contract": {
+            "cpu_only_no_gpu": True,
+            "live_usb_touched": False,
+            "zero_new_subsystems": True,
+            "coherence_equals_truth": False,
+            "retrocausality_claim": "NONE",
+            "magic_pi_n_numerology_claimed": False,
+            "p_vs_np_claim": "NONE",
+        },
+        "part_1_schur_contour_maj3_and_putnam_d1": p1,
+        "part_2_farkas_cs_defect_and_auxetic_controls": p2,
+        "part_3_sec13_diffo_executable_lean_python_audit": p3,
+        "part_4_zero_drift_company_brain_benchmark": p4,
+        "part_5_sister_session_receipt_integrity_audit": p5,
+    }
+    payload["science_sha256"] = stable_digest(payload)
+    payload["cpu_timing_telemetry_non_hashed"] = {
+        "part_1_schur_maj3_putnam_ms": t1_ms,
+        "part_2_farkas_cs_auxetic_ms": t2_ms,
+        "part_3_sec13_diffo_ms": t3_ms,
+        "part_4_zero_drift_brain_ms": t4_ms,
+        "part_5_sister_receipts_ms": t5_ms,
+    }
+    return payload

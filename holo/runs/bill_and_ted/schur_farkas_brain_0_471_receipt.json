@@ -1,0 +1,154 @@
+{
+  "cpu_timing_telemetry_non_hashed": {
+    "part_1_schur_maj3_putnam_ms": 0.508,
+    "part_2_farkas_cs_auxetic_ms": 0.429,
+    "part_3_sec13_diffo_ms": 4380.812,
+    "part_4_zero_drift_brain_ms": 97.376,
+    "part_5_sister_receipts_ms": 1.164
+  },
+  "dual_run_bit_identical": true,
+  "epistemic_contract": {
+    "coherence_equals_truth": false,
+    "cpu_only_no_gpu": true,
+    "live_usb_touched": false,
+    "magic_pi_n_numerology_claimed": false,
+    "p_vs_np_claim": "NONE",
+    "retrocausality_claim": "NONE",
+    "zero_new_subsystems": true
+  },
+  "hub_task": 471,
+  "lean_audit": {
+    "lean_file": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+    "returncode": 0,
+    "theorem_count_checked": 67,
+    "verified": true,
+    "zero_classical_choice": true,
+    "zero_sorry": true,
+    "zero_stderr_warnings": true
+  },
+  "part_1_schur_contour_maj3_and_putnam_d1": {
+    "all_part1_checks_passed": true,
+    "d4_maj3_edge_16of16_exact": 16,
+    "max_conditioning_advantage_vs_normal_eq_x": 12.19,
+    "max_normal_eq_kappa": 148.5398,
+    "max_schur_kappa": 12.1877,
+    "non_adiabatic_schur_max_err": 6.378e-16,
+    "putnam_d1_reciprocal_coboundary_checks": [
+      {
+        "abs_err": 6.661e-16,
+        "direct_cubic_sum": 0.840564585807,
+        "k_steps": 20,
+        "telescoped_boundary": 0.840564585807
+      },
+      {
+        "abs_err": 1.11e-15,
+        "direct_cubic_sum": 0.899436555161,
+        "k_steps": 50,
+        "telescoped_boundary": 0.899436555161
+      },
+      {
+        "abs_err": 3.442e-15,
+        "direct_cubic_sum": 0.949886361146,
+        "k_steps": 200,
+        "telescoped_boundary": 0.949886361146
+      }
+    ],
+    "static_adiabatic_w0_max_err": 1.177677,
+    "v_squared_deg2_16of16_exact": 16
+  },
+  "part_2_farkas_cs_defect_and_auxetic_controls": {
+    "all_part2_checks_passed": true,
+    "cs_integer_identity_256of256": 256,
+    "cs_zero_iff_equalized_256of256": 256,
+    "farkas_sat_max_d_cs": 0.0,
+    "farkas_unsat_false_positives": 0,
+    "farkas_unsat_min_d_cs": 0.333333,
+    "honest_finding": "Irrational incommensurability (matched across 4/sqrt(phi), sqrt(2), and phi) escapes the rational period-6 trap identically; no unique magic constant required.",
+    "magic_pi_n_numerology_claimed": false,
+    "period6_incommensurability_controls": {
+      "auxetic_4_over_sqrt_phi_detune": {
+        "detune_frac": 0.00095902,
+        "escaped_period6_trap": true,
+        "unique_phases_in_120_steps": 120
+      },
+      "bare_rational_period6_trap": {
+        "detune_frac": 0.0,
+        "escaped_period6_trap": false,
+        "unique_phases_in_120_steps": 6
+      },
+      "matched_generic_phi_detune": {
+        "detune_frac": 0.00182154,
+        "escaped_period6_trap": true,
+        "unique_phases_in_120_steps": 120
+      },
+      "matched_generic_sqrt2_detune": {
+        "detune_frac": 0.0012088,
+        "escaped_period6_trap": true,
+        "unique_phases_in_120_steps": 120
+      }
+    }
+  },
+  "part_3_sec13_diffo_executable_lean_python_audit": {
+    "adversarial_mutants_killed": 4,
+    "adversarial_mutants_total": 4,
+    "all_part3_checks_passed": true,
+    "differential_test_vectors_matched": 196,
+    "differential_test_vectors_total": 196,
+    "discrepancies_found": 0,
+    "lean_returncode": 0
+  },
+  "part_4_zero_drift_company_brain_benchmark": {
+    "all_part4_checks_passed": true,
+    "anchor_count": 48,
+    "anchor_gram_max_drift": 0.0,
+    "d_cs_after": 0.0,
+    "d_cs_before": 0.0,
+    "global_svd_recompute_shatter_fro": 4.914008,
+    "new_bridge_nodes_settled": 16,
+    "svd_shatters_frozen_key": true,
+    "unit_diagonal_max_err": 0.0,
+    "zero_drift_exact": true
+  },
+  "part_5_sister_session_receipt_integrity_audit": {
+    "all_4_v2_0_17_sister_receipts_verified_on_disk": true,
+    "receipts": [
+      {
+        "exists": true,
+        "file_bytes": 58315,
+        "path": "holo/pot_hardware_lab/receipt_replicator_rung0_dual_use_v1.json",
+        "science_sha256_prefix": "3245fbb1ab3a6558",
+        "tag": "POT_SEC14_RUNG0"
+      },
+      {
+        "exists": true,
+        "file_bytes": 12437,
+        "path": "holo/rsi_prime/runs/mesoscopic_presence_lazy_remove_receipt.json",
+        "science_sha256_prefix": "ad2e51beb5f3779e",
+        "tag": "EML_GEN35_467"
+      },
+      {
+        "exists": true,
+        "file_bytes": 12700,
+        "path": "holo/rsi_prime/runs/conflict_core_loop_binding_complex_sp_receipt.json",
+        "science_sha256_prefix": "63bd735160fee29c",
+        "tag": "EML_GEN36_468"
+      },
+      {
+        "exists": true,
+        "file_bytes": 32432,
+        "path": "holo/project_logos/runs/hyperbolic_renorm_branch_receipt.json",
+        "science_sha256_prefix": "deeeae7adc51e501",
+        "tag": "LOGOS_454_HYPERBOLIC"
+      }
+    ],
+    "receipts_verified_count": 4
+  },
+  "references": [
+    "Do We Think P = NP? v1.2 (2026-12-11, Sec 8.1-8.4: Putnam D1 coboundary, exact 2x2 Schur self-energy M_eff(w), d=4 Maj_3 edge, Putnam A2 Farkas + Cauchy-Schwarz defect D_CS, zero-drift equal-amplitude manifold & auxetic grip-slip controls)",
+    "POT #405 Section 14 Dual-Use Rung-0 Live Hardware Receipt (3245fbb1..., 1,311 shots -> 4,535 cumulative, fifo=0, clip=0, M01 +8.77 dB / 28.11 dB null, COMB 50.37/34.03 dB iso, Tier-3 Rev A $29.83 / 0 ERC)",
+    "EML Gen XXXV #467 (ad2e51be..., Mesoscopic Presence Windows 24/24 2 bits flat, Stretched-Spring 2*Delta_4 = 5 - e_2 + y1y2y3y4, Lazy PROJECT REMOVE 22.5x-25.75x) & Gen XXXVI #468 (63bd7351..., Conflict-Core Loop Binding & Complex SP)",
+    "Project Logos #454 (deeeae7a..., Hyperbolic Renormalization Branch Unification (E-U)^2-V^2=g^2, ZPF FDT passivity 0.5000000000, 11/11 pure-Init Lean thms)"
+  ],
+  "schema": "prime.schur_farkas_brain_0/v1",
+  "science_sha256": "9b5df850d79a6d87cf79599e7773387cc28f49773b40f4b000af0a787e60b880"
+}
