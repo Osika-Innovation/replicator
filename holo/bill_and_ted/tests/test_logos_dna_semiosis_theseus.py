@@ -11,6 +11,7 @@ from holo.bill_and_ted.logos_dna_engine import (
     LogosGene,
     SubstrateIntertwiner,
     exact_rational_nullspace,
+    run_composed_dna_0,
     run_depth_law_0,
     run_hankel_atlas_0,
     run_invariant_dna_0,
@@ -21,6 +22,7 @@ from holo.bill_and_ted.logos_dna_engine import (
     run_semiosis_0,
 )
 from holo.bill_and_ted.logos_dna_lab import (
+    COMPOSED_RECEIPT_PATH,
     DEPTH_RECEIPT_PATH,
     HANKEL_RECEIPT_PATH,
     INVARIANT_RECEIPT_PATH,
@@ -38,7 +40,7 @@ def test_lean_dna_module_zero_sorry_zero_classical() -> None:
     audit = _check_lean_module()
     assert audit["verified"] is True
     assert audit["returncode"] == 0
-    assert audit["theorem_count_checked"] == 42
+    assert audit["theorem_count_checked"] == 47
     assert audit["zero_sorry"] is True
     assert audit["zero_classical_choice"] is True
     assert audit["zero_stderr_warnings"] is True
@@ -519,3 +521,55 @@ def test_meta_type_dna_0_6type_reasoning_and_progress_audit() -> None:
     assert rows[-1]["multiplicative_halving_steps_k_le_n"] == 20
     assert rows[-1]["step_horizon_reduction_x"] > 50_000.0
     assert len(p3["three_complexity_regimes"]) == 3
+
+
+def test_composed_dna_0_hybrid_languages_and_safe_elimination() -> None:
+    assert COMPOSED_RECEIPT_PATH.exists()
+    saved = json.loads(COMPOSED_RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_composed_dna_0()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+    assert saved["lean_audit"]["theorem_count_checked"] == 47
+    assert saved["lean_audit"]["zero_sorry"] is True
+    assert saved["lean_audit"]["zero_classical_choice"] is True
+    assert saved["epistemic_contract"]["p_vs_np_claim"] == "NONE"
+
+    # Part 1: Blind composition of 3 unseen hybrid mathematical languages + PRNG abstain
+    p1 = live["part_1_blind_composition_of_unseen_hybrid_languages"]
+    assert p1["all_3_hybrids_defeat_all_single_types_and_generalize_100pct"] is True
+    assert p1["hybrid_1_dyck2_coupled_parity"]["composed_gene_unseen_large_acc"] == 1.0
+    assert p1["hybrid_2_oxigen_modular_feistel"]["composed_gene_unseen_large_acc"] == 1.0
+    assert p1["hybrid_3_rotated_e8_spinor_coset_channel"]["composed_gene_unseen_acc"] == 1.0
+    assert p1["hybrid_3_rotated_e8_spinor_coset_channel"]["blind_hidden_axis_recovery_err_vs_secret_Q"] < 1e-12
+    assert p1["negative_control_prng_hybrid"]["verdict"] == "TIER_B_ABSTAIN"
+    assert p1["negative_control_prng_hybrid"]["spurious_composed_genes"] == 0
+
+    # Part 2: Recursive safe variable elimination on mixed-algebra CSPs + honest negative controls
+    p2 = live["part_2_recursive_safe_variable_elimination_mixed_algebra"]
+    assert p2["all_mixed_algebra_instances_verified_and_controls_honest"] is True
+    tbl = {r["instance"]: r for r in p2["mixed_algebra_scaling_table"]}
+    assert tbl["MIXED_CSP_n20_SAT"]["multiplicative_state_contraction_x"] == 262144.0
+    assert tbl["MIXED_CSP_n20_SAT"]["end_to_end_work_reduction_vs_bruteforce_x"] > 10_000.0
+    assert tbl["MIXED_CSP_n20_SAT"]["external_verified"] is True
+    miter = tbl["MIXED_DUAL_CHAIN_MITER_n20_UNSAT"]
+    assert miter["prime_status"] == "UNSAT"
+    assert miter["multiplicative_state_contraction_x"] == 262144.0
+    assert miter["costs_ops"]["total_end_to_end_ops"] < miter["dpll_baseline"]["constraint_checks"]
+    assert miter["gene_types_discovered"]["KEY_JOIN_FUNCTIONAL"] > 0
+    assert miter["gene_types_discovered"]["OPH_PROTECTED_COLLAR_REPAIR"] > 0
+
+    neg1 = p2["negative_control_1_unsafe_fantrap_blocked"]
+    assert neg1["naive_unguarded_1toN_elim_status"] == "FALSE_UNSAT_SOUNDNESS_BUG"
+    assert neg1["prime_certified_collar_guard_status"] == "SAT"
+    assert neg1["prime_unsafe_fantrap_candidates_blocked"] >= 1
+    assert neg1["prime_external_verified"] is True
+
+    neg2 = p2["negative_control_2_irreducible_critical_3sat_expander"]
+    assert neg2["prime_safe_eliminations_found"] == 0
+    assert neg2["prime_contraction_x"] == 1.0
+    assert neg2["prime_honest_abstain_to_exact_fallback"] is True
+    assert neg2["prime_status_matches_dpll"] is True
+
+    # Part 3: Verified sister-session receipt integrity on disk (EML #442 + POT #405 + Project Logos #438/#441)
+    p3 = live["part_3_sister_session_receipt_integrity_audit"]
+    assert p3["all_6_sister_receipts_verified_on_disk"] is True
