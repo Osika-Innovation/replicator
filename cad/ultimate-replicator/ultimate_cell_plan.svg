@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 700" font-family="Helvetica,Arial,sans-serif">
+<rect width="1040" height="700" fill="#fdfcf9"/>
+<text x="18" y="26" font-size="13" font-weight="700" fill="#8b261d">ULTIMATE WAVE-MATTER CELL · PLAN · CONCEPT, DERIVED</text>
+<polygon points="590.4,350.0 417.4,111.8 137.4,202.8 137.4,497.2 417.4,588.2" fill="#f3f7fa" stroke="#1a1815" stroke-width="2"/>
+<polygon points="542.6,202.8 262.6,111.8 89.6,350.0 262.6,588.2 542.6,497.2" fill="none" stroke="#1a1815" stroke-dasharray="4,4"/>
+<circle cx="340.0" cy="350.0" r="120.4" fill="#d8e3ee" stroke="#1c447c" stroke-width="3"/>
+<circle cx="340.0" cy="350.0" r="89.6" fill="none" stroke="#5a544a" stroke-width="2"/>
+<circle cx="340.0" cy="350.0" r="84.0" fill="none" stroke="#8b261d" stroke-width="2"/>
+<line x1="590.4" y1="350.0" x2="340.0" y2="350.0" stroke="#b7791f" stroke-dasharray="5,3"/>
+<circle cx="590.4" cy="350.0" r="9" fill="#b7791f"/>
+<line x1="417.4" y1="111.8" x2="340.0" y2="350.0" stroke="#b7791f" stroke-dasharray="5,3"/>
+<circle cx="417.4" cy="111.8" r="9" fill="#b7791f"/>
+<line x1="137.4" y1="202.8" x2="340.0" y2="350.0" stroke="#b7791f" stroke-dasharray="5,3"/>
+<circle cx="137.4" cy="202.8" r="9" fill="#b7791f"/>
+<line x1="137.4" y1="497.2" x2="340.0" y2="350.0" stroke="#b7791f" stroke-dasharray="5,3"/>
+<circle cx="137.4" cy="497.2" r="9" fill="#b7791f"/>
+<line x1="417.4" y1="588.2" x2="340.0" y2="350.0" stroke="#b7791f" stroke-dasharray="5,3"/>
+<circle cx="417.4" cy="588.2" r="9" fill="#b7791f"/>
+<line x1="542.6" y1="202.8" x2="437.4" y2="279.2" stroke="#1c6b6b" stroke-width="7" opacity=".6"/>
+<circle cx="542.6" cy="202.8" r="9" fill="#1c6b6b"/>
+<line x1="262.6" y1="111.8" x2="302.8" y2="235.5" stroke="#1c6b6b" stroke-width="7" opacity=".6"/>
+<circle cx="262.6" cy="111.8" r="9" fill="#1c6b6b"/>
+<line x1="89.6" y1="350.0" x2="219.6" y2="350.0" stroke="#1c6b6b" stroke-width="7" opacity=".6"/>
+<circle cx="89.6" cy="350.0" r="9" fill="#1c6b6b"/>
+<line x1="262.6" y1="588.2" x2="302.8" y2="464.5" stroke="#1c6b6b" stroke-width="7" opacity=".6"/>
+<circle cx="262.6" cy="588.2" r="9" fill="#1c6b6b"/>
+<line x1="542.6" y1="497.2" x2="437.4" y2="420.8" stroke="#1c6b6b" stroke-width="7" opacity=".6"/>
+<circle cx="542.6" cy="497.2" r="9" fill="#1c6b6b"/>
+<circle cx="449.2" cy="350.0" r="5" fill="#1a1815"/>
+<circle cx="251.7" cy="285.8" r="5" fill="#1a1815"/>
+<circle cx="373.7" cy="453.9" r="5" fill="#1a1815"/>
+<text x="700" y="80" font-size="11.5" fill="#1a1815">five rim ports (light) on the upper ring</text>
+<text x="700" y="99" font-size="11.5" fill="#1a1815">five side ports (sound) on the lower ring, 36 deg offset</text>
+<text x="700" y="118" font-size="11.5" fill="#1a1815">base port on the axis, under the vessel</text>
+<text x="700" y="137" font-size="11.5" fill="#1a1815">three guide rods, 66 mm clear of the side faces</text>
+<text x="700" y="156" font-size="11.5" fill="#1a1815">pedestal 50 mm clear of the wall</text>
+<text x="700" y="175" font-size="11.5" fill="#1a1815">object clears the opening by 212 mm</text></svg>

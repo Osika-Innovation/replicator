@@ -1,0 +1,22 @@
+{
+ "parts": {
+  "screen_struts": 30,
+  "screen_nodes": 12,
+  "panels": 20,
+  "port_pods": 12,
+  "written_object": 1,
+  "plinth": 1,
+  "thermal_dump": 1,
+  "portal_rings": 2,
+  "keeper": 4,
+  "loop_bus": 1,
+  "balance_feet": 3,
+  "supports": 5
+ },
+ "n_solids": 92,
+ "step": "/Users/alexanderosika/Documents/replicator/cad/ultimate-replicator/final_chamber.step",
+ "stl": "/Users/alexanderosika/Documents/replicator/cad/ultimate-replicator/final_chamber.stl",
+ "step_bytes": 817548,
+ "stl_bytes": 5321084,
+ "geometry_checks": "12/12 pass (final_chamber.py)"
+}

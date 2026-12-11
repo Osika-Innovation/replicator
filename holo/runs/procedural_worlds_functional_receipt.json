@@ -1,0 +1,399 @@
+{
+ "receipt": "procedural_worlds_functional",
+ "task": 92,
+ "insight": "INS-41",
+ "status": "SIMULATED (focal gain) / DERIVED (stiffness, clearance)",
+ "generated_utc": "2026-11-24T11:24:36+00:00",
+ "functions": {
+  "names": [
+   "focal_gain_up_db",
+   "focal_gain_down_db",
+   "log10_stiffness_xy",
+   "log10_stiffness_yx",
+   "clearance_mm"
+  ],
+  "focal": {
+   "operator": "he3_closed_chamber_r120_p12_ops.npz",
+   "tone_hz": 160000.0,
+   "foci_m": [
+    [
+     0.0,
+     0.0,
+     0.005
+    ],
+    [
+     0.0,
+     0.0,
+     -0.005
+    ]
+   ],
+   "drive": "12 ports at unit amplitude phased onto the focus",
+   "scatter": "first Born, one Rayleigh bead per voxel, free-space path voxel -> focus"
+  },
+  "stiffness": {
+   "element": "8-node hexahedron, nu 0.3, 1 mm",
+   "simp_power": 3.0,
+   "floor_log10": -7.0,
+   "unit": "log10(k / E in m)"
+  },
+  "clearance": "2 min max(d_a, d_b): DOVETAIL tail in its pocket, SPUR_GEAR against an identical mate at 2 r_pitch; program level"
+ },
+ "verifier_checks": {
+  "gradient_max_relative_error_vs_central_difference": 5.712286561018366e-07,
+  "cantilever_k_over_E_m": {
+   "voxel_fem": 6.117257489901242e-05,
+   "timoshenko": 5.689900426742532e-05,
+   "ratio": 1.0751080038501433
+  },
+  "dovetail_clearance_mm_for_argument_0_10_20_30": [
+   8.673617379884035e-16,
+   0.10000000000000062,
+   0.20000000000000037,
+   0.300000000000001
+  ],
+  "dovetail_clearance_expected_mm": [
+   0.0,
+   0.1,
+   0.2,
+   0.3
+  ]
+ },
+ "function_per_family": {
+  "sphere_cluster": {
+   "split": "seen",
+   "ms_per_object": 11.2,
+   "mean": {
+    "focal_gain_up_db": 1.982224571947985,
+    "focal_gain_down_db": 4.007177157440324,
+    "log10_stiffness_xy": -5.40938388891829,
+    "log10_stiffness_yx": -5.189768356495033,
+    "clearance_mm": null
+   },
+   "no_load_path_share": {
+    "xy": 0.3,
+    "yx": 0.225
+   }
+  },
+  "box_csg": {
+   "split": "seen",
+   "ms_per_object": 33.46,
+   "mean": {
+    "focal_gain_up_db": 6.078120287104475,
+    "focal_gain_down_db": 5.324534590154029,
+    "log10_stiffness_xy": -4.161485725347805,
+    "log10_stiffness_yx": -4.352799962861075,
+    "clearance_mm": null
+   },
+   "no_load_path_share": {
+    "xy": 0.075,
+    "yx": 0.1
+   }
+  },
+  "torus_ring": {
+   "split": "seen",
+   "ms_per_object": 32.63,
+   "mean": {
+    "focal_gain_up_db": 7.36067831131183,
+    "focal_gain_down_db": 5.202195168202548,
+    "log10_stiffness_xy": -4.967031386343591,
+    "log10_stiffness_yx": -4.722535201459692,
+    "clearance_mm": null
+   },
+   "no_load_path_share": {
+    "xy": 0.0,
+    "yx": 0.0
+   }
+  },
+  "peg_array": {
+   "split": "seen",
+   "ms_per_object": 17.73,
+   "mean": {
+    "focal_gain_up_db": 5.252016771899156,
+    "focal_gain_down_db": 3.751580405292529,
+    "log10_stiffness_xy": -4.631799097371579,
+    "log10_stiffness_yx": -4.622908834275078,
+    "clearance_mm": null
+   },
+   "no_load_path_share": {
+    "xy": 0.0,
+    "yx": 0.0
+   }
+  },
+  "spur_gear": {
+   "split": "seen",
+   "ms_per_object": 23.07,
+   "mean": {
+    "focal_gain_up_db": 7.955842130865851,
+    "focal_gain_down_db": 6.919417363749045,
+    "log10_stiffness_xy": -4.676753369938426,
+    "log10_stiffness_yx": -4.9145657224730455,
+    "clearance_mm": -0.12657795829995833
+   },
+   "no_load_path_share": {
+    "xy": 0.0,
+    "yx": 0.1
+   }
+  },
+  "mirror_csg": {
+   "split": "seen",
+   "ms_per_object": 16.33,
+   "mean": {
+    "focal_gain_up_db": 3.5987242052967963,
+    "focal_gain_down_db": 1.3188111486669878,
+    "log10_stiffness_xy": -5.226265949463546,
+    "log10_stiffness_yx": -4.277319402241638,
+    "clearance_mm": null
+   },
+   "no_load_path_share": {
+    "xy": 0.4,
+    "yx": 0.125
+   }
+  },
+  "cone_prism": {
+   "split": "seen",
+   "ms_per_object": 9.65,
+   "mean": {
+    "focal_gain_up_db": 8.48132645107874,
+    "focal_gain_down_db": 7.892246988826481,
+    "log10_stiffness_xy": -4.449079500041934,
+    "log10_stiffness_yx": -4.300960481482041,
+    "clearance_mm": null
+   },
+   "no_load_path_share": {
+    "xy": 0.0,
+    "yx": 0.0
+   }
+  },
+  "helix_thread": {
+   "split": "seen",
+   "ms_per_object": 40.58,
+   "mean": {
+    "focal_gain_up_db": 7.241956667311243,
+    "focal_gain_down_db": 5.964279808071727,
+    "log10_stiffness_xy": -4.3459645073870075,
+    "log10_stiffness_yx": -4.404349213848951,
+    "clearance_mm": null
+   },
+   "no_load_path_share": {
+    "xy": 0.1,
+    "yx": 0.125
+   }
+  },
+  "compliant_flexure": {
+   "split": "held_out",
+   "ms_per_object": 15.32,
+   "mean": {
+    "focal_gain_up_db": 6.166872559453905,
+    "focal_gain_down_db": 5.1491072520349315,
+    "log10_stiffness_xy": -3.990148316838243,
+    "log10_stiffness_yx": -3.5727901581126873,
+    "clearance_mm": null
+   },
+   "no_load_path_share": {
+    "xy": 0.0,
+    "yx": 0.0
+   }
+  },
+  "acoustic_phase_shim": {
+   "split": "held_out",
+   "ms_per_object": 16.39,
+   "mean": {
+    "focal_gain_up_db": 5.432896202482327,
+    "focal_gain_down_db": 4.095963251841525,
+    "log10_stiffness_xy": -4.433456911197341,
+    "log10_stiffness_yx": -4.433456911197341,
+    "clearance_mm": null
+   },
+   "no_load_path_share": {
+    "xy": 0.0,
+    "yx": 0.0
+   }
+  },
+  "dovetail_interlock": {
+   "split": "held_out",
+   "ms_per_object": 10.76,
+   "mean": {
+    "focal_gain_up_db": 7.253509238539669,
+    "focal_gain_down_db": 6.06490241867581,
+    "log10_stiffness_xy": -4.170649928456599,
+    "log10_stiffness_yx": -5.6072196330564665,
+    "clearance_mm": 0.15295044300165161
+   },
+   "no_load_path_share": {
+    "xy": 0.025,
+    "yx": 0.575
+   }
+  },
+  "icosahedral_sym": {
+   "split": "held_out",
+   "ms_per_object": 66.98,
+   "mean": {
+    "focal_gain_up_db": 4.415707841945437,
+    "focal_gain_down_db": 3.9986172218650324,
+    "log10_stiffness_xy": -5.954458856065603,
+    "log10_stiffness_yx": -5.760768317969114,
+    "clearance_mm": null
+   },
+   "no_load_path_share": {
+    "xy": 0.475,
+    "yx": 0.55
+   }
+  }
+ },
+ "library": {
+  "families": [
+   "sphere_cluster",
+   "box_csg",
+   "torus_ring",
+   "peg_array",
+   "spur_gear",
+   "mirror_csg",
+   "cone_prism",
+   "helix_thread"
+  ],
+  "programs": 1200,
+  "seed0": 0
+ },
+ "goals": {
+  "families": [
+   "compliant_flexure",
+   "acoustic_phase_shim",
+   "dovetail_interlock",
+   "icosahedral_sym"
+  ],
+  "seed0": 30000
+ },
+ "function_scale": {
+  "focal_gain_up_db": 4.201135499783672,
+  "focal_gain_down_db": 3.85007703742325,
+  "log10_stiffness_xy": 1.0627641990069951,
+  "log10_stiffness_yx": 1.0528565176254823,
+  "clearance_mm": 0.0891856197813711
+ },
+ "retrieve_refine": {
+  "goals": 96,
+  "unit": "RMS over the target's functions of (function - target) / library standard deviation; a missing function counts as 3",
+  "mean": {
+   "error_library_mean": 1.0160292940464346,
+   "error_random_start": 1.3417133142915636,
+   "error_random_start_refined": 0.6990322978230923,
+   "error_retrieved": 0.3587181881604886,
+   "error_gradient_refined": 0.34727189709724104,
+   "error_refined": 0.30847352946422596,
+   "retrieved_error_4": 0.250629324361007,
+   "program_refine_error_4": 0.19531371002502743,
+   "voxel_refine_error_4": 0.2617404002005495
+  },
+  "per_family": {
+   "acoustic_phase_shim": {
+    "error_library_mean": 0.32321539144029415,
+    "error_random_start": 0.841561036890286,
+    "error_random_start_refined": 0.28123695916106545,
+    "error_retrieved": 0.09931584534449922,
+    "error_gradient_refined": 0.08989854440436633,
+    "error_refined": 0.06486298281136983,
+    "retrieved_error_4": 0.09931584534449922,
+    "program_refine_error_4": 0.06486298281136983,
+    "voxel_refine_error_4": 0.09747509272284656
+   },
+   "compliant_flexure": {
+    "error_library_mean": 0.795615911318023,
+    "error_random_start": 1.142288603982908,
+    "error_random_start_refined": 0.5520827892995258,
+    "error_retrieved": 0.18475128068218624,
+    "error_gradient_refined": 0.17459174983629897,
+    "error_refined": 0.10275626673926658,
+    "retrieved_error_4": 0.18475128068218624,
+    "program_refine_error_4": 0.10275626673926658,
+    "voxel_refine_error_4": 0.23264540320737667
+   },
+   "dovetail_interlock": {
+    "error_library_mean": 1.7577747404089372,
+    "error_random_start": 1.954798421192928,
+    "error_random_start_refined": 1.4383770426975662,
+    "error_retrieved": 1.039484984651123,
+    "error_gradient_refined": 1.0307146119352242,
+    "error_refined": 1.0192519398202606,
+    "retrieved_error_4": 0.6071295294531964,
+    "program_refine_error_4": 0.5666126620634666,
+    "voxel_refine_error_4": 0.6073807234731858
+   },
+   "icosahedral_sym": {
+    "error_library_mean": 1.1875111330184842,
+    "error_random_start": 1.4282051951001318,
+    "error_random_start_refined": 0.5244324001342124,
+    "error_retrieved": 0.11132064196414605,
+    "error_gradient_refined": 0.09388268221307487,
+    "error_refined": 0.047022928486006775,
+    "retrieved_error_4": 0.11132064196414605,
+    "program_refine_error_4": 0.047022928486006775,
+    "voxel_refine_error_4": 0.109460381398789
+   }
+  },
+  "per_function": {
+   "focal_gain_up_db": {
+    "goals": 96,
+    "scale": 4.201135499783672,
+    "abs_error_retrieved": 0.5872134087300559,
+    "abs_error_refined": 0.2965058153682129,
+    "refined_lacks_function_share": 0.0
+   },
+   "focal_gain_down_db": {
+    "goals": 96,
+    "scale": 3.85007703742325,
+    "abs_error_retrieved": 0.46646353781331723,
+    "abs_error_refined": 0.22821913375377756,
+    "refined_lacks_function_share": 0.0
+   },
+   "log10_stiffness_xy": {
+    "goals": 96,
+    "scale": 1.0627641990069951,
+    "abs_error_retrieved": 0.2545544648768305,
+    "abs_error_refined": 0.20409901497375613,
+    "refined_lacks_function_share": 0.0
+   },
+   "log10_stiffness_yx": {
+    "goals": 96,
+    "scale": 1.0528565176254823,
+    "abs_error_retrieved": 0.31001262167686855,
+    "abs_error_refined": 0.27306783275690455,
+    "refined_lacks_function_share": 0.0
+   },
+   "clearance_mm": {
+    "goals": 24,
+    "scale": 0.0891856197813711,
+    "abs_error_retrieved": 0.15443538397460135,
+    "abs_error_refined": 0.1530923951497067,
+    "refined_lacks_function_share": 0.08333333333333333
+   }
+  },
+  "gradient_steps_improve_on_retrieval_share": 0.16666666666666666,
+  "refine_improves_on_retrieval_share": 0.9166666666666666,
+  "refine_never_worse_than_retrieval": true,
+  "retrieved_family_counts": {
+   "box_csg": 15,
+   "cone_prism": 2,
+   "helix_thread": 7,
+   "mirror_csg": 19,
+   "peg_array": 13,
+   "sphere_cluster": 7,
+   "spur_gear": 27,
+   "torus_ring": 6
+  },
+  "programs_valid": true,
+  "program_bytes_max": 47,
+  "mean_gradient_steps_kept": 0.3333333333333333,
+  "mean_steps_kept": 3.6041666666666665,
+  "mean_verifier_calls": 77.0,
+  "seconds_per_refine": 2.8220552653074265
+ },
+ "limits": [
+  "focal gain is first Born with a free-space path to the focus: a solid several wavelengths across scatters multiply, and the chamber returns the scattered wave",
+  "stiffness is per unit modulus on 1 mm hexahedra: a one-voxel leaf is shear-locked, so thin flexures read too stiff",
+  "clearance exists only for programs with a DOVETAIL or SPUR_GEAR; the gear profile distance is radial, not exact",
+  "a refined program stays in the family it was retrieved from: the goal is met by another kind of object, to the error reported",
+  "goals are functions of real held-out objects, so each is reachable by some object, not necessarily by a seen family",
+  "the one-argument search after the gradient steps is not gradient-based; its share of the gain is the difference of the two columns"
+ ],
+ "seconds": 12.4
+}

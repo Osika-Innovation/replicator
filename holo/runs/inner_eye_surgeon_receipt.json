@@ -1,0 +1,1450 @@
+{
+ "receipt": "inner_eye_surgeon",
+ "task": 92,
+ "continues_task": 83,
+ "insight": "INS-41",
+ "model": "Prime (based on Cadence)",
+ "status": "SIMULATED",
+ "generated_utc": "2026-11-24T11:18:02+00:00",
+ "base_weights": {
+  "file": "inner_eye_weights.npz",
+  "sha256": "70e17ca8e2a38e7cd169fc073b78a0dde9b379d6fc7aea9c368ed538a7a82190",
+  "alpha": 0.5,
+  "steps": 8
+ },
+ "sets": {
+  "gate": {
+   "families": [
+    "compliant_flexure",
+    "acoustic_phase_shim",
+    "dovetail_interlock",
+    "icosahedral_sym"
+   ],
+   "seed0": 5000,
+   "objects": 256
+  },
+  "audit": {
+   "families": [
+    "compliant_flexure",
+    "acoustic_phase_shim",
+    "dovetail_interlock",
+    "icosahedral_sym"
+   ],
+   "seed0": 20000,
+   "objects": 256
+  },
+  "note": "edits are selected on held-out families (gate seeds); audit seeds are scored once at the end"
+ },
+ "gate_rule": {
+  "primary": "listen_iou_mean",
+  "min_gain": 0.003,
+  "tolerance": 0.003,
+  "higher_is_better": [
+   "listen_iou_mean",
+   "listen_iou_min",
+   "masked_hidden_iou",
+   "iou_32_steps",
+   "packet_cosine",
+   "collar_lift_min",
+   "collar_pass_share"
+  ],
+  "lower_is_better": [
+   "echo_residual"
+  ]
+ },
+ "gate_seconds": {
+  "full_evaluation_median_of_3": 2.23,
+  "early_reject_median_of_3": 1.1,
+  "mean_per_candidate_in_this_ratchet": 1.36125,
+  "max_per_candidate_in_this_ratchet": 3.21,
+  "early_rejected_share": 0.9791666666666666,
+  "task_83_seconds": 5.01,
+  "target_seconds": 1.5,
+  "spec_budget_seconds": 2.0,
+  "note": "settle is conv3d-bound (about 35 us per object-convolution on this GPU; fp16 and matmul forms were not faster). The full evaluation computes the same 12288 object-steps as #83 in fewer launches; the mean is lower because a candidate that cannot reach the commit floor stops after LISTEN"
+ },
+ "lift_collars": {
+  "base": {
+   "collar_lift_min": 3.1595512765459444,
+   "collar_pass_share": 0.0,
+   "rows": [
+    {
+     "probe": "cube_2mm_centre",
+     "true_sites": 8,
+     "read_sites": 3,
+     "exact": false,
+     "reference_lift_over_weight": 3.292715348145957,
+     "lift_over_weight": 3.1595512765459444,
+     "parasitic": 0.2799188640973631,
+     "echo_rel_err_32k": 0.6296908499106054,
+     "pass": false
+    },
+    {
+     "probe": "cube_2mm_offset",
+     "true_sites": 8,
+     "read_sites": 11,
+     "exact": false,
+     "reference_lift_over_weight": 3.817633479703408,
+     "lift_over_weight": 3.916865133163624,
+     "parasitic": 0.3286004056795132,
+     "echo_rel_err_32k": 0.31037750504934253,
+     "pass": false
+    },
+    {
+     "probe": "bar_2x2x3",
+     "true_sites": 12,
+     "read_sites": 14,
+     "exact": false,
+     "reference_lift_over_weight": 3.2803646275945724,
+     "lift_over_weight": 3.381858398483054,
+     "parasitic": 0.2505175983436853,
+     "echo_rel_err_32k": 0.2009792528560735,
+     "pass": false
+    }
+   ],
+   "below_read_floor": [
+    {
+     "probe": "one_site",
+     "true_sites": 1,
+     "read_sites": 0,
+     "exact": false,
+     "reference_lift_over_weight": 18.31499493467187,
+     "lift_over_weight": 0.0,
+     "parasitic": 1.0,
+     "echo_rel_err_32k": 1.0,
+     "pass": false
+    },
+    {
+     "probe": "pair_2mm_x",
+     "true_sites": 2,
+     "read_sites": 0,
+     "exact": false,
+     "reference_lift_over_weight": 16.29480291887669,
+     "lift_over_weight": 0.0,
+     "parasitic": 1.0,
+     "echo_rel_err_32k": 1.0,
+     "pass": false
+    },
+    {
+     "probe": "tetrahedron_3mm",
+     "true_sites": 4,
+     "read_sites": 0,
+     "exact": false,
+     "reference_lift_over_weight": 2.7344887637018997,
+     "lift_over_weight": 0.0,
+     "parasitic": 1.0,
+     "echo_rel_err_32k": 1.0,
+     "pass": false
+    }
+   ],
+   "rail_v": 22.92,
+   "ins31_static_constants_ok": true
+  },
+  "final": {
+   "collar_lift_min": 3.1595512765459444,
+   "collar_pass_share": 0.0,
+   "rows": [
+    {
+     "probe": "cube_2mm_centre",
+     "true_sites": 8,
+     "read_sites": 3,
+     "exact": false,
+     "reference_lift_over_weight": 3.292715348145957,
+     "lift_over_weight": 3.1595512765459444,
+     "parasitic": 0.2799188640973631,
+     "echo_rel_err_32k": 0.6296908499106054,
+     "pass": false
+    },
+    {
+     "probe": "cube_2mm_offset",
+     "true_sites": 8,
+     "read_sites": 11,
+     "exact": false,
+     "reference_lift_over_weight": 3.817633479703408,
+     "lift_over_weight": 3.9162867601752454,
+     "parasitic": 0.3265720081135903,
+     "echo_rel_err_32k": 0.32142381862203,
+     "pass": false
+    },
+    {
+     "probe": "bar_2x2x3",
+     "true_sites": 12,
+     "read_sites": 14,
+     "exact": false,
+     "reference_lift_over_weight": 3.2803646275945724,
+     "lift_over_weight": 3.381858398483054,
+     "parasitic": 0.2505175983436853,
+     "echo_rel_err_32k": 0.2009792528560735,
+     "pass": false
+    }
+   ],
+   "below_read_floor": [
+    {
+     "probe": "one_site",
+     "true_sites": 1,
+     "read_sites": 0,
+     "exact": false,
+     "reference_lift_over_weight": 18.31499493467187,
+     "lift_over_weight": 0.0,
+     "parasitic": 1.0,
+     "echo_rel_err_32k": 1.0,
+     "pass": false
+    },
+    {
+     "probe": "pair_2mm_x",
+     "true_sites": 2,
+     "read_sites": 0,
+     "exact": false,
+     "reference_lift_over_weight": 16.29480291887669,
+     "lift_over_weight": 0.0,
+     "parasitic": 1.0,
+     "echo_rel_err_32k": 1.0,
+     "pass": false
+    },
+    {
+     "probe": "tetrahedron_3mm",
+     "true_sites": 4,
+     "read_sites": 0,
+     "exact": false,
+     "reference_lift_over_weight": 2.7344887637018997,
+     "lift_over_weight": 0.0,
+     "parasitic": 1.0,
+     "echo_rel_err_32k": 1.0,
+     "pass": false
+    }
+   ],
+   "rail_v": 22.92,
+   "ins31_static_constants_ok": true
+  },
+  "chamber_ops": "he3_closed_chamber_r120_p12_ops.npz",
+  "rule": "no regression of collar_lift_min and collar_pass_share (Prime reads occupancy; the collar judges the drive compiled from the reading)"
+ },
+ "cadence": {
+  "base": {
+   "library": {
+    "distribution": "cadence-net",
+    "version": "0.11.0",
+    "license": "MIT",
+    "forbidden": "0.101.0 (GPL-3.0)",
+    "installed": true,
+    "installed_version": "0.11.0",
+    "installed_license": "MIT License :: OSI Approved :: MIT License",
+    "ok": true
+   },
+   "patch": "3 x 3 x 3 voxels, 1728 units, 702464 synapses",
+   "row_mass": {
+    "rec1": 85.13898784361663,
+    "rec2": 95.38995184055238,
+    "glob": 4.709680080413818
+   },
+   "composite_row_mass": 8126.113630236379,
+   "certificate": {
+    "row_mass": 8126.113630236379,
+    "lipschitz": 1.0,
+    "dt": 0.5,
+    "rate": 4063.5568151181897,
+    "certified": false,
+    "mass_limit": 1.0,
+    "adaptation": false
+   },
+   "ep_structure": {
+    "fixed_inputs": [],
+    "free_neurons": 1728,
+    "free_asymmetry": 0.7658415287733078,
+    "fixed_incoming_mass": 0.0,
+    "adaptation": false,
+    "tolerance": 1e-12,
+    "compatible": false
+   },
+   "reading": "certified False: contraction is not guaranteed by the weights, it is what the step ratios of the #75 receipt measure. compatible False: Prime's settle is not an EP energy descent (it is trained by backpropagation through the settle)."
+  },
+  "final": {
+   "library": {
+    "distribution": "cadence-net",
+    "version": "0.11.0",
+    "license": "MIT",
+    "forbidden": "0.101.0 (GPL-3.0)",
+    "installed": true,
+    "installed_version": "0.11.0",
+    "installed_license": "MIT License :: OSI Approved :: MIT License",
+    "ok": true
+   },
+   "patch": "3 x 3 x 3 voxels, 1728 units, 702464 synapses",
+   "row_mass": {
+    "rec1": 85.45457278142567,
+    "rec2": 95.66191289987182,
+    "glob": 4.704384803771973
+   },
+   "composite_row_mass": 8179.452283116271,
+   "certificate": {
+    "row_mass": 8179.452283116271,
+    "lipschitz": 1.0,
+    "dt": 0.5,
+    "rate": 4090.2261415581356,
+    "certified": false,
+    "mass_limit": 1.0,
+    "adaptation": false
+   },
+   "ep_structure": {
+    "fixed_inputs": [],
+    "free_neurons": 1728,
+    "free_asymmetry": 0.7751341462135315,
+    "fixed_incoming_mass": 0.0,
+    "adaptation": false,
+    "tolerance": 1e-12,
+    "compatible": false
+   },
+   "reading": "certified False: contraction is not guaranteed by the weights, it is what the step ratios of the #75 receipt measure. compatible False: Prime's settle is not an EP energy descent (it is trained by backpropagation through the settle)."
+  },
+  "shuffled_control": "cadence_shuffled_wiring_* in controls: cd.shuffled on the recurrent kernels' synapse graph"
+ },
+ "ratchet": {
+  "commits": [
+   "finetune_listen_denoise_200_steps"
+  ],
+  "monotonic": true,
+  "history": [
+   {
+    "name": "base",
+    "round": 0,
+    "listen_iou_mean": 0.5930693654303276,
+    "listen_iou_min": 0.5520791975270022,
+    "masked_hidden_iou": 0.39043272544277374,
+    "iou_32_steps": 0.6863104369127484,
+    "packet_cosine": 0.8823228702388569,
+    "collar_lift_min": 3.1595512765459444,
+    "collar_pass_share": 0.0,
+    "echo_residual": 0.2984089346188235
+   },
+   {
+    "name": "finetune_listen_denoise_200_steps",
+    "round": 1,
+    "listen_iou_mean": 0.5996162280640088,
+    "listen_iou_min": 0.5605761556342677,
+    "masked_hidden_iou": 0.39427367458843726,
+    "iou_32_steps": 0.6943330331253534,
+    "packet_cosine": 0.8858408243063116,
+    "collar_lift_min": 3.1595512765459444,
+    "collar_pass_share": 0.0,
+    "echo_residual": 0.2997668087921073
+   }
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "diagnosis": {
+     "listen_iou_per_family": {
+      "acoustic_phase_shim": 0.6810363167669958,
+      "compliant_flexure": 0.6807804774804233,
+      "dovetail_interlock": 0.6165784439817124,
+      "icosahedral_sym": 0.39388222349217905
+     },
+     "weakest_family": "icosahedral_sym",
+     "singular_spectra": {
+      "inp": {
+       "largest": 22.89554214477539,
+       "smallest": 0.6660293936729431,
+       "condition": 34.37617492675781,
+       "effective_rank": 19.109233856201172
+      },
+      "rec1": {
+       "largest": 10.450181007385254,
+       "smallest": 0.5702978372573853,
+       "condition": 18.32407569885254,
+       "effective_rank": 22.98684310913086
+      },
+      "rec2": {
+       "largest": 9.449556350708008,
+       "smallest": 1.0278244018554688,
+       "condition": 9.193745613098145,
+       "effective_rank": 27.311809539794922
+      }
+     },
+     "dead_channels": 0,
+     "saturated_channels": 6,
+     "kernel_mirror_asymmetry": {
+      "rec1": 0.47181233763694763,
+      "rec2": 0.6827818751335144
+     },
+     "mirror_equivariance_defect_masked_task": 0.10574005544185638,
+     "stability_drop_8_to_32_steps": -0.008701632429152673
+    },
+    "candidates": [
+     {
+      "name": "spectral_cap_rec1_0.9",
+      "commit_allowed": false,
+      "gain": -0.0034408116784465648,
+      "reasons": [
+       "listen_iou_mean -0.0034 < +0.003"
+      ],
+      "listen_iou_mean": 0.5896285537518811,
+      "listen_iou_min": 0.5511857752845979,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8786216349486579,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2837645577630831,
+      "early_reject": true,
+      "seconds": 1.47
+     },
+     {
+      "name": "spectral_cap_rec1_0.75",
+      "commit_allowed": false,
+      "gain": -0.023510103510151592,
+      "reasons": [
+       "listen_iou_mean -0.0235 < +0.003"
+      ],
+      "listen_iou_mean": 0.569559261920176,
+      "listen_iou_min": 0.5320102245795462,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8625867843691207,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2803493047154601,
+      "early_reject": true,
+      "seconds": 1.16
+     },
+     {
+      "name": "spectral_cap_rec2_0.9",
+      "commit_allowed": false,
+      "gain": -0.0003643293652609847,
+      "reasons": [
+       "listen_iou_mean -0.0004 < +0.003"
+      ],
+      "listen_iou_mean": 0.5927050360650666,
+      "listen_iou_min": 0.5527075360442728,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8814053940752151,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.29775347057600554,
+      "early_reject": true,
+      "seconds": 1.19
+     },
+     {
+      "name": "spectral_cap_rec2_0.75",
+      "commit_allowed": false,
+      "gain": -0.0015645188226739437,
+      "reasons": [
+       "listen_iou_mean -0.0016 < +0.003"
+      ],
+      "listen_iou_mean": 0.5915048466076537,
+      "listen_iou_min": 0.5520034142716761,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8781501053882556,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.29442542111405573,
+      "early_reject": true,
+      "seconds": 1.39
+     },
+     {
+      "name": "spectral_floor_rec1_0.05",
+      "commit_allowed": false,
+      "gain": 0.0,
+      "reasons": [
+       "listen_iou_mean +0.0000 < +0.003"
+      ],
+      "listen_iou_mean": 0.5930693654303276,
+      "listen_iou_min": 0.5520791975270022,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8823228702388569,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2984089346188235,
+      "early_reject": true,
+      "seconds": 1.36
+     },
+     {
+      "name": "spectral_floor_rec2_0.05",
+      "commit_allowed": false,
+      "gain": 0.0,
+      "reasons": [
+       "listen_iou_mean +0.0000 < +0.003"
+      ],
+      "listen_iou_mean": 0.5930693654303276,
+      "listen_iou_min": 0.5520791975270022,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8823228702388569,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2984089346188235,
+      "early_reject": true,
+      "seconds": 1.35
+     },
+     {
+      "name": "mirror_symmetrise_0.25",
+      "commit_allowed": false,
+      "gain": -0.0018887335130960414,
+      "reasons": [
+       "listen_iou_mean -0.0019 < +0.003"
+      ],
+      "listen_iou_mean": 0.5911806319172316,
+      "listen_iou_min": 0.5506435777607781,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8765141971743539,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.30568583555100737,
+      "early_reject": true,
+      "seconds": 1.35
+     },
+     {
+      "name": "mirror_symmetrise_1",
+      "commit_allowed": false,
+      "gain": -0.02487725673864205,
+      "reasons": [
+       "listen_iou_mean -0.0249 < +0.003"
+      ],
+      "listen_iou_mean": 0.5681921086916856,
+      "listen_iou_min": 0.5260610911794582,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8565482123792089,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.29902193737371435,
+      "early_reject": true,
+      "seconds": 1.37
+     },
+     {
+      "name": "prune_0.1",
+      "commit_allowed": false,
+      "gain": 0.0005359197196499466,
+      "reasons": [
+       "listen_iou_mean +0.0005 < +0.003"
+      ],
+      "listen_iou_mean": 0.5936052851499776,
+      "listen_iou_min": 0.5530209563466696,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8828762827660529,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2977726426809473,
+      "early_reject": true,
+      "seconds": 1.38
+     },
+     {
+      "name": "prune_0.3",
+      "commit_allowed": false,
+      "gain": -0.006369348423599153,
+      "reasons": [
+       "listen_iou_mean -0.0064 < +0.003"
+      ],
+      "listen_iou_mean": 0.5867000170067285,
+      "listen_iou_min": 0.5445983107876985,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8769765577598744,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.28678809133513283,
+      "early_reject": true,
+      "seconds": 1.31
+     },
+     {
+      "name": "output_bias_-0.4",
+      "commit_allowed": false,
+      "gain": -0.01770585538605729,
+      "reasons": [
+       "listen_iou_mean -0.0177 < +0.003"
+      ],
+      "listen_iou_mean": 0.5753635100442703,
+      "listen_iou_min": 0.5337479182993533,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8700571561981324,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.3000929316557342,
+      "early_reject": true,
+      "seconds": 1.26
+     },
+     {
+      "name": "output_bias_-0.2",
+      "commit_allowed": false,
+      "gain": -0.006755756331892293,
+      "reasons": [
+       "listen_iou_mean -0.0068 < +0.003"
+      ],
+      "listen_iou_mean": 0.5863136090984353,
+      "listen_iou_min": 0.5424726597904452,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8770416793948835,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.29453640656041435,
+      "early_reject": true,
+      "seconds": 1.29
+     },
+     {
+      "name": "output_bias_+0.2",
+      "commit_allowed": false,
+      "gain": -0.004813528122896926,
+      "reasons": [
+       "listen_iou_mean -0.0048 < +0.003"
+      ],
+      "listen_iou_mean": 0.5882558373074307,
+      "listen_iou_min": 0.5469305617485506,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8787913660209216,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.27791831534550643,
+      "early_reject": true,
+      "seconds": 1.26
+     },
+     {
+      "name": "output_bias_+0.4",
+      "commit_allowed": false,
+      "gain": -0.010452441502837417,
+      "reasons": [
+       "listen_iou_mean -0.0105 < +0.003"
+      ],
+      "listen_iou_mean": 0.5826169239274902,
+      "listen_iou_min": 0.5417077864647312,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8736822815985676,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2850931581463017,
+      "early_reject": true,
+      "seconds": 1.22
+     },
+     {
+      "name": "global_gain_0.5",
+      "commit_allowed": false,
+      "gain": -0.021761023488259257,
+      "reasons": [
+       "listen_iou_mean -0.0218 < +0.003"
+      ],
+      "listen_iou_mean": 0.5713083419420684,
+      "listen_iou_min": 0.542004497823046,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8704296444299234,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.305890523127659,
+      "early_reject": true,
+      "seconds": 1.21
+     },
+     {
+      "name": "global_gain_1.5",
+      "commit_allowed": false,
+      "gain": -0.009394090253408649,
+      "reasons": [
+       "listen_iou_mean -0.0094 < +0.003"
+      ],
+      "listen_iou_mean": 0.583675275176919,
+      "listen_iou_min": 0.5357935866445457,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8738834632005777,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2798709456690764,
+      "early_reject": true,
+      "seconds": 1.22
+     },
+     {
+      "name": "settle_alpha_0.35_steps_8",
+      "commit_allowed": false,
+      "gain": -0.007529530674810547,
+      "reasons": [
+       "listen_iou_mean -0.0075 < +0.003"
+      ],
+      "listen_iou_mean": 0.5855398347555171,
+      "listen_iou_min": 0.5455394691968674,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8779334613644627,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.28858636040920255,
+      "early_reject": true,
+      "seconds": 1.22
+     },
+     {
+      "name": "settle_alpha_0.65_steps_8",
+      "commit_allowed": false,
+      "gain": -0.06672072630433157,
+      "reasons": [
+       "listen_iou_mean -0.0667 < +0.003"
+      ],
+      "listen_iou_mean": 0.526348639125996,
+      "listen_iou_min": 0.5059992617506021,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8312620689039115,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.3414775096328022,
+      "early_reject": true,
+      "seconds": 1.21
+     },
+     {
+      "name": "settle_alpha_0.5_steps_6",
+      "commit_allowed": false,
+      "gain": -0.015392360263572047,
+      "reasons": [
+       "listen_iou_mean -0.0154 < +0.003"
+      ],
+      "listen_iou_mean": 0.5776770051667556,
+      "listen_iou_min": 0.5381044731774187,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8733866263633613,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2893704085811671,
+      "early_reject": true,
+      "seconds": 0.92
+     },
+     {
+      "name": "settle_alpha_0.5_steps_10",
+      "commit_allowed": false,
+      "gain": -0.00023785860844138806,
+      "reasons": [
+       "listen_iou_mean -0.0002 < +0.003"
+      ],
+      "listen_iou_mean": 0.5928315068218862,
+      "listen_iou_min": 0.5539988678366228,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8795740759756514,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.26991638914538635,
+      "early_reject": true,
+      "seconds": 1.52
+     },
+     {
+      "name": "settle_alpha_0.5_steps_12",
+      "commit_allowed": false,
+      "gain": -0.0017375343488211792,
+      "reasons": [
+       "listen_iou_mean -0.0017 < +0.003"
+      ],
+      "listen_iou_mean": 0.5913318310815064,
+      "listen_iou_min": 0.5543865085793105,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8774524534905375,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.27619981102997854,
+      "early_reject": true,
+      "seconds": 1.81
+     },
+     {
+      "name": "random_noise_0.05",
+      "commit_allowed": false,
+      "gain": -0.0012381900683499092,
+      "reasons": [
+       "listen_iou_mean -0.0012 < +0.003"
+      ],
+      "listen_iou_mean": 0.5918311753619777,
+      "listen_iou_min": 0.5532848333857523,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8794163098202311,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.29878801122140286,
+      "early_reject": true,
+      "seconds": 1.22
+     },
+     {
+      "name": "cadence_shuffled_wiring_seed_84",
+      "commit_allowed": false,
+      "gain": -0.21850807571894837,
+      "reasons": [
+       "listen_iou_mean -0.2185 < +0.003"
+      ],
+      "listen_iou_mean": 0.37456128971137925,
+      "listen_iou_min": 0.3615086202041849,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.7402135980631742,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.5275899534594398,
+      "early_reject": true,
+      "seconds": 1.22
+     },
+     {
+      "name": "finetune_listen_denoise_200_steps",
+      "commit_allowed": true,
+      "gain": 0.006546862633681205,
+      "reasons": [],
+      "listen_iou_mean": 0.5996162280640088,
+      "listen_iou_min": 0.5605761556342677,
+      "masked_hidden_iou": 0.39427367458843726,
+      "iou_32_steps": 0.6943330331253534,
+      "packet_cosine": 0.8858408243063116,
+      "collar_lift_min": 3.1595512765459444,
+      "collar_pass_share": 0.0,
+      "echo_residual": 0.2997668087921073,
+      "early_reject": false,
+      "seconds": 3.21
+     },
+     {
+      "name": "ie2_replay_finetune_with_refine_400_steps",
+      "commit_allowed": false,
+      "gain": -0.5845840883990985,
+      "reasons": [
+       "listen_iou_mean -0.5846 < +0.003"
+      ],
+      "listen_iou_mean": 0.008485277031229104,
+      "listen_iou_min": 0.008227907737990071,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.18392348464228828,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 1.1165496373125177,
+      "early_reject": true,
+      "seconds": 1.22
+     }
+    ],
+    "committed": "finetune_listen_denoise_200_steps"
+   },
+   {
+    "round": 2,
+    "diagnosis": {
+     "listen_iou_per_family": {
+      "acoustic_phase_shim": 0.6938841199380504,
+      "compliant_flexure": 0.686751306460609,
+      "dovetail_interlock": 0.6219781620461954,
+      "icosahedral_sym": 0.3958513238111802
+     },
+     "weakest_family": "icosahedral_sym",
+     "singular_spectra": {
+      "inp": {
+       "largest": 23.017662048339844,
+       "smallest": 0.6795564889907837,
+       "condition": 33.8715934753418,
+       "effective_rank": 19.168514251708984
+      },
+      "rec1": {
+       "largest": 10.498377799987793,
+       "smallest": 0.5741161704063416,
+       "condition": 18.286155700683594,
+       "effective_rank": 23.04336166381836
+      },
+      "rec2": {
+       "largest": 9.354257583618164,
+       "smallest": 1.0516918897628784,
+       "condition": 8.894484519958496,
+       "effective_rank": 27.38300895690918
+      }
+     },
+     "dead_channels": 0,
+     "saturated_channels": 7,
+     "kernel_mirror_asymmetry": {
+      "rec1": 0.4739314317703247,
+      "rec2": 0.6843875050544739
+     },
+     "mirror_equivariance_defect_masked_task": 0.09559021145105362,
+     "stability_drop_8_to_32_steps": -0.006301052934132079
+    },
+    "candidates": [
+     {
+      "name": "spectral_cap_rec1_0.9",
+      "commit_allowed": false,
+      "gain": -0.001076522485777831,
+      "reasons": [
+       "listen_iou_mean -0.0011 < +0.003"
+      ],
+      "listen_iou_mean": 0.598539705578231,
+      "listen_iou_min": 0.5573007567701818,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8842791832750582,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.28174217020184894,
+      "early_reject": true,
+      "seconds": 1.21
+     },
+     {
+      "name": "spectral_cap_rec1_0.75",
+      "commit_allowed": false,
+      "gain": -0.009332820352227489,
+      "reasons": [
+       "listen_iou_mean -0.0093 < +0.003"
+      ],
+      "listen_iou_mean": 0.5902834077117813,
+      "listen_iou_min": 0.545723943117481,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8766851123554131,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.27196472873308386,
+      "early_reject": true,
+      "seconds": 1.15
+     },
+     {
+      "name": "spectral_cap_rec2_0.9",
+      "commit_allowed": false,
+      "gain": 0.00022072402685591186,
+      "reasons": [
+       "listen_iou_mean +0.0002 < +0.003"
+      ],
+      "listen_iou_mean": 0.5998369520908647,
+      "listen_iou_min": 0.5603434377620563,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8844279507507249,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2980547185430458,
+      "early_reject": true,
+      "seconds": 1.17
+     },
+     {
+      "name": "spectral_cap_rec2_0.75",
+      "commit_allowed": false,
+      "gain": -0.0013458456636663563,
+      "reasons": [
+       "listen_iou_mean -0.0013 < +0.003"
+      ],
+      "listen_iou_mean": 0.5982703824003425,
+      "listen_iou_min": 0.5595942358421272,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8803788803076719,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2914049937861057,
+      "early_reject": true,
+      "seconds": 1.16
+     },
+     {
+      "name": "spectral_floor_rec1_0.05",
+      "commit_allowed": false,
+      "gain": 0.0,
+      "reasons": [
+       "listen_iou_mean +0.0000 < +0.003"
+      ],
+      "listen_iou_mean": 0.5996162280640088,
+      "listen_iou_min": 0.5605761556342677,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8858408243063116,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2997668087921073,
+      "early_reject": true,
+      "seconds": 1.23
+     },
+     {
+      "name": "spectral_floor_rec2_0.05",
+      "commit_allowed": false,
+      "gain": 0.0,
+      "reasons": [
+       "listen_iou_mean +0.0000 < +0.003"
+      ],
+      "listen_iou_mean": 0.5996162280640088,
+      "listen_iou_min": 0.5605761556342677,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8858408243063116,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2997668087921073,
+      "early_reject": true,
+      "seconds": 1.35
+     },
+     {
+      "name": "mirror_symmetrise_0.25",
+      "commit_allowed": false,
+      "gain": -0.0030976660382655563,
+      "reasons": [
+       "listen_iou_mean -0.0031 < +0.003"
+      ],
+      "listen_iou_mean": 0.5965185620257433,
+      "listen_iou_min": 0.5579890214916967,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8783762239925524,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.303603610416206,
+      "early_reject": true,
+      "seconds": 1.35
+     },
+     {
+      "name": "mirror_symmetrise_1",
+      "commit_allowed": false,
+      "gain": -0.022381171561750013,
+      "reasons": [
+       "listen_iou_mean -0.0224 < +0.003"
+      ],
+      "listen_iou_mean": 0.5772350565022588,
+      "listen_iou_min": 0.5384804595256371,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8585768060376274,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2971887717772907,
+      "early_reject": true,
+      "seconds": 1.35
+     },
+     {
+      "name": "prune_0.1",
+      "commit_allowed": false,
+      "gain": 0.0005441844225173575,
+      "reasons": [
+       "listen_iou_mean +0.0005 < +0.003"
+      ],
+      "listen_iou_mean": 0.6001604124865262,
+      "listen_iou_min": 0.5612782390260128,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8846357458780014,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.30079628166808464,
+      "early_reject": true,
+      "seconds": 1.34
+     },
+     {
+      "name": "prune_0.3",
+      "commit_allowed": false,
+      "gain": -0.0036648880811781526,
+      "reasons": [
+       "listen_iou_mean -0.0037 < +0.003"
+      ],
+      "listen_iou_mean": 0.5959513399828307,
+      "listen_iou_min": 0.556345192319085,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8834424456898541,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2852938313783869,
+      "early_reject": true,
+      "seconds": 1.36
+     },
+     {
+      "name": "output_bias_-0.4",
+      "commit_allowed": false,
+      "gain": -0.025052649870764054,
+      "reasons": [
+       "listen_iou_mean -0.0251 < +0.003"
+      ],
+      "listen_iou_mean": 0.5745635781932448,
+      "listen_iou_min": 0.5394791665779555,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8701098858258676,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.30284134051086303,
+      "early_reject": true,
+      "seconds": 1.35
+     },
+     {
+      "name": "output_bias_-0.2",
+      "commit_allowed": false,
+      "gain": -0.008808540197057124,
+      "reasons": [
+       "listen_iou_mean -0.0088 < +0.003"
+      ],
+      "listen_iou_mean": 0.5908076878669517,
+      "listen_iou_min": 0.5509359466293362,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8797702995528566,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.29194445697717775,
+      "early_reject": true,
+      "seconds": 1.36
+     },
+     {
+      "name": "output_bias_+0.2",
+      "commit_allowed": false,
+      "gain": -0.0035740913552243514,
+      "reasons": [
+       "listen_iou_mean -0.0036 < +0.003"
+      ],
+      "listen_iou_mean": 0.5960421367087845,
+      "listen_iou_min": 0.5557670913687484,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8825679418299628,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2804882982753863,
+      "early_reject": true,
+      "seconds": 1.36
+     },
+     {
+      "name": "output_bias_+0.4",
+      "commit_allowed": false,
+      "gain": -0.010052538803985045,
+      "reasons": [
+       "listen_iou_mean -0.0101 < +0.003"
+      ],
+      "listen_iou_mean": 0.5895636892600238,
+      "listen_iou_min": 0.5508544420889828,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8768546893465418,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.28424516357327273,
+      "early_reject": true,
+      "seconds": 1.36
+     },
+     {
+      "name": "global_gain_0.5",
+      "commit_allowed": false,
+      "gain": -0.01825964529770796,
+      "reasons": [
+       "listen_iou_mean -0.0183 < +0.003"
+      ],
+      "listen_iou_mean": 0.5813565827663009,
+      "listen_iou_min": 0.5490174003688184,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8738005901543975,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.30555463342344213,
+      "early_reject": true,
+      "seconds": 1.39
+     },
+     {
+      "name": "global_gain_1.5",
+      "commit_allowed": false,
+      "gain": -0.013128842699424603,
+      "reasons": [
+       "listen_iou_mean -0.0131 < +0.003"
+      ],
+      "listen_iou_mean": 0.5864873853645842,
+      "listen_iou_min": 0.5398144772527685,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8769087906005554,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.27591826890496113,
+      "early_reject": true,
+      "seconds": 1.38
+     },
+     {
+      "name": "settle_alpha_0.35_steps_8",
+      "commit_allowed": false,
+      "gain": -0.010116902809459982,
+      "reasons": [
+       "listen_iou_mean -0.0101 < +0.003"
+      ],
+      "listen_iou_mean": 0.5894993252545488,
+      "listen_iou_min": 0.5502246466886083,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8798081364098765,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2836533636401441,
+      "early_reject": true,
+      "seconds": 1.35
+     },
+     {
+      "name": "settle_alpha_0.65_steps_8",
+      "commit_allowed": false,
+      "gain": -0.04481846795668343,
+      "reasons": [
+       "listen_iou_mean -0.0448 < +0.003"
+      ],
+      "listen_iou_mean": 0.5547977601073254,
+      "listen_iou_min": 0.522358249414286,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8500334934040209,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.31997043805178343,
+      "early_reject": true,
+      "seconds": 1.35
+     },
+     {
+      "name": "settle_alpha_0.5_steps_6",
+      "commit_allowed": false,
+      "gain": -0.01827692594243069,
+      "reasons": [
+       "listen_iou_mean -0.0183 < +0.003"
+      ],
+      "listen_iou_mean": 0.5813393021215781,
+      "listen_iou_min": 0.5425664807838139,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8765166780989856,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.2887761803931897,
+      "early_reject": true,
+      "seconds": 1.02
+     },
+     {
+      "name": "settle_alpha_0.5_steps_10",
+      "commit_allowed": false,
+      "gain": -0.0015591173015320203,
+      "reasons": [
+       "listen_iou_mean -0.0016 < +0.003"
+      ],
+      "listen_iou_mean": 0.5980571107624768,
+      "listen_iou_min": 0.5575265856071329,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8821089709291859,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.27228119601495515,
+      "early_reject": true,
+      "seconds": 1.67
+     },
+     {
+      "name": "settle_alpha_0.5_steps_12",
+      "commit_allowed": false,
+      "gain": -0.0030970718141792863,
+      "reasons": [
+       "listen_iou_mean -0.0031 < +0.003"
+      ],
+      "listen_iou_mean": 0.5965191562498295,
+      "listen_iou_min": 0.5587166187421837,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.881356329943261,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.27306479312987586,
+      "early_reject": true,
+      "seconds": 2.03
+     },
+     {
+      "name": "random_noise_0.05",
+      "commit_allowed": false,
+      "gain": -0.0005900532942973991,
+      "reasons": [
+       "listen_iou_mean -0.0006 < +0.003"
+      ],
+      "listen_iou_mean": 0.5990261747697114,
+      "listen_iou_min": 0.5604810566525484,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.8870639384125054,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.3004793713278036,
+      "early_reject": true,
+      "seconds": 1.36
+     },
+     {
+      "name": "cadence_shuffled_wiring_seed_85",
+      "commit_allowed": false,
+      "gain": -0.22793485465679242,
+      "reasons": [
+       "listen_iou_mean -0.2279 < +0.003"
+      ],
+      "listen_iou_mean": 0.3716813734072164,
+      "listen_iou_min": 0.3570047705000818,
+      "masked_hidden_iou": null,
+      "iou_32_steps": null,
+      "packet_cosine": 0.7341921116140275,
+      "collar_lift_min": null,
+      "collar_pass_share": null,
+      "echo_residual": 0.5358771508996972,
+      "early_reject": true,
+      "seconds": 1.35
+     }
+    ],
+    "committed": null
+   }
+  ]
+ },
+ "controls": [
+  {
+   "name": "random_noise_0.05",
+   "commit_allowed": false,
+   "gain": -0.0012381900683499092,
+   "reasons": [
+    "listen_iou_mean -0.0012 < +0.003"
+   ],
+   "listen_iou_mean": 0.5918311753619777,
+   "listen_iou_min": 0.5532848333857523,
+   "masked_hidden_iou": null,
+   "iou_32_steps": null,
+   "packet_cosine": 0.8794163098202311,
+   "collar_lift_min": null,
+   "collar_pass_share": null,
+   "echo_residual": 0.29878801122140286,
+   "early_reject": true,
+   "seconds": 1.22,
+   "round": 1
+  },
+  {
+   "name": "cadence_shuffled_wiring_seed_84",
+   "commit_allowed": false,
+   "gain": -0.21850807571894837,
+   "reasons": [
+    "listen_iou_mean -0.2185 < +0.003"
+   ],
+   "listen_iou_mean": 0.37456128971137925,
+   "listen_iou_min": 0.3615086202041849,
+   "masked_hidden_iou": null,
+   "iou_32_steps": null,
+   "packet_cosine": 0.7402135980631742,
+   "collar_lift_min": null,
+   "collar_pass_share": null,
+   "echo_residual": 0.5275899534594398,
+   "early_reject": true,
+   "seconds": 1.22,
+   "round": 1
+  },
+  {
+   "name": "ie2_replay_finetune_with_refine_400_steps",
+   "commit_allowed": false,
+   "gain": -0.5845840883990985,
+   "reasons": [
+    "listen_iou_mean -0.5846 < +0.003"
+   ],
+   "listen_iou_mean": 0.008485277031229104,
+   "listen_iou_min": 0.008227907737990071,
+   "masked_hidden_iou": null,
+   "iou_32_steps": null,
+   "packet_cosine": 0.18392348464228828,
+   "collar_lift_min": null,
+   "collar_pass_share": null,
+   "echo_residual": 1.1165496373125177,
+   "early_reject": true,
+   "seconds": 1.22,
+   "round": 1
+  },
+  {
+   "name": "random_noise_0.05",
+   "commit_allowed": false,
+   "gain": -0.0005900532942973991,
+   "reasons": [
+    "listen_iou_mean -0.0006 < +0.003"
+   ],
+   "listen_iou_mean": 0.5990261747697114,
+   "listen_iou_min": 0.5604810566525484,
+   "masked_hidden_iou": null,
+   "iou_32_steps": null,
+   "packet_cosine": 0.8870639384125054,
+   "collar_lift_min": null,
+   "collar_pass_share": null,
+   "echo_residual": 0.3004793713278036,
+   "early_reject": true,
+   "seconds": 1.36,
+   "round": 2
+  },
+  {
+   "name": "cadence_shuffled_wiring_seed_85",
+   "commit_allowed": false,
+   "gain": -0.22793485465679242,
+   "reasons": [
+    "listen_iou_mean -0.2279 < +0.003"
+   ],
+   "listen_iou_mean": 0.3716813734072164,
+   "listen_iou_min": 0.3570047705000818,
+   "masked_hidden_iou": null,
+   "iou_32_steps": null,
+   "packet_cosine": 0.7341921116140275,
+   "collar_lift_min": null,
+   "collar_pass_share": null,
+   "echo_residual": 0.5358771508996972,
+   "early_reject": true,
+   "seconds": 1.35,
+   "round": 2
+  }
+ ],
+ "candidates_total": 48,
+ "candidates_passing_gate": 1,
+ "audit": {
+  "base": {
+   "listen_iou_mean": 0.5991146785347766,
+   "listen_iou_min": 0.5594992721840908,
+   "masked_hidden_iou": 0.39828808103905544,
+   "iou_32_steps": 0.6851216616490704,
+   "packet_cosine": 0.88244080880783,
+   "collar_lift_min": 3.1595512765459444,
+   "collar_pass_share": 0.0,
+   "echo_residual": 0.29539621152046186
+  },
+  "final": {
+   "listen_iou_mean": 0.6053826437780477,
+   "listen_iou_min": 0.5661105892785918,
+   "masked_hidden_iou": 0.4029103965047464,
+   "iou_32_steps": 0.6950961028443543,
+   "packet_cosine": 0.8842986981640649,
+   "collar_lift_min": 3.1595512765459444,
+   "collar_pass_share": 0.0,
+   "echo_residual": 0.2966850950242212
+  },
+  "verdict_on_audit": {
+   "commit": true,
+   "gain": 0.006267965243271112,
+   "reasons": []
+  },
+  "listen_iou_per_chamber": {
+   "base": {
+    "air_plus_0K": 0.6398387652318884,
+    "air_plus_0.3K": 0.5980059981883504,
+    "air_plus_1K": 0.5594992721840908
+   },
+   "final": {
+    "air_plus_0K": 0.6457435436206012,
+    "air_plus_0.3K": 0.6042937984349503,
+    "air_plus_1K": 0.5661105892785918
+   }
+  },
+  "listen_iou_per_family": {
+   "base": {
+    "acoustic_phase_shim": 0.6705960360276623,
+    "compliant_flexure": 0.6962002574580145,
+    "dovetail_interlock": 0.643935187763396,
+    "icosahedral_sym": 0.38572723289003347
+   },
+   "final": {
+    "acoustic_phase_shim": 0.6846779515886631,
+    "compliant_flexure": 0.700406683828942,
+    "dovetail_interlock": 0.6483296203287914,
+    "icosahedral_sym": 0.3881163193657943
+   }
+  }
+ },
+ "result_weights": {
+  "file": "inner_eye_weights_surgeon.npz",
+  "alpha": 0.5,
+  "steps": 8,
+  "note": "weights of record (inner_eye_weights.npz) are not changed by this run"
+ },
+ "limits": [
+  "edits come from fixed rules, not from a model inspecting itself",
+  "selection happens on the held-out families; a fifth family was not tested",
+  "lift collars use clusters of 8 to 12 beads: Prime returns nothing for the 1, 2 and 4 bead probes of #76 (below_read_floor)",
+  "the contraction certificate covers the bulk recurrence only, not the measurement loop",
+  "one run, one seed",
+  "same physics limits as holo/inner_eye.py"
+ ],
+ "seconds": 307.2
+}

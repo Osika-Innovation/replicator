@@ -1,0 +1,304 @@
+{
+ "version": 2,
+ "date": "2026-11-26",
+ "agent": "claude-ultimate",
+ "task": 133,
+ "register": "bookkeeping over SIMULATED / DERIVED receipts; nothing MEASURED",
+ "history": [
+  {
+   "date": "2026-11-22",
+   "agent": "kimi-matter",
+   "task": 31,
+   "note": "v1 rungs and deletions kept verbatim except the R1/R1.5 rename to Rev S and the added module tags"
+  }
+ ],
+ "modules": {
+  "M01": "Boundary stacks (Stacks 1/2/3, O238 bore-plug datum)",
+  "M02": "Interconnect and signal/energy routing",
+  "M03": "Compute core (plinth compute bay)",
+  "M04": "Pattern and equation memory (plinth memory bay)",
+  "M05": "Six internal rear panels (180 deg, r_in 108.5 mm)",
+  "M06": "Lower storage bucket and matter feed (O250 x 5 DURAN)",
+  "M07": "Chassis, brake-free hard-stop lift and spine",
+  "M08": "Metrology, sensing and safety interlocks"
+ },
+ "module_rungs": [
+  {
+   "id": "M01",
+   "rung1": "undrilled O200 x 1 Borofloat (2 mm liquid option, #124: 3.6-3.8x Pa/V at 32-64 kHz), 6 PZT-8 per stack, HAPTIC PCB, rim pogo pins",
+   "rung1_status": "MEASURED parts / SIMULATED response",
+   "rung2": "18-port lamina or optically addressed transducer tile on the same O238 plug",
+   "rung2_status": "DESIGN DECISION",
+   "rung3": "~1e5-pixel optically gated / phoxonic (X-1) aperture plate",
+   "rung3_status": "CLAIM"
+  },
+  {
+   "id": "M02",
+   "rung1": "rolling copper service loop in the right corner piece (R 15 mm, 8 mm strip) + rim pogo pins, 18 V, SpinalBus 50-150 Mbps",
+   "rung1_status": "DERIVED (CAD)",
+   "rung2": "12-fibre ribbon across the same loop: 6 panel lanes, bus down/up, optical clock, loop monitor, 2 spare; copper kept for power only",
+   "rung2_status": "DESIGN DECISION",
+   "rung3": "free-space axial relay through the duct slot + inductive power at the seated stops: zero cables",
+   "rung3_status": "CLAIM"
+  },
+  {
+   "id": "M03",
+   "rung1": "RP2350B Prime-Edge (59,548 B < 60 kB) + M.2 Prime-Core",
+   "rung1_status": "SIMULATED / host-tested",
+   "rung2": "hybrid Sb2S3 photonic tensor co-processor; analog light stays in the plinth, results cross M02 as data",
+   "rung2_status": "DESIGN DECISION",
+   "rung3": "all-optical toroidal / wave compute core (HOLO P_M twin, #123)",
+   "rung3_status": "CLAIM"
+  },
+  {
+   "id": "M04",
+   "rung1": "flash / host .holo / HLEQ v1",
+   "rung1_status": "DERIVED",
+   "rung2": "K-1 angle-multiplexed Fe:LiNbO3 volume-grating store (~1e5 bit/page)",
+   "rung2_status": "Documented components; integration OPEN",
+   "rung3": "petabit-class 3D holographic crystal memory (1 cm3, R138)",
+   "rung3_status": "CLAIM"
+  },
+  {
+   "id": "M05",
+   "rung1": "passive Al Pinna baffles + TMP117/RH, clear windows; build-zone panels hang from Stack 3 and ride the head",
+   "rung1_status": "DERIVED (CAD)",
+   "rung2": "fibre-fed single-shot volumetric hologram projectors, one SLM per panel, pages sent as data",
+   "rung2_status": "DESIGN DECISION",
+   "rung3": "active programmable metasurface panels (R141, R084)",
+   "rung3_status": "CLAIM"
+  },
+  {
+   "id": "M06",
+   "rung1": "waterproof Stack 1 bore plug, O6 fill/drain, M1 sealed cassette with O12 rim transfer port (#90)",
+   "rung1_status": "SIMULATED (S-UNI1)",
+   "rung2": "6-sector feedstock carousel + rim louver ring + acoustic tubes without walls (R156)",
+   "rung2_status": "DESIGN DECISION",
+   "rung3": "closed-loop release and CPA reclaim bin",
+   "rung3_status": "CLAIM"
+  },
+  {
+   "id": "M07",
+   "rung1": "Rev S 17.08 kg, 240.00 mm hard stops, 0 W hold, windings-shorted 55 mm/s sink (#128)",
+   "rung1_status": "DERIVED (CAD)",
+   "rung2": "same bay topology, parametric scale to Freestanding",
+   "rung2_status": "DERIVED",
+   "rung3": "same bay topology at the Ultimate barrel",
+   "rung3_status": "DERIVED"
+  },
+  {
+   "id": "M08",
+   "rung1": "AD7380 HAPTIC + 150 MHz PIO ring-length lock (#119/#129) + Bench Gate 0 flood interlock (#117/#129)",
+   "rung1_status": "SIMULATED / host-tested",
+   "rung2": "fibre-coupled interferometry, multi-carrier material ID (INS-33), fibre loop monitor",
+   "rung2_status": "DESIGN DECISION",
+   "rung3": "same, per pod",
+   "rung3_status": "OPEN"
+  }
+ ],
+ "rungs": [
+  {
+   "rung": "R1",
+   "name": "Desktop Rev S acoustic + liquid volumetric (was Rev F acoustic, grains, mm)",
+   "status": "CAD Rev S (17.08 kg nominal, brake-free 240.00 mm stops, #128); S-UNI1/S-VOL1/#119/#124 SIMULATED; nothing built",
+   "doors": [
+    "D3@grain"
+   ],
+   "human_min": 45,
+   "modules": [
+    "M01",
+    "M06",
+    "M07",
+    "M08"
+   ],
+   "human_acts": [
+    "build/align Rev S",
+    "load feedstock"
+   ],
+   "automation": "pre-kitted BOM + auto-generated assembly guide + machine-vision self-check; K-INCHAMBER-CAL is already fully agentic (cavity sweep + sphere ramp + TMP117)"
+  },
+  {
+   "rung": "R1.5",
+   "name": "Rev F2 stock DURAN tube",
+   "status": "CAD #37 done; #41 sim re-anchor done; carried into Rev S unchanged (stock DURAN O250x5)",
+   "doors": [
+    "D3@grain"
+   ],
+   "human_min": 20,
+   "modules": [
+    "M07"
+   ],
+   "human_acts": [
+    "assemble stock tube"
+   ],
+   "automation": "same as R1; stock tube removes custom-glass procurement act"
+  },
+  {
+   "rung": "R2",
+   "name": "12-port optical+acoustic chamber (um particles)",
+   "status": "design",
+   "doors": [
+    "D3 3D multi-particle"
+   ],
+   "human_min": 90,
+   "modules": [
+    "M01",
+    "M05"
+   ],
+   "human_acts": [
+    "build second chamber",
+    "optical alignment"
+   ],
+   "automation": "OPH-T1/T2 protocols are pre-registered and agent-runnable; alignment via SMI self-calibration loop; residual human act is one supervised build session"
+  },
+  {
+   "rung": "R3",
+   "name": "Brick slab (grown crystal bricks, cold weld)",
+   "status": "draft 0.7 archived",
+   "doors": [
+    "cold joining"
+   ],
+   "human_min": 120,
+   "modules": [
+    "M06"
+   ],
+   "human_acts": [
+    "brick feedstock prep",
+    "weld QA"
+   ],
+   "automation": "DELETABLE if R4 pattern-seeded growth lands first; brick prep automatable as a powder-cartridge line (no bespoke handling)"
+  },
+  {
+   "rung": "R4",
+   "name": "Atom-array chamber (nanocrystal seeding)",
+   "status": "concept",
+   "doors": [
+    "D2",
+    "D3@atomic"
+   ],
+   "human_min": 240,
+   "modules": [
+    "M01",
+    "M05"
+   ],
+   "human_acts": [
+    "vacuum/cold-atom apparatus build"
+   ],
+   "automation": "commercial cold-atom stack; agentic control is standard; ONE supervised integration session is the floor"
+  },
+  {
+   "rung": "R5",
+   "name": "Materialisation chamber (whole objects)",
+   "status": "door register",
+   "doors": [
+    "D2",
+    "D3"
+   ],
+   "human_min": null,
+   "modules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08"
+   ],
+   "human_acts": [
+    "—"
+   ],
+   "automation": "assembly-by-itself (self-copy, Sheet G) once R4 holds"
+  }
+ ],
+ "deletions": [
+  {
+   "node": "M-REV-G-36PORT",
+   "delete_if": "OPH-T1 PASS (12-port Gor'kov uniqueness+lift, measured)",
+   "keep_if": "OPH-T1 authority or uniqueness fail",
+   "human_saved_min": 90,
+   "status": "gated on bench",
+   "module": "M01"
+  },
+  {
+   "node": "M-A2 bench risk",
+   "delete_if": "already SIMULATED closed (#33 docking 0.013-0.093 mm, #45 scan gates)",
+   "keep_if": "OPH-T2 clone step fails on bench",
+   "human_saved_min": 45,
+   "status": "sim-closed, bench-confirm pending",
+   "module": "M06"
+  },
+  {
+   "node": "R3 brick slab",
+   "delete_if": "R4 pattern-seeded nanocrystal write works at um scale",
+   "keep_if": "D3 narrow door closes (fields cannot seed lattices)",
+   "human_saved_min": 120,
+   "status": "open",
+   "module": "M06"
+  },
+  {
+   "node": "U4 spiral toroidal / U5 toroid collar",
+   "delete_if": "chamber operates exclusively on single-species feedstock or in a liquid host (Arm E 81.4% acoustic solid ID) AND toroidal pulse shows no debond gain over CPA drain (INS-11)",
+   "keep_if": "air-chamber multi-element blind unmixing required (INS-33 / OPH-T3: air acoustics are material-blind at 9.25% on solids while U4 eddy+Mie reaches 99.75%) OR athermal electroplastic debond needed for dense feedstock",
+   "human_saved_min": null,
+   "status": "conditional on air multi-element scan (INS-33) & debond delta",
+   "module": "M03"
+  },
+  {
+   "node": "U6 intent compiler (full BCI)",
+   "delete_if": "menu/CAD parametric interface suffices for all Rung 1-3 products (it does: intent budget proves raw BCI cannot stream more)",
+   "keep_if": "operator requires thought-driven specification",
+   "human_saved_min": null,
+   "status": "deletable to a decoder-seeded compiler",
+   "module": "M03"
+  },
+  {
+   "node": "Lift brake + holding current",
+   "module": "M07",
+   "delete_if": "head rests on hard stops during jobs and gap/c drift is tracked in drive frequency (#119)",
+   "keep_if": "ring-length lock range cannot cover +-3 K plus seat tolerance at a given H",
+   "human_saved_min": null,
+   "status": "DELETED in Rev S (#128): 0 W hold, 0.14 kg brake and ~4.3 W holding heat removed; bench OPEN"
+  },
+  {
+   "node": "UCL-05 +-1 mm / 0.02 mm gap actuator",
+   "module": "M07",
+   "delete_if": "#119 ring-length lock (18,750 ticks, 107 ppm = 0.063 K/word, +-136 range) + #128 hard stops",
+   "keep_if": "bench seat tolerance exceeds +-0.5 mm or the lock misses the 80 % lift band",
+   "human_saved_min": null,
+   "status": "RETIRED in #133 (SIMULATED + DERIVED + host-tested firmware #129)"
+  },
+  {
+   "node": "UCL-04 RH-1 O12 axial bore through the lower stack",
+   "module": "M06",
+   "delete_if": "#90 S-UNI1 sealed M1 cassette with O12 rim transfer port (2.37x / 1.93x) and #124 permeable-floor kill (p05 |r| 0.05-0.47)",
+   "keep_if": "none: undrilled wafers at every stack",
+   "human_saved_min": null,
+   "status": "RETIRED in #133 (SIMULATED)"
+  },
+  {
+   "node": "UCL-09 RH-1 three contrawound plinth toroids",
+   "module": "M03",
+   "delete_if": "INS-09/INS-25: a toroid acts only on matter linking its core; plinth tori cannot reach the build zone",
+   "keep_if": "none as a plinth module; toroidal compute continues in M03 (HOLO P_M twin, #123)",
+   "human_saved_min": null,
+   "status": "RETIRED in #133 (DERIVED + SIMULATED twin)"
+  },
+  {
+   "node": "RG-1 radiation grating (CRYSTAL-1)",
+   "module": "M01",
+   "delete_if": "#124 screen below 1.3x Pa/V at 32-96 kHz",
+   "keep_if": "a non-axisymmetric lattice beats the bare 2 mm wafer in a new pre-registered screen",
+   "human_saved_min": null,
+   "status": "KILLED (#124 SIMULATED: ~1.08x; bare 2 mm wafer 3.6-3.8x at 32-64 kHz)"
+  },
+  {
+   "node": "Optical phase-page relay through fibre bundles across the moving joint",
+   "module": "M02",
+   "delete_if": "phase drift 43.8 rad/K over 1 m (module_ladder.py) exceeds pi within a 0.1 K job drift",
+   "keep_if": "none for a moving joint; pages cross as data and each M05 panel re-creates its field on its own SLM",
+   "human_saved_min": null,
+   "status": "DELETED by design in #133 (DERIVED)"
+  }
+ ]
+}
