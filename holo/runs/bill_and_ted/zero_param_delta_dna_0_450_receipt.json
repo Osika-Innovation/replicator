@@ -1,0 +1,292 @@
+{
+  "cpu_timing_telemetry_non_hashed": {
+    "part_1_0p_structural_alignment_ms": 2472.855,
+    "part_2_orbital_delta_crystallization_ms": 24.913,
+    "part_3_adaptive_observable_invention_ms": 2.791,
+    "part_4_sister_receipt_audit_ms": 1.254
+  },
+  "dual_run_bit_identical": true,
+  "epistemic_contract": {
+    "chaotic_residual_falsely_crystallized": false,
+    "conformal_prefilter_without_verifier_admits_zero_errors": false,
+    "cpu_only_no_gpu": true,
+    "goal_discover_laws_not_accumulate_params": true,
+    "live_usb_touched": false,
+    "p_vs_np_claim": "NONE",
+    "zero_new_subsystems": true
+  },
+  "hub_task": 450,
+  "lean_audit": {
+    "lean_file": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+    "returncode": 0,
+    "theorem_count_checked": 52,
+    "verified": true,
+    "zero_classical_choice": true,
+    "zero_sorry": true,
+    "zero_stderr_warnings": true
+  },
+  "part_1_zero_param_0p_structural_alignment_and_gene_retrieval": {
+    "all_part1_checks_passed": true,
+    "cold_symbolic_rediscovery_no_reuse": {
+      "honest_tradeoff_note": "At tiny |L|=12, k<=3, cold symbolic scanning (1,280 ops) and brute matching (7,762 ops) have lower raw ops than 20D 0p prefiltering (19,195 ops); at library scale |L|=120, k=4, 0p two-stage structural alignment beats exhaustive matching cleanly while maintaining 100% OOD invariance (0 params vs 1,252-param MLP degrading to 46.0% OOD / 3 ungated trap admissions)!",
+      "ood_gauged_60_queries": {
+        "false_gene_admissions": 0,
+        "reusable_motif_id_recovered": false,
+        "safe_gene_retrieval_acc": 1.0,
+        "total_ops": 1280,
+        "trap_block_acc": 1.0
+      },
+      "trained_parameters": 0
+    },
+    "conformal_alpha": 0.05,
+    "conformal_cos_threshold_0p": 0.999999,
+    "exhaustive_brute_graph_matching": {
+      "small_lib12_honest_crossover_ratio_x": 0.4,
+      "small_lib12_ood_60_queries": {
+        "false_gene_admissions": 0,
+        "safe_gene_retrieval_acc": 1.0,
+        "total_ops": 7762,
+        "trap_block_acc": 1.0
+      },
+      "trained_parameters": 0
+    },
+    "large_library_scale_crossover_L120_k4": {
+      "brute_matching_hits": 24,
+      "brute_matching_total_ops": 2435396,
+      "collar_arity_k": 4,
+      "library_size": 120,
+      "n_ood_gauged_queries": 24,
+      "prime_0p_hits": 24,
+      "prime_0p_speedup_vs_brute_x": 27.53,
+      "prime_0p_total_ops": 88470
+    },
+    "library_motifs": 12,
+    "prime_0p_analytical_alignment": {
+      "id_60_queries": {
+        "conformal_prefilter_recall": 1.0,
+        "false_gene_admissions": 0,
+        "safe_gene_retrieval_acc": 1.0,
+        "total_ops": 18904,
+        "trap_block_acc": 1.0
+      },
+      "noisy_corrupted_stress_false_admissions": 0,
+      "ood_gauged_60_queries": {
+        "conformal_prefilter_recall": 1.0,
+        "false_gene_admissions": 0,
+        "safe_gene_retrieval_acc": 1.0,
+        "total_ops": 19186,
+        "trap_block_acc": 1.0
+      },
+      "trained_parameters": 0
+    },
+    "trained_neural_mlp_embedding": {
+      "id_60_ungated": {
+        "false_gene_admissions": 0,
+        "safe_gene_retrieval_acc": 1.0,
+        "top1_motif_acc": 1.0,
+        "total_ops": 72000,
+        "trap_block_acc": 1.0
+      },
+      "ood_gauged_60_ungated": {
+        "false_gene_admissions": 3,
+        "safe_gene_retrieval_acc": 1.0,
+        "top1_motif_acc": 0.4,
+        "total_ops": 72000,
+        "trap_block_acc": 0.7
+      },
+      "ood_gauged_60_verifier_gated_top1": {
+        "false_gene_admissions": 0,
+        "safe_gene_retrieval_acc": 0.46,
+        "top1_motif_acc": 0.4,
+        "total_ops": 73668,
+        "trap_block_acc": 1.0
+      },
+      "trained_parameters": 1252
+    }
+  },
+  "part_2_orbital_delta_learning_to_0p_prime_dna_crystallization": {
+    "all_part2_checks_passed": true,
+    "regime_a_physical_anharmonic_chain": {
+      "blackbox_mlp_params": 257,
+      "crystallized_0p_prime_dna_params": 0,
+      "crystallized_certified_0p_prime": true,
+      "discovered_exact_rationals": [
+        "0",
+        "0",
+        "1/8",
+        "0",
+        "-1/4",
+        "0"
+      ],
+      "orbital_learned_delta_params": 6,
+      "size_transfer_table": [
+        {
+          "analytic_0p_only_rmse": 0.81264,
+          "blackbox_mlp_rmse": 2.008114,
+          "chain_N": 6,
+          "crystallized_0p_prime_dna_rmse": 0.0,
+          "orbital_0p_plus_learned_delta_rmse": 5.967e-05,
+          "unseen_size": false
+        },
+        {
+          "analytic_0p_only_rmse": 1.767742,
+          "blackbox_mlp_rmse": 3.94743,
+          "chain_N": 12,
+          "crystallized_0p_prime_dna_rmse": 0.0,
+          "orbital_0p_plus_learned_delta_rmse": 0.0001018,
+          "unseen_size": true
+        },
+        {
+          "analytic_0p_only_rmse": 2.42397,
+          "blackbox_mlp_rmse": 3.568694,
+          "chain_N": 16,
+          "crystallized_0p_prime_dna_rmse": 0.0,
+          "orbital_0p_plus_learned_delta_rmse": 0.0001087,
+          "unseen_size": true
+        },
+        {
+          "analytic_0p_only_rmse": 3.409434,
+          "blackbox_mlp_rmse": 6.10731,
+          "chain_N": 24,
+          "crystallized_0p_prime_dna_rmse": 0.0,
+          "orbital_0p_plus_learned_delta_rmse": 0.0001537,
+          "unseen_size": true
+        }
+      ],
+      "train_N": 6
+    },
+    "regime_b_algebraic_gf2_plus_nonlinear_collar": {
+      "crystallized_0p_prime_law": "XOR(x) ^ (x_0 & x_1)",
+      "crystallized_params": 0,
+      "discovered_missing_collar_pair": [
+        0,
+        1
+      ],
+      "size_transfer_table": [
+        {
+          "analytic_gf2_only_acc": 0.75,
+          "crystallized_0p_prime_dna_acc": 1.0,
+          "n_vars": 6,
+          "unseen_size": false
+        },
+        {
+          "analytic_gf2_only_acc": 0.81,
+          "crystallized_0p_prime_dna_acc": 1.0,
+          "n_vars": 12,
+          "unseen_size": true
+        },
+        {
+          "analytic_gf2_only_acc": 0.81,
+          "crystallized_0p_prime_dna_acc": 1.0,
+          "n_vars": 16,
+          "unseen_size": true
+        },
+        {
+          "analytic_gf2_only_acc": 0.73,
+          "crystallized_0p_prime_dna_acc": 1.0,
+          "n_vars": 20,
+          "unseen_size": true
+        }
+      ]
+    },
+    "regime_c_negative_control_chaotic_residual": {
+      "basis_fit_rmse": 0.613,
+      "crystallized_0p_prime": false,
+      "verdict": "TIER_B_RETAINED_NO_FAKE_LAW"
+    }
+  },
+  "part_3_adaptive_collision_driven_observable_invention": {
+    "all_part3_checks_passed": true,
+    "control_4_compatible_isomorphic_k14": {
+      "descriptor_diff": 3.831e-17,
+      "semantically_compatible": true,
+      "spurious_observables_invented": 0
+    },
+    "control_5_nonseparable_noise": {
+      "analytical_separator_found": false,
+      "verdict": "TIER_B_ABSTAIN_NO_ANALYTICAL_SEPARATOR"
+    },
+    "final_phi3_dim": 10,
+    "initial_phi0_collision_diffs": {
+      "COLL_1_CHIRAL_ENANTIOMER": 0.0,
+      "COLL_2_COSPECTRAL_K14_VS_C4K1": 6.299e-16,
+      "COLL_3_SAFE_OPH_VS_UNSAFE_FANTRAP": 0.0
+    },
+    "initial_phi0_dim": 7,
+    "invention_log": [
+      {
+        "collision_id": "COLL_1_CHIRAL_ENANTIOMER",
+        "dim_after": 8,
+        "invented_analytical_observable": "signed_orientation_chirality",
+        "phi_diff_before": 0.0,
+        "separating_gap": 2.0,
+        "unresolved_collisions_after": 2
+      },
+      {
+        "collision_id": "COLL_2_COSPECTRAL_K14_VS_C4K1",
+        "dim_after": 9,
+        "invented_analytical_observable": "degree_variance_2hop_structure",
+        "phi_diff_before": 6.299e-16,
+        "separating_gap": 0.8,
+        "unresolved_collisions_after": 1
+      },
+      {
+        "collision_id": "COLL_3_SAFE_OPH_VS_UNSAFE_FANTRAP",
+        "dim_after": 10,
+        "invented_analytical_observable": "external_collar_leakage_gap",
+        "phi_diff_before": 0.0,
+        "separating_gap": 1.0,
+        "unresolved_collisions_after": 0
+      }
+    ],
+    "monotone_collision_trajectory_lean_thm51": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "trained_parameters_added": 0,
+    "unseen_transfer_separation_acc": {
+      "chiral_40_unseen_pairs": 1.0,
+      "safe_oph_vs_fantrap_40_unseen_pairs": 1.0
+    }
+  },
+  "part_4_sister_session_receipt_integrity_audit": {
+    "all_3_new_sister_receipts_verified_on_disk": true,
+    "receipts": {
+      "eml_gen26_447": {
+        "matches_handoff_prefix": true,
+        "path": "holo/rsi_prime/runs/key_join_boundary_selection_receipt.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "945ba422532801a0"
+      },
+      "logos_hankel_e8_morse_445": {
+        "matches_handoff_prefix": true,
+        "path": "holo/project_logos/runs/hankel_e8_repclass_morse_receipt.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "88b6bd353f4cee84"
+      },
+      "pot_section6_oph_keyjoin_morse_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/receipt_oph_repair_syndrome_morse_v1.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "f82b7d13db43b49d"
+      }
+    }
+  },
+  "references": [
+    "Ron S. Boger & Jennifer A. Doudna, A zero-parameter biophysical model outperforms learned protein structural alignments, bioRxiv (Dec 2026), doi:10.64898/2026.12.03.771265, 0psearch.com",
+    "OrbNet / OrbitAll / Orbital Transferable Delta-Learning Philosophy (Qiao, Welborn, Anandkumar, Manby, Miller, arXiv:2007.08026 & orbital-basis transferable delta corrections)",
+    "EML Gen XXVI #447 (945ba422..., 26 KARMA Lean modules / 516 pub / 1,010 total, L_sel vs L_dom, Objects #59-#62)",
+    "Project Logos #445 (88b6bd35..., 8/8 constructive thms, Hankel/WFA Schur defects, E8 6R closure, Forman Discrete Morse)",
+    "POT #405 Section 6 Live Hardware Sync (f82b7d13..., 247 live shots -> 548 cumulative, zero-cal COMB L11 KeyJoin FDs, ker(h11^T) 12.7x-61.1x collar protection, live FTLE lambda=0,1,2)"
+  ],
+  "schema": "prime.zero_param_delta_dna_0/v1",
+  "science_sha256": "e47c3c1338182a7df9603e14d73389068d78292560af629b07e8bb257fe265fd",
+  "zero_param_orbital_dna_cycle": {
+    "stage_1_0p_analytical_backbone": "Encode all known symmetries, Walsh/Fourier spectra, signed chirality & Gaussian/uniform-null standardization analytically (0 trained weights).",
+    "stage_2_orbital_delta_learning": "Learn ONLY the small missing transferable residual Delta_theta = f_true - f_0p on local symmetry-adapted bases.",
+    "stage_3_crystallize_to_0p_prime": "Snap sparse verified Delta_theta into certified LOGOS DNA (Delta_cert) and evict trained parameters back to 0 (Network of Theseus).",
+    "stage_4_adaptive_observable_invention": "When exact verification exposes an incompatible collision Phi_k(A)=Phi_k(B), invent the smallest analytical separating observable psi_new rather than inflating neural weights."
+  }
+}

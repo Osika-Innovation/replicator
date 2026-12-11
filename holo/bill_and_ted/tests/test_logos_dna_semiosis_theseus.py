@@ -20,6 +20,7 @@ from holo.bill_and_ted.logos_dna_engine import (
     run_molecule_dna_0,
     run_port_hamiltonian_dna_0,
     run_semiosis_0,
+    run_zero_param_delta_dna_0,
 )
 from holo.bill_and_ted.logos_dna_lab import (
     COMPOSED_RECEIPT_PATH,
@@ -31,6 +32,7 @@ from holo.bill_and_ted.logos_dna_lab import (
     MOLECULE_RECEIPT_PATH,
     PORT_RECEIPT_PATH,
     RECEIPT_PATH,
+    ZERO_PARAM_RECEIPT_PATH,
     _check_lean_module,
 )
 
@@ -40,7 +42,7 @@ def test_lean_dna_module_zero_sorry_zero_classical() -> None:
     audit = _check_lean_module()
     assert audit["verified"] is True
     assert audit["returncode"] == 0
-    assert audit["theorem_count_checked"] == 47
+    assert audit["theorem_count_checked"] == 52
     assert audit["zero_sorry"] is True
     assert audit["zero_classical_choice"] is True
     assert audit["zero_stderr_warnings"] is True
@@ -573,3 +575,52 @@ def test_composed_dna_0_hybrid_languages_and_safe_elimination() -> None:
     # Part 3: Verified sister-session receipt integrity on disk (EML #442 + POT #405 + Project Logos #438/#441)
     p3 = live["part_3_sister_session_receipt_integrity_audit"]
     assert p3["all_6_sister_receipts_verified_on_disk"] is True
+
+
+def test_zero_param_delta_dna_0_0p_orbital_and_observables() -> None:
+    assert ZERO_PARAM_RECEIPT_PATH.exists()
+    saved = json.loads(ZERO_PARAM_RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_zero_param_delta_dna_0()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+    assert saved["lean_audit"]["theorem_count_checked"] == 52
+    assert saved["lean_audit"]["zero_sorry"] is True
+    assert saved["lean_audit"]["zero_classical_choice"] is True
+    assert saved["epistemic_contract"]["p_vs_np_claim"] == "NONE"
+
+    # Part 1: Boger-Doudna 0p Zero-Parameter Structural Alignment & Gene Retrieval
+    p1 = live["part_1_zero_param_0p_structural_alignment_and_gene_retrieval"]
+    assert p1["all_part1_checks_passed"] is True
+    assert p1["prime_0p_analytical_alignment"]["trained_parameters"] == 0
+    assert p1["prime_0p_analytical_alignment"]["id_60_queries"]["safe_gene_retrieval_acc"] == 1.0
+    assert p1["prime_0p_analytical_alignment"]["ood_gauged_60_queries"]["safe_gene_retrieval_acc"] == 1.0
+    assert p1["prime_0p_analytical_alignment"]["ood_gauged_60_queries"]["conformal_prefilter_recall"] == 1.0
+    assert p1["prime_0p_analytical_alignment"]["ood_gauged_60_queries"]["false_gene_admissions"] == 0
+    assert p1["prime_0p_analytical_alignment"]["noisy_corrupted_stress_false_admissions"] == 0
+    assert p1["trained_neural_mlp_embedding"]["ood_gauged_60_verifier_gated_top1"]["safe_gene_retrieval_acc"] < 0.6
+    assert p1["trained_neural_mlp_embedding"]["ood_gauged_60_ungated"]["false_gene_admissions"] >= 1
+    assert p1["large_library_scale_crossover_L120_k4"]["prime_0p_hits"] == 24
+    assert p1["large_library_scale_crossover_L120_k4"]["prime_0p_speedup_vs_brute_x"] > 20.0
+
+    # Part 2: Orbital Transferable Delta-Learning -> Crystallize to 0p' LOGOS DNA
+    p2 = live["part_2_orbital_delta_learning_to_0p_prime_dna_crystallization"]
+    assert p2["all_part2_checks_passed"] is True
+    ra = p2["regime_a_physical_anharmonic_chain"]
+    assert ra["discovered_exact_rationals"] == ["0", "0", "1/8", "0", "-1/4", "0"]
+    assert ra["crystallized_0p_prime_dna_params"] == 0
+    assert ra["size_transfer_table"][-1]["crystallized_0p_prime_dna_rmse"] == 0.0
+    assert ra["size_transfer_table"][-1]["orbital_0p_plus_learned_delta_rmse"] < 1e-3
+    assert p2["regime_b_algebraic_gf2_plus_nonlinear_collar"]["size_transfer_table"][-1]["crystallized_0p_prime_dna_acc"] == 1.0
+    assert p2["regime_c_negative_control_chaotic_residual"]["crystallized_0p_prime"] is False
+
+    # Part 3: Adaptive Collision-Driven Observable Invention (Lean Thms 50 & 51)
+    p3 = live["part_3_adaptive_collision_driven_observable_invention"]
+    assert p3["all_part3_checks_passed"] is True
+    assert p3["trained_parameters_added"] == 0
+    assert p3["monotone_collision_trajectory_lean_thm51"] == [3, 2, 1, 0]
+    assert p3["control_4_compatible_isomorphic_k14"]["spurious_observables_invented"] == 0
+    assert p3["control_5_nonseparable_noise"]["verdict"] == "TIER_B_ABSTAIN_NO_ANALYTICAL_SEPARATOR"
+
+    # Part 4: Verified newly completed sister receipts (EML #447, Project Logos #445, POT Section 6)
+    p4 = live["part_4_sister_session_receipt_integrity_audit"]
+    assert p4["all_3_new_sister_receipts_verified_on_disk"] is True

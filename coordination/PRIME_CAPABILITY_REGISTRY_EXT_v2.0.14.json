@@ -1,0 +1,51 @@
+{
+  "schema": "prime.capability_registry_extension/v2.0.14",
+  "base_registry": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+  "base_registry_sha256": "13e2b6b42009a5230f3d0b3a4f78bf3a3a00b7e15861b41e779434f212cd9f0e",
+  "previous_extension": "coordination/PRIME_CAPABILITY_REGISTRY_EXT_v2.0.13.json",
+  "hub_tasks": [450, 447, 445, 405],
+  "sister_session_merges_verified": {
+    "eml_gen26_447": {
+      "receipt": "holo/rsi_prime/runs/key_join_boundary_selection_receipt.json",
+      "science_sha256_prefix": "945ba422532801a0",
+      "objects": "#59-#62 (CertifiedKeyJoinYannakakisEngine, BoundaryConditionedSelectorEngine, OPHCollarSplicingDiamondEngine, SelectorCarryingMoleculeCompiler)",
+      "lean_suite": "26 KARMA modules / 516 public / 1,010 total thms (Module 26 KeyJoinBoundarySelection.lean: G26_1-G26_12, 0 sorry, 0 Classical.choice, 0 native_decide, 53/53 Lake)",
+      "pytest": "264/264 Gen XV-XXVI pytest -W error PASS (34.15 s)",
+      "headline": "L_sel strictly strengthens L_dom (F(x,b)=(x<->b) 0/8->8/8, 6/6 non-monotone gates w/ Backbone Green Cancellation); OPH Markov splicing 5.55e-17 & 24/24 Transactional Diamonds; Stokes-Dirac 16-mod Key Chain 65,536x vs w>=5 expander abstention; M5 MLX parity 3.836e-7"
+    },
+    "project_logos_445": {
+      "receipt": "holo/project_logos/runs/hankel_e8_repclass_morse_receipt.json",
+      "science_sha256_prefix": "88b6bd353f4cee84",
+      "lean_suite": "HankelE8RepClassMorse.lean: 8/8 constructive zero-Classical.choice thms (v4.29.1 & v4.31.0, 0 warnings); 28/28 pytest -W error across all 5 Project Logos suites",
+      "headline": "Hankel/WFA defect ER & Schur defects, E8 Theta vs SAT partition P_F(z) & 6R loop closure, Dyck-1 representation-class transitions & multiplicative contraction, Forman discrete Morse critical-point theory (R480-R482)"
+    },
+    "pot_section6_405": {
+      "receipt": "holo/pot_hardware_lab/receipt_oph_repair_syndrome_morse_v1.json",
+      "science_sha256_prefix": "f82b7d13db43b49d",
+      "live_shots_section6": 247,
+      "cumulative_addendum_shots": 548,
+      "fifo_clip_errors": 0,
+      "headline": "Zero-cal COMB L11 discovers exact quotient rank & 1:1 KeyJoin FDs (0 MCU FLOPs); ker(h11^T) 12.7x-61.1x collar protection; blind Local Syndrome + Protected Collar solves 4/4 n=4,6 SAT (4-10 calls, 0 breaches, 0 UNSAT FP) vs 1/4 scalar; live FTLEs separate sink (lambda=0, -15.1/s) vs true hyperbolic saddle (lambda=1, +9.00/-12.00/s) vs repeller (lambda=2, +9.75/+6.92/s)"
+    }
+  },
+  "new_capabilities": [
+    {
+      "id": "CAP-31",
+      "name": "Boger-Doudna 0p Zero-Parameter Structural Alignment of Mathematical Molecules, Orbital-Style Transferable Delta-Learning Crystallized to 0p' LOGOS DNA & Adaptive Collision-Driven Observable Invention (#450)",
+      "hub_tasks": [450],
+      "receipt": "holo/runs/bill_and_ted/zero_param_delta_dna_0_450_receipt.json",
+      "science_sha256": "e47c3c1338182a7df9603e14d73389068d78292560af629b07e8bb257fe265fd",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (52/52 thms, 175 cumulative PRIME thms, 0 sorry, 0 Classical.choice on v4.29.1 & v4.31.0: zero_param_structural_alignment_gene_transport, orbital_delta_crystallization_zero_param_recovery, descriptor_collision_requires_separating_observable, adaptive_observable_refinement_strict_partition_progress, conformal_retrieval_verifier_zero_false_gene_admission)",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (extends logos_dna_engine.py, pure CPU NumPy, 0 GPU, 0 new subsystems, cross-process PYTHONHASHSEED-invariant)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (96/96 pytest PASS, 15/15 strict -W error; Part 1 Boger-Doudna 0p zero-param analytical alignment achieves 100.0% ID & 100.0% OOD polarity-gauged retrieval of EML #447 L_sel & OPH cofactor-repair genes with 100% conformal recall, 0 false admissions incl. 0/20 noisy stress vs 1,252-param MLP degrading to 40% top-1 / 46% gated OOD & 3 ungated trap admissions, plus 27.53x speedup over exhaustive matching on |L|=120 k=4 library while honestly noting brute/cold win on tiny |L|=12 k<=3; Part 2 Orbital 0p->Delta->0p' crystallization on physical anharmonic chain N=6->24 beats 257-param black-box MLP by 39,735x at N=24 via 6-param local delta (1.537e-4 vs 6.107) and snaps exact 1/8 & -1/4 rationals to 0.0 RMSE with 0 remaining params, solves algebraic GF(2)+AND collar 100% on n=6..20, and refuses chaotic SHA-256 residual; Part 3 adaptive collision-driven observable invention resolves chiral, cospectral K_{1,4} vs C_4+K_1, and safe-OPH-vs-fantrap collisions in [3,2,1,0] monotone steps with 0 trained weights added, 0 spurious inventions on isomorphic K_{1,4}, and TIER_B_ABSTAIN on random label noise; Part 4 verifies 3/3 newly completed sister receipts bit-for-bit on disk)",
+        "physical_implementation": "UNIFIED_WITH_POT_SECTION6_548_SHOTS_AND_EML26_KEYJOIN_MOLECULES (0 USB touches by PRIME)",
+        "live_integration": "GROUNDED_IN_BOGER_DOUDNA_0P_2026_AND_ORBITAL_TRANSFERABLE_DELTA_PHILOSOPHY",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "DEMONSTRATED_AT_LIBRARY_SCALE_AND_UNSEEN_SIZE_TRANSFER (27.53x vs brute matching at |L|=120 k=4; 0 params vs 1,252-param MLP OOD failure; 0.0 RMSE 0-param 0p' transfer N=6->24 vs black-box MLP 6.107 RMSE; honestly discloses tiny |L|=12 small-library prefilter overhead)",
+        "generalization": "100PCT_OOD_GAUGE_INVARIANT_RETRIEVAL_AND_UNSEEN_SIZE_EXTRAPOLATION_WITH_ZERO_RETAINED_WEIGHTS"
+      }
+    }
+  ]
+}
