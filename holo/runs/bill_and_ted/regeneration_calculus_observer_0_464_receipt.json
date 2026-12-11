@@ -1,0 +1,232 @@
+{
+  "certified_regeneration_boundary_calculus_laws": {
+    "law_1_nonneg_1bit_clamp01": "Exact monoid homomorphism on zerosumfree N (#456 Thm R5); FAILS mid-crossing on signed Z.",
+    "law_2_ternary_sat3_asymmetry": "EXACT multiplicative homomorphism on Z (explaining POT Sec 12 d=1..12 0/36 cascade), NOT closed/associative under multi-term addition (sat3(sat3(1+1)-1)=0 != 1).",
+    "law_3_modular_and_crt_rings": "EXACT ring homomorphisms for BOTH + and * (Z/mZ, Rodin Z/3^kZ, Wu-Wang R_p, CRT); converts to Boolean zero IFF |S| < M (no aliasing).",
+    "law_4_algebraic_integer_rings": "Eisenstein Z[omega] (1+w+w^2=0, N>=0) and PhiQ Z[phi] (N_phi multiplicative) eliminate floating/saturation drift prior to boundary readout.",
+    "law_5_smallest_unified_primitive": "M = (lift_E : A -> R, op_R : R -> R, regen_G : R -> Bool) preserves exact truth across language transforms iff lift_E intertwines op_A/op_R and regen_G respects certified boundary."
+  },
+  "cpu_timing_telemetry_non_hashed": {
+    "part_1_crbc_matrix_ms": 8.157,
+    "part_2_unseen_mixed_algebra_ms": 4.304,
+    "part_3_event_driven_hopf_observer_ms": 0.225,
+    "part_4_diffo_lean_python_audit_ms": 1989.084,
+    "part_5_sister_receipt_audit_ms": 0.811
+  },
+  "dual_run_bit_identical": true,
+  "epistemic_contract": {
+    "coherence_equals_truth": false,
+    "cpu_only_no_gpu": true,
+    "live_usb_touched": false,
+    "p_vs_np_claim": "NONE",
+    "pleccative_meme_framing_quarantined": true,
+    "retrocausality_claim": "NONE",
+    "rodin_369_basis_independent_advantage_claimed": false,
+    "zero_new_subsystems": true
+  },
+  "hub_task": 464,
+  "lean_audit": {
+    "lean_file": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+    "returncode": 0,
+    "theorem_count_checked": 62,
+    "verified": true,
+    "zero_classical_choice": true,
+    "zero_sorry": true,
+    "zero_stderr_warnings": true
+  },
+  "part_1_crbc_pleccative_rodin_phiq_and_packet": {
+    "all_part1_checks_passed": true,
+    "crbc_regeneration_safety_matrix": {
+      "bounded_crt_M1155_exact_recovery": 500,
+      "mod9_ring_hom_exact": 500,
+      "nonneg_clamp01_monoid_hom_exact": 500,
+      "premature_ternary_sat3_additive_failure_count": 173,
+      "premature_ternary_sat3_additive_failure_rate": 0.346,
+      "ternary_sat3_multiplicative_hom_exact": 500,
+      "trials": 500,
+      "unbounded_mod_aliasing_witness_9mod9": true,
+      "user_counterexample_1_plus_1_minus_1": {
+        "additive_closure_broken": true,
+        "exact_sat3_sum": 1,
+        "premature_left_assoc_sat3": 0,
+        "right_assoc_sat3": 1
+      }
+    },
+    "phiq_golden_ring_and_signed_crossing_packet": {
+      "cauchy_packet_L4_W0_identity": true,
+      "cauchy_packet_L4_Wt_shifted_diag": true,
+      "float64_recurrence_catastrophic_err_at_k72": 0.02708,
+      "negative_crossings": 2,
+      "phiq_exact_norm_at_k72": 1,
+      "phiq_norm_multiplicative_exact": "500/500",
+      "positive_crossings": 2,
+      "relaxed_zeros": 4,
+      "signed_crossing_16of16_exact": 16,
+      "strained_zeros": 8
+    },
+    "pleccative_eisenstein_vs_toroidal_369_rodin": {
+      "eisenstein_norm_multiplicative_exact": "500/500",
+      "eisenstein_tripolar_1_w_w2_sum": [
+        0,
+        0
+      ],
+      "prior_274_honest_null_preserved": "clean_null=True (bd16abd8...): 3^k beats controls ONLY on natively 3-adic data, never basis-independently on random/non-3-adic data.",
+      "ring_non_isomorphism_proved": true,
+      "rodin_124875_unit_cycle_closed": true,
+      "rodin_369_ideal_closed": true,
+      "rodin_D3_neg": true,
+      "rodin_D6_id": true,
+      "rodin_delta_plus_1_4_7_sum_mod9": 3,
+      "unit_group_iso_Z9x_to_Zomega_x_matches": "36/36"
+    }
+  },
+  "part_2_unseen_mixed_algebra_compositional_discovery": {
+    "all_part2_checks_passed": true,
+    "mix1_horn_eisenstein_signed_crossing": {
+      "brute_total_ops": 41472,
+      "op_reduction_vs_brute_x": 288.0,
+      "premature_ternary_sat3_acc": 0.5,
+      "prime_total_ops": 144,
+      "prime_unified_primitive_acc": 1.0,
+      "single_algebra_horn_only_acc": 0.5,
+      "unseen_instances": 12
+    },
+    "mix2_rodin369_keyjoin_pn_tension": {
+      "brute_total_ops": 15552,
+      "op_reduction_vs_brute_x": 162.0,
+      "prime_total_ops": 96,
+      "prime_unified_primitive_acc": 1.0,
+      "single_algebra_gf2_only_acc": 0.5,
+      "unseen_instances": 12
+    },
+    "mix3_phiq_golden_oph_collar_inferon": {
+      "float64_recurrence_acc": 0.5,
+      "prime_phiq_exact_acc": 1.0,
+      "unseen_instances": 12
+    },
+    "mix4_negative_control_irreducible_mixed_3sat_mod7": {
+      "exact_fallback_verified": 6,
+      "honest_abstentions": 6,
+      "instances": 6,
+      "spurious_algebraic_shortcuts": 0,
+      "verdict": "HONEST_ABSTAIN_IRREDUCIBLE_MIXED_WALL"
+    },
+    "smallest_unified_truth_preserving_primitive": {
+      "signature": "M = (lift_E : A -> R, op_R : R -> R, regen_G : R -> Bool)",
+      "soundness_condition": "lift_E(op_A(x)) = op_R(lift_E(x)) AND regen_G(lift_E(x)) = truth(x) (Lean Thm 61)",
+      "unifies": [
+        "LOGOS DNA substrate intertwiners (R T1 = T2 R)",
+        "arXiv:2605.05368 inferomorphisms (f^vee, f^wedge)",
+        "EML #453 algebraic closure & polymorphisms Pol(A)",
+        "PROJECT REMOVE #456/#462 Two-Tier signed crossing & Cauchy packet interpolation",
+        "PhiQ exact algebraic integer rings Z[phi] & Eisenstein Z[omega] & Rodin Z/9Z tower"
+      ]
+    }
+  },
+  "part_3_event_driven_hopf_rf_adaptive_observer": {
+    "all_part3_checks_passed": true,
+    "policy_1_continuous_raw_streaming": {
+      "f1": 1.0,
+      "raw_wire_compression_x": 1.0,
+      "total_wire_bytes": 983040
+    },
+    "policy_2_fixed_passive_linear": {
+      "f1": 0.72,
+      "fn": 14,
+      "fp": 0,
+      "recall": 0.5625,
+      "tp": 18
+    },
+    "policy_3_always_on_hopf_ungated": {
+      "f1": 0.6809,
+      "fn": 0,
+      "fp": 30,
+      "precision": 0.5161,
+      "tp": 32
+    },
+    "policy_4_prime_adaptive_hopf_bird_inferential": {
+      "demod_slot_compression_x": 15.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "loihi2_2_13pct_duty_projected_slot_comp_x": 187.8,
+      "raw_adc_wire_compression_x": 1920.0,
+      "total_event_wire_bytes": 512,
+      "tp": 32,
+      "weak_events_rescued": "14/14"
+    },
+    "pot_sec12_calibration_anchors": {
+      "active_events_total": 32,
+      "alpha_hopf_cochlear": 0.5594,
+      "alpha_linear_passive": 0.9366,
+      "g_crit_hopf": 1.29,
+      "packet_bytes_nerve_v1": 16,
+      "raw_adc_bytes_per_slot": 8192,
+      "weak_active_events_total": 14,
+      "workload_slots_total": 120
+    }
+  },
+  "part_4_diffo_executable_lean_python_audit": {
+    "adversarial_mutants_injected": 4,
+    "adversarial_mutants_killed": 4,
+    "all_part4_checks_passed": true,
+    "differential_test_vectors_matched": 362,
+    "differential_test_vectors_total": 362,
+    "diffo_reference": "Diffo: Differential Auditing of Formalizations of Code (arXiv:2612.15219, He-Zhao-Chen Dec 2026)",
+    "discrepancies_found": 0,
+    "executable_functions_audited": [
+      "sat3",
+      "clamp01Nat",
+      "rodinDouble",
+      "rodinIter",
+      "eisensteinMul",
+      "eisensteinNorm",
+      "phiqMul",
+      "phiqNorm",
+      "signedCrossingLhs",
+      "signedCrossingRhs",
+      "hopfEventFire"
+    ],
+    "lean_returncode": 0,
+    "lean_toolchain_executed": "leanprover/lean4:v4.31.0"
+  },
+  "part_5_sister_session_receipt_integrity_audit": {
+    "all_4_sister_and_historical_receipts_verified_on_disk": true,
+    "receipts": {
+      "boss_signed_crossing_packet_462": {
+        "matches_handoff_prefix": true,
+        "path": "holo/project_logos/runs/signed_crossing_packet_remove_receipt.json",
+        "present": true,
+        "science_or_prereg_sha256_prefix": "032ab4ba047ccc05"
+      },
+      "eml_gen33_inferential_signed_461": {
+        "matches_handoff_prefix": true,
+        "path": "holo/rsi_prime/runs/inferential_memory_partial_answers_signed_tensor_receipt.json",
+        "present": true,
+        "science_or_prereg_sha256_prefix": "5d87f47bfdb60610"
+      },
+      "pot_sec12_signed_crossing_loihi_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/receipt_signed_crossing_loihi_hopf_v1.json",
+        "present": true,
+        "science_or_prereg_sha256_prefix": "51835da1e051bfb7"
+      },
+      "prime_triadic_vortex_rodin_274": {
+        "matches_handoff_prefix": true,
+        "path": "holo/runs/prime_triadic_vortex/receipt.json",
+        "present": true,
+        "science_or_prereg_sha256_prefix": "bd16abd867baecf3"
+      }
+    },
+    "receipts_verified_count": 4
+  },
+  "references": [
+    "POT #405 Section 12 Live Hardware Receipt (51835da1..., 348 shots -> 2,942 cumulative, 16/16 signed crossing, 8,166.9x strained vs relaxed zero, d=1..12 ternary 0/36 vs 1-bit fail d=1, Loihi 2 arXiv:2111.03746 RF/Hopf g_crit=1.29, alpha_Hopf=0.5594, 1,228.8x wire compression)",
+    "Boss #462 Signed Tensor Crossing & Cauchy Packet Interpolation (032ab4ba..., SignedCrossingPacketRemove.lean X1-X12, R501 arXiv:2612.15446, R502 arXiv:2611.02560 Wu-Wang R_p ring, R503 Hexagon:2610.00577v1)",
+    "EML Gen XXXIII #461 (5d87f47b..., 33 KARMA Lean mods / 580 pub / 1,191 total thms / 24,951 LOC, InferentialMemoryPartialAnswersSignedTensor.lean, C1-C3 readout criteria)",
+    "Diffo: Differential Auditing of Formalizations of Code (Yifeng He, Yinzhe Zhao, Hao Chen, arXiv:2612.15219, Dec 2026)",
+    "Algebraic Integer Quantization (Kostal-Vazquez, Dimitrov, Butler, arXiv:2610.12494) + EML #442 ZPhiQuat (PhiQ Z[phi]) + #274 PRIME-LAB-8 Rodin 3-Adic Vortex (bd16abd8..., clean_null=True) + Pleccative Eisenstein Z[omega] (1+w+w^2=0, meme framing quarantined)"
+  ],
+  "schema": "prime.regeneration_calculus_observer_0/v1",
+  "science_sha256": "a7488094bc200d32a14f9a6bcb238e0f4934aeca6f5e35a73cd70d75ba2052e2"
+}

@@ -18,6 +18,7 @@ from holo.bill_and_ted.logos_dna_engine import (
     run_meta_type_dna_0,
     run_molecule_dna_0,
     run_port_hamiltonian_dna_0,
+    run_regeneration_calculus_observer_0,
     run_zero_param_delta_dna_0,
 )
 
@@ -50,6 +51,9 @@ ZERO_PARAM_RECEIPT_PATH = (
 )
 INFERENTIAL_RECEIPT_PATH = (
     REPO_ROOT / "holo" / "runs" / "bill_and_ted" / "inferential_partial_crossing_0_460_receipt.json"
+)
+REGENERATION_RECEIPT_PATH = (
+    REPO_ROOT / "holo" / "runs" / "bill_and_ted" / "regeneration_calculus_observer_0_464_receipt.json"
 )
 LEAN_PATH = REPO_ROOT / "holo" / "bill_and_ted" / "lean" / "LogosDnaSemiosisTheseus.lean"
 
@@ -222,9 +226,29 @@ def run_and_save_inferential_partial_crossing_0() -> Dict[str, Any]:
     return r1
 
 
+def run_and_save_regeneration_calculus_observer_0() -> Dict[str, Any]:
+    r1 = run_regeneration_calculus_observer_0()
+    r2 = run_regeneration_calculus_observer_0()
+    if r1["science_sha256"] != r2["science_sha256"]:
+        raise RuntimeError(
+            f"Non-deterministic CRBC-HOPF-DIFFO-0 sha256: {r1['science_sha256']} != {r2['science_sha256']}"
+        )
+    r1["dual_run_bit_identical"] = True
+    r1["lean_audit"] = _check_lean_module()
+    REGENERATION_RECEIPT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    REGENERATION_RECEIPT_PATH.write_text(
+        json.dumps(r1, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return r1
+
+
 def main() -> int:
     import sys
 
+    if "--regeneration" in sys.argv:
+        out = run_and_save_regeneration_calculus_observer_0()
+        print(json.dumps(out, indent=2, sort_keys=True))
+        return 0
     if "--inferential" in sys.argv:
         out = run_and_save_inferential_partial_crossing_0()
         print(json.dumps(out, indent=2, sort_keys=True))

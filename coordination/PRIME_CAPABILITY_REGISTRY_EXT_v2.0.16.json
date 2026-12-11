@@ -1,0 +1,54 @@
+{
+  "schema": "prime.capability_registry_extension/v2.0.16",
+  "base_registry": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+  "base_registry_sha256": "13e2b6b42009a5230f3d0b3a4f78bf3a3a00b7e15861b41e779434f212cd9f0e",
+  "previous_extension": "coordination/PRIME_CAPABILITY_REGISTRY_EXT_v2.0.15.json",
+  "hub_tasks": [464, 462, 461, 405, 274],
+  "sister_session_merges_verified": {
+    "pot_section12_405": {
+      "receipt": "holo/pot_hardware_lab/receipt_signed_crossing_loihi_hopf_v1.json",
+      "science_sha256_prefix": "51835da1e051bfb7",
+      "live_shots_section12": 348,
+      "cumulative_addendum_shots": 2942,
+      "fifo_clip_errors": 0,
+      "headline": "Native physical signed tensor crossing 16/16 (1A-Balanced RMSE=0.15423 @ 2.119 mW; 1B-Chiral 0 mW RMSE=0.04096 separating 8 strained vs 4 relaxed zeros 8,166.9x), simultaneous steel cancellation 6.42x (16.15 dB), d=1..12 ternary {-1,0,+1} 0/36 errs vs 1-bit fail d=1 + ngspice-45.2 card, Loihi 2 (2111.03746) RF 4/4 selectivity (0/12 FP, 160.83x matrix isolation), Hopf g_crit=1.29 (R^2=0.99717, alpha_Hopf=0.5594 vs alpha_linear=0.9366), sparse 16B nerve-descriptor/v1 F1=1.000 (1,228.8x raw ADC / 4.8x-94.0x slot comp)"
+    },
+    "eml_gen33_461": {
+      "receipt": "holo/rsi_prime/runs/inferential_memory_partial_answers_signed_tensor_receipt.json",
+      "science_sha256_prefix": "5d87f47bfdb60610",
+      "lean_suite": "33 KARMA modules / 580 public / 1,191 total thms / 1,922 decls / 24,951 LOC (Module 33 InferentialMemoryPartialAnswersSignedTensor.lean: 1,100 LOC, 10 pub / 46 tot thms, 0 sorry, 0 Classical.choice, 0 native_decide)",
+      "headline": "arXiv:2605.05368 base-extension monotonicity 50/50 & Prop 27 0 mismatches, Soulblocks Prop 1/Thms 2-6 & (I-P_V)(u*v) repair, BIRD-Closure beta escalation (0 false merges vs 7 soft IB), C1-C3 signed-to-Boolean readout (20/20 -> 0/20 errs), and critical 3-SAT SVD crossing rank 8->10->17 wall vs even-XOR rank 2"
+    },
+    "boss_signed_crossing_packet_462": {
+      "receipt": "holo/project_logos/runs/signed_crossing_packet_remove_receipt.json",
+      "science_sha256_prefix": "032ab4ba047ccc05",
+      "lean_suite": "SignedCrossingPacketRemove.lean: 12/12 pure-Init thms X1-X12 (0 sorry, 0 Classical.choice on v4.29.1 & v4.31.0; 52/52 pytest -W error PASS)",
+      "headline": "Universal Cremona-Plucker crossing identity (X1-X2), premature 1-bit clamp 10/10 UNSAT FP vs 24/24 Two-Tier exact (X5-X6), 12/12 Cauchy packet recoveries + 133.0x LOGOS rank-2 collapse vs 1.167x expander 2-adic partition wall (X7-X9, X12), 10-qubit Petersen Prop S3(c) err/M=0.01688, and forensic audit of openai/math/lean (3,979 files) + R501-R503"
+    },
+    "prime_triadic_vortex_rodin_274": {
+      "receipt": "holo/runs/prime_triadic_vortex/receipt.json",
+      "prereg_sha256_prefix": "bd16abd867baecf3",
+      "headline": "PEER_REVIEW:pass by antigravity-cto: exact Z/9Z doubling D^6=Id, D^3=-Id, {0}+{3,6}+{1,2,4,8,7,5} orbits & honest falsification null (clean_null=True: 3^k beats matched controls ONLY on natively 3-adic data, never basis-independently)"
+    }
+  },
+  "new_capabilities": [
+    {
+      "id": "CAP-33",
+      "name": "Certified Regeneration-Boundary Calculus (Signed/Modular/Ternary/Boolean + Pleccative Z[omega], Rodin 3-6-9 & PhiQ Z[phi]), Unseen Mixed-Algebra Discovery, Event-Driven Hopf/RF Observer & Live Executable Diffo Lean<->Python Audit (#464)",
+      "hub_tasks": [464],
+      "receipt": "holo/runs/bill_and_ted/regeneration_calculus_observer_0_464_receipt.json",
+      "science_sha256": "a7488094bc200d32a14f9a6bcb238e0f4934aeca6f5e35a73cd70d75ba2052e2",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (62/62 thms, 185 cumulative PRIME thms, 0 sorry, 0 Classical.choice, 0 warnings on v4.29.1 & v4.31.0: ternary_saturation_breaks_addition_but_preserves_multiplication, modular_residue_and_crt_exact_regeneration_boundary, eisenstein_pleccative_and_golden_phiq_exact_ring_closure, signed_crossing_cremona_and_two_tier_boolean_soundness, event_driven_hopf_observer_zero_miss_and_bandwidth_bound [0 axioms])",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (extends logos_dna_engine.py, pure CPU NumPy + live Lean v4.31.0 Diffo evaluator, 0 GPU, 0 new subsystems, cross-process PYTHONHASHSEED-invariant)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (98/98 pytest PASS, 17/17 strict -W error; Part 1 CRBC proves sat3(sat3(1+1)-1)=0!=1 & 34.6% (173/500) additive failure vs 500/500 multiplicative sat3, 500/500 clamp01 on N, 500/500 mod9 & CRT M=1155, 36/36 (Z/9Z)^x ~= Z[omega]^x unit-group iso vs strict ring non-iso 1+w+w^2=0 vs 1+4+7=3 mod 9, PhiQ Z[phi] exact N=1 at k=72 vs float64 err 0.02708, 16/16 signed crossing & L=4 Cauchy packet W(0)=I / Wt shifted-diag; Part 2 unseen mixed-algebra MIX-1..3 100% exact [288x & 162x op drops] vs 50% premature sat3 / single-algebra / float64 baselines + MIX-4 honest abstain; Part 3 POT Sec 12-calibrated adaptive Hopf/RF + BIRD + hidden tension + inferential observer hits F1=1.000 [32/32 TP, 0/88 FP, 14/14 weak rescued, 1,920.0x raw ADC comp] vs passive linear F1=0.720 [14 FN] & always-on ungated Hopf [30 redundant FP]; Part 4 live Diffo arXiv:2612.15219 executes actual Lean v4.31.0 defs across 362/362 vectors with 0 discrepancies and kills 4/4 injected mutants; Part 5 verifies 4/4 sister/historical receipts)",
+        "physical_implementation": "INTEGRATED_WITH_POT_SECTION12_2942_LIVE_SHOTS_AND_LOIHI2_RF_HOPF_NERVE_V1 (0 USB touches by PRIME)",
+        "live_integration": "GROUNDED_IN_POT_SEC12_AND_DIFFO_2612_15219_AND_GUO_2612_15446_AND_AIQ_2610_12494",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "DEMONSTRATED_ON_MIXED_ALGEBRA_AND_EVENT_WIRE (288x & 162x op drop on unseen MIX-1/MIX-2; 1,920x raw ADC / 15x-187.8x slot wire reduction at F1=1.000; honestly abstains on irreducible MIX-4 random 3-SAT+mod-7 & preserves #274 clean null)",
+        "generalization": "TRUTH_PRESERVING_UNIFIED_PRIMITIVE_VERIFIED_LIVE_ACROSS_LEAN4_AND_PYTHON"
+      }
+    }
+  ]
+}

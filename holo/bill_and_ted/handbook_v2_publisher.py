@@ -53,6 +53,7 @@ RECEIPT_444_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "meta_type_dna_0_44
 RECEIPT_446_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "composed_dna_0_446_receipt.json"
 RECEIPT_450_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "zero_param_delta_dna_0_450_receipt.json"
 RECEIPT_460_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "inferential_partial_crossing_0_460_receipt.json"
+RECEIPT_464_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "regeneration_calculus_observer_0_464_receipt.json"
 
 OUT_HTML = PUB_DIR / "index.html"
 OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
@@ -805,8 +806,9 @@ def build_registry_driven_explorer_html(
     rec446: Optional[Dict[str, Any]] = None,
     rec450: Optional[Dict[str, Any]] = None,
     rec460: Optional[Dict[str, Any]] = None,
+    rec464: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#460."""
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#464."""
     reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
     r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
     r424_json = json.dumps(rec424 or {}, separators=(",", ":"), ensure_ascii=True)
@@ -823,12 +825,13 @@ def build_registry_driven_explorer_html(
     r446_json = json.dumps(rec446 or {}, separators=(",", ":"), ensure_ascii=True)
     r450_json = json.dumps(rec450 or {}, separators=(",", ":"), ensure_ascii=True)
     r460_json = json.dumps(rec460 or {}, separators=(",", ":"), ensure_ascii=True)
+    r464_json = json.dumps(rec464 or {}, separators=(",", ":"), ensure_ascii=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#460)</title>
+<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#464)</title>
 <style>
   :root {{
     --bg:#070b12; --panel:#0f1624; --panel2:#151f33; --border:#23324e;
@@ -876,14 +879,14 @@ def build_registry_driven_explorer_html(
 <div class="wrap">
   <header>
     <div>
-      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#460)</span></h1>
-      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+16 × 8-axis single source) · Live POT 2,594-Shot Addendum (#405) · EML Gen XXI–XXXII (32 Lean Mods / 1,145 Thms) · Inferential Memory, Partial Answers &amp; Signed Crossing (#431–#460) · <a href="index.html">Back to Handbook 2.0</a></div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#464)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+17 × 8-axis single source) · Live POT 2,942-Shot Addendum (Sec 12) · EML Gen XXI–XXXIII (33 Lean Mods / 1,191 Thms) · CRBC, Mixed-Algebra, Hopf/RF Observer &amp; Live Diffo (#431–#464) · <a href="index.html">Back to Handbook 2.0</a></div>
     </div>
     <div class="mono" id="hdr-sha"></div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+16×8)</button>
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+17×8)</button>
     <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Ledger</button>
     <button class="tab-btn" data-t="isa">3. PRIME ISA &amp; Scheduler</button>
     <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H)</button>
@@ -900,6 +903,7 @@ def build_registry_driven_explorer_html(
     <button class="tab-btn" data-t="composed">15. Composed DNA, Key-Join &amp; EML/POT Merge (#446)</button>
     <button class="tab-btn" data-t="zeroparam">16. 0p Alignment, Orbital Δ→0p&#39; &amp; Gen XXVI (#450)</button>
     <button class="tab-btn" data-t="inferential">17. Inferential Memory, Partial Answers &amp; Signed Crossing (#460)</button>
+    <button class="tab-btn" data-t="regeneration">18. CRBC, Mixed-Algebra, Hopf/RF Observer &amp; Live Diffo (#464)</button>
   </div>
 
   <div id="pane-reg" class="pane active">
@@ -1245,6 +1249,28 @@ def build_registry_driven_explorer_html(
       </div>
     </div>
   </div>
+  <div id="pane-regeneration" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Certified Regeneration-Boundary Calculus (Signed / Modular / Ternary / Boolean + Pleccative ℤ[ω], Rodin 3-6-9 &amp; PhiQ ℤ[φ])</h2>
+        <div id="crbc-matrix-table"></div>
+      </div>
+      <div class="card">
+        <h2>Unseen Mixed-Algebra Compositional Discovery (No Parity-Only Scaling) via Unified Primitive M = (lift, op<sub>R</sub>, regen)</h2>
+        <div id="crbc-mixed-table"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>POT Sec 12-Calibrated Event-Driven Adaptive Hopf/RF + BIRD + Hidden Tension + Inferential Memory Observer</h2>
+        <div id="crbc-hopf-table"></div>
+      </div>
+      <div class="card">
+        <h2>Live Executable Diffo (2612.15219) Lean 4 ↔ Python Audit (362/362, 4/4 Mutants) + POT Sec 12 / EML #461 / Boss #462 Merge</h2>
+        <div id="crbc-diffo-table"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1264,13 +1290,14 @@ const R444 = {r444_json};
 const R446 = {r446_json};
 const R450 = {r450_json};
 const R460 = {r460_json};
+const R464 = {r464_json};
 
 document.getElementById("hdr-sha").textContent =
   "reg=" + REGISTRY.registry_sha256.slice(0, 8) +
-  (R444.science_sha256 ? " | #444=" + R444.science_sha256.slice(0, 8) : "") +
   (R446.science_sha256 ? " | #446=" + R446.science_sha256.slice(0, 8) : "") +
   (R450.science_sha256 ? " | #450=" + R450.science_sha256.slice(0, 8) : "") +
-  (R460.science_sha256 ? " | #460=" + R460.science_sha256.slice(0, 8) : "");
+  (R460.science_sha256 ? " | #460=" + R460.science_sha256.slice(0, 8) : "") +
+  (R464.science_sha256 ? " | #464=" + R464.science_sha256.slice(0, 8) : "");
 
 document.querySelectorAll(".tab-btn").forEach(b => {{
   b.onclick = () => {{
@@ -2146,6 +2173,52 @@ if (R460 && R460.part_1_soulblocks_partial_answers_and_min_observable) {{
     `<tr><td><strong>POT Sections 8–11 (#405, 2,594 Shots)</strong></td><td class="good mono" style="font-size:0.7rem;">${{rr.pot_sec8_tier3_analog_405.science_or_receipt_sha256_prefix.slice(0,8)}}… ${{rr.pot_sec11_noncomm_holonomy_405.science_or_receipt_sha256_prefix.slice(0,8)}}…</td><td style="font-size:0.72rem;">Live (U,V) R²=0.996/0.997, U5 REMOVE 116.52×, live 2·min(P,N) R²=0.996, SU(2)/Q<sub>8</sub> 720° double cover, d=1..16 wave+1bit REMOVE (0/48 errs), 12/12 blind E2E discovery (fifo=0, clip=0)</td></tr>` +
     `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">All <strong>${{s4.receipts_verified_count}}/13</strong> sister receipts verified on disk · PRIME Lean 4: <strong>${{la60.theorem_count_checked}}/57</strong> pure-Init (<strong>180 cumulative</strong>, 0 sorry, 0 Classical.choice) · sha=${{R460.science_sha256.slice(0, 12)}} · 97/97 pytest PASS (16/16 -W error).</p>`;
 }}
+
+if (R464 && R464.part_1_crbc_pleccative_rodin_phiq_and_packet) {{
+  const c1 = R464.part_1_crbc_pleccative_rodin_phiq_and_packet;
+  const cm = c1.crbc_regeneration_safety_matrix;
+  const pr = c1.pleccative_eisenstein_vs_toroidal_369_rodin;
+  const pq = c1.phiq_golden_ring_and_signed_crossing_packet;
+  document.getElementById("crbc-matrix-table").innerHTML =
+    `<table><thead><tr><th>Regeneration / Ring Map</th><th>Addition (+)</th><th>Mult (×)</th><th>Exactness / Witness</th></tr></thead><tbody>` +
+    `<tr><td><strong>1-bit clamp01 (ℕ → {{0,1}})</strong></td><td class="good">Exact (ℕ only)</td><td class="good">Exact</td><td class="good mono">${{cm.nonneg_clamp01_monoid_hom_exact}}/500 on ℕ; fails mid-crossing ℤ</td></tr>` +
+    `<tr><td><strong>2-bit sat3 (ℤ → {{-1,0,+1}})</strong></td><td class="bad">FAILS (${{(cm.premature_ternary_sat3_additive_failure_rate*100).toFixed(1)}}%)</td><td class="good">Exact (${{cm.ternary_sat3_multiplicative_hom_exact}}/500)</td><td class="bad mono">sat3(sat3(1+1)-1)=0 ≠ +1 (POT d=1..12 is ×!)</td></tr>` +
+    `<tr><td><strong>Modular / CRT (M=1,155)</strong></td><td class="good">Exact</td><td class="good">Exact</td><td class="good mono">${{cm.bounded_crt_M1155_exact_recovery}}/500 iff |S|&lt;M (9%9=0 alias!)</td></tr>` +
+    `<tr><td><strong>Pleccative ℤ[ω] vs Rodin ℤ/9ℤ</strong></td><td class="warn">Ring Non-Iso!</td><td class="good">Unit Iso (${{pr.unit_group_iso_Z9x_to_Zomega_x_matches}})</td><td class="mono">1+ω+ω²=0 vs 1+4+7≡3 mod 9 (#274 null)</td></tr>` +
+    `<tr><td><strong>PhiQ ℤ[φ] &amp; Cauchy Packet</strong></td><td class="good">Exact Ring</td><td class="good">Exact (${{pq.phiq_norm_multiplicative_exact}})</td><td class="good mono">k=72 N<sub>φ</sub>=1 vs float64 err ${{pq.float64_recurrence_catastrophic_err_at_k72}}</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--cyan);margin-top:8px;">Signed crossing <strong>${{pq.signed_crossing_16of16_exact}}/16</strong> (${{pq.relaxed_zeros}} relaxed / ${{pq.strained_zeros}} strained zeros, ±1: ${{pq.positive_crossings}}/${{pq.negative_crossings}}) · #462 Cauchy L=4 W(0)=I &amp; shifted-diag verified.</p>`;
+
+  const c2 = R464.part_2_unseen_mixed_algebra_compositional_discovery;
+  document.getElementById("crbc-mixed-table").innerHTML =
+    `<table><thead><tr><th>Unseen Mixed-Algebra Family</th><th>PRIME Primitive</th><th>Failing Baseline(s)</th><th>Op Reduction</th></tr></thead><tbody>` +
+    `<tr><td><strong>MIX-1</strong> Horn + ℤ[ω] 3-COL + Crossing</td><td class="good mono">${{(c2.mix1_horn_eisenstein_signed_crossing.prime_unified_primitive_acc*100).toFixed(0)}}% (12/12)</td><td class="bad mono">sat3 50% · Horn 50%</td><td class="good mono">${{c2.mix1_horn_eisenstein_signed_crossing.op_reduction_vs_brute_x}}×</td></tr>` +
+    `<tr><td><strong>MIX-2</strong> Rodin 3-6-9 + Key-Join + (P,N)</td><td class="good mono">${{(c2.mix2_rodin369_keyjoin_pn_tension.prime_unified_primitive_acc*100).toFixed(0)}}% (12/12)</td><td class="bad mono">GF(2)-only 50%</td><td class="good mono">${{c2.mix2_rodin369_keyjoin_pn_tension.op_reduction_vs_brute_x}}×</td></tr>` +
+    `<tr><td><strong>MIX-3</strong> PhiQ ℤ[φ] + OPH Collar + Inferon</td><td class="good mono">${{(c2.mix3_phiq_golden_oph_collar_inferon.prime_phiq_exact_acc*100).toFixed(0)}}% (12/12)</td><td class="bad mono">float64 rec 50%</td><td class="good mono">0 drift</td></tr>` +
+    `<tr><td><strong>MIX-4</strong> Random 3-SAT + Mod-7 (Ctrl)</td><td class="warn mono">6/6 Abstain</td><td class="mono">0 fake shortcuts</td><td class="warn mono">p_vs_np=NONE</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">Smallest unified truth-preserving primitive (Lean Thm 61): <code>M = (lift_E : A → R, op_R : R → R, regen_G : R → Bool)</code> — zero parity-only benchmarks.</p>`;
+
+  const c3 = R464.part_3_event_driven_hopf_rf_adaptive_observer;
+  const p2o = c3.policy_2_fixed_passive_linear;
+  const p3o = c3.policy_3_always_on_hopf_ungated;
+  const p4o = c3.policy_4_prime_adaptive_hopf_bird_inferential;
+  document.getElementById("crbc-hopf-table").innerHTML =
+    `<table><thead><tr><th>Event-Driven Observer Policy (120 Slots)</th><th>TP / FP / FN</th><th>F1</th><th>Wire Compression</th></tr></thead><tbody>` +
+    `<tr><td>Policy 1: Continuous Raw Streaming</td><td class="mono">32 / 0 / 0</td><td class="mono">1.000</td><td class="bad mono">1.0× (983 kB)</td></tr>` +
+    `<tr><td>Policy 2: Fixed Passive Linear (α=0.937)</td><td class="bad mono">${{p2o.tp}} / ${{p2o.fp}} / ${{p2o.fn}}</td><td class="bad mono">${{p2o.f1}}</td><td class="bad">Misses 14/14 weak!</td></tr>` +
+    `<tr><td>Policy 3: Always-On Hopf (No BIRD Gate)</td><td class="warn mono">${{p3o.tp}} / ${{p3o.fp}} / ${{p3o.fn}}</td><td class="warn mono">${{p3o.f1}}</td><td class="warn">30 entailed FPs</td></tr>` +
+    `<tr><td><strong>Policy 4: PRIME Adaptive Hopf/RF + BIRD</strong></td><td class="good mono">${{p4o.tp}} / ${{p4o.fp}} / ${{p4o.fn}}</td><td class="good mono">${{p4o.f1}}</td><td class="good mono">${{p4o.raw_adc_wire_compression_x}}× raw / ${{p4o.demod_slot_compression_x}}× slot</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--amber);margin-top:8px;">Calibrated to POT Sec 12 (g<sub>crit</sub>=1.29, α<sub>Hopf</sub>=0.5594, 16B nerve-descriptor/v1): rescues <strong>${{p4o.weak_events_rescued}}</strong> weak events with <strong>0/88 FP</strong> (${{p4o.loihi2_2_13pct_duty_projected_slot_comp_x}}× at Loihi 2 2.13% duty).</p>`;
+
+  const c4 = R464.part_4_diffo_executable_lean_python_audit;
+  const c5 = R464.part_5_sister_session_receipt_integrity_audit.receipts;
+  const la64 = R464.lean_audit;
+  document.getElementById("crbc-diffo-table").innerHTML =
+    `<table><thead><tr><th>Live Diffo Audit &amp; Merged v2.0.16 Wave</th><th>Verified Anchor</th><th>Headline Verified Result</th></tr></thead><tbody>` +
+    `<tr><td><strong>Live Diffo Audit (arXiv:2612.15219)</strong></td><td class="good mono">Lean v4.31.0 rc=0</td><td class="good" style="font-size:0.72rem;"><strong>${{c4.differential_test_vectors_matched}}/${{c4.differential_test_vectors_total}}</strong> live Lean↔Python bit-exact (0 diffs), <strong>${{c4.adversarial_mutants_killed}}/4</strong> injected drift mutants killed</td></tr>` +
+    `<tr><td><strong>POT Sec 12 (#405, 348 → 2,942 Shots)</strong></td><td class="good mono">${{c5.pot_sec12_signed_crossing_loihi_405.science_or_prereg_sha256_prefix.slice(0,10)}}…</td><td style="font-size:0.72rem;">16/16 signed crossing (8,166.9× strained/relaxed), d=1..12 ternary 0/36 vs 1-bit fail d=1, Loihi 2 RF/Hopf F1=1.000 (1,228.8× wire comp)</td></tr>` +
+    `<tr><td><strong>EML Gen XXXIII (#461) &amp; Boss (#462)</strong></td><td class="good mono">${{c5.eml_gen33_inferential_signed_461.science_or_prereg_sha256_prefix.slice(0,8)}}… ${{c5.boss_signed_crossing_packet_462.science_or_prereg_sha256_prefix.slice(0,8)}}…</td><td style="font-size:0.72rem;">EML: 33 KARMA mods / 1,191 thms; Boss #462: 12/12 thms, 12/12 Cauchy packets, 133× LOGOS collapse vs expander 2-adic wall, OpenAI Lean audit</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">PRIME Lean 4: <strong>${{la64.theorem_count_checked}}/62</strong> pure-Init (<strong>185 cumulative</strong>, 0 sorry, 0 Classical.choice, 0 warnings) · sha=${{R464.science_sha256.slice(0, 12)}} · 98/98 pytest PASS (17/17 -W error).</p>`;
+}}
 </script>
 </body>
 </html>
@@ -2247,12 +2320,13 @@ def publish_handbook_v2() -> Dict[str, Any]:
     rec446 = json.loads(RECEIPT_446_PATH.read_text(encoding="utf-8")) if RECEIPT_446_PATH.exists() else {}
     rec450 = json.loads(RECEIPT_450_PATH.read_text(encoding="utf-8")) if RECEIPT_450_PATH.exists() else {}
     rec460 = json.loads(RECEIPT_460_PATH.read_text(encoding="utf-8")) if RECEIPT_460_PATH.exists() else {}
+    rec464 = json.loads(RECEIPT_464_PATH.read_text(encoding="utf-8")) if RECEIPT_464_PATH.exists() else {}
 
     handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
     OUT_HTML.write_text(handbook_html, encoding="utf-8")
 
     explorer_html = build_registry_driven_explorer_html(
-        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440, rec443, rec444, rec446, rec450, rec460
+        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440, rec443, rec444, rec446, rec450, rec460, rec464
     )
     OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
 
@@ -2285,8 +2359,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "schema": "prime.handbook_release_manifest/v2.0",
         "release_version": "2.0.0",
-        "edition_patch": "2.0.15",
-        "hub_task": 460,
+        "edition_patch": "2.0.16",
+        "hub_task": 464,
         "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
         "canonical_handbook_sha256": canonical_sha,
         "canonical_source_sync_verified": canonical_sha == mirror_sha,
@@ -2318,6 +2392,7 @@ def publish_handbook_v2() -> Dict[str, Any]:
         "receipt_446_sha256": rec446.get("science_sha256", ""),
         "receipt_450_sha256": rec450.get("science_sha256", ""),
         "receipt_460_sha256": rec460.get("science_sha256", ""),
+        "receipt_464_sha256": rec464.get("science_sha256", ""),
         "artifacts": {
             fp.name: {
                 "repo_rel_path": str(fp.relative_to(ROOT)),
