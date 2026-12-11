@@ -1,0 +1,450 @@
+{
+  "cpu_timing_telemetry_non_hashed": {
+    "part_1_soulblocks_partial_answers_ms": 2.519,
+    "part_2_inferons_bird_ib_memory_ms": 4.934,
+    "part_3_signed_crossing_compression_ms": 4.071,
+    "part_4_sister_receipt_audit_ms": 2.479
+  },
+  "dual_run_bit_identical": true,
+  "epistemic_contract": {
+    "coherence_equals_truth": false,
+    "cpu_only_no_gpu": true,
+    "live_usb_touched": false,
+    "p_vs_np_claim": "NONE",
+    "philosophical_inspiration_separated_from_proofs": true,
+    "retrocausality_claim": "NONE",
+    "signed_crossing_bypasses_sharp_p_or_np": false,
+    "zero_new_subsystems": true
+  },
+  "hub_task": 460,
+  "lean_audit": {
+    "lean_file": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+    "returncode": 0,
+    "theorem_count_checked": 57,
+    "verified": true,
+    "zero_classical_choice": true,
+    "zero_sorry": true,
+    "zero_stderr_warnings": true
+  },
+  "part_1_soulblocks_partial_answers_and_min_observable": {
+    "all_part1_checks_passed": true,
+    "cover_channel_multiplication_closure_soulblocks_thm3": [
+      {
+        "added_atom_indicators": [],
+        "channel_name": "C1_intersection_closed_4atoms",
+        "expected_delta_k_r_minus_rank": 0,
+        "intersection_closed_listed_supports": true,
+        "max_product_residual_after": 2.483e-16,
+        "max_product_residual_before": 2.483e-16,
+        "min_additional_observables_delta_k": 0,
+        "multiplication_closed_after_repair": true,
+        "multiplication_closed_before": true,
+        "num_listed_supports": 5,
+        "num_signature_atoms_r": 4,
+        "rank_M_after_repair": 4,
+        "rank_M_before": 4,
+        "soulblocks_thm3_rank_eq_r_iff_mult_closed": true
+      },
+      {
+        "added_atom_indicators": [],
+        "channel_name": "C2_non_intersection_closed_full_rank_3on3_soulblocks",
+        "expected_delta_k_r_minus_rank": 0,
+        "intersection_closed_listed_supports": false,
+        "max_product_residual_after": 5.769e-16,
+        "max_product_residual_before": 5.769e-16,
+        "min_additional_observables_delta_k": 0,
+        "multiplication_closed_after_repair": true,
+        "multiplication_closed_before": true,
+        "num_listed_supports": 3,
+        "num_signature_atoms_r": 3,
+        "rank_M_after_repair": 3,
+        "rank_M_before": 3,
+        "soulblocks_thm3_rank_eq_r_iff_mult_closed": true
+      },
+      {
+        "added_atom_indicators": [
+          0
+        ],
+        "channel_name": "C3_rank_deficient_cover_4atoms_delta1",
+        "expected_delta_k_r_minus_rank": 1,
+        "intersection_closed_listed_supports": false,
+        "max_product_residual_after": 5.439e-16,
+        "max_product_residual_before": 0.5,
+        "min_additional_observables_delta_k": 1,
+        "multiplication_closed_after_repair": true,
+        "multiplication_closed_before": false,
+        "num_listed_supports": 4,
+        "num_signature_atoms_r": 4,
+        "rank_M_after_repair": 4,
+        "rank_M_before": 3,
+        "soulblocks_thm3_rank_eq_r_iff_mult_closed": true
+      },
+      {
+        "added_atom_indicators": [
+          0,
+          1
+        ],
+        "channel_name": "C4_double_deficient_cover_6atoms_delta2",
+        "expected_delta_k_r_minus_rank": 2,
+        "intersection_closed_listed_supports": false,
+        "max_product_residual_after": 1.276e-15,
+        "max_product_residual_before": 0.5774,
+        "min_additional_observables_delta_k": 2,
+        "multiplication_closed_after_repair": true,
+        "multiplication_closed_before": false,
+        "num_listed_supports": 4,
+        "num_signature_atoms_r": 6,
+        "rank_M_after_repair": 6,
+        "rank_M_before": 4,
+        "soulblocks_thm3_rank_eq_r_iff_mult_closed": true
+      }
+    ],
+    "minimum_additional_observable_discovery": {
+      "compatible_permuted_control": {
+        "blind_lower_degrees": [
+          1,
+          2,
+          3
+        ],
+        "conjunction_prob_gap": 0.0,
+        "conjunction_witness": "NONE",
+        "min_additional_count": 0,
+        "min_separating_degree": 0,
+        "min_separating_observable": "NONE_EQUIVALENT_OR_EXCEEDS_MAX_DEG",
+        "separable": false,
+        "spin_moment_gap": 0.0
+      },
+      "even_vs_odd_3parity": {
+        "blind_lower_degrees": [
+          1,
+          2
+        ],
+        "conjunction_prob_gap": 0.25,
+        "conjunction_witness": "A_0 & A_1 & A_2",
+        "min_additional_count": 1,
+        "min_separating_degree": 3,
+        "min_separating_observable": "s_0 * s_1 * s_2",
+        "separable": true,
+        "spin_moment_gap": 2.0
+      },
+      "even_vs_odd_4parity_mobius4_generalization": {
+        "blind_lower_degrees": [
+          1,
+          2,
+          3
+        ],
+        "conjunction_prob_gap": 0.125,
+        "conjunction_witness": "A_0 & A_1 & A_2 & A_3",
+        "min_additional_count": 1,
+        "min_separating_degree": 4,
+        "min_separating_observable": "s_0 * s_1 * s_2 * s_3",
+        "separable": true,
+        "spin_moment_gap": 2.0
+      }
+    },
+    "parity3_counterexample_soulblocks_thm2": {
+      "conjunction_A_and_B_and_C_even_UNSAT": 0.0,
+      "conjunction_A_and_B_and_C_odd_SAT": 0.25,
+      "cubic_spin_moment_even": -1.0,
+      "cubic_spin_moment_odd": 1.0,
+      "marginal_max_diff": 0.0,
+      "orthogonal_reflection_maps_even_to_odd": true,
+      "pairwise_overlap_max_diff": 0.0,
+      "pairwise_spin_gram_frobenius_diff": 0.0
+    },
+    "polymorphism_and_platonic_transfer_bridge": {
+      "cubic_or_signature_closure_restores_exact_transfer": true,
+      "horn_closed_under_maltsev_xor": false,
+      "horn_closed_under_semilattice_and": true,
+      "parity3_closed_under_maltsev_xor": true,
+      "parity3_closed_under_semilattice_and": false,
+      "platonic_pairwise_alignment_preserves_3way_parity": false
+    },
+    "whitened_nested_restriction_geometry_soulblocks_thm6": {
+      "max_menger_curvature_error": 1.11e-16,
+      "max_orthogonality_error": 2.22e-16,
+      "max_pythagorean_norm_error": 2.22e-16,
+      "sample_trials": [
+        {
+          "menger_curv_err": 0.0,
+          "norm_sq_err": 2.22e-16,
+          "orth_dot_abs": 1.11e-16,
+          "pS": 0.928571,
+          "pT": 0.464286,
+          "pU": 0.142857,
+          "trial": 0
+        },
+        {
+          "menger_curv_err": 0.0,
+          "norm_sq_err": 1.665e-16,
+          "orth_dot_abs": 0.0,
+          "pS": 0.774194,
+          "pT": 0.580645,
+          "pU": 0.225806,
+          "trial": 1
+        }
+      ],
+      "trials_tested": 5
+    }
+  },
+  "part_2_inferons_bird_ib_and_living_rule_memory": {
+    "all_part2_checks_passed": true,
+    "bird_adaptive_ib_plus_logical_closure_scaling": [
+      {
+        "bird_closure_conj3_acc": 1.0,
+        "bird_closure_min_lossless_rate_H_Y_bits": 2.5488,
+        "bird_closure_rule_memory_acc": 1.0,
+        "bird_closure_rule_tokens": 12,
+        "flat_state_cache_acc": 1.0,
+        "flat_state_cache_conj3_acc": 1.0,
+        "memory_budget_cap": 32,
+        "n_bits": 4,
+        "num_signature_atoms_r": 8,
+        "num_states_2_pow_n": 16,
+        "rule_vs_state_compression_ratio": 1.33,
+        "unconstrained_lossy_ib_I_ZY_bits": 0.3932,
+        "unconstrained_lossy_ib_acc": 0.3125,
+        "unconstrained_lossy_ib_conj3_acc": 0.875,
+        "unconstrained_lossy_ib_rank": 2,
+        "unconstrained_lossy_ib_rate_bits": 1.0
+      },
+      {
+        "bird_closure_conj3_acc": 1.0,
+        "bird_closure_min_lossless_rate_H_Y_bits": 2.6226,
+        "bird_closure_rule_memory_acc": 1.0,
+        "bird_closure_rule_tokens": 18,
+        "flat_state_cache_acc": 0.5938,
+        "flat_state_cache_conj3_acc": 0.9375,
+        "memory_budget_cap": 32,
+        "n_bits": 6,
+        "num_signature_atoms_r": 8,
+        "num_states_2_pow_n": 64,
+        "rule_vs_state_compression_ratio": 3.56,
+        "unconstrained_lossy_ib_I_ZY_bits": 0.3113,
+        "unconstrained_lossy_ib_acc": 0.2812,
+        "unconstrained_lossy_ib_conj3_acc": 0.875,
+        "unconstrained_lossy_ib_rank": 2,
+        "unconstrained_lossy_ib_rate_bits": 1.0
+      },
+      {
+        "bird_closure_conj3_acc": 1.0,
+        "bird_closure_min_lossless_rate_H_Y_bits": 2.6226,
+        "bird_closure_rule_memory_acc": 1.0,
+        "bird_closure_rule_tokens": 24,
+        "flat_state_cache_acc": 0.3594,
+        "flat_state_cache_conj3_acc": 0.8906,
+        "memory_budget_cap": 32,
+        "n_bits": 8,
+        "num_signature_atoms_r": 8,
+        "num_states_2_pow_n": 256,
+        "rule_vs_state_compression_ratio": 10.67,
+        "unconstrained_lossy_ib_I_ZY_bits": 0.3113,
+        "unconstrained_lossy_ib_acc": 0.2812,
+        "unconstrained_lossy_ib_conj3_acc": 0.875,
+        "unconstrained_lossy_ib_rank": 2,
+        "unconstrained_lossy_ib_rate_bits": 1.0
+      },
+      {
+        "bird_closure_conj3_acc": 1.0,
+        "bird_closure_min_lossless_rate_H_Y_bits": 2.6226,
+        "bird_closure_rule_memory_acc": 1.0,
+        "bird_closure_rule_tokens": 30,
+        "flat_state_cache_acc": 0.3008,
+        "flat_state_cache_conj3_acc": 0.8789,
+        "memory_budget_cap": 32,
+        "n_bits": 10,
+        "num_signature_atoms_r": 8,
+        "num_states_2_pow_n": 1024,
+        "rule_vs_state_compression_ratio": 34.13,
+        "unconstrained_lossy_ib_I_ZY_bits": 0.3113,
+        "unconstrained_lossy_ib_acc": 0.2812,
+        "unconstrained_lossy_ib_conj3_acc": 0.875,
+        "unconstrained_lossy_ib_rank": 2,
+        "unconstrained_lossy_ib_rate_bits": 1.0
+      }
+    ],
+    "honest_negative_control_incompressible_truth_table": {
+      "max_single_walsh_correlation": 0.2812,
+      "n_bits": 6,
+      "nonzero_walsh_basis_terms": 64,
+      "rule_mdl_bits": 384,
+      "spurious_rules_invented": 0,
+      "state_table_bits": 64,
+      "verdict": "INCOMPRESSIBLE_FALLBACK_TO_BOUNDED_STATE_MEMORY"
+    },
+    "inferon_channel_and_inferomorphism_prop27": {
+      "adversarial_broken_map_defects_caught": 14,
+      "base_extensions_checked": 16,
+      "broken_map_rejected": true,
+      "prop27_composite_gf_checks": 288,
+      "prop27_composite_gf_defects": 0,
+      "prop27_f_checks": 288,
+      "prop27_f_defects": 0
+    }
+  },
+  "part_3_signed_tensor_crossing_and_nonmonotone_compression": {
+    "all_part3_checks_passed": true,
+    "regime_1_premature_clamping_barrier": {
+      "instances_tested": 20,
+      "post_cancellation_exact_accuracy": 1.0,
+      "premature_clamp_sat_accuracy": 1.0,
+      "premature_clamp_unsat_false_sat_rate": 1.0,
+      "rule_proven": "NEVER strip signs or clamp01 BEFORE opposing signed paths cancel; destructive interference (+a)+(-a)=0 turns into false-SAT 1!"
+    },
+    "regime_2_post_cancellation_and_dual_channel_pn_bridge": {
+      "clamp01_boundary_zero_set_exact_matches": 50,
+      "depth_16_clamped_pn_wire_bits": 1,
+      "depth_16_unclamped_wire_bits": 18,
+      "exact_delta_overlap_eq_2min_pn_matches": 50,
+      "random_signed_tension_trials": 50,
+      "rule_proven": "Apply clamp01 STRICTLY post-cancellation (|S_net|=0 <-> clamp01(|S_net|)=0) OR at nonnegative (P,N) overlap boundaries (min(P,N)=0 <-> clamp01(min(P,N))=0)."
+    },
+    "regime_3_nonmonotone_signed_and_complemented_compression": [
+      {
+        "compression_vs_flat_cnf": 18.29,
+        "compression_vs_monotone_dag": 6.86,
+        "flat_monotone_cnf_clauses": 128,
+        "monotone_dual_rail_dag_gates": 48,
+        "n_vars": 8,
+        "sat_witness_verified": true,
+        "signed_crossing_complemented_caig_gates": 7,
+        "unsat_post_cancellation_verified": true
+      },
+      {
+        "compression_vs_flat_cnf": 56.89,
+        "compression_vs_monotone_dag": 7.11,
+        "flat_monotone_cnf_clauses": 512,
+        "monotone_dual_rail_dag_gates": 64,
+        "n_vars": 10,
+        "sat_witness_verified": true,
+        "signed_crossing_complemented_caig_gates": 9,
+        "unsat_post_cancellation_verified": true
+      },
+      {
+        "compression_vs_flat_cnf": 186.18,
+        "compression_vs_monotone_dag": 7.27,
+        "flat_monotone_cnf_clauses": 2048,
+        "monotone_dual_rail_dag_gates": 80,
+        "n_vars": 12,
+        "sat_witness_verified": true,
+        "signed_crossing_complemented_caig_gates": 11,
+        "unsat_post_cancellation_verified": true
+      },
+      {
+        "compression_vs_flat_cnf": 630.15,
+        "compression_vs_monotone_dag": 7.38,
+        "flat_monotone_cnf_clauses": 8192,
+        "monotone_dual_rail_dag_gates": 96,
+        "n_vars": 14,
+        "sat_witness_verified": true,
+        "signed_crossing_complemented_caig_gates": 13,
+        "unsat_post_cancellation_verified": true
+      }
+    ],
+    "regime_4_honest_irreducible_signed_crossing_wall": {
+      "crit16_m68_exact_solution_count": 0,
+      "crit16_m68_nonlinear_or3_fraction": 1.0,
+      "or3_svd_entanglement_s2_over_s1": 0.264784,
+      "signed_crossing_bypasses_sharp_p_or_np": false,
+      "verdict": "HONEST_ABSTAIN_NON_FACTORIZING_OR3_CROSSING_WALL"
+    }
+  },
+  "part_4_sister_session_receipt_integrity_audit": {
+    "all_13_new_sister_receipts_verified_on_disk": true,
+    "receipts": {
+      "eml_gen29_453": {
+        "matches_handoff_prefix": true,
+        "path": "holo/rsi_prime/runs/algebraic_csp_polymorphism_dna_receipt.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "9b07893034a50804"
+      },
+      "eml_gen30_455": {
+        "matches_handoff_prefix": true,
+        "path": "holo/rsi_prime/runs/project_remove_algebraic_renorm_receipt.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "d67f1476eec583eb"
+      },
+      "eml_gen31_457": {
+        "matches_handoff_prefix": true,
+        "path": "holo/rsi_prime/runs/spinor_two_channel_transformation_dna_receipt.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "ccdd05541bf7b44d"
+      },
+      "eml_gen32_459": {
+        "matches_handoff_prefix": true,
+        "path": "holo/rsi_prime/runs/blowup_platonic_anabelian_dna_receipt.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "2500f5750759724d"
+      },
+      "pot_sec10_living_reps_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/receipt_living_representations_v1.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "944bdf3e789615ed"
+      },
+      "pot_sec10_return_remove456_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/return_remove456_pot_counter_polarity_min_pn_v1.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "cfbe399d18c4b7c8"
+      },
+      "pot_sec11_noncomm_holonomy_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/receipt_noncommutative_holonomy_discovery_v1.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "5f4ff95efe8aa87b"
+      },
+      "pot_sec11_return_eml457_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/return_eml457_pot_faraday_holonomy_bargmann_v1.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "076a21eb75d6a53c"
+      },
+      "pot_sec8_return_eml27_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/return_eml27_pot_pb_delta_morse_zdfp_v1.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "3ec02daa7e5d6433"
+      },
+      "pot_sec8_tier3_analog_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/receipt_tier3_analog_gene_v1.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "fb7d2639fd8bed2d"
+      },
+      "pot_sec9_project_remove_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/receipt_project_remove_v1.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "071fa8d2df1d30c4"
+      },
+      "project_remove_456": {
+        "matches_handoff_prefix": true,
+        "path": "holo/project_logos/runs/project_remove_overlap_receipt.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "955017e734bab88d"
+      },
+      "project_remove_goethean_458": {
+        "matches_handoff_prefix": true,
+        "path": "holo/project_logos/runs/goethean_metamorphosis_compressor_receipt.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "c14f6878363eb3d1"
+      }
+    },
+    "receipts_verified_count": 13
+  },
+  "references": [
+    "Matthew Collinson, Timo Eckhardt & David Pym, Towards an Inferentialist Account of Information Through Proof-theoretic Semantics, arXiv:2605.05368 (May 2026) \u2014 Inferons, Inferonic Bases, Base-Extension Semantics & Inferomorphisms (Defs 5-12, 25-29, Prop 27)",
+    "Soulblocks (@michaeldgraham), What Do Logical Words Share? Partial Answers, Finite Geometry, and Representation Transfer (logicspaces-research, R429) \u2014 Prop 1, Parity Counterexample & Thm 2 Cubic Rigidity, Thm 3 Multiplication-Closed Observation-Signature Rank, Thms 5-6 Whitened Orthogonal Hard Restrictions",
+    "Tishby, Pereira & Bialek (physics/0004057), Colaco & Lahjouji (arXiv:2607.08032) Rate-Distortion Memory Compaction, & BIRD Adaptive Bottleneck/Distillation Frameworks (arXiv:2404.12494, 2505.23933, 2607.08041) coupled to exact logical closure + Rudolf Steiner GA 4 sec 8.9 Living Thinking (conceptual inspiration only)",
+    "Boss #456 (955017e7..., Delta_overlap=2min(P,N), clamp01) & #458 (c14f6878..., Complemented-Edge CAIG/Fraig & Cofactor Metamorphosis), EML Gen XXIX-XXXII (#453/#455/#457/#459: 32 mods / 570 pub / 1,145 total thms, Pol(A)=Ran_A A, CP1 Bargmann Im(Delta)=+-1/4, VFD (P,N)/(S,R) monoid, Strong Platonic/Anabelian SU(2)/Q8), POT #405 Sec 8-11 (2,594 cumulative live shots, live 720-deg double cover & d=1..16 wave+1bit REMOVE 0/48 errs)"
+  ],
+  "schema": "prime.inferential_partial_crossing_0/v1",
+  "science_sha256": "d68698c7a7ac7d9054b8931d24735204e38b00c20187f876f42eb63fb694a73c",
+  "unified_architecture_mapping": {
+    "bird_ib_plus_closure_eq_living_thinking": "Adapting IB beta strictly above signature-atom collapse while retaining generative inferon rule bases B (O(n) vs O(2^n) dead state snapshots) achieves zero logical distortion where rules exist and honestly falls back on random truth tables.",
+    "cubic_and_signature_closure_eq_min_observable": "Soulblocks Thm 2 (cubic rigidity) & Thm 3 (mult-closed <=> rank(M)=r) unify EML #457 CP1 Bargmann degree-3 chirality (3-XOR) and #450 collision-driven observable invention: exact repair costs Delta_k = r - rank(M) or min separating degree.",
+    "inferomorphism_eq_intertwiner": "arXiv:2605.05368 Defs 25-28 & Prop 27 dual adjointness (f^vee, f^wedge) is the proof-theoretic counterpart of LOGOS DNA substrate intertwiners R*T1 = T2*R and EML #453 Pol(A) = Ran_A A.",
+    "signed_crossing_boolean_boundary": "Never clamp01/strip signs BEFORE opposing signed paths cancel (100% false-SAT on UNSAT interference); convert to certified 1-bit Boolean STRICTLY post-cancellation (|S_net|=0 <-> clamp01=0) or at nonnegative (P,N) overlap boundaries (min(P,N)=0 <-> clamp01=0)."
+  }
+}

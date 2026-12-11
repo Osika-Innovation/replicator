@@ -1,0 +1,61 @@
+{
+  "schema": "prime.capability_registry_extension/v2.0.15",
+  "base_registry": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+  "base_registry_sha256": "13e2b6b42009a5230f3d0b3a4f78bf3a3a00b7e15861b41e779434f212cd9f0e",
+  "previous_extension": "coordination/PRIME_CAPABILITY_REGISTRY_EXT_v2.0.14.json",
+  "hub_tasks": [460, 459, 458, 457, 456, 455, 453, 405],
+  "sister_session_merges_verified": {
+    "eml_gen29_to_32_453_455_457_459": {
+      "receipts": [
+        "holo/rsi_prime/runs/algebraic_csp_polymorphism_dna_receipt.json (9b07893034a50804)",
+        "holo/rsi_prime/runs/project_remove_algebraic_renorm_receipt.json (d67f1476eec583eb)",
+        "holo/rsi_prime/runs/spinor_two_channel_transformation_dna_receipt.json (ccdd05541bf7b44d)",
+        "holo/rsi_prime/runs/blowup_platonic_anabelian_dna_receipt.json (2500f5750759724d)"
+      ],
+      "lean_suite": "32 KARMA modules / 570 public / 1,145 total thms / 1,828 decls / 23,851 LOC (0 sorry, 0 Classical.choice, 0 native_decide; 65/65 Lake jobs; 350/350 pytest -W error PASS)",
+      "headline": "Bulatov-Zhuk dichotomy & Pol(A)=Ran_A A polymorphism DNA (#453); PROJECT REMOVE algebraic RG & Minimal Taylor algebras (#455); CP1 Bargmann Im(Delta)=+-1/4 lifting pairwise-blind 3-XOR to deg-3 chiral invariants & VFD (P,N)/(S,R) monoid matching 2*min(P,N) while hitting mobius4=1 on 4-XOR (#457); EXPAND->RESOLVE->CONTRACT->ADVANCE vs pure gauge (-Mw,w), Strong Platonic/vec2vec unpaired RDM alignment (0 FP), and Anabelian SU(2)/Q8 holonomy vs SO(3) blindness (#459)"
+    },
+    "project_remove_and_goethean_456_458": {
+      "receipts": [
+        "holo/project_logos/runs/project_remove_overlap_receipt.json (955017e734bab88d)",
+        "holo/project_logos/runs/goethean_metamorphosis_compressor_receipt.json (c14f6878363eb3d1)"
+      ],
+      "lean_suite": "ProjectRemoveOverlapElimination.lean (12/12 pure-Init thms R1-R6 & C1-C6) + GoetheanMetamorphosisCompressor.lean (12/12 pure-Init thms M1a-M6b; 0 sorry, 0 Classical.choice on v4.29.1 & v4.31.0)",
+      "headline": "Exact overlap interference Delta_overlap = P+N-|P-N| = 2*min(P,N) & 1-bit clamp01 homomorphism (e=0 <-> clamp01(e)=0), white-box F_CTC^[2^k] = PROJECT REMOVE solving #451 10/10 crit18_77 in 129.9 peak live gates (2,018x vs 2^18) & n=40 crit 3-SAT in 1,034 gates (#456); Cofactor Metamorphosis F1(u,b)=F0(tau_b(u),b), Complemented-Edge CAIG/Fraig (2.281x node cut on Petersen-Tseitin & 3.185x op cut on 3-XOR tori), and zero-search GA 227 reverse-pass witness synthesis (#458)"
+    },
+    "pot_sections_8_to_11_405": {
+      "receipts": [
+        "holo/pot_hardware_lab/receipt_tier3_analog_gene_v1.json (fb7d2639fd8bed2d)",
+        "holo/pot_hardware_lab/return_eml27_pot_pb_delta_morse_zdfp_v1.json (3ec02daa7e5d6433)",
+        "holo/pot_hardware_lab/receipt_project_remove_v1.json (071fa8d2df1d30c4)",
+        "holo/pot_hardware_lab/receipt_living_representations_v1.json (944bdf3e789615ed)",
+        "holo/pot_hardware_lab/return_remove456_pot_counter_polarity_min_pn_v1.json (cfbe399d18c4b7c8)",
+        "holo/pot_hardware_lab/receipt_noncommutative_holonomy_discovery_v1.json (5f4ff95efe8aa87b)",
+        "holo/pot_hardware_lab/return_eml457_pot_faraday_holonomy_bargmann_v1.json (076a21eb75d6a53c)"
+      ],
+      "cumulative_addendum_shots": 2594,
+      "fifo_clip_errors": 0,
+      "headline": "Faraday L1..L4=GND shield & EML #449 return (69.72x P_B / 140.7x collar) + ngspice-45.2 PROPOSED_UNBUILT Tier-3 card (Sec 8); live (U,V) R^2=0.996/0.997 & U5 REMOVE 116.52x / 41.33 dB (Sec 9); live R=P-N, S=P+N, Delta=2*min(P,N) (R^2=0.996) & 6->7->4 harmonic metamorphosis vs G30_7 gauge (239.97x weaker) (Sec 10); live SU(2)/Q8 720-deg double cover (+3.12 deg, 172.23 deg comm/retrace), cw=0 Bargmann Im_neg_err=0.0, d=1..16 wave+1bit REMOVE (0/48 errs vs unclamped fail d=5), and 12/12 blind E2E discovery (Sec 11)"
+    }
+  },
+  "new_capabilities": [
+    {
+      "id": "CAP-32",
+      "name": "Inferential Memory (2605.05368), Soulblocks Partial-Answers Geometry & Minimum Additional Observable Discovery, Closure-Guarded Adaptive BIRD IB (Generative Rules vs. State Caches), and Signed Tensor Crossing -> Certified Boolean Conversion (#460)",
+      "hub_tasks": [460],
+      "receipt": "holo/runs/bill_and_ted/inferential_partial_crossing_0_460_receipt.json",
+      "science_sha256": "d68698c7a7ac7d9054b8931d24735204e38b00c20187f876f42eb63fb694a73c",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (57/57 thms, 180 cumulative PRIME thms, 0 sorry, 0 Classical.choice on v4.29.1 & v4.31.0: inferomorphism_base_extension_preserves_derivability, parity_triple_pairwise_indistinguishable_cubic_separates, whitened_nested_restriction_orthogonality, generative_inferon_rule_memory_beats_state_enumeration, signed_crossing_boolean_conversion_iff_post_cancellation)",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (extends logos_dna_engine.py, pure CPU NumPy, 0 GPU, 0 new subsystems, cross-process PYTHONHASHSEED-invariant)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (97/97 pytest PASS, 16/16 strict -W error; Part 1 Soulblocks Thm 2 parity triple 0.0 pairwise Gram diff separated by k_add=1 deg-3 cubic observable & 4-parity separated at deg-4 mobius4, Thm 3 multiplication-closed iff rank(M)=r verified 4/4 with automatic minimum observable repair Delta_k = r - rank(M) = 0,0,1,2, Thm 6 whitened nested restriction orthogonality <1e-13; Part 2 arXiv:2605.05368 Prop 27 inferomorphisms 0/288 single & 0/288 composite defects with 14/14 broken-map rejection, Closure-Guarded Adaptive BIRD IB + generative inferon rule memory achieves 100.0% signature & 3-way conjunction accuracy across n=4..10 at 34.13x state compression vs 30.08% flat cache & 28.12% unconstrained lossy IB while inventing 0 spurious rules on random 64-bit truth table; Part 3 proves premature sign-stripping causes 100% UNSAT false-SAT failure vs 100% exact post-cancellation & 50/50 (P,N) 2*min(P,N) 1-bit clamp boundary soundness, achieves 630.15x vs flat CNF / 7.38x vs monotone DAG on coupled parity-CAIG at n=14, and honestly abstains on irreducible OR_3/crit-3SAT crossing wall; Part 4 verifies all 13/13 newly completed sister receipts on disk)",
+        "physical_implementation": "UNIFIED_WITH_POT_SECTIONS_8_TO_11_2594_SHOTS_AND_EML29_TO_32_32_LEAN_MODULES (0 USB touches by PRIME)",
+        "live_integration": "GROUNDED_IN_ARXIV_2605_05368_AND_SOULBLOCKS_PARTIAL_ANSWERS_AND_BOSS_456_458",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "DEMONSTRATED_ON_GENERATIVE_RULE_MEMORY_AND_NONMONOTONE_CROSSING (34.13x rule vs state memory at n=10 scaling O(2^n/n); 630.15x vs flat CNF & 7.38x vs monotone DAG at n=14; 1-bit vs 18-bit wire width at depth 16; honestly abstains on incompressible random truth tables & critical random 3-SAT)",
+        "generalization": "EXACT_LOGICAL_CLOSURE_PRESERVED_ACROSS_SUBSTRATE_INFEROMORPHISMS_AND_SCALING_DOMAINS"
+      }
+    }
+  ]
+}
