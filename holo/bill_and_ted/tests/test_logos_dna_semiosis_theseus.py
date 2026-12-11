@@ -15,6 +15,7 @@ from holo.bill_and_ted.logos_dna_engine import (
     run_hankel_atlas_0,
     run_invariant_dna_0,
     run_logos_dna_suite,
+    run_meta_type_dna_0,
     run_molecule_dna_0,
     run_port_hamiltonian_dna_0,
     run_semiosis_0,
@@ -24,6 +25,7 @@ from holo.bill_and_ted.logos_dna_lab import (
     HANKEL_RECEIPT_PATH,
     INVARIANT_RECEIPT_PATH,
     LEAN_PATH,
+    META_TYPE_RECEIPT_PATH,
     MOLECULE_RECEIPT_PATH,
     PORT_RECEIPT_PATH,
     RECEIPT_PATH,
@@ -36,7 +38,7 @@ def test_lean_dna_module_zero_sorry_zero_classical() -> None:
     audit = _check_lean_module()
     assert audit["verified"] is True
     assert audit["returncode"] == 0
-    assert audit["theorem_count_checked"] == 36
+    assert audit["theorem_count_checked"] == 42
     assert audit["zero_sorry"] is True
     assert audit["zero_classical_choice"] is True
     assert audit["zero_stderr_warnings"] is True
@@ -458,3 +460,62 @@ def test_molecule_dna_0_e8_discovery_chirality_and_ec() -> None:
     # Negative Control: Z^8 beats E8, D8, and A2^4 cleanly on L_inf box [-0.48, 0.48]^8!
     assert p5["regime_b_z8_beats_e8_on_Linf_box"] is True
     assert p5["regime_b_negative_control_Linf_box_048_FER"]["Z8_Cubic"] == 0.0
+
+
+def test_meta_type_dna_0_6type_reasoning_and_progress_audit() -> None:
+    assert META_TYPE_RECEIPT_PATH.exists()
+    saved = json.loads(META_TYPE_RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_meta_type_dna_0()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+    assert saved["lean_audit"]["theorem_count_checked"] == 42
+    assert saved["lean_audit"]["zero_sorry"] is True
+    assert saved["lean_audit"]["zero_classical_choice"] is True
+
+    # Part 1: Blind discovery of all 6 mathematical types + large unseen generalization + Tier B abstention
+    p1 = live["part_1_blind_6type_discovery_and_large_unseen_generalization"]
+    assert p1["OBJ_1_HIDDEN_PARITY_WFA"]["discovered_type"] == "LINEAR_WFA_MPS"
+    assert p1["OBJ_1_HIDDEN_PARITY_WFA"]["rabusseau_2022_wfa_mps_2rnn_max_err"] < 1e-12
+    assert p1["OBJ_1_HIDDEN_PARITY_WFA"]["unseen_large_acc"] == 1.0
+    assert p1["OBJ_2_DYCK1_SOLVES_440_FAILURE"]["discovered_type"] == "ADDITIVE_COUNTER"
+    assert p1["OBJ_2_DYCK1_SOLVES_440_FAILURE"]["flat_hankel_rank_growth_d1_to_6"] == [2, 3, 4, 5, 6, 7]
+    assert p1["OBJ_2_DYCK1_SOLVES_440_FAILURE"]["labai_makowsky_nested_hankel_rank"] == 1
+    assert p1["OBJ_2_DYCK1_SOLVES_440_FAILURE"]["unseen_large_acc"] == 1.0
+    assert p1["OBJ_3_DYCK2_NESTED_WVPA"]["discovered_type"] == "RECURSIVE_WVPA_CFG"
+    assert p1["OBJ_3_DYCK2_NESTED_WVPA"]["abelian_2counter_fooled_on_cross_nesting"] is True
+    assert p1["OBJ_3_DYCK2_NESTED_WVPA"]["labai_makowsky_nested_hankel_rank"] == 1
+    assert p1["OBJ_3_DYCK2_NESTED_WVPA"]["unseen_large_acc"] == 1.0
+    assert p1["OBJ_4_OXIGEN_CHARGE_CONSERVATION"]["discovered_type"] == "ADDITIVE_COUNTER"
+    assert p1["OBJ_4_OXIGEN_CHARGE_CONSERVATION"]["unseen_large_acc"] == 1.0
+    assert p1["OBJ_5_ROTATED_E8_GROUP_MOLECULE"]["discovered_type"] == "GROUP_MOLECULE"
+    assert p1["OBJ_5_ROTATED_E8_GROUP_MOLECULE"]["unseen_large_acc"] == 1.0
+    assert p1["OBJ_6_ROTATED_PARITY_TENSOR_NET"]["discovered_type"] == "TENSOR_NETWORK"
+    assert p1["OBJ_6_ROTATED_PARITY_TENSOR_NET"]["unseen_large_acc"] == 1.0
+    assert p1["OBJ_7_NONLINEAR_FEISTEL_PROGRAM"]["discovered_type"] == "SYMBOLIC_PROGRAM"
+    assert p1["OBJ_7_NONLINEAR_FEISTEL_PROGRAM"]["linear_model_rejected"] is True
+    assert p1["OBJ_7_NONLINEAR_FEISTEL_PROGRAM"]["unseen_large_acc"] == 1.0
+    assert p1["NEG_UNSTRUCTURED_PRNG_LANGUAGE"]["discovered_type"] == "TIER_B_ABSTAIN"
+    assert p1["NEG_UNSTRUCTURED_PRNG_LANGUAGE"]["certified"] is False
+
+    # Part 2: Shared 0%-UNK BPE-byte tokenizer + real held-out reasoning tasks
+    p2 = live["part_2_low_unk_shared_bpe_and_real_reasoning_benchmarks"]
+    assert p2["shared_bpe_byte_tokenizer"]["heldout_lean_unk_fraction"] == 0.0
+    assert p2["shared_bpe_byte_tokenizer"]["heldout_prose_unk_fraction"] == 0.0
+    assert p2["domain_a_real_lean4_0pct_unk_lm"]["prime_hankel_scalar"]["bits_per_tok"] < p2["domain_a_real_lean4_0pct_unk_lm"]["small_cpu_backprop_mlp"]["bits_per_tok"]
+    assert p2["domain_b_real_prose_0pct_unk_lm"]["prime_hankel_scalar"]["bits_per_tok"] < p2["domain_b_real_prose_0pct_unk_lm"]["small_cpu_backprop_mlp"]["bits_per_tok"]
+    r1 = p2["reasoning_task_1_real_heldout_lean4_nesting"]
+    assert r1["prime_meta_type_wvpa_acc"] == 1.0
+    assert r1["abelian_4counter_acc"] < 1.0
+    assert r1["statistical_bigram_lm_acc"] < r1["prime_meta_type_wvpa_acc"]
+    r2 = p2["reasoning_task_2_prose_quantitative_invariants"]
+    assert r2["prime_symbolic_verifier_acc"] == 1.0
+    assert r2["statistical_lm_pairwise_preference_acc"] < 0.7
+
+    # Part 3: Multiplicative contraction vs additive exponential descent & discovery cost
+    p3 = live["part_3_progress_audit_multiplicative_and_discovery_cost"]
+    rows = p3["n_scaling_table"]
+    assert rows[-1]["n_vars"] == 20
+    assert rows[-1]["additive_440_worst_steps"] == 1_048_575
+    assert rows[-1]["multiplicative_halving_steps_k_le_n"] == 20
+    assert rows[-1]["step_horizon_reduction_x"] > 50_000.0
+    assert len(p3["three_complexity_regimes"]) == 3
