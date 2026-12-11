@@ -51,6 +51,7 @@ RECEIPT_440_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "hankel_atlas_0_440
 RECEIPT_443_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "molecule_dna_0_443_receipt.json"
 RECEIPT_444_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "meta_type_dna_0_444_receipt.json"
 RECEIPT_446_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "composed_dna_0_446_receipt.json"
+RECEIPT_450_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "zero_param_delta_dna_0_450_receipt.json"
 
 OUT_HTML = PUB_DIR / "index.html"
 OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
@@ -801,8 +802,9 @@ def build_registry_driven_explorer_html(
     rec443: Optional[Dict[str, Any]] = None,
     rec444: Optional[Dict[str, Any]] = None,
     rec446: Optional[Dict[str, Any]] = None,
+    rec450: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#446."""
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#450."""
     reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
     r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
     r424_json = json.dumps(rec424 or {}, separators=(",", ":"), ensure_ascii=True)
@@ -817,12 +819,13 @@ def build_registry_driven_explorer_html(
     r443_json = json.dumps(rec443 or {}, separators=(",", ":"), ensure_ascii=True)
     r444_json = json.dumps(rec444 or {}, separators=(",", ":"), ensure_ascii=True)
     r446_json = json.dumps(rec446 or {}, separators=(",", ":"), ensure_ascii=True)
+    r450_json = json.dumps(rec450 or {}, separators=(",", ":"), ensure_ascii=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#446)</title>
+<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#450)</title>
 <style>
   :root {{
     --bg:#070b12; --panel:#0f1624; --panel2:#151f33; --border:#23324e;
@@ -870,14 +873,14 @@ def build_registry_driven_explorer_html(
 <div class="wrap">
   <header>
     <div>
-      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#446)</span></h1>
-      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+14 × 8-axis single source) · Live POT Chronos VI–IX + 301-Shot Addendum (#405) · EML Gen XXI–XXV (#428–#442) · DNA, Composed Languages &amp; Key-Join/OPH Safe Elimination (#431–#446) · <a href="index.html">Back to Handbook 2.0</a></div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#450)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+15 × 8-axis single source) · Live POT 548-Shot Addendum (#405) · EML Gen XXI–XXVI (#428–#447) · 0p Alignment, Orbital Δ→0p&#39; &amp; DNA (#431–#450) · <a href="index.html">Back to Handbook 2.0</a></div>
     </div>
     <div class="mono" id="hdr-sha"></div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+14×8)</button>
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+15×8)</button>
     <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Ledger</button>
     <button class="tab-btn" data-t="isa">3. PRIME ISA &amp; Scheduler</button>
     <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H)</button>
@@ -892,6 +895,7 @@ def build_registry_driven_explorer_html(
     <button class="tab-btn" data-t="molecule">13. Generative Molecules &amp; E8 (#443)</button>
     <button class="tab-btn" data-t="metatype">14. Meta-Type Grammar &amp; Progress (#444)</button>
     <button class="tab-btn" data-t="composed">15. Composed DNA, Key-Join &amp; EML/POT Merge (#446)</button>
+    <button class="tab-btn" data-t="zeroparam">16. 0p Alignment, Orbital Δ→0p&#39; &amp; Gen XXVI (#450)</button>
   </div>
 
   <div id="pane-reg" class="pane active">
@@ -1193,6 +1197,28 @@ def build_registry_driven_explorer_html(
       </div>
     </div>
   </div>
+  <div id="pane-zeroparam" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Boger–Doudna 0p Zero-Parameter Structural Alignment vs. Trained MLP, Brute Matching &amp; Cold Symbolic</h2>
+        <div id="zp-align-table"></div>
+      </div>
+      <div class="card">
+        <h2>Orbital Transferable Δ-Learning → Crystallize to Zero-Parameter 0p&#39; LOGOS DNA (Unseen N = 6 → 24)</h2>
+        <div id="zp-orbital-table"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Adaptive Collision-Driven Observable Invention (0 Trained Weights Added) + Lean 4 (52/52, 175 Cumulative)</h2>
+        <div id="zp-obs-table"></div>
+      </div>
+      <div class="card">
+        <h2>Merged v2.0.14 Sister Milestones — EML Gen XXVI (#447), Project Logos (#445) &amp; POT Section 6 (247 Live Shots → 548 Total)</h2>
+        <div id="zp-sister-table"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1210,13 +1236,14 @@ const R440 = {r440_json};
 const R443 = {r443_json};
 const R444 = {r444_json};
 const R446 = {r446_json};
+const R450 = {r450_json};
 
 document.getElementById("hdr-sha").textContent =
   "reg=" + REGISTRY.registry_sha256.slice(0, 8) +
-  (R440.science_sha256 ? " | #440=" + R440.science_sha256.slice(0, 8) : "") +
   (R443.science_sha256 ? " | #443=" + R443.science_sha256.slice(0, 8) : "") +
   (R444.science_sha256 ? " | #444=" + R444.science_sha256.slice(0, 8) : "") +
-  (R446.science_sha256 ? " | #446=" + R446.science_sha256.slice(0, 8) : "");
+  (R446.science_sha256 ? " | #446=" + R446.science_sha256.slice(0, 8) : "") +
+  (R450.science_sha256 ? " | #450=" + R450.science_sha256.slice(0, 8) : "");
 
 document.querySelectorAll(".tab-btn").forEach(b => {{
   b.onclick = () => {{
@@ -2000,6 +2027,53 @@ if (R446 && R446.part_1_blind_composition_of_unseen_hybrid_languages) {{
     `<tr><td><strong>Project Logos #438 &amp; #441</strong></td><td class="good mono">${{c3.logos_intensional_mn_438.science_or_receipt_sha256_prefix.slice(0, 8)}} / ${{c3.logos_galois_atlas_441.science_or_receipt_sha256_prefix.slice(0, 8)}}</td><td style="font-size:0.73rem;">#438: 14 thms, GL<sub>2</sub>(F<sub>2</sub>) ER 6/6 UNSAT &amp; Backbone cofactor repair; #441: 9/9 thms, 5-Chart Atlas 20/20 (0 conflicts vs CDCL 375)</td></tr>` +
     `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">All 6/6 sister-session receipts bit-verified on disk · Total POT merged addendum = 301 live shots (fifo=0, clip=0, ZER/BATS untouched) · 0 new subsystems.</p>`;
 }}
+
+if (R450 && R450.part_1_zero_param_0p_structural_alignment_and_gene_retrieval) {{
+  const z1 = R450.part_1_zero_param_0p_structural_alignment_and_gene_retrieval;
+  const zp = z1.prime_0p_analytical_alignment;
+  const zm = z1.trained_neural_mlp_embedding;
+  const zb = z1.exhaustive_brute_graph_matching;
+  const zl = z1.large_library_scale_crossover_L120_k4;
+  const zc = z1.cold_symbolic_rediscovery_no_reuse;
+  document.getElementById("zp-align-table").innerHTML =
+    `<table><thead><tr><th>Alignment / Retrieval Method</th><th>Params</th><th>ID / OOD Acc</th><th>False Admit</th><th>|L|=120 k=4 Ops</th></tr></thead><tbody>` +
+    `<tr><td><strong>PRIME 0p Analytical Alignment</strong><br><span class="mono" style="font-size:0.7rem;">conf thresh ${{z1.conformal_cos_threshold_0p}} (100% rec)</span></td><td class="good mono">0</td><td class="good">${{(zp.id_60_queries.safe_gene_retrieval_acc*100).toFixed(0)}}% / ${{(zp.ood_gauged_60_queries.safe_gene_retrieval_acc*100).toFixed(0)}}%</td><td class="good">0 (${{zp.noisy_corrupted_stress_false_admissions}}/20 noisy)</td><td class="good">${{zl.prime_0p_total_ops.toLocaleString()}} (${{zl.prime_0p_speedup_vs_brute_x}}×)</td></tr>` +
+    `<tr><td>Trained MLP (Ungated)</td><td class="warn mono">${{zm.trained_parameters.toLocaleString()}}</td><td class="bad">100% / ${{(zm.ood_gauged_60_ungated.top1_motif_acc*100).toFixed(0)}}% top-1</td><td class="bad">${{zm.ood_gauged_60_ungated.false_gene_admissions}} traps!</td><td class="mono">—</td></tr>` +
+    `<tr><td>Trained MLP (Verifier-Gated)</td><td class="warn mono">${{zm.trained_parameters.toLocaleString()}}</td><td class="bad">100% / ${{(zm.ood_gauged_60_verifier_gated_top1.safe_gene_retrieval_acc*100).toFixed(0)}}% OOD</td><td class="good">0</td><td class="mono">—</td></tr>` +
+    `<tr><td>Exhaustive Brute Matching</td><td class="mono">0</td><td class="mono">100% / 100%</td><td class="good">0</td><td class="bad">${{zl.brute_matching_total_ops.toLocaleString()}} (24/24)</td></tr>` +
+    `<tr><td>Cold Symbolic (No Reuse)</td><td class="mono">0</td><td class="mono">100% / 100%</td><td class="good">0</td><td class="mono">${{zc.ood_gauged_60_queries.total_ops}} (|L|=12 only)</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--cyan);margin-top:8px;">Boger–Doudna 0p (10.64898/2026.12.03.771265): 0 trained weights beats 1,252-param MLP 100% vs 46% on OOD gauged molecules &amp; speeds up large-atlas matching ${{zl.prime_0p_speedup_vs_brute_x}}× (while honestly disclosing tiny |L|=12 prefilter overhead).</p>`;
+
+  const z2 = R450.part_2_orbital_delta_learning_to_0p_prime_dna_crystallization;
+  const ra = z2.regime_a_physical_anharmonic_chain;
+  const rb = z2.regime_b_algebraic_gf2_plus_nonlinear_collar;
+  const rc = z2.regime_c_negative_control_chaotic_residual;
+  document.getElementById("zp-orbital-table").innerHTML =
+    `<table><thead><tr><th>Unseen Chain Size (Train N=6)</th><th>0p Only RMSE</th><th>Black-Box MLP (${{ra.blackbox_mlp_params}}p)</th><th>Orbital 0p+Δ (6p)</th><th>Crystallized 0p&#39; DNA (0p)</th></tr></thead><tbody>` +
+    ra.size_transfer_table.map(r =>
+      `<tr><td class="mono"><strong>N=${{r.chain_N}}</strong>${{r.unseen_size ? " (OOD)" : " (ID)"}}</td><td class="warn mono">${{r.analytic_0p_only_rmse}}</td><td class="bad mono">${{r.blackbox_mlp_rmse}}</td><td class="good mono">${{r.orbital_0p_plus_learned_delta_rmse}}</td><td class="good mono">${{r.crystallized_0p_prime_dna_rmse}}</td></tr>`
+    ).join("") +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">Exact rationals discovered: <strong>[${{ra.discovered_exact_rationals.join(", ")}}]</strong> (6p → 0p!). Algebraic GF(2)+AND collar: <strong>100%</strong> on n=6..20 vs 73–81% GF(2)-only. Chaotic SHA-256 control: RMSE=${{rc.basis_fit_rmse}} → <strong>${{rc.verdict}}</strong>.</p>`;
+
+  const z3 = R450.part_3_adaptive_collision_driven_observable_invention;
+  const la50 = R450.lean_audit;
+  document.getElementById("zp-obs-table").innerHTML =
+    `<table><thead><tr><th>Incompatible Φ<sub>0</sub> Collision</th><th>Φ<sub>0</sub> Diff</th><th>Invented Analytical Observable</th><th>Gap / Unseen</th><th>Unresolved</th></tr></thead><tbody>` +
+    z3.invention_log.map(r =>
+      `<tr><td class="mono" style="font-size:0.7rem;"><strong>${{r.collision_id}}</strong></td><td class="bad mono">${{r.phi_diff_before}}</td><td class="good mono" style="font-size:0.7rem;">${{r.invented_analytical_observable}}</td><td class="good mono">${{r.separating_gap}} (100%)</td><td class="good mono">${{r.unresolved_collisions_after}}</td></tr>`
+    ).join("") +
+    `<tr><td class="mono" style="font-size:0.7rem;">CTRL-4: Isomorphic K<sub>1,4</sub></td><td class="mono">${{z3.control_4_compatible_isomorphic_k14.descriptor_diff}}</td><td class="good">0 spurious inventions</td><td class="good">Compatible</td><td class="good mono">0</td></tr>` +
+    `<tr><td class="mono" style="font-size:0.7rem;">CTRL-5: Random Label Noise</td><td class="mono">0.0</td><td class="warn">TIER_B_ABSTAIN</td><td class="warn">No fake law</td><td class="warn mono">—</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--muted);margin-top:8px;">Lean Thm 51 trajectory: <strong>[${{z3.monotone_collision_trajectory_lean_thm51.join(" → ")}}]</strong> (dim 7→10, <strong>0</strong> trained weights added). Lean 4: <strong>${{la50.theorem_count_checked}}/52</strong> pure-Init (<strong>175 cumulative</strong>, 0 sorry, 0 Classical.choice) · sha=${{R450.science_sha256.slice(0, 12)}} · 96/96 pytest PASS.</p>`;
+
+  const z4 = R450.part_4_sister_session_receipt_integrity_audit.receipts;
+  document.getElementById("zp-sister-table").innerHTML =
+    `<table><thead><tr><th>Merged Sister Session (v2.0.14)</th><th>Verified SHA</th><th>Headline Verified Result Merged into Handbook v2.0.14</th></tr></thead><tbody>` +
+    `<tr><td><strong>EML Gen XXVI (#447)</strong></td><td class="good mono">${{z4.eml_gen26_447.science_or_receipt_sha256_prefix.slice(0, 10)}}…</td><td style="font-size:0.73rem;">Objects #59–#62; 26 KARMA Lean mods (516 pub / 1,010 tot); L<sub>sel</sub> strengthens L<sub>dom</sub> (0/8→8/8, 6/6 gates Green Cancelled); OPH Markov splicing 5.55e-17 &amp; 24/24 Diamonds; 16-mod Key Chain 65,536×; 264/264 pytest</td></tr>` +
+    `<tr><td><strong>Project Logos (#445)</strong></td><td class="good mono">${{z4.logos_hankel_e8_morse_445.science_or_receipt_sha256_prefix.slice(0, 10)}}…</td><td style="font-size:0.73rem;">8/8 constructive Lean thms (HankelE8RepClassMorse.lean); Schur defects, E8 6R closure, Dyck-1 transitions &amp; Forman Discrete Morse; 28/28 pytest -W error</td></tr>` +
+    `<tr><td><strong>POT Section 6 (#405, 247 shots)</strong></td><td class="good mono">${{z4.pot_section6_oph_keyjoin_morse_405.science_or_receipt_sha256_prefix.slice(0, 10)}}…</td><td style="font-size:0.73rem;">Zero-cal COMB L11 discovers 1:1 KeyJoin FDs (0 FLOPs); ker(h11<sup>T</sup>) 12.7×–61.1× collar protection; blind Local Syndrome solves 4/4 n=4,6 SAT vs 1/4 scalar; live FTLEs separate sink (λ=0) vs saddle (λ=1) vs repeller (λ=2)</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">All 3/3 newly completed sister receipts verified on disk · Cumulative POT merged addendum = <strong>548 live shots</strong> (fifo=0, l11_clip=0, ZER/BATS untouched) · 0 new subsystems.</p>`;
+}}
 </script>
 </body>
 </html>
@@ -2099,12 +2173,13 @@ def publish_handbook_v2() -> Dict[str, Any]:
     rec443 = json.loads(RECEIPT_443_PATH.read_text(encoding="utf-8")) if RECEIPT_443_PATH.exists() else {}
     rec444 = json.loads(RECEIPT_444_PATH.read_text(encoding="utf-8")) if RECEIPT_444_PATH.exists() else {}
     rec446 = json.loads(RECEIPT_446_PATH.read_text(encoding="utf-8")) if RECEIPT_446_PATH.exists() else {}
+    rec450 = json.loads(RECEIPT_450_PATH.read_text(encoding="utf-8")) if RECEIPT_450_PATH.exists() else {}
 
     handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
     OUT_HTML.write_text(handbook_html, encoding="utf-8")
 
     explorer_html = build_registry_driven_explorer_html(
-        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440, rec443, rec444, rec446
+        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440, rec443, rec444, rec446, rec450
     )
     OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
 
@@ -2137,8 +2212,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "schema": "prime.handbook_release_manifest/v2.0",
         "release_version": "2.0.0",
-        "edition_patch": "2.0.13",
-        "hub_task": 446,
+        "edition_patch": "2.0.14",
+        "hub_task": 450,
         "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
         "canonical_handbook_sha256": canonical_sha,
         "canonical_source_sync_verified": canonical_sha == mirror_sha,
@@ -2168,6 +2243,7 @@ def publish_handbook_v2() -> Dict[str, Any]:
         "receipt_443_sha256": rec443.get("science_sha256", ""),
         "receipt_444_sha256": rec444.get("science_sha256", ""),
         "receipt_446_sha256": rec446.get("science_sha256", ""),
+        "receipt_450_sha256": rec450.get("science_sha256", ""),
         "artifacts": {
             fp.name: {
                 "repo_rel_path": str(fp.relative_to(ROOT)),
