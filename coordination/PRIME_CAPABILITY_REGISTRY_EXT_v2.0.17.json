@@ -1,0 +1,33 @@
+{
+  "schema": "prime.capability_registry_extension/v2.0.17",
+  "extends": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+  "base_registry_sha256": "13e2b6b4fc11092312d7b977d715069b7eed05993a7fca1cb5ab92f2deac86bf",
+  "hub_task": 471,
+  "receipt_sha256": "9b5df850d79a6d87cf79599e7773387cc28f49773b40f4b000af0a787e60b880",
+  "epistemic_contract": {
+    "p_vs_np_claim": "NONE",
+    "coherence_equals_truth": false,
+    "retrocausality_claim": "NONE",
+    "magic_pi_n_numerology_claimed": false,
+    "live_usb_touched": false,
+    "cpu_only_no_gpu": true,
+    "zero_new_subsystems": true
+  },
+  "capabilities": [
+    {
+      "id": "CAP-34",
+      "name": "PRIME Company Brain Hub Teammate (Zero-Drift Spherical Manifold + BIRD Gate) & Do-We-Think-P=NP Sec 8.1-8.4 Non-Adiabatic Schur / Maj_3 / Farkas-CS Integration + POT Sec 14 (4,535 Shots) / EML #467-#468 / Logos #454 Merge",
+      "owner_task": 471,
+      "axes": {
+        "mathematical_correctness": "PROVED_LEAN4_PURE_INIT (67/67 LogosDnaSemiosisTheseus.lean, 190 cumulative PRIME thms, 0 sorry, 0 Classical.choice, 0 warnings on v4.29.1 & v4.31.0; Thms 63-67 incl. ZERO-axiom d4_majority_edge_and_v_squared_deg2_exact)",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (holo/prime_backbone/brain_teammate.py + holo/bill_and_ted/logos_dna_engine.py + papers/prime_handbook_v2/prime_geometric_atlas.html; 99/99 + 3/3 pytest PASS, 21/21 strict -W error)",
+        "numerical_validation": "VERIFIED_CROSS_PROCESS_BIT_IDENTICAL (9b5df850...; Schur max err 6.378e-16 vs static 1.1777, 12.19x kappa win vs normal eq; 16/16 Maj_3 & V^2 deg-2; Putnam D1 6.66e-16; 256/256 CS identity; 196/196 live Diffo + 4/4 mutants; 0.0 anchor drift & 0.041 ms settling vs 4.914 SVD shatter)",
+        "physical_implementation": "MERGED_READ_ONLY_POT_SEC14 (3245fbb1..., 1,311 live shots -> 4,535 cum., fifo=0, clip=0, M01 +8.77 dB / 28.11 dB null, COMB 50.37/34.03 dB iso, Tier-3 Rev A $29.83 / 0 ERC)",
+        "live_integration": "LIVE_CPU_COMPANY_BRAIN (ingested 3,410 live nodes: 471 tasks, 2,279 msgs, 508 research entries, 56 insights, 183 receipts, 84 Lean files / 2,197 thms with 0 real sorry; automatic blind-spot & pre-review auditing; 0 USB touches)",
+        "independent_reproduction": "PEER_REVIEW_PENDING (INS-48 cross-vendor review requested on #471; #469/#470 sibling runs in progress on disjoint paths)",
+        "resource_advantage": "CONDITIONAL_BOUNDED (12.19x Schur conditioning win over normal eqs; 0.041 ms zero-drift settling vs global SVD shatter; honest matched-irrational period-6 escape with zero magic pi_N claim; p_vs_np_claim=NONE)",
+        "generalization": "STRUCTURED_POSITIVE_PLUS_HONEST_WALLS (balanced SAT D_CS=0 vs frustrated UNSAT D_CS=0.3333 with 0 FP; blind-spot detector caught 5 real cross-lane gaps across live repo docs)"
+      }
+    }
+  ]
+}

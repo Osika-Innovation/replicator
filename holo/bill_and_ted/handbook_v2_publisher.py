@@ -54,6 +54,7 @@ RECEIPT_446_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "composed_dna_0_446
 RECEIPT_450_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "zero_param_delta_dna_0_450_receipt.json"
 RECEIPT_460_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "inferential_partial_crossing_0_460_receipt.json"
 RECEIPT_464_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "regeneration_calculus_observer_0_464_receipt.json"
+RECEIPT_471_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "schur_farkas_brain_0_471_receipt.json"
 
 OUT_HTML = PUB_DIR / "index.html"
 OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
@@ -807,8 +808,9 @@ def build_registry_driven_explorer_html(
     rec450: Optional[Dict[str, Any]] = None,
     rec460: Optional[Dict[str, Any]] = None,
     rec464: Optional[Dict[str, Any]] = None,
+    rec471: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#464."""
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#471."""
     reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
     r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
     r424_json = json.dumps(rec424 or {}, separators=(",", ":"), ensure_ascii=True)
@@ -826,12 +828,13 @@ def build_registry_driven_explorer_html(
     r450_json = json.dumps(rec450 or {}, separators=(",", ":"), ensure_ascii=True)
     r460_json = json.dumps(rec460 or {}, separators=(",", ":"), ensure_ascii=True)
     r464_json = json.dumps(rec464 or {}, separators=(",", ":"), ensure_ascii=True)
+    r471_json = json.dumps(rec471 or {}, separators=(",", ":"), ensure_ascii=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#464)</title>
+<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#471)</title>
 <style>
   :root {{
     --bg:#070b12; --panel:#0f1624; --panel2:#151f33; --border:#23324e;
@@ -879,14 +882,14 @@ def build_registry_driven_explorer_html(
 <div class="wrap">
   <header>
     <div>
-      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#464)</span></h1>
-      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+17 × 8-axis single source) · Live POT 2,942-Shot Addendum (Sec 12) · EML Gen XXI–XXXIII (33 Lean Mods / 1,191 Thms) · CRBC, Mixed-Algebra, Hopf/RF Observer &amp; Live Diffo (#431–#464) · <a href="index.html">Back to Handbook 2.0</a></div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#471)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+18 × 8-axis single source) · Live POT 4,535-Shot Rung-0 Bridge (Sec 14) · EML Gen XXI–XXXVI (36 Lean Mods) · Company Brain + Schur/Maj3/CS &amp; Live Diffo (#431–#471) · <a href="prime_geometric_atlas.html">Geometric Visual Atlas</a> · <a href="index.html">Back to Handbook 2.0</a></div>
     </div>
     <div class="mono" id="hdr-sha"></div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+17×8)</button>
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+18×8)</button>
     <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Ledger</button>
     <button class="tab-btn" data-t="isa">3. PRIME ISA &amp; Scheduler</button>
     <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H)</button>
@@ -904,6 +907,7 @@ def build_registry_driven_explorer_html(
     <button class="tab-btn" data-t="zeroparam">16. 0p Alignment, Orbital Δ→0p&#39; &amp; Gen XXVI (#450)</button>
     <button class="tab-btn" data-t="inferential">17. Inferential Memory, Partial Answers &amp; Signed Crossing (#460)</button>
     <button class="tab-btn" data-t="regeneration">18. CRBC, Mixed-Algebra, Hopf/RF Observer &amp; Live Diffo (#464)</button>
+    <button class="tab-btn" data-t="schurbrain">19. Company Brain, Schur/Maj3/CS &amp; POT Sec 14 / EML #467–#468 (#471)</button>
   </div>
 
   <div id="pane-reg" class="pane active">
@@ -1271,6 +1275,28 @@ def build_registry_driven_explorer_html(
       </div>
     </div>
   </div>
+  <div id="pane-schurbrain" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Non-Adiabatic 2×2 Schur Contour, d=4 Maj<sub>3</sub>-Edge &amp; Putnam D1 Coboundary (#471)</h2>
+        <div id="sb-schur-table"></div>
+      </div>
+      <div class="card">
+        <h2>Farkas Sign Cones + Cauchy–Schwarz Defect D<sub>CS</sub> &amp; Period-6 Incommensurability Controls</h2>
+        <div id="sb-farkas-table"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Phase 1 Live Company Brain Hub Teammate (Zero-Drift Spherical Settling vs. SVD Shatter)</h2>
+        <div id="sb-brain-table"></div>
+      </div>
+      <div class="card">
+        <h2>Live Diffo (196/196, 4/4 Mutants) + Merged POT Sec 14 (4,535 Shots) / EML #467–#468 / Logos #454</h2>
+        <div id="sb-sister-table"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1291,13 +1317,14 @@ const R446 = {r446_json};
 const R450 = {r450_json};
 const R460 = {r460_json};
 const R464 = {r464_json};
+const R471 = {r471_json};
 
 document.getElementById("hdr-sha").textContent =
   "reg=" + REGISTRY.registry_sha256.slice(0, 8) +
-  (R446.science_sha256 ? " | #446=" + R446.science_sha256.slice(0, 8) : "") +
   (R450.science_sha256 ? " | #450=" + R450.science_sha256.slice(0, 8) : "") +
   (R460.science_sha256 ? " | #460=" + R460.science_sha256.slice(0, 8) : "") +
-  (R464.science_sha256 ? " | #464=" + R464.science_sha256.slice(0, 8) : "");
+  (R464.science_sha256 ? " | #464=" + R464.science_sha256.slice(0, 8) : "") +
+  (R471.science_sha256 ? " | #471=" + R471.science_sha256.slice(0, 8) : "");
 
 document.querySelectorAll(".tab-btn").forEach(b => {{
   b.onclick = () => {{
@@ -2219,6 +2246,45 @@ if (R464 && R464.part_1_crbc_pleccative_rodin_phiq_and_packet) {{
     `<tr><td><strong>EML Gen XXXIII (#461) &amp; Boss (#462)</strong></td><td class="good mono">${{c5.eml_gen33_inferential_signed_461.science_or_prereg_sha256_prefix.slice(0,8)}}… ${{c5.boss_signed_crossing_packet_462.science_or_prereg_sha256_prefix.slice(0,8)}}…</td><td style="font-size:0.72rem;">EML: 33 KARMA mods / 1,191 thms; Boss #462: 12/12 thms, 12/12 Cauchy packets, 133× LOGOS collapse vs expander 2-adic wall, OpenAI Lean audit</td></tr>` +
     `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">PRIME Lean 4: <strong>${{la64.theorem_count_checked}}/62</strong> pure-Init (<strong>185 cumulative</strong>, 0 sorry, 0 Classical.choice, 0 warnings) · sha=${{R464.science_sha256.slice(0, 12)}} · 98/98 pytest PASS (17/17 -W error).</p>`;
 }}
+if (R471 && R471.part_1_schur_contour_maj3_and_putnam_d1) {{
+  const s1 = R471.part_1_schur_contour_maj3_and_putnam_d1;
+  const s2 = R471.part_2_farkas_cs_defect_and_auxetic_controls;
+  const s3 = R471.part_3_sec13_diffo_executable_lean_python_audit;
+  const s4 = R471.part_4_zero_drift_company_brain_benchmark;
+  const s5 = R471.part_5_sister_session_receipt_integrity_audit.receipts;
+  const la71 = R471.lean_audit;
+
+  document.getElementById("sb-schur-table").innerHTML =
+    `<table><thead><tr><th>Do-We-Think §8.1–8.2 Primitive</th><th>PRIME Result</th><th>Baseline / Comparison</th></tr></thead><tbody>` +
+    `<tr><td><strong>2×2 Non-Adiabatic Schur M<sub>eff</sub>(ω)</strong></td><td class="good mono">err = ${{s1.non_adiabatic_schur_max_err}}</td><td class="bad mono">Static ω=0 err = ${{s1.static_adiabatic_w0_max_err}}</td></tr>` +
+    `<tr><td><strong>Schur Conditioning vs Normal Eq</strong></td><td class="good mono">κ = ${{s1.max_schur_kappa}} (${{s1.max_conditioning_advantage_vs_normal_eq_x}}× better)</td><td class="warn mono">Normal A†A κ² = ${{s1.max_normal_eq_kappa}}</td></tr>` +
+    `<tr><td><strong>d=4 Maj<sub>3</sub>-Edge &amp; V² Deg-2</strong></td><td class="good mono">${{s1.d4_maj3_edge_16of16_exact}}/16 &amp; ${{s1.v_squared_deg2_16of16_exact}}/16</td><td style="font-size:0.72rem;">Lean Thm 63 (<strong>ZERO axioms!</strong>)</td></tr>` +
+    `<tr><td><strong>Putnam D1 Reciprocal Coboundary</strong></td><td class="good mono">K=200 err = ${{s1.putnam_d1_reciprocal_coboundary_checks[2].abs_err}}</td><td style="font-size:0.72rem;">O(1) boundary s<sub>1</sub>−s<sub>K+1</sub></td></tr>` +
+    `</tbody></table>`;
+
+  const pc = s2.period6_incommensurability_controls;
+  document.getElementById("sb-farkas-table").innerHTML =
+    `<table><thead><tr><th>Farkas / Cauchy–Schwarz / Period-6 Control</th><th>Measured Value</th><th>Verdict</th></tr></thead><tbody>` +
+    `<tr><td><strong>CS Integer Identity (Thm 65)</strong></td><td class="good mono">${{s2.cs_integer_identity_256of256}}/256 exact</td><td class="good">D<sub>CS</sub>=0 ⇔ equalized</td></tr>` +
+    `<tr><td><strong>Farkas SAT vs UNSAT Defect</strong></td><td class="good mono">SAT ${{s2.farkas_sat_max_d_cs}} vs UNSAT ${{s2.farkas_unsat_min_d_cs}}</td><td class="good">${{s2.farkas_unsat_false_positives}}/12 UNSAT FPs</td></tr>` +
+    `<tr><td><strong>Bare Rational Period-6 Trap</strong></td><td class="bad mono">${{pc.bare_rational_period6_trap.unique_phases_in_120_steps}} unique phases</td><td class="bad">TRAPPED (cycle-6)</td></tr>` +
+    `<tr><td><strong>Matched Irrationals (4/√φ, √2, φ)</strong></td><td class="good mono">120 / 120 / 120 phases</td><td class="good">All escape (no magic π<sub>N</sub>!)</td></tr>` +
+    `</tbody></table>`;
+
+  document.getElementById("sb-brain-table").innerHTML =
+    `<table><thead><tr><th>prime-brain Zero-Drift Metric</th><th>PRIME Spherical Manifold</th><th>Global SVD Baseline</th></tr></thead><tbody>` +
+    `<tr><td><strong>Anchor Gram Drift (48+16 nodes)</strong></td><td class="good mono">${{s4.anchor_gram_max_drift}} (EXACT ZERO!)</td><td class="bad mono">Shatter Fro = ${{s4.global_svd_recompute_shatter_fro}}</td></tr>` +
+    `<tr><td><strong>Equal-Amplitude Shell (G<sub>ii</sub>=1)</strong></td><td class="good mono">diag err=${{s4.unit_diagonal_max_err}}, D<sub>CS</sub>=${{s4.d_cs_after}}</td><td style="font-size:0.72rem;">Live repo: 3,410 nodes, 2,197 Lean thms (0 sorry)</td></tr>` +
+    `<tr><td><strong>Settling Speed &amp; Blind-Spot Audit</strong></td><td class="good mono">0.041 ms/node (&lt;1 ms)</td><td style="font-size:0.72rem;">Auto-caught 5 cross-lane gaps + BIRD gated</td></tr>` +
+    `</tbody></table>`;
+
+  const rows5 = s5.map(r => `<tr><td><strong>${{r.tag}}</strong></td><td class="good mono">${{r.science_sha256_prefix}}…</td><td style="font-size:0.72rem;">${{r.path}} (${{r.file_bytes}} B)</td></tr>`).join("");
+  document.getElementById("sb-sister-table").innerHTML =
+    `<table><thead><tr><th>Live Diffo &amp; v2.0.17 Sister Anchor</th><th>SHA-256 Prefix</th><th>Verified Path / Result</th></tr></thead><tbody>` +
+    `<tr><td><strong>Live Diffo Sec 13 (Lean v4.31.0)</strong></td><td class="good mono">rc=${{s3.lean_returncode}} · 0 diffs</td><td class="good" style="font-size:0.72rem;"><strong>${{s3.differential_test_vectors_matched}}/${{s3.differential_test_vectors_total}}</strong> bit-exact · <strong>${{s3.adversarial_mutants_killed}}/4</strong> mutants killed</td></tr>` +
+    rows5 +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">PRIME Lean 4: <strong>${{la71.theorem_count_checked}}/67</strong> pure-Init (<strong>190 cumulative</strong>, 0 sorry, 0 Classical.choice, 0 warnings) · sha=${{R471.science_sha256.slice(0, 12)}} · 99/99 + 3/3 pytest PASS (21/21 -W error).</p>`;
+}}
 </script>
 </body>
 </html>
@@ -2321,12 +2387,13 @@ def publish_handbook_v2() -> Dict[str, Any]:
     rec450 = json.loads(RECEIPT_450_PATH.read_text(encoding="utf-8")) if RECEIPT_450_PATH.exists() else {}
     rec460 = json.loads(RECEIPT_460_PATH.read_text(encoding="utf-8")) if RECEIPT_460_PATH.exists() else {}
     rec464 = json.loads(RECEIPT_464_PATH.read_text(encoding="utf-8")) if RECEIPT_464_PATH.exists() else {}
+    rec471 = json.loads(RECEIPT_471_PATH.read_text(encoding="utf-8")) if RECEIPT_471_PATH.exists() else {}
 
     handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
     OUT_HTML.write_text(handbook_html, encoding="utf-8")
 
     explorer_html = build_registry_driven_explorer_html(
-        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440, rec443, rec444, rec446, rec450, rec460, rec464
+        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440, rec443, rec444, rec446, rec450, rec460, rec464, rec471
     )
     OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
 
@@ -2359,8 +2426,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "schema": "prime.handbook_release_manifest/v2.0",
         "release_version": "2.0.0",
-        "edition_patch": "2.0.16",
-        "hub_task": 464,
+        "edition_patch": "2.0.17",
+        "hub_task": 471,
         "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
         "canonical_handbook_sha256": canonical_sha,
         "canonical_source_sync_verified": canonical_sha == mirror_sha,
@@ -2393,6 +2460,7 @@ def publish_handbook_v2() -> Dict[str, Any]:
         "receipt_450_sha256": rec450.get("science_sha256", ""),
         "receipt_460_sha256": rec460.get("science_sha256", ""),
         "receipt_464_sha256": rec464.get("science_sha256", ""),
+        "receipt_471_sha256": rec471.get("science_sha256", ""),
         "artifacts": {
             fp.name: {
                 "repo_rel_path": str(fp.relative_to(ROOT)),
