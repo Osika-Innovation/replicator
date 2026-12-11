@@ -9,6 +9,7 @@ from typing import Any, Dict
 
 from holo.bill_and_ted.logos_dna_engine import (
     REPO_ROOT,
+    run_composed_dna_0,
     run_depth_law_0,
     run_hankel_atlas_0,
     run_invariant_dna_0,
@@ -38,6 +39,9 @@ MOLECULE_RECEIPT_PATH = (
 )
 META_TYPE_RECEIPT_PATH = (
     REPO_ROOT / "holo" / "runs" / "bill_and_ted" / "meta_type_dna_0_444_receipt.json"
+)
+COMPOSED_RECEIPT_PATH = (
+    REPO_ROOT / "holo" / "runs" / "bill_and_ted" / "composed_dna_0_446_receipt.json"
 )
 LEAN_PATH = REPO_ROOT / "holo" / "bill_and_ted" / "lean" / "LogosDnaSemiosisTheseus.lean"
 
@@ -162,9 +166,29 @@ def run_and_save_meta_type_dna_0() -> Dict[str, Any]:
     return r1
 
 
+def run_and_save_composed_dna_0() -> Dict[str, Any]:
+    r1 = run_composed_dna_0()
+    r2 = run_composed_dna_0()
+    if r1["science_sha256"] != r2["science_sha256"]:
+        raise RuntimeError(
+            f"Non-deterministic COMPOSED-DNA-0 sha256: {r1['science_sha256']} != {r2['science_sha256']}"
+        )
+    r1["dual_run_bit_identical"] = True
+    r1["lean_audit"] = _check_lean_module()
+    COMPOSED_RECEIPT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    COMPOSED_RECEIPT_PATH.write_text(
+        json.dumps(r1, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return r1
+
+
 def main() -> int:
     import sys
 
+    if "--composed" in sys.argv:
+        out = run_and_save_composed_dna_0()
+        print(json.dumps(out, indent=2, sort_keys=True))
+        return 0
     if "--meta" in sys.argv:
         out = run_and_save_meta_type_dna_0()
         print(json.dumps(out, indent=2, sort_keys=True))

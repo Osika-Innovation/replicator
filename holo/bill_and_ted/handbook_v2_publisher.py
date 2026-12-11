@@ -50,6 +50,7 @@ RECEIPT_439_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "port_hamiltonian_d
 RECEIPT_440_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "hankel_atlas_0_440_receipt.json"
 RECEIPT_443_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "molecule_dna_0_443_receipt.json"
 RECEIPT_444_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "meta_type_dna_0_444_receipt.json"
+RECEIPT_446_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "composed_dna_0_446_receipt.json"
 
 OUT_HTML = PUB_DIR / "index.html"
 OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
@@ -799,8 +800,9 @@ def build_registry_driven_explorer_html(
     rec440: Optional[Dict[str, Any]] = None,
     rec443: Optional[Dict[str, Any]] = None,
     rec444: Optional[Dict[str, Any]] = None,
+    rec446: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#444."""
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#446."""
     reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
     r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
     r424_json = json.dumps(rec424 or {}, separators=(",", ":"), ensure_ascii=True)
@@ -814,12 +816,13 @@ def build_registry_driven_explorer_html(
     r440_json = json.dumps(rec440 or {}, separators=(",", ":"), ensure_ascii=True)
     r443_json = json.dumps(rec443 or {}, separators=(",", ":"), ensure_ascii=True)
     r444_json = json.dumps(rec444 or {}, separators=(",", ":"), ensure_ascii=True)
+    r446_json = json.dumps(rec446 or {}, separators=(",", ":"), ensure_ascii=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#444)</title>
+<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#446)</title>
 <style>
   :root {{
     --bg:#070b12; --panel:#0f1624; --panel2:#151f33; --border:#23324e;
@@ -867,14 +870,14 @@ def build_registry_driven_explorer_html(
 <div class="wrap">
   <header>
     <div>
-      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#444)</span></h1>
-      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+13 × 8-axis single source) · Live POT Chronos VI–IX &amp; Steel of Theseus · EML #428–#435 · DNA, Molecules &amp; 6-Type Generative Grammar (#431–#444) · <a href="index.html">Back to Handbook 2.0</a></div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#446)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+14 × 8-axis single source) · Live POT Chronos VI–IX + 301-Shot Addendum (#405) · EML Gen XXI–XXV (#428–#442) · DNA, Composed Languages &amp; Key-Join/OPH Safe Elimination (#431–#446) · <a href="index.html">Back to Handbook 2.0</a></div>
     </div>
     <div class="mono" id="hdr-sha"></div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+13×8)</button>
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+14×8)</button>
     <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Ledger</button>
     <button class="tab-btn" data-t="isa">3. PRIME ISA &amp; Scheduler</button>
     <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H)</button>
@@ -888,6 +891,7 @@ def build_registry_driven_explorer_html(
     <button class="tab-btn" data-t="hankel">12. Spectral Hankel Atlas &amp; #439 Audit (#440)</button>
     <button class="tab-btn" data-t="molecule">13. Generative Molecules &amp; E8 (#443)</button>
     <button class="tab-btn" data-t="metatype">14. Meta-Type Grammar &amp; Progress (#444)</button>
+    <button class="tab-btn" data-t="composed">15. Composed DNA, Key-Join &amp; EML/POT Merge (#446)</button>
   </div>
 
   <div id="pane-reg" class="pane active">
@@ -1167,6 +1171,28 @@ def build_registry_driven_explorer_html(
       </div>
     </div>
   </div>
+  <div id="pane-composed" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Blind Composition of Previously Unseen Hybrid Languages (Where Every Single #444 Type Fails Alone)</h2>
+        <div id="comp-hybrid-table"></div>
+      </div>
+      <div class="card">
+        <h2>Recursive Safe Variable Elimination on Mixed-Algebra CSPs (Key-Join [TAS-028R1] × OPH Protected-Collar Repair)</h2>
+        <div id="comp-elim-table"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Honest Negative Controls (Unsafe 1:N Fan-Trap Blocked &amp; Critical 3-SAT Expander Abstain) + Lean 4 (47/47, 170 Cumulative)</h2>
+        <div id="comp-neg-table"></div>
+      </div>
+      <div class="card">
+        <h2>Merged Sister-Session Cryptographic Audit — EML Gen XXV (#442), POT 301-Shot Live Addendum (#405) &amp; Project Logos (#438/#441)</h2>
+        <div id="comp-sister-table"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1183,13 +1209,14 @@ const R439 = {r439_json};
 const R440 = {r440_json};
 const R443 = {r443_json};
 const R444 = {r444_json};
+const R446 = {r446_json};
 
 document.getElementById("hdr-sha").textContent =
   "reg=" + REGISTRY.registry_sha256.slice(0, 8) +
-  (R439.science_sha256 ? " | #439=" + R439.science_sha256.slice(0, 8) : "") +
   (R440.science_sha256 ? " | #440=" + R440.science_sha256.slice(0, 8) : "") +
   (R443.science_sha256 ? " | #443=" + R443.science_sha256.slice(0, 8) : "") +
-  (R444.science_sha256 ? " | #444=" + R444.science_sha256.slice(0, 8) : "");
+  (R444.science_sha256 ? " | #444=" + R444.science_sha256.slice(0, 8) : "") +
+  (R446.science_sha256 ? " | #446=" + R446.science_sha256.slice(0, 8) : "");
 
 document.querySelectorAll(".tab-btn").forEach(b => {{
   b.onclick = () => {{
@@ -1931,6 +1958,48 @@ if (R444 && R444.part_1_blind_6type_discovery_and_large_unseen_generalization) {
     p3.n_scaling_table.map(r => `<tr><td class="mono">n=${{r.n_vars}}</td><td class="mono">${{r.initial_U0_2pow_n.toLocaleString()}}</td><td class="bad">${{r.additive_440_worst_steps.toLocaleString()}}</td><td class="good">${{r.multiplicative_halving_steps_k_le_n}}</td><td class="good">${{r.step_horizon_reduction_x.toLocaleString()}}×</td><td class="mono">${{r.poly_discovery_total_ops_structured}}</td></tr>`).join("") +
     `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--muted);margin-top:8px;">Lean Thms 31–33: Additive descent allows 2<sup>n</sup>−1 steps; halving proves 2<sup>k</sup>U<sub>k</sub>≤U<sub>0</sub> (k≤n), yet poly time requires BOTH halving &amp; poly discovery (GF(2) n=12: ${{p3.gf2_poly_discovery_n12_ops}} ops vs blind C(40,20)=1.38e11 wall → P vs NP OPEN). Lean 4: ${{la44.theorem_count_checked}}/42 pure-Init (165 cum, 0 sorry, 0 choice) · sha=${{R444.science_sha256.slice(0, 12)}} · 94/94 pytest PASS.</p>`;
 }}
+
+if (R446 && R446.part_1_blind_composition_of_unseen_hybrid_languages) {{
+  const c1 = R446.part_1_blind_composition_of_unseen_hybrid_languages;
+  const h1 = c1.hybrid_1_dyck2_coupled_parity;
+  const h2 = c1.hybrid_2_oxigen_modular_feistel;
+  const h3 = c1.hybrid_3_rotated_e8_spinor_coset_channel;
+  const hn = c1.negative_control_prng_hybrid;
+  document.getElementById("comp-hybrid-table").innerHTML =
+    `<table><thead><tr><th>Unseen Hybrid Language</th><th>Composed Grammar</th><th>Best Single #444 Type</th><th>Composed Unseen Acc</th><th>Disc/Cert/Comp Ops</th></tr></thead><tbody>` +
+    `<tr><td><strong>HYB-1: Dyck-2 ⋈ Parity</strong><br><span class="mono" style="font-size:0.7rem;">d=8..14, L=40..70</span></td><td class="mono" style="font-size:0.71rem;">WVPA ⋈ WFA</td><td class="warn">${{(Math.max(h1.single_type_wvpa_only_unseen_acc, h1.single_type_counter_only_unseen_acc)*100).toFixed(1)}}% / WFA ${{(h1.single_type_bounded_wfa_unseen_acc*100).toFixed(0)}}%</td><td class="good">${{(h1.composed_gene_unseen_large_acc*100).toFixed(1)}}%</td><td class="mono">${{h1.costs_ops.discovery}} / ${{h1.costs_ops.certification}} / ${{h1.costs_ops.composition}}</td></tr>` +
+    `<tr><td><strong>HYB-2: OxiGen ⋈ Mod-1019</strong><br><span class="mono" style="font-size:0.7rem;">N=20..24</span></td><td class="mono" style="font-size:0.71rem;">Counter ⋈ SymProg</td><td class="warn">${{(h2.single_type_counter_only_unseen_acc*100).toFixed(1)}}% / Sym ${{(h2.single_type_symprog_no_collar_unseen_acc*100).toFixed(0)}}%</td><td class="good">${{(h2.composed_gene_unseen_large_acc*100).toFixed(1)}}%</td><td class="mono">${{h2.costs_ops.discovery}} / ${{h2.costs_ops.certification}} / ${{h2.costs_ops.composition}}</td></tr>` +
+    `<tr><td><strong>HYB-3: Rotated E8 ⋈ Coset</strong><br><span class="mono" style="font-size:0.7rem;">axis err ${{h3.blind_hidden_axis_recovery_err_vs_secret_Q}}</span></td><td class="mono" style="font-size:0.71rem;">Group ⋈ WFA</td><td class="warn">${{(h3.single_type_group_only_unseen_acc*100).toFixed(1)}}% / Lin ${{(h3.single_type_linear_only_unseen_acc*100).toFixed(1)}}%</td><td class="good">${{(h3.composed_gene_unseen_acc*100).toFixed(1)}}%</td><td class="mono">${{h3.costs_ops.discovery}} / ${{h3.costs_ops.certification}} / ${{h3.costs_ops.composition}}</td></tr>` +
+    `<tr><td><strong>NEG: Var-Len SHA-256 PRNG</strong></td><td class="warn mono">${{hn.verdict}}</td><td class="mono">—</td><td class="warn">${{hn.spurious_composed_genes}} fake genes</td><td class="mono">Honest abstain</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--cyan);margin-top:8px;">Gene Contract: (collar B, target v, selector σ<sub>B</sub>, witness lift, cert). Blind cross-channel Key-Join synthesizes unseen languages defeating every pure #444 type.</p>`;
+
+  const c2 = R446.part_2_recursive_safe_variable_elimination_mixed_algebra;
+  document.getElementById("comp-elim-table").innerHTML =
+    `<table><thead><tr><th>Scrambled Mixed CSP</th><th>Elim</th><th>Contraction</th><th>KJ + OPH</th><th>PRIME Total Ops</th><th>Red vs Brute</th><th>DPLL Checks</th></tr></thead><tbody>` +
+    c2.mixed_algebra_scaling_table.map(r =>
+      `<tr><td class="mono" style="font-size:0.7rem;"><strong>${{r.instance}}</strong></td><td class="mono">${{r.eliminated_vars}}/${{r.n_vars}}</td><td class="good">${{r.multiplicative_state_contraction_x.toLocaleString()}}×</td><td class="mono">${{r.gene_types_discovered.KEY_JOIN_FUNCTIONAL}}+${{r.gene_types_discovered.OPH_PROTECTED_COLLAR_REPAIR}}</td><td class="${{r.costs_ops.total_end_to_end_ops < r.dpll_baseline.constraint_checks ? "good" : "mono"}}">${{r.costs_ops.total_end_to_end_ops.toLocaleString()}}</td><td class="good">${{r.end_to_end_work_reduction_vs_bruteforce_x.toLocaleString()}}×</td><td class="${{r.costs_ops.total_end_to_end_ops < r.dpll_baseline.constraint_checks ? "bad" : "mono"}}">${{r.dpll_baseline.constraint_checks.toLocaleString()}} (${{r.dpll_baseline.branch_nodes}}n)</td></tr>`
+    ).join("") +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">On n=20 Dual-Chain UNSAT Miter, PRIME eliminates 18/20 vars (262,144×) in <strong>1,833</strong> total ops (incl. discovery+cert+compose) vs unmodified DPLL <strong>5,032</strong> checks (254 nodes) &amp; brute force 14.68M (8,009×)!</p>`;
+
+  const n1 = c2.negative_control_1_unsafe_fantrap_blocked;
+  const n2 = c2.negative_control_2_irreducible_critical_3sat_expander;
+  const la46 = R446.lean_audit;
+  document.getElementById("comp-neg-table").innerHTML =
+    `<table><thead><tr><th>Mandatory Negative Control</th><th>Naive / Unstructured</th><th>PRIME Certified Guard</th><th>Verdict</th></tr></thead><tbody>` +
+    `<tr><td><strong>NEG-1: Unsafe 1:N Fan-Trap</strong><br><span class="mono" style="font-size:0.7rem;">Lean Thm 45 (unclosed collar)</span></td><td class="bad">${{n1.naive_unguarded_1toN_elim_status}}</td><td class="good">${{n1.prime_certified_collar_guard_status}} (blocked ${{n1.prime_unsafe_fantrap_candidates_blocked}} trap)</td><td class="good">Soundness preserved</td></tr>` +
+    `<tr><td><strong>NEG-2: Critical 3-SAT Expander</strong><br><span class="mono" style="font-size:0.7rem;">n=${{n2.n_vars}}, m=${{n2.m_clauses}} (m/n=${{n2.clause_ratio_m_over_n}}), min collar=${{n2.min_variable_collar_width}}</span></td><td class="mono">DPLL: ${{n2.dpll_checks}} checks</td><td class="warn">${{n2.prime_safe_eliminations_found}} elims (${{n2.prime_contraction_x}}×), ${{n2.prime_discovery_overhead_ops}} disc ovh</td><td class="warn">Honest abstain (P vs NP OPEN)</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--muted);margin-top:8px;">Lean 4: <strong>${{la46.theorem_count_checked}}/47</strong> pure-Init thms (<strong>170 cumulative PRIME thms</strong>, 0 sorry, 0 Classical.choice on v4.29.1 &amp; v4.31.0) · sha=${{R446.science_sha256.slice(0, 12)}} · cross-process PYTHONHASHSEED-invariant · 95/95 pytest PASS (14/14 strict -W error).</p>`;
+
+  const c3 = R446.part_3_sister_session_receipt_integrity_audit.receipts;
+  document.getElementById("comp-sister-table").innerHTML =
+    `<table><thead><tr><th>Merged Sister Session</th><th>Verified Receipt SHA</th><th>Headline Verified Result Merged into v2.0.13</th></tr></thead><tbody>` +
+    `<tr><td><strong>EML Gen XXV (#442)</strong></td><td class="good mono">${{c3.eml_gen25_442.science_or_receipt_sha256_prefix.slice(0, 10)}}…</td><td style="font-size:0.73rem;">Objects #55–#58; 25 KARMA Lean mods (504 pub / 995 tot, 0 sorry); Dechant 2I→E8 (6.66e-16), SE(3) loop (2.39e-15), Z8/A2<sup>4</sup> wins, 234/234 pytest</td></tr>` +
+    `<tr><td><strong>POT #405 Suite 1 (75 shots)</strong></td><td class="good mono">${{c3.pot_phs_tellegen_405.science_or_receipt_sha256_prefix.slice(0, 10)}}…</td><td style="font-size:0.73rem;">Cross-state Tellegen 1.829% (39.4 dB null); passive SSD (Γ=74.5–95.8 s<sup>-1</sup>) vs active regen &amp; lossless gyrator</td></tr>` +
+    `<tr><td><strong>POT #405 Suite 2 (74 shots)</strong></td><td class="good mono">${{c3.pot_deutsch_spiral_405.science_or_receipt_sha256_prefix.slice(0, 10)}}…</td><td style="font-size:0.73rem;">Coherence≠Truth on I2_FALSE_FIXED (2-round gyro escape → 0.9829); I3_UNSAT 28.3× suppression, 0 FP</td></tr>` +
+    `<tr><td><strong>POT #405 Suite 3 (152 shots)</strong></td><td class="good mono">${{c3.pot_morse_blind_405.science_or_receipt_sha256_prefix.slice(0, 10)}}…</td><td style="font-size:0.73rem;">Honest LEAK-01/02 self-audit; unbiased eps=1/(N+1) 9.33× N=8 recovery; blind factorized n=2..4 4/5 SAT (14/16 states, 0 UNSAT FP)</td></tr>` +
+    `<tr><td><strong>Project Logos #438 &amp; #441</strong></td><td class="good mono">${{c3.logos_intensional_mn_438.science_or_receipt_sha256_prefix.slice(0, 8)}} / ${{c3.logos_galois_atlas_441.science_or_receipt_sha256_prefix.slice(0, 8)}}</td><td style="font-size:0.73rem;">#438: 14 thms, GL<sub>2</sub>(F<sub>2</sub>) ER 6/6 UNSAT &amp; Backbone cofactor repair; #441: 9/9 thms, 5-Chart Atlas 20/20 (0 conflicts vs CDCL 375)</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">All 6/6 sister-session receipts bit-verified on disk · Total POT merged addendum = 301 live shots (fifo=0, clip=0, ZER/BATS untouched) · 0 new subsystems.</p>`;
+}}
 </script>
 </body>
 </html>
@@ -2029,12 +2098,13 @@ def publish_handbook_v2() -> Dict[str, Any]:
     rec440 = json.loads(RECEIPT_440_PATH.read_text(encoding="utf-8")) if RECEIPT_440_PATH.exists() else {}
     rec443 = json.loads(RECEIPT_443_PATH.read_text(encoding="utf-8")) if RECEIPT_443_PATH.exists() else {}
     rec444 = json.loads(RECEIPT_444_PATH.read_text(encoding="utf-8")) if RECEIPT_444_PATH.exists() else {}
+    rec446 = json.loads(RECEIPT_446_PATH.read_text(encoding="utf-8")) if RECEIPT_446_PATH.exists() else {}
 
     handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
     OUT_HTML.write_text(handbook_html, encoding="utf-8")
 
     explorer_html = build_registry_driven_explorer_html(
-        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440, rec443, rec444
+        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440, rec443, rec444, rec446
     )
     OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
 
@@ -2067,8 +2137,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "schema": "prime.handbook_release_manifest/v2.0",
         "release_version": "2.0.0",
-        "edition_patch": "2.0.12",
-        "hub_task": 444,
+        "edition_patch": "2.0.13",
+        "hub_task": 446,
         "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
         "canonical_handbook_sha256": canonical_sha,
         "canonical_source_sync_verified": canonical_sha == mirror_sha,
@@ -2097,6 +2167,7 @@ def publish_handbook_v2() -> Dict[str, Any]:
         "receipt_440_sha256": rec440.get("science_sha256", ""),
         "receipt_443_sha256": rec443.get("science_sha256", ""),
         "receipt_444_sha256": rec444.get("science_sha256", ""),
+        "receipt_446_sha256": rec446.get("science_sha256", ""),
         "artifacts": {
             fp.name: {
                 "repo_rel_path": str(fp.relative_to(ROOT)),

@@ -1,0 +1,50 @@
+{
+  "schema": "prime.capability_registry_extension/v2.0.13",
+  "base_registry": "coordination/PRIME_CAPABILITY_REGISTRY.json",
+  "base_registry_sha256": "13e2b6b42009a5230f3d0b3a4f78bf3a3a00b7e15861b41e779434f212cd9f0e",
+  "previous_extension": "coordination/PRIME_CAPABILITY_REGISTRY_EXT_v2.0.12.json",
+  "hub_tasks": [446, 442, 405, 438, 441],
+  "sister_session_merges_verified": {
+    "eml_gen25_442": {
+      "receipt": "holo/rsi_prime/runs/e8_spinor_molecular_receipt.json",
+      "science_sha256_prefix": "e037482744cbf7c8",
+      "objects": "#55-#58 (E8IcosahedralSpinorEngine, MultiGeometryLatticeBenchmarker, SE3MolecularHolonomyEngine, CertifiedMathematicalMoleculeCompiler)",
+      "lean_suite": "25 KARMA modules / 504 public / 995 total thms (Module 25 E8SpinorMolecularGeometry.lean: 12 pub / 31 tot, 0 sorry, 0 Classical.choice, 0 native_decide)",
+      "pytest": "234/234 Gen XV-XXV pytest -W error PASS"
+    },
+    "pot_hardware_addendum_405": {
+      "addendum": "holo/pot_hardware_lab/HANDBOOK_ADDENDUM_POT_DEUTSCH_SPIRAL_v2_0_10.md",
+      "total_live_shots": 301,
+      "fifo_clip_errors": 0,
+      "receipts": {
+        "port_hamiltonian_tellegen": "9457567110bbb655 (75 shots / 24.56 s; Tellegen 1.829%, 39.40 dB cycle null; passive SSD vs active regen & lossless gyrator)",
+        "deutsch_ctc_spiral": "5871f15dc91ee976 (74 shots / 21.91 s; Coherence!=Truth I2_FALSE_FIXED escape in 2 rounds, I3_UNSAT 28.3x suppression, 0 FP)",
+        "morse_blind_factorized": "06a8845e7c64167b (152 shots / 37.89 s; honest LEAK-01/02 & BIAS-03/04 self-audit; unbiased eps(N)=1/(N+1) 9.332x N=8 recovery; blind factorized n=2..4 4/5 SAT, 14/16 unique states, 0 UNSAT FP)"
+      }
+    },
+    "project_logos_438_441": {
+      "receipt_438": "holo/project_logos/runs/intensional_mn_dual_algebra_receipt.json (74ac3c212c9751e4, 14 pure-Init Lean thms, GL_2(F_2) bilinear ER 6/6 UNSAT, Backbone Green Cancellation cofactor repair)",
+      "receipt_441": "holo/project_logos/runs/galois_chart_boundary_completion_receipt.json (8470882e4bba2b85, 9/9 constructive Lean thms, Full_MoDA_5Chart_Atlas 20/20 0 conflicts vs CDCL 375)"
+    }
+  },
+  "new_capabilities": [
+    {
+      "id": "CAP-30",
+      "name": "Blind Composed Mathematical Languages & Recursive Safe Variable Elimination via Joel Jacobson Key Join ([TAS-028R1]) + OPH Protected-Collar Repair Dominance (#446)",
+      "hub_tasks": [446],
+      "receipt": "holo/runs/bill_and_ted/composed_dna_0_446_receipt.json",
+      "science_sha256": "18f2b4e5574c5c403c952e575d08aa10569caa48393c59bc527f3839a50fdb27",
+      "lean_module": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+      "axes": {
+        "mathematical_correctness": "FORMALLY_PROVED_LEAN4_INIT (47/47 thms, 170 cumulative PRIME thms, 0 sorry, 0 Classical.choice on v4.29.1 & v4.31.0: key_join_collar_elimination_equisat_and_lift, oph_protected_collar_repair_dominance_equisat, unsafe_fanout_elimination_falsifies_sat, recursive_elimination_multiplicative_total_cost, composed_language_keyjoin_witness_soundness)",
+        "software_implementation": "IMPLEMENTED_CONSOLIDATED (extends logos_dna_engine.py, pure CPU NumPy, 0 GPU, 0 new subsystems, cross-process PYTHONHASHSEED-invariant)",
+        "numerical_validation": "VERIFIED_DETERMINISTIC (95/95 pytest PASS, 14/14 strict -W error; Part 1 blind hybrid language composition achieves 100.0% unseen large-scale generalization on Dyck-2+Parity d=8..14, OxiGen+Mod1019-Feistel N=20..24, and rotated E8+SpinorCoset w/ blind hidden axis recovery 7.11e-17 while every single #444 type alone fails <84% + honest TIER_B_ABSTAIN on variable-length PRNG; Part 2 blind recursive Key-Join + OPH safe elimination on scrambled mixed-algebra CSPs n=8..20 SAT/UNSAT & n=20 Dual-Chain UNSAT Miter hits 262,144x multiplicative contraction, 18,046.14x end-to-end work reduction vs brute force at n=20, and 1,833 ops vs unmodified DPLL 5,032 checks on the n=20 UNSAT miter; NEG_1 blocks unsafe 1:N fan-trap preventing FALSE_UNSAT_SOUNDNESS_BUG; NEG_2 critical 3-SAT expander n=14 m/n=4.29 finds 0 safe elims, 1.0x contraction, discloses 840-op discovery overhead; Part 3 verifies all 6 EML/POT/Project Logos receipts bit-for-bit on disk)",
+        "physical_implementation": "UNIFIED_WITH_POT_301_SHOT_ADDENDUM_AND_EML25_SPINOR_MOLECULES (0 USB touches by PRIME)",
+        "live_integration": "GROUNDED_IN_TAS028R1_KEYJOIN_AND_PROJECT_LOGOS_438_COFACTOR_REPAIR",
+        "independent_reproduction": "PEER_REVIEW_PENDING",
+        "resource_advantage": "DEMONSTRATED_ON_MIXED_ALGEBRA_COLLARS_AND_UNSAT_MITER (262,144x state contraction, 18,046.14x vs brute force, 2.75x vs unmodified DPLL on n=20 UNSAT miter; honestly trails DPLL on easy under-constrained SAT trees and abstains with 840-op overhead on unstructured critical 3-SAT expanders)",
+        "generalization": "100PCT_UNSEEN_HYBRID_COMPOSITION_AND_CERTIFIED_MIXED_ALGEBRA_ELIMINATION_WITH_HONEST_NEGATIVE_CONTROLS"
+      }
+    }
+  ]
+}

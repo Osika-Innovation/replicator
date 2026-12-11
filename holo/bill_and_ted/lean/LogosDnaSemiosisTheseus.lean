@@ -1420,6 +1420,125 @@ theorem wfa_mps_2rnn_exact_algebraic_equivalence
       rw [hStep]
       exact ih (mat2VecMul A1 h)
 
+-- ===========================================================================
+-- SECTION 9 (#446 COMPOSED-DNA-0):
+-- Key-Join ([TAS-028R1]) & OPH Protected-Collar Safe Variable Elimination,
+-- Unsafe Fan-Trap Rejection, Recursive End-to-End Multiplicative Cost Bound
+-- & Composed Previously-Unseen Mathematical Language Soundness
+-- ===========================================================================
+
+/-- Theorem 36 (Key-Join `[TAS-028R1]` Functional-Dependency Safe Variable Elimination):
+    If a boundary-conditioned selector `σ : State → Val` is certified as a Key-Join
+    functional dependency (`∀ x v, F x v → v = σ x`, unique 1:1 / N:1 witness with
+    zero fan-out), then eliminating `v` preserves exact satisfiability
+    `(∃ v, F x v) ↔ F x (σ x)` and uniquely reconstructs the full witness `(x, σ x)`. -/
+theorem key_join_collar_elimination_equisat_and_lift
+    {State Val : Type}
+    (F : State → Val → Prop)
+    (σ : State → Val)
+    (hKeyDep : ∀ x v, F x v → v = σ x) :
+    (∀ x, (∃ v, F x v) ↔ F x (σ x)) ∧
+    (∀ x v, F x v → v = σ x ∧ F x (σ x)) := by
+  constructor
+  · intro x
+    constructor
+    · intro hEx
+      cases hEx with
+      | intro v hv =>
+        have hEq : v = σ x := hKeyDep x v hv
+        rw [← hEq]
+        exact hv
+    · intro hSig
+      exact ⟨σ x, hSig⟩
+  · intro x v hv
+    have hEq : v = σ x := hKeyDep x v hv
+    refine ⟨hEq, ?_⟩
+    rw [← hEq]
+    exact hv
+
+/-- Theorem 37 (OPH Protected-Collar Repair Dominance — Strict Generalization of Key Join):
+    Even when a relation `F x v` is non-functional (1:N, admitting multiple values of `v`
+    for a collar state `x`), if a boundary-conditioned repair selector `σ : State → Val`
+    satisfies OPH protected-collar dominance (`∀ x v, F x v → F x (σ x)`, mirroring
+    `#438` cofactor repair `F_1(y) → F_0(τ(y))`), then eliminating `v` via `v := σ(x)`
+    remains 100% equisatisfiable `(∃ v, F x v) ↔ F x (σ x)` and reconstructs a valid witness! -/
+theorem oph_protected_collar_repair_dominance_equisat
+    {State Val : Type}
+    (F : State → Val → Prop)
+    (σ : State → Val)
+    (hDom : ∀ x v, F x v → F x (σ x)) :
+    (∀ x, (∃ v, F x v) ↔ F x (σ x)) ∧
+    (∀ x, F x (σ x) → ∃ v, F x v) := by
+  constructor
+  · intro x
+    constructor
+    · intro hEx
+      cases hEx with
+      | intro v hv => exact hDom x v hv
+    · intro hSig
+      exact ⟨σ x, hSig⟩
+  · intro x hSig
+    exact ⟨σ x, hSig⟩
+
+/-- Theorem 38 (Unsafe Fan-Trap / Unprotected Elimination Falsifies Satisfiability):
+    Constructive counterexample proving why the Key-Join / OPH collar certificate
+    is mandatory: for the SAT constraint `F_trap x v := (x = v)` (1:1 diagonal),
+    applying an uncertified constant selector `σ_bad _ := false` collapses `x = true`
+    from SAT (`∃ v, true = v`) to UNSAT (`¬ (true = false)`). -/
+theorem unsafe_fanout_elimination_falsifies_sat :
+    let F_trap : Bool → Bool → Prop := fun x v => x = v
+    let σ_bad : Bool → Bool := fun _ => false
+    (∃ v : Bool, F_trap true v) ∧ ¬ F_trap true (σ_bad true) := by
+  constructor
+  · exact ⟨true, rfl⟩
+  · intro h
+    exact Bool.noConfusion h
+
+/-- Theorem 39 (Recursive Key-Join / OPH Elimination End-to-End Multiplicative Cost Bound):
+    If `k` certified binary variable eliminations halve the residual state-space bound
+    (`2 * U (i + 1) ≤ U i`, `U 0 ≤ 2 ^ n`, `1 ≤ U k`) and each step's total overhead
+    `disc i + cert i + comp i ≤ stepCap`, then:
+    (1) Elimination depth obeys `k ≤ n` (logarithmic in `2 ^ n`);
+    (2) Cumulative end-to-end cost INCLUDING discovery, certification, composition,
+        and `k`-step witness reconstruction (`+ 1` per lifted variable) satisfies
+        `sumWork (fun i => disc i + cert i + comp i + 1) k ≤ n * (stepCap + 1)`! -/
+theorem recursive_elimination_multiplicative_total_cost
+    (U disc cert comp : Nat → Nat) (n k stepCap : Nat)
+    (hInit : U 0 ≤ 2 ^ n)
+    (hPos : 1 ≤ U k)
+    (hHalf : ∀ i, i < k → 2 * U (i + 1) ≤ U i)
+    (hCost : ∀ i, i < k → disc i + cert i + comp i ≤ stepCap) :
+    k ≤ n ∧
+    sumWork (fun i => disc i + cert i + comp i + 1) k ≤ n * (stepCap + 1) := by
+  have hStep : ∀ i, i < k → disc i + cert i + comp i + 1 ≤ stepCap + 1 := fun i hi =>
+    Nat.add_le_add_right (hCost i hi) 1
+  exact total_work_multiplicative_and_poly_discovery
+    U (fun i => disc i + cert i + comp i + 1) n k (stepCap + 1) hInit hPos hHalf hStep
+
+/-- Theorem 40 (Composed Previously-Unseen Mathematical Language Key-Join Soundness):
+    When an unseen hybrid object `w : Hybrid` decomposes across a certified Key-Join
+    collar `collar : A → Collar` into two heterogeneous typed genes `G1 : A → Bool`
+    (e.g. `RECURSIVE_WVPA_CFG` `Dyck-2`) and `G2 : B → Collar → Bool` (e.g. coupled
+    `LINEAR_WFA_MPS` parity or `SYMBOLIC_PROGRAM` checksum), the composed relational
+    gene `G_comp(w) = G1(π1 w) && G2(π2 w, collar (π1 w))` matches the exact coupled
+    language predicate `L1(π1 w) ∧ L2(π2 w, collar (π1 w))` identically for ALL `w`! -/
+theorem composed_language_keyjoin_witness_soundness
+    {Hybrid A B Collar : Type}
+    (π1 : Hybrid → A)
+    (π2 : Hybrid → B)
+    (collar : A → Collar)
+    (L1 : A → Prop)
+    (L2 : B → Collar → Prop)
+    (G1 : A → Bool)
+    (G2 : B → Collar → Bool)
+    (hCert1 : ∀ a, G1 a = true ↔ L1 a)
+    (hCert2 : ∀ b c, G2 b c = true ↔ L2 b c) :
+    ∀ w : Hybrid,
+      (G1 (π1 w) && G2 (π2 w) (collar (π1 w))) = true ↔
+      (L1 (π1 w) ∧ L2 (π2 w) (collar (π1 w))) := by
+  intro w
+  rw [Bool.and_eq_true, hCert1, hCert2]
+
 #print axioms intertwiner_iterate_sound
 #print axioms intertwiner_substrate_portability
 #print axioms cross_substrate_gene_equivalence
@@ -1462,5 +1581,10 @@ theorem wfa_mps_2rnn_exact_algebraic_equivalence
 #print axioms total_work_multiplicative_and_poly_discovery
 #print axioms dyck1_infinite_flat_rank_vs_rank1_nested_closure
 #print axioms wfa_mps_2rnn_exact_algebraic_equivalence
+#print axioms key_join_collar_elimination_equisat_and_lift
+#print axioms oph_protected_collar_repair_dominance_equisat
+#print axioms unsafe_fanout_elimination_falsifies_sat
+#print axioms recursive_elimination_multiplicative_total_cost
+#print axioms composed_language_keyjoin_witness_soundness
 
 end LogosDnaSemiosisTheseus

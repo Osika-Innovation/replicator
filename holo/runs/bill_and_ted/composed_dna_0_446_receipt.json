@@ -1,0 +1,437 @@
+{
+  "composed_gene_contract": {
+    "safe_rule_1_key_join": "Functional dependency B -> v (1:1 / N:1 uniqueness) certifies equisatisfiable projection or bounded-scope substitution (Lean Thm 43).",
+    "safe_rule_2_oph_protected_collar": "Non-functional 1:N relation on closed protected collar B(v) with repair dominance Inc(x_B, v') => Inc(x_B, sigma_B(x_B)) certifies equisatisfiable elimination & local witness lift (Lean Thm 44).",
+    "schema": "(collar_B, target_v, selector_sigma_B, witness_lift_law, certificate)",
+    "total_cost_ledger": "Multiplicative contraction (k <= n) requires charging discovery + certification + composition + core + lift + verify end-to-end (Lean Thm 46).",
+    "unsafe_guard": "Non-functional 1:N relation with unclosed external constraints is strictly BLOCKED to prevent false UNSAT soundness bugs (Lean Thm 45)."
+  },
+  "cpu_timing_telemetry_non_hashed": {
+    "part_1_hybrid_language_composition_ms": 16.071,
+    "part_2_per_instance_timings_ms": {
+      "MIXED_CSP_n12_SAT": {
+        "dpll_baseline_ms": 0.047,
+        "prime_composed_elim_ms": 0.297
+      },
+      "MIXED_CSP_n16_SAT": {
+        "dpll_baseline_ms": 0.045,
+        "prime_composed_elim_ms": 0.375
+      },
+      "MIXED_CSP_n16_UNSAT": {
+        "dpll_baseline_ms": 0.093,
+        "prime_composed_elim_ms": 0.703
+      },
+      "MIXED_CSP_n20_SAT": {
+        "dpll_baseline_ms": 0.077,
+        "prime_composed_elim_ms": 0.581
+      },
+      "MIXED_CSP_n8_SAT": {
+        "dpll_baseline_ms": 0.028,
+        "prime_composed_elim_ms": 0.173
+      },
+      "MIXED_DUAL_CHAIN_MITER_n20_UNSAT": {
+        "dpll_baseline_ms": 2.538,
+        "prime_composed_elim_ms": 0.993
+      }
+    },
+    "part_2_safe_variable_elimination_ms": 8.054,
+    "part_3_sister_receipt_audit_ms": 2.412
+  },
+  "dual_run_bit_identical": true,
+  "epistemic_contract": {
+    "coherence_equals_truth": false,
+    "cpu_only_no_gpu": true,
+    "live_usb_touched": false,
+    "local_elimination_solves_all_expanders": false,
+    "p_vs_np_claim": "NONE",
+    "retrocausality_claim": "NONE",
+    "zero_new_subsystems": true
+  },
+  "hub_task": 446,
+  "lean_audit": {
+    "lean_file": "holo/bill_and_ted/lean/LogosDnaSemiosisTheseus.lean",
+    "returncode": 0,
+    "theorem_count_checked": 47,
+    "verified": true,
+    "zero_classical_choice": true,
+    "zero_sorry": true,
+    "zero_stderr_warnings": true
+  },
+  "part_1_blind_composition_of_unseen_hybrid_languages": {
+    "all_3_hybrids_defeat_all_single_types_and_generalize_100pct": true,
+    "hybrid_1_dyck2_coupled_parity": {
+      "composed_gene_unseen_large_acc": 1.0,
+      "composed_type": "RECURSIVE_WVPA_CFG \u22c8_collar LINEAR_WFA_MPS",
+      "costs_ops": {
+        "certification": 120,
+        "composition": 4,
+        "discovery": 720
+      },
+      "discovered_collar_parity_law": "sum(count(c) for c in ['1', '(']) mod 2 == 0",
+      "discovered_delimiter_pairs": [
+        [
+          "(",
+          ")"
+        ],
+        [
+          "[",
+          "]"
+        ]
+      ],
+      "single_type_bounded_wfa_unseen_acc": 0.5,
+      "single_type_counter_only_unseen_acc": 0.8333,
+      "single_type_wvpa_only_unseen_acc": 0.8333,
+      "train_regime": "depth <= 3, pairs 2..4 (120 samples)",
+      "unseen_test_regime": "depth 8..14, length 40..70 (60 samples)"
+    },
+    "hybrid_2_oxigen_modular_feistel": {
+      "composed_gene_unseen_large_acc": 1.0,
+      "composed_type": "ADDITIVE_COUNTER \u22c8_collar SYMBOLIC_PROGRAM",
+      "costs_ops": {
+        "certification": 900,
+        "composition": 13,
+        "discovery": 2823
+      },
+      "discovered_charge_vector": [
+        2,
+        1,
+        -1,
+        -2
+      ],
+      "discovered_modular_collar_coeffs_basis_1_u_v_u2_uv_v2_cB_cC_cD": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        5
+      ],
+      "single_type_counter_only_unseen_acc": 0.75,
+      "single_type_symprog_no_collar_unseen_acc": 0.5,
+      "train_certified_zero_err": true,
+      "train_regime": "N = 6..8, mod 1019 (100 samples)",
+      "unseen_test_regime": "N = 20..24, mod 1019 (60 samples)"
+    },
+    "hybrid_3_rotated_e8_spinor_coset_channel": {
+      "blind_hidden_axis_recovery_err_vs_secret_Q": 7.11e-17,
+      "composed_gene_unseen_acc": 1.0,
+      "composed_type": "GROUP_MOLECULE \u22c8_collar LINEAR_WFA_MPS",
+      "costs_ops": {
+        "certification": 9600,
+        "composition": 72,
+        "discovery": 728
+      },
+      "single_type_group_only_unseen_acc": 0.75,
+      "single_type_linear_only_unseen_acc": 0.4567,
+      "train_certified_zero_err": true,
+      "train_regime": "90 blindly rotated E8 roots + 60 hard negs (secret Q in O(8))",
+      "unseen_test_regime": "150 unseen rotated E8 roots + 150 hard negs (coset flips & non-roots)"
+    },
+    "negative_control_prng_hybrid": {
+      "spurious_composed_genes": 0,
+      "verdict": "TIER_B_ABSTAIN"
+    }
+  },
+  "part_2_recursive_safe_variable_elimination_mixed_algebra": {
+    "all_mixed_algebra_instances_verified_and_controls_honest": true,
+    "mixed_algebra_scaling_table": [
+      {
+        "algebra_mix_hidden_from_solver": {
+          "core": 1,
+          "key_join_gf2": 3,
+          "key_join_nonlinear": 1,
+          "oph_repair_nonfunctional": 2
+        },
+        "brute_force_ops_m_2pow_n": 1792,
+        "costs_ops": {
+          "certification_ops": 360,
+          "composition_ops": 53,
+          "core_solve_ops": 1,
+          "discovery_ops": 24,
+          "external_verify_ops": 21,
+          "total_end_to_end_ops": 477,
+          "witness_lift_ops": 18
+        },
+        "dpll_baseline": {
+          "branch_nodes": 2,
+          "constraint_checks": 37,
+          "status": "SAT"
+        },
+        "eliminated_vars": 6,
+        "end_to_end_work_reduction_vs_bruteforce_x": 3.76,
+        "external_verified": true,
+        "gene_types_discovered": {
+          "KEY_JOIN_FUNCTIONAL": 5,
+          "OPH_PROTECTED_COLLAR_REPAIR": 1
+        },
+        "instance": "MIXED_CSP_n8_SAT",
+        "multiplicative_state_contraction_x": 64.0,
+        "n_constraints": 7,
+        "n_vars": 8,
+        "prime_status": "SAT",
+        "residual_core_vars": 2,
+        "true_status": "SAT"
+      },
+      {
+        "algebra_mix_hidden_from_solver": {
+          "core": 1,
+          "key_join_gf2": 4,
+          "key_join_nonlinear": 3,
+          "oph_repair_nonfunctional": 3
+        },
+        "brute_force_ops_m_2pow_n": 45056,
+        "costs_ops": {
+          "certification_ops": 470,
+          "composition_ops": 100,
+          "core_solve_ops": 1,
+          "discovery_ops": 120,
+          "external_verify_ops": 35,
+          "total_end_to_end_ops": 749,
+          "witness_lift_ops": 23
+        },
+        "dpll_baseline": {
+          "branch_nodes": 3,
+          "constraint_checks": 70,
+          "status": "SAT"
+        },
+        "eliminated_vars": 10,
+        "end_to_end_work_reduction_vs_bruteforce_x": 60.15,
+        "external_verified": true,
+        "gene_types_discovered": {
+          "KEY_JOIN_FUNCTIONAL": 7,
+          "OPH_PROTECTED_COLLAR_REPAIR": 3
+        },
+        "instance": "MIXED_CSP_n12_SAT",
+        "multiplicative_state_contraction_x": 1024.0,
+        "n_constraints": 11,
+        "n_vars": 12,
+        "prime_status": "SAT",
+        "residual_core_vars": 2,
+        "true_status": "SAT"
+      },
+      {
+        "algebra_mix_hidden_from_solver": {
+          "core": 1,
+          "key_join_gf2": 6,
+          "key_join_nonlinear": 4,
+          "oph_repair_nonfunctional": 4
+        },
+        "brute_force_ops_m_2pow_n": 983040,
+        "costs_ops": {
+          "certification_ops": 621,
+          "composition_ops": 154,
+          "core_solve_ops": 2,
+          "discovery_ops": 114,
+          "external_verify_ops": 48,
+          "total_end_to_end_ops": 975,
+          "witness_lift_ops": 36
+        },
+        "dpll_baseline": {
+          "branch_nodes": 2,
+          "constraint_checks": 78,
+          "status": "SAT"
+        },
+        "eliminated_vars": 14,
+        "end_to_end_work_reduction_vs_bruteforce_x": 1008.25,
+        "external_verified": true,
+        "gene_types_discovered": {
+          "KEY_JOIN_FUNCTIONAL": 10,
+          "OPH_PROTECTED_COLLAR_REPAIR": 4
+        },
+        "instance": "MIXED_CSP_n16_SAT",
+        "multiplicative_state_contraction_x": 16384.0,
+        "n_constraints": 15,
+        "n_vars": 16,
+        "prime_status": "SAT",
+        "residual_core_vars": 2,
+        "true_status": "SAT"
+      },
+      {
+        "algebra_mix_hidden_from_solver": {
+          "core": 1,
+          "key_join_gf2": 7,
+          "key_join_nonlinear": 5,
+          "oph_repair_nonfunctional": 6
+        },
+        "brute_force_ops_m_2pow_n": 19922944,
+        "costs_ops": {
+          "certification_ops": 491,
+          "composition_ops": 207,
+          "core_solve_ops": 3,
+          "discovery_ops": 306,
+          "external_verify_ops": 61,
+          "total_end_to_end_ops": 1104,
+          "witness_lift_ops": 36
+        },
+        "dpll_baseline": {
+          "branch_nodes": 3,
+          "constraint_checks": 151,
+          "status": "SAT"
+        },
+        "eliminated_vars": 18,
+        "end_to_end_work_reduction_vs_bruteforce_x": 18046.14,
+        "external_verified": true,
+        "gene_types_discovered": {
+          "KEY_JOIN_FUNCTIONAL": 12,
+          "OPH_PROTECTED_COLLAR_REPAIR": 6
+        },
+        "instance": "MIXED_CSP_n20_SAT",
+        "multiplicative_state_contraction_x": 262144.0,
+        "n_constraints": 19,
+        "n_vars": 20,
+        "prime_status": "SAT",
+        "residual_core_vars": 2,
+        "true_status": "SAT"
+      },
+      {
+        "algebra_mix_hidden_from_solver": {
+          "core": 2,
+          "key_join_gf2": 6,
+          "key_join_nonlinear": 4,
+          "oph_repair_nonfunctional": 4
+        },
+        "brute_force_ops_m_2pow_n": 1048576,
+        "costs_ops": {
+          "certification_ops": 967,
+          "composition_ops": 253,
+          "core_solve_ops": 4,
+          "discovery_ops": 306,
+          "external_verify_ops": 0,
+          "total_end_to_end_ops": 1530,
+          "witness_lift_ops": 0
+        },
+        "dpll_baseline": {
+          "branch_nodes": 6,
+          "constraint_checks": 20,
+          "status": "UNSAT"
+        },
+        "eliminated_vars": 14,
+        "end_to_end_work_reduction_vs_bruteforce_x": 685.34,
+        "external_verified": true,
+        "gene_types_discovered": {
+          "KEY_JOIN_FUNCTIONAL": 11,
+          "OPH_PROTECTED_COLLAR_REPAIR": 3
+        },
+        "instance": "MIXED_CSP_n16_UNSAT",
+        "multiplicative_state_contraction_x": 16384.0,
+        "n_constraints": 16,
+        "n_vars": 16,
+        "prime_status": "UNSAT",
+        "residual_core_vars": 2,
+        "true_status": "UNSAT"
+      },
+      {
+        "algebra_mix_hidden_from_solver": {
+          "key_join_gf2": 8,
+          "key_join_nonlinear": 2,
+          "miter_core": 1,
+          "oph_repair_nonfunctional": 3
+        },
+        "brute_force_ops_m_2pow_n": 14680064,
+        "costs_ops": {
+          "certification_ops": 1416,
+          "composition_ops": 206,
+          "core_solve_ops": 4,
+          "discovery_ops": 207,
+          "external_verify_ops": 0,
+          "total_end_to_end_ops": 1833,
+          "witness_lift_ops": 0
+        },
+        "dpll_baseline": {
+          "branch_nodes": 254,
+          "constraint_checks": 5032,
+          "status": "UNSAT"
+        },
+        "eliminated_vars": 18,
+        "end_to_end_work_reduction_vs_bruteforce_x": 8008.76,
+        "external_verified": true,
+        "gene_types_discovered": {
+          "KEY_JOIN_FUNCTIONAL": 10,
+          "OPH_PROTECTED_COLLAR_REPAIR": 8
+        },
+        "instance": "MIXED_DUAL_CHAIN_MITER_n20_UNSAT",
+        "multiplicative_state_contraction_x": 262144.0,
+        "n_constraints": 14,
+        "n_vars": 20,
+        "prime_status": "UNSAT",
+        "residual_core_vars": 2,
+        "true_status": "UNSAT"
+      }
+    ],
+    "negative_control_1_unsafe_fantrap_blocked": {
+      "lean_theorem": "unsafe_fanout_elimination_falsifies_sat (Thm 45)",
+      "naive_unguarded_1toN_elim_status": "FALSE_UNSAT_SOUNDNESS_BUG",
+      "prime_certified_collar_guard_status": "SAT",
+      "prime_external_verified": true,
+      "prime_unsafe_fantrap_candidates_blocked": 1,
+      "true_status": "SAT"
+    },
+    "negative_control_2_irreducible_critical_3sat_expander": {
+      "clause_ratio_m_over_n": 4.29,
+      "dpll_checks": 601,
+      "honest_finding": "On unstructured critical 3-SAT expanders (min collar >= 6, zero functional Key-Joins), local safe-elimination discovers 0 genes (1.0x contraction), pays honest discovery overhead, and abstains cleanly to exact fallback \u2014 confirming P vs NP remains strictly open.",
+      "m_clauses": 60,
+      "min_variable_collar_width": 10,
+      "n_vars": 14,
+      "prime_contraction_x": 1.0,
+      "prime_discovery_overhead_ops": 840,
+      "prime_honest_abstain_to_exact_fallback": true,
+      "prime_safe_eliminations_found": 0,
+      "prime_status_matches_dpll": true,
+      "prime_total_end_to_end_ops": 2033
+    }
+  },
+  "part_3_sister_session_receipt_integrity_audit": {
+    "all_6_sister_receipts_verified_on_disk": true,
+    "receipts": {
+      "eml_gen25_442": {
+        "matches_handoff_prefix": true,
+        "path": "holo/rsi_prime/runs/e8_spinor_molecular_receipt.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "e037482744cbf7c8"
+      },
+      "logos_galois_atlas_441": {
+        "matches_handoff_prefix": true,
+        "path": "holo/project_logos/runs/galois_chart_boundary_completion_receipt.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "8470882e4bba2b85"
+      },
+      "logos_intensional_mn_438": {
+        "matches_handoff_prefix": true,
+        "path": "holo/project_logos/runs/intensional_mn_dual_algebra_receipt.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "74ac3c212c9751e4"
+      },
+      "pot_deutsch_spiral_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/receipt_deutsch_ctc_spiral_v1.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "5871f15dc91ee976"
+      },
+      "pot_morse_blind_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/receipt_morse_blind_factorized_v1.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "06a8845e7c64167b"
+      },
+      "pot_phs_tellegen_405": {
+        "matches_handoff_prefix": true,
+        "path": "holo/pot_hardware_lab/receipt_port_hamiltonian_tellegen_v1.json",
+        "present": true,
+        "science_or_receipt_sha256_prefix": "9457567110bbb655"
+      }
+    }
+  },
+  "references": [
+    "Joel Jacobson, Key Join ([TAS-028R1], keyjoin.org; repo Lean theorem tas028r1_key_join_projection_elimination)",
+    "Project Logos #438 OPH Protected-Collar / Backbone Green Cancellation Cofactor Repair (F_1(y) => F_0(tau(y)))",
+    "EML Gen XXV #442 (e0374827..., 25 Lean modules / 504 public / 995 total thms, Dechant Cl+(3) E8 & SE(3) loop closure)",
+    "POT #405 Live Hardware Addendum (301 live shots: 94575671..., 5871f15d..., 06a8845e... w/ honest LEAK-01/02 audit)",
+    "Project Logos #441 Galois-Rational Boundary Completion Atlas (8470882e..., 9/9 constructive Lean thms)"
+  ],
+  "schema": "prime.composed_dna_0/v1",
+  "science_sha256": "18f2b4e5574c5c403c952e575d08aa10569caa48393c59bc527f3839a50fdb27"
+}
