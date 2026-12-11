@@ -20,6 +20,7 @@ from holo.bill_and_ted.logos_dna_engine import (
     run_meta_type_dna_0,
     run_molecule_dna_0,
     run_port_hamiltonian_dna_0,
+    run_regeneration_calculus_observer_0,
     run_semiosis_0,
     run_zero_param_delta_dna_0,
 )
@@ -34,6 +35,7 @@ from holo.bill_and_ted.logos_dna_lab import (
     MOLECULE_RECEIPT_PATH,
     PORT_RECEIPT_PATH,
     RECEIPT_PATH,
+    REGENERATION_RECEIPT_PATH,
     ZERO_PARAM_RECEIPT_PATH,
     _check_lean_module,
 )
@@ -44,7 +46,7 @@ def test_lean_dna_module_zero_sorry_zero_classical() -> None:
     audit = _check_lean_module()
     assert audit["verified"] is True
     assert audit["returncode"] == 0
-    assert audit["theorem_count_checked"] == 57
+    assert audit["theorem_count_checked"] == 62
     assert audit["zero_sorry"] is True
     assert audit["zero_classical_choice"] is True
     assert audit["zero_stderr_warnings"] is True
@@ -681,3 +683,62 @@ def test_inferential_partial_crossing_0_memory_geometry_and_signed_boundary() ->
     p4 = live["part_4_sister_session_receipt_integrity_audit"]
     assert p4["all_13_new_sister_receipts_verified_on_disk"] is True
     assert p4["receipts_verified_count"] == 13
+
+
+def test_regeneration_calculus_observer_0_crbc_mixed_hopf_and_diffo() -> None:
+    assert REGENERATION_RECEIPT_PATH.exists()
+    saved = json.loads(REGENERATION_RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_regeneration_calculus_observer_0()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+    assert saved["lean_audit"]["theorem_count_checked"] == 62
+    assert saved["lean_audit"]["zero_sorry"] is True
+    assert saved["lean_audit"]["zero_classical_choice"] is True
+    assert saved["epistemic_contract"]["p_vs_np_claim"] == "NONE"
+    assert saved["epistemic_contract"]["coherence_equals_truth"] is False
+    assert saved["epistemic_contract"]["pleccative_meme_framing_quarantined"] is True
+    assert saved["epistemic_contract"]["rodin_369_basis_independent_advantage_claimed"] is False
+
+    # Part 1: CRBC safety matrix, Pleccative Z[omega] vs Rodin Z/9Z, PhiQ Z[phi], Signed Crossing Packet
+    p1 = live["part_1_crbc_pleccative_rodin_phiq_and_packet"]
+    assert p1["all_part1_checks_passed"] is True
+    m1 = p1["crbc_regeneration_safety_matrix"]
+    assert m1["user_counterexample_1_plus_1_minus_1"]["additive_closure_broken"] is True
+    assert m1["ternary_sat3_multiplicative_hom_exact"] == 500
+    assert m1["nonneg_clamp01_monoid_hom_exact"] == 500
+    assert m1["mod9_ring_hom_exact"] == 500
+    assert m1["bounded_crt_M1155_exact_recovery"] == 500
+    assert p1["pleccative_eisenstein_vs_toroidal_369_rodin"]["ring_non_isomorphism_proved"] is True
+    assert p1["phiq_golden_ring_and_signed_crossing_packet"]["signed_crossing_16of16_exact"] == 16
+    assert p1["phiq_golden_ring_and_signed_crossing_packet"]["cauchy_packet_L4_W0_identity"] is True
+
+    # Part 2: Unseen mixed-algebra compositional discovery (ZERO parity-only scaling)
+    p2 = live["part_2_unseen_mixed_algebra_compositional_discovery"]
+    assert p2["all_part2_checks_passed"] is True
+    assert p2["mix1_horn_eisenstein_signed_crossing"]["prime_unified_primitive_acc"] == 1.0
+    assert p2["mix1_horn_eisenstein_signed_crossing"]["premature_ternary_sat3_acc"] == 0.5
+    assert p2["mix2_rodin369_keyjoin_pn_tension"]["prime_unified_primitive_acc"] == 1.0
+    assert p2["mix3_phiq_golden_oph_collar_inferon"]["prime_phiq_exact_acc"] == 1.0
+    assert p2["mix4_negative_control_irreducible_mixed_3sat_mod7"]["spurious_algebraic_shortcuts"] == 0
+
+    # Part 3: POT Sec 12 calibrated event-driven Hopf/RF + BIRD + hidden tension + inferential observer
+    p3 = live["part_3_event_driven_hopf_rf_adaptive_observer"]
+    assert p3["all_part3_checks_passed"] is True
+    assert p3["policy_4_prime_adaptive_hopf_bird_inferential"]["f1"] == 1.0
+    assert p3["policy_4_prime_adaptive_hopf_bird_inferential"]["fp"] == 0
+    assert p3["policy_4_prime_adaptive_hopf_bird_inferential"]["raw_adc_wire_compression_x"] >= 1000.0
+    assert p3["policy_2_fixed_passive_linear"]["fn"] >= 10
+    assert p3["policy_3_always_on_hopf_ungated"]["fp"] >= 10
+
+    # Part 4: Live executable Diffo Lean 4 <-> Python differential correspondence audit
+    p4 = live["part_4_diffo_executable_lean_python_audit"]
+    assert p4["all_part4_checks_passed"] is True
+    assert p4["lean_returncode"] == 0
+    assert p4["discrepancies_found"] == 0
+    assert p4["differential_test_vectors_matched"] == p4["differential_test_vectors_total"]
+    assert p4["adversarial_mutants_killed"] == 4
+
+    # Part 5: Verified sister receipts (POT Sec 12, EML #461, Boss #462, #274)
+    p5 = live["part_5_sister_session_receipt_integrity_audit"]
+    assert p5["all_4_sister_and_historical_receipts_verified_on_disk"] is True
+    assert p5["receipts_verified_count"] == 4
