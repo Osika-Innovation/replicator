@@ -1156,6 +1156,270 @@ theorem generator_molecule_compression_and_l2_vs_linf_tradeoff
   rw [h1]
   exact Nat.mul_le_mul_left 8 hS
 
+-- ===========================================================================
+-- SECTION 8 (#444 META-TYPE-DNA-0):
+-- Multiplicative Contraction vs. Additive Exponential Gap, Discovery-Cost
+-- Total Work Bound, Dyck-1 Infinite Flat Hankel Rank vs. Labai-Makowsky
+-- Rank-1 Nested Context Closure (arXiv:1512.02430) & Rabusseau-Li-Precup
+-- WFA = MPS = Linear 2nd-Order RNN Equivalence (10.1007/s10994-022-06164-1)
+-- ===========================================================================
+
+/-- Theorem 31 (Audit of #440 Additive Descent: Exponential Steps Permitted When `U_0 = 2^n`):
+    Even under `#440`'s strict integer descent `U (i + 1) + 1 ≤ U i`, the valid
+    sequence `U(i) = 2^n - i` starting from `U_0 = 2^n` still satisfies `U(2^n - 1) = 1 > 0`
+    after `2^n - 1` steps — proving additive integer descent alone does NOT guarantee
+    polynomial termination on exponential initial state spaces! -/
+theorem additive_descent_permits_exponential_steps (n : Nat) :
+    let U : Nat → Nat := fun i => 2 ^ n - i
+    (∀ i, i < 2 ^ n → U (i + 1) + 1 ≤ U i) ∧
+    U (2 ^ n - 1) = 1 := by
+  have hPos : 1 ≤ 2 ^ n := Nat.one_le_two_pow
+  constructor
+  · intro i hi
+    show (2 ^ n - (i + 1)) + 1 ≤ 2 ^ n - i
+    have h1 : i + 1 ≤ 2 ^ n := hi
+    have hEq : (2 ^ n - (i + 1)) + 1 = 2 ^ n - i := by
+      have hSub : 2 ^ n - (i + 1) = (2 ^ n - i) - 1 := Nat.sub_sub (2 ^ n) i 1
+      rw [hSub]
+      have hGe : 1 ≤ 2 ^ n - i := Nat.le_sub_of_add_le (by rw [Nat.add_comm]; exact h1)
+      exact Nat.sub_add_cancel hGe
+    rw [hEq]
+    exact Nat.le_refl _
+  · show 2 ^ n - (2 ^ n - 1) = 1
+    exact Nat.sub_sub_self hPos
+
+private theorem two_pow_pos (n : Nat) : 0 < 2 ^ n := by
+  induction n with
+  | zero => decide
+  | succ m ih =>
+    rw [Nat.pow_succ]
+    exact Nat.lt_of_lt_of_le ih (Nat.le_mul_of_pos_right (2 ^ m) (by decide : 0 < 2))
+
+private theorem two_pow_lt_succ (n : Nat) : 2 ^ n < 2 ^ (n + 1) := by
+  have hp : 0 < 2 ^ n := two_pow_pos n
+  have hEq : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by
+    rw [Nat.pow_succ, Nat.mul_two]
+  rw [hEq]
+  exact Nat.lt_add_of_pos_right hp
+
+private theorem two_pow_lt_of_lt (a b : Nat) (h : a < b) : 2 ^ a < 2 ^ b := by
+  induction b with
+  | zero => exact absurd h (Nat.not_lt_zero a)
+  | succ m ih =>
+    match Nat.decEq a m with
+    | isTrue hEq =>
+      subst hEq
+      exact two_pow_lt_succ a
+    | isFalse hNe =>
+      have hLe : a ≤ m := Nat.le_of_lt_succ h
+      have hLt : a < m := Nat.lt_of_le_of_ne hLe hNe
+      exact Nat.lt_trans (ih hLt) (two_pow_lt_succ m)
+
+private theorem pow_le_pow_imp_le_exp (k n : Nat) (h : 2 ^ k ≤ 2 ^ n) : k ≤ n := by
+  match Nat.decLe k n with
+  | isTrue hkn => exact hkn
+  | isFalse hkn =>
+    have hlt : n < k := Nat.lt_of_not_le hkn
+    have hpow : 2 ^ n < 2 ^ k := two_pow_lt_of_lt n k hlt
+    exact absurd h (Nat.not_le_of_gt hpow)
+
+/-- Theorem 32 (Multiplicative Contraction Logarithmic Horizon — Closes #440 Exponential Gap):
+    If every admitted reduction contracts the certified upper bound multiplicatively
+    by factor `c ≥ 2` (`c * U (i + 1) ≤ U i` for all `i < k`), then universally:
+    (1) `c ^ k * U k ≤ U 0`;
+    (2) For halving (`c = 2`) starting from `U 0 ≤ 2 ^ n` with `U k ≥ 1`, step count
+        is strictly bounded by `k ≤ n` (linear in `n`, logarithmic in `U 0 = 2^n`)! -/
+theorem multiplicative_contraction_logarithmic_horizon
+    (U : Nat → Nat) (c k : Nat)
+    (hStep : ∀ i, i < k → c * U (i + 1) ≤ U i) :
+    c ^ k * U k ≤ U 0 := by
+  induction k with
+  | zero =>
+    rw [Nat.pow_zero, Nat.one_mul]
+    exact Nat.le_refl (U 0)
+  | succ m ih =>
+    have hm : c ^ m * U m ≤ U 0 := ih (fun i hi => hStep i (Nat.lt_succ_of_lt hi))
+    have hlt : c * U (m + 1) ≤ U m := hStep m (Nat.lt_succ_self m)
+    have hmul : c ^ (m + 1) * U (m + 1) = c ^ m * (c * U (m + 1)) := by
+      rw [Nat.pow_succ, Nat.mul_assoc]
+    rw [hmul]
+    exact Nat.le_trans (Nat.mul_le_mul_left (c ^ m) hlt) hm
+
+theorem halving_contraction_linear_steps_from_exp_state
+    (U : Nat → Nat) (n k : Nat)
+    (hInit : U 0 ≤ 2 ^ n)
+    (hPos : 1 ≤ U k)
+    (hHalf : ∀ i, i < k → 2 * U (i + 1) ≤ U i) :
+    k ≤ n := by
+  have hC := multiplicative_contraction_logarithmic_horizon U 2 k hHalf
+  have h1 : 2 ^ k ≤ 2 ^ k * U k := by
+    have := Nat.mul_le_mul_left (2 ^ k) hPos
+    rw [Nat.mul_one] at this
+    exact this
+  exact pow_le_pow_imp_le_exp k n (Nat.le_trans (Nat.le_trans h1 hC) hInit)
+
+def sumWork (cost : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | k + 1 => sumWork cost k + cost k
+
+/-- Theorem 33 (Total Work Bound Requires BOTH Multiplicative Contraction & Efficient Discovery):
+    If `k` halving reductions start from `U 0 ≤ 2^n` (`U k ≥ 1`) and each reduction's
+    discovery cost satisfies `cost i ≤ polyStep`, then cumulative discovery work obeys
+    `sumWork cost k ≤ n * polyStep`. Conversely, without bounded `polyStep`, even
+    `k ≤ n` steps do not guarantee polynomial total time (honest P vs NP seam). -/
+theorem total_work_multiplicative_and_poly_discovery
+    (U cost : Nat → Nat) (n k polyStep : Nat)
+    (hInit : U 0 ≤ 2 ^ n)
+    (hPos : 1 ≤ U k)
+    (hHalf : ∀ i, i < k → 2 * U (i + 1) ≤ U i)
+    (hDisc : ∀ i, i < k → cost i ≤ polyStep) :
+    k ≤ n ∧ sumWork cost k ≤ n * polyStep := by
+  have hk : k ≤ n := halving_contraction_linear_steps_from_exp_state U n k hInit hPos hHalf
+  have hSumK : ∀ m, (∀ i, i < m → cost i ≤ polyStep) → sumWork cost m ≤ m * polyStep := by
+    intro m
+    induction m with
+    | zero =>
+      intro _
+      show 0 ≤ 0 * polyStep
+      rw [Nat.zero_mul]
+      exact Nat.le_refl 0
+    | succ j ih =>
+      intro hj
+      have h1 : sumWork cost j ≤ j * polyStep := ih (fun i hi => hj i (Nat.lt_succ_of_lt hi))
+      have h2 : cost j ≤ polyStep := hj j (Nat.lt_succ_self j)
+      show sumWork cost j + cost j ≤ (j + 1) * polyStep
+      rw [Nat.add_mul, Nat.one_mul]
+      exact Nat.add_le_add h1 h2
+  exact ⟨hk, Nat.le_trans (hSumK k hDisc) (Nat.mul_le_mul_right polyStep hk)⟩
+
+/-- Exact counter summary `(minPref, netDelta)` for Dyck-1 words:
+    `open = (1, 1)` (actually min prefix `0` before/after `+1`, net `+1`),
+    `close = (-1, -1)` (min prefix `-1`, net `-1`). -/
+structure CounterSummary where
+  minPref : Int
+  netDelta : Int
+deriving DecidableEq
+
+def counterId : CounterSummary := ⟨0, 0⟩
+
+def counterComp (a b : CounterSummary) : CounterSummary :=
+  ⟨if a.minPref ≤ a.netDelta + b.minPref then a.minPref else a.netDelta + b.minPref,
+   a.netDelta + b.netDelta⟩
+
+def openWord (n : Nat) : CounterSummary := ⟨0, Int.ofNat n⟩
+def closeWord (n : Nat) : CounterSummary := ⟨-(Int.ofNat n), -(Int.ofNat n)⟩
+
+def isBalancedDyck1 (s : CounterSummary) : Bool :=
+  decide (0 ≤ s.minPref ∧ s.netDelta = 0)
+
+/-- Theorem 34 (Dyck-1 Infinite Flat Hankel Rank vs. Labai-Makowsky Rank-1 Nested Closure):
+    (1) Under flat string concatenation `openWord i ++ closeWord j`, the Hankel entry
+        `isBalancedDyck1 (counterComp (openWord i) (closeWord j))` equals `true` iff `i = j`
+        — embedding an exact identity matrix `I_N` for EVERY `N : Nat` (proving infinite
+        flat Hankel rank!);
+    (2) Under Labai-Makowsky nested insertion (`arXiv:1512.02430`), inserting ANY
+        well-matched word `w` (`0 ≤ w.minPref ∧ w.netDelta = 0`) into ANY valid-prefix
+        context `(u, v)` leaves `counterComp u w = u` identically (`counterComp (counterComp u w) v = counterComp u v`)
+        — collapsing infinite flat rank to exact **rank 1**! -/
+theorem dyck1_infinite_flat_rank_vs_rank1_nested_closure :
+    (∀ i j : Nat,
+      isBalancedDyck1 (counterComp (openWord i) (closeWord j)) = decide (i = j)) ∧
+    (∀ u w v : CounterSummary,
+      0 ≤ w.minPref → w.netDelta = 0 → u.minPref ≤ u.netDelta →
+      counterComp (counterComp u w) v = counterComp u v) := by
+  constructor
+  · intro i j
+    unfold isBalancedDyck1 counterComp openWord closeWord
+    dsimp only
+    match Nat.decEq i j with
+    | isTrue hEq =>
+      subst hEq
+      have h0 : (Int.ofNat i) + -(Int.ofNat i) = 0 := Int.add_right_neg (Int.ofNat i)
+      rw [h0]
+      have hTrue : (0 : Int) ≤ (if (0 : Int) ≤ 0 then 0 else 0) ∧ (0 : Int) = 0 := ⟨Int.le_refl 0, rfl⟩
+      rw [decide_eq_true hTrue, decide_eq_true rfl]
+    | isFalse hNeNat =>
+      have hNe : (Int.ofNat i) + -(Int.ofNat j) ≠ 0 := by
+        intro hZero
+        have hSub : Int.ofNat i = Int.ofNat j := by
+          have h1 : (Int.ofNat i + -Int.ofNat j) + Int.ofNat j = 0 + Int.ofNat j :=
+            congrArg (fun x => x + Int.ofNat j) hZero
+          rw [Int.add_assoc, Int.add_left_neg, Int.add_zero, Int.zero_add] at h1
+          exact h1
+        exact hNeNat (Int.ofNat.inj hSub)
+      have hFalse : ¬ (0 ≤ (if (0 : Int) ≤ Int.ofNat i + -Int.ofNat j then (0 : Int) else Int.ofNat i + -Int.ofNat j) ∧
+                       Int.ofNat i + -Int.ofNat j = 0) := fun h => hNe h.2
+      rw [decide_eq_false hFalse, decide_eq_false hNeNat]
+  · intro u w v hwMin hwNet huLe
+    have hUW : counterComp u w = u := by
+      unfold counterComp
+      have hLe : u.minPref ≤ u.netDelta + w.minPref := by
+        have h1 : u.netDelta + 0 ≤ u.netDelta + w.minPref := Int.add_le_add_left hwMin u.netDelta
+        rw [Int.add_zero] at h1
+        exact Int.le_trans huLe h1
+      cases u with
+      | mk um ud =>
+        dsimp only at hLe ⊢
+        rw [if_pos hLe, hwNet, Int.add_zero]
+    rw [hUW]
+
+/-- 2D state vector and exact Rabusseau-Li-Precup 3-way bilinear 2nd-order RNN / MPS core. -/
+structure Vec2 where
+  v0 : Int
+  v1 : Int
+deriving DecidableEq
+
+def mat2VecMul (M : Mat2) (h : Vec2) : Vec2 :=
+  ⟨M.a * h.v0 + M.b * h.v1, M.c * h.v0 + M.d * h.v1⟩
+
+/-- Linear 2nd-Order RNN / Uniform MPS bilinear transition `h_next = (x0 * A0 + x1 * A1) h`. -/
+def bilinear2RnnStep (A0 A1 : Mat2) (x0 x1 : Int) (h : Vec2) : Vec2 :=
+  let h0 := mat2VecMul A0 h
+  let h1 := mat2VecMul A1 h
+  ⟨x0 * h0.v0 + x1 * h1.v0, x0 * h0.v1 + x1 * h1.v1⟩
+
+def runWfa (A0 A1 : Mat2) (h : Vec2) : List Bool → Vec2
+  | [] => h
+  | false :: rest => runWfa A0 A1 (mat2VecMul A0 h) rest
+  | true :: rest => runWfa A0 A1 (mat2VecMul A1 h) rest
+
+def run2RnnMps (A0 A1 : Mat2) (h : Vec2) : List Bool → Vec2
+  | [] => h
+  | b :: rest =>
+    let x0 : Int := if b then 0 else 1
+    let x1 : Int := if b then 1 else 0
+    run2RnnMps A0 A1 (bilinear2RnnStep A0 A1 x0 x1 h) rest
+
+/-- Theorem 35 (Rabusseau-Li-Precup WFA ⇔ Uniform MPS ⇔ Linear 2nd-Order RNN Exact Equivalence):
+    For ANY two transition operators `A0, A1 : Mat2`, ANY initial state `h : Vec2`,
+    and ANY input sequence `w : List Bool` of arbitrary length, the discrete WFA state
+    and the one-hot 3-way tensor-contraction 2nd-order RNN / MPS state are IDENTICAL! -/
+theorem wfa_mps_2rnn_exact_algebraic_equivalence
+    (A0 A1 : Mat2) (h : Vec2) (w : List Bool) :
+    runWfa A0 A1 h w = run2RnnMps A0 A1 h w := by
+  induction w generalizing h with
+  | nil => rfl
+  | cons b rest ih =>
+    cases b with
+    | false =>
+      show runWfa A0 A1 (mat2VecMul A0 h) rest =
+           run2RnnMps A0 A1 (bilinear2RnnStep A0 A1 1 0 h) rest
+      have hStep : bilinear2RnnStep A0 A1 1 0 h = mat2VecMul A0 h := by
+        unfold bilinear2RnnStep
+        dsimp only
+        rw [Int.one_mul, Int.zero_mul, Int.add_zero, Int.one_mul, Int.zero_mul, Int.add_zero]
+      rw [hStep]
+      exact ih (mat2VecMul A0 h)
+    | true =>
+      show runWfa A0 A1 (mat2VecMul A1 h) rest =
+           run2RnnMps A0 A1 (bilinear2RnnStep A0 A1 0 1 h) rest
+      have hStep : bilinear2RnnStep A0 A1 0 1 h = mat2VecMul A1 h := by
+        unfold bilinear2RnnStep
+        dsimp only
+        rw [Int.zero_mul, Int.one_mul, Int.zero_add, Int.zero_mul, Int.one_mul, Int.zero_add]
+      rw [hStep]
+      exact ih (mat2VecMul A1 h)
+
 #print axioms intertwiner_iterate_sound
 #print axioms intertwiner_substrate_portability
 #print axioms cross_substrate_gene_equivalence
@@ -1192,5 +1456,11 @@ theorem generator_molecule_compression_and_l2_vs_linf_tradeoff
 #print axioms hamming_8_4_4_construction_a_even_and_dmin_four
 #print axioms shape_dna_chirality_blindness_vs_signed_orientation
 #print axioms generator_molecule_compression_and_l2_vs_linf_tradeoff
+#print axioms additive_descent_permits_exponential_steps
+#print axioms multiplicative_contraction_logarithmic_horizon
+#print axioms halving_contraction_linear_steps_from_exp_state
+#print axioms total_work_multiplicative_and_poly_discovery
+#print axioms dyck1_infinite_flat_rank_vs_rank1_nested_closure
+#print axioms wfa_mps_2rnn_exact_algebraic_equivalence
 
 end LogosDnaSemiosisTheseus

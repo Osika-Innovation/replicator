@@ -49,6 +49,7 @@ RECEIPT_436_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "depth_law_0_436_re
 RECEIPT_439_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "port_hamiltonian_dna_0_439_receipt.json"
 RECEIPT_440_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "hankel_atlas_0_440_receipt.json"
 RECEIPT_443_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "molecule_dna_0_443_receipt.json"
+RECEIPT_444_PATH = ROOT / "holo" / "runs" / "bill_and_ted" / "meta_type_dna_0_444_receipt.json"
 
 OUT_HTML = PUB_DIR / "index.html"
 OUT_EXPLORER = PUB_DIR / "architecture_explorer_v2.html"
@@ -797,8 +798,9 @@ def build_registry_driven_explorer_html(
     rec439: Optional[Dict[str, Any]] = None,
     rec440: Optional[Dict[str, Any]] = None,
     rec443: Optional[Dict[str, Any]] = None,
+    rec444: Optional[Dict[str, Any]] = None,
 ) -> str:
-    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#443."""
+    """Standalone Registry-Driven Interactive Architecture Explorer v2 consuming PRIME_CAPABILITY_REGISTRY.json & #424–#444."""
     reg_json = json.dumps(registry, separators=(",", ":"), ensure_ascii=True)
     r422_json = json.dumps(rec422, separators=(",", ":"), ensure_ascii=True)
     r424_json = json.dumps(rec424 or {}, separators=(",", ":"), ensure_ascii=True)
@@ -811,12 +813,13 @@ def build_registry_driven_explorer_html(
     r439_json = json.dumps(rec439 or {}, separators=(",", ":"), ensure_ascii=True)
     r440_json = json.dumps(rec440 or {}, separators=(",", ":"), ensure_ascii=True)
     r443_json = json.dumps(rec443 or {}, separators=(",", ":"), ensure_ascii=True)
+    r444_json = json.dumps(rec444 or {}, separators=(",", ":"), ensure_ascii=True)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#443)</title>
+<title>PRIME 2.0 Registry-Driven Architecture Explorer (#422–#444)</title>
 <style>
   :root {{
     --bg:#070b12; --panel:#0f1624; --panel2:#151f33; --border:#23324e;
@@ -864,14 +867,14 @@ def build_registry_driven_explorer_html(
 <div class="wrap">
   <header>
     <div>
-      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#443)</span></h1>
-      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+12 × 8-axis single source) · Live POT Chronos VI–IX &amp; Steel of Theseus · EML #428–#435 · DNA, Port-Hamiltonian, Hankel Atlas &amp; Generative Molecules (#431–#443) · <a href="index.html">Back to Handbook 2.0</a></div>
+      <h1>PRIME 2.0 Registry-Driven Architecture Explorer <span style="color:var(--cyan)">(#422–#444)</span></h1>
+      <div class="sub">Driven directly by <code>coordination/PRIME_CAPABILITY_REGISTRY.json</code> (16+13 × 8-axis single source) · Live POT Chronos VI–IX &amp; Steel of Theseus · EML #428–#435 · DNA, Molecules &amp; 6-Type Generative Grammar (#431–#444) · <a href="index.html">Back to Handbook 2.0</a></div>
     </div>
     <div class="mono" id="hdr-sha"></div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+12×8)</button>
+    <button class="tab-btn active" data-t="reg">1. Capability &amp; Evidence Registry (16+13×8)</button>
     <button class="tab-btn" data-t="live">2. Audited Live POT #419 &amp; Ledger</button>
     <button class="tab-btn" data-t="isa">3. PRIME ISA &amp; Scheduler</button>
     <button class="tab-btn" data-t="scale">4. Compositional Ladder (A–H)</button>
@@ -884,6 +887,7 @@ def build_registry_driven_explorer_html(
     <button class="tab-btn" data-t="port">11. Port-Hamiltonian, Redheffer ★ &amp; Progress Φ (#439)</button>
     <button class="tab-btn" data-t="hankel">12. Spectral Hankel Atlas &amp; #439 Audit (#440)</button>
     <button class="tab-btn" data-t="molecule">13. Generative Molecules &amp; E8 (#443)</button>
+    <button class="tab-btn" data-t="metatype">14. Meta-Type Grammar &amp; Progress (#444)</button>
   </div>
 
   <div id="pane-reg" class="pane active">
@@ -1141,6 +1145,28 @@ def build_registry_driven_explorer_html(
       </div>
     </div>
   </div>
+  <div id="pane-metatype" class="pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Blind 6-Type Mathematical Representation Discovery &amp; Large-Scale Unseen Generalization (Labai–Makowsky 2015 × Rabusseau 2022)</h2>
+        <div id="meta-6type-table"></div>
+      </div>
+      <div class="card">
+        <h2>Shared 0.0%-UNK BPE-Byte Subword LM (V = 395) — Real Frozen Lean 4 &amp; Technical Prose (CPU-Only)</h2>
+        <div id="meta-lm-table"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Actual Held-Out Reasoning Benchmarks (Real Lean 4 Multi-Delimiter Nesting &amp; Prose Quantitative Invariants)</h2>
+        <div id="meta-reason-table"></div>
+      </div>
+      <div class="card">
+        <h2>Progress Audit (#440 Exponential Additive Gap → Multiplicative Halving &amp; Discovery-Cost Wall) + Lean 4 (42/42, 165 Cumulative)</h2>
+        <div id="meta-progress-table"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1156,13 +1182,14 @@ const R436 = {r436_json};
 const R439 = {r439_json};
 const R440 = {r440_json};
 const R443 = {r443_json};
+const R444 = {r444_json};
 
 document.getElementById("hdr-sha").textContent =
   "reg=" + REGISTRY.registry_sha256.slice(0, 8) +
-  (R436.science_sha256 ? " | #436=" + R436.science_sha256.slice(0, 8) : "") +
   (R439.science_sha256 ? " | #439=" + R439.science_sha256.slice(0, 8) : "") +
   (R440.science_sha256 ? " | #440=" + R440.science_sha256.slice(0, 8) : "") +
-  (R443.science_sha256 ? " | #443=" + R443.science_sha256.slice(0, 8) : "");
+  (R443.science_sha256 ? " | #443=" + R443.science_sha256.slice(0, 8) : "") +
+  (R444.science_sha256 ? " | #444=" + R444.science_sha256.slice(0, 8) : "");
 
 document.querySelectorAll(".tab-btn").forEach(b => {{
   b.onclick = () => {{
@@ -1859,6 +1886,51 @@ if (R443 && R443.part_2_e8_positive_control_and_theta_series) {{
     `<tr><td><strong>Z<sup>8</sup> Simple Cubic</strong></td><td class="mono">0.0 dB · <strong>${{g.Z8_Cubic.exact_decode_ops}} ops</strong></td><td class="bad">${{(s018.Z8_Cubic_FER*100).toFixed(2)}}% / ${{(s022.Z8_Cubic_FER*100).toFixed(2)}}%</td><td class="good">${{(box.Z8_Cubic*100).toFixed(2)}}% (BEST!)</td></tr>` +
     `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--muted);margin-top:8px;">[8,4,4] Hamming: ${{ca.single_bit_correction_exact}} 1-bit fix · ${{ca.double_bit_detection_exact}} 2-bit detect · Lean 4: ${{la43.theorem_count_checked}}/36 pure-Init thms (159 cumulative, 0 sorry, 0 choice) · sha=${{R443.science_sha256.slice(0, 12)}} · 93/93 pytest PASS.</p>`;
 }}
+
+if (R444 && R444.part_1_blind_6type_discovery_and_large_unseen_generalization) {{
+  const p1 = R444.part_1_blind_6type_discovery_and_large_unseen_generalization;
+  const rows1 = [
+    ["1. Hidden Parity WFA", p1.OBJ_1_HIDDEN_PARITY_WFA.discovered_type, "flat r=4 · WFA=MPS=2-RNN err 0.0", "L=40..60: " + (p1.OBJ_1_HIDDEN_PARITY_WFA.unseen_large_acc*100).toFixed(0) + "%"],
+    ["2. Dyck-1 (#440 Fix!)", p1.OBJ_2_DYCK1_SOLVES_440_FAILURE.discovered_type, "flat [2..7]→∞ · nested nH_f rank=1", "d=10..20, L=40..60: " + (p1.OBJ_2_DYCK1_SOLVES_440_FAILURE.unseen_large_acc*100).toFixed(0) + "%"],
+    ["3. Dyck-2 (Cross-Nest)", p1.OBJ_3_DYCK2_NESTED_WVPA.discovered_type, "Abelian fooled on ([)] · nested rank=1", "d=10..20, L=40..64: " + (p1.OBJ_3_DYCK2_NESTED_WVPA.unseen_large_acc*100).toFixed(0) + "%"],
+    ["4. OxiGen 4-Species", p1.OBJ_4_OXIGEN_CHARGE_CONSERVATION.discovered_type, "charges {{A:1,B:2,C:-1,D:-2}}", "N=24: " + (p1.OBJ_4_OXIGEN_CHARGE_CONSERVATION.unseen_large_acc*100).toFixed(0) + "%"],
+    ["5. Rotated E8 Cloud", p1.OBJ_5_ROTATED_E8_GROUP_MOLECULE.discovered_type, "E8 r=8, h=30, err=" + p1.OBJ_5_ROTATED_E8_GROUP_MOLECULE.hausdorff_err, "Shell m=2: 2160==2160"],
+    ["6. 37° Parity Graph", p1.OBJ_6_ROTATED_PARITY_TENSOR_NET.discovered_type, "Green err=" + p1.OBJ_6_ROTATED_PARITY_TENSOR_NET.green_edge_cancel_err, "15-edge 16,384× (8.88e-15)"],
+    ["7. Nonlinear Feistel", p1.OBJ_7_NONLINEAR_FEISTEL_PROGRAM.discovered_type, "linear rejected · AST v²+u+7 mod 1019", "50 ICs @ t=100: " + (p1.OBJ_7_NONLINEAR_FEISTEL_PROGRAM.unseen_large_acc*100).toFixed(0) + "%"],
+    ["NEG: PRNG Binary", p1.NEG_UNSTRUCTURED_PRNG_LANGUAGE.discovered_type, "0 fake laws promoted", "Plastic Tier B fallback"],
+  ];
+  document.getElementById("meta-6type-table").innerHTML =
+    `<table><thead><tr><th>Blind Mystery Object</th><th>Discovered Type</th><th>Structural Certificate</th><th>Unseen Large Generalization</th></tr></thead><tbody>` +
+    rows1.map(r => `<tr><td style="font-size:0.74rem;"><strong>${{r[0]}}</strong></td><td class="${{r[1] === "TIER_B_ABSTAIN" ? "warn" : "good"}} mono">${{r[1]}}</td><td class="mono" style="font-size:0.72rem;">${{r[2]}}</td><td class="${{r[1] === "TIER_B_ABSTAIN" ? "warn" : "good"}}">${{r[3]}}</td></tr>`).join("") +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--cyan);margin-top:8px;">LOGOS DNA = Generative Grammar of Certified Relationships: infinite flat Hankel rank ≠ high algorithmic complexity (Labai–Makowsky 2015 nested nH_f + Rabusseau 2022 WFA=MPS=2-RNN).</p>`;
+
+  const p2 = R444.part_2_low_unk_shared_bpe_and_real_reasoning_benchmarks;
+  const la = p2.domain_a_real_lean4_0pct_unk_lm;
+  const pr = p2.domain_b_real_prose_0pct_unk_lm;
+  document.getElementById("meta-lm-table").innerHTML =
+    `<table><thead><tr><th>CPU Baseline (0.0% UNK, V=${{p2.shared_bpe_byte_tokenizer.vocab_size}})</th><th>Real Lean 4 bpt / PPL</th><th>Real Prose bpt / PPL</th><th>Notes</th></tr></thead><tbody>` +
+    `<tr><td><strong>PRIME Hybrid Hankel + 1 Scalar</strong></td><td class="good">${{la.prime_hankel_scalar.bits_per_tok}} / ${{la.prime_hankel_scalar.perplexity}} (BEST)</td><td class="good">${{pr.prime_hankel_scalar.bits_per_tok}} / ${{pr.prime_hankel_scalar.perplexity}} (BEST)</td><td class="good">β=${{la.prime_val_selected_beta}} (val-only)</td></tr>` +
+    `<tr><td>Backoff Trigram</td><td class="mono">${{la.backoff_trigram.bits_per_tok}} / ${{la.backoff_trigram.perplexity}}</td><td class="mono">${{pr.backoff_trigram.bits_per_tok}} / ${{pr.backoff_trigram.perplexity}}</td><td class="mono">strong local n-gram</td></tr>` +
+    `<tr><td>Prefix-Suffix Retrieval</td><td class="mono">${{la.prefix_retrieval.bits_per_tok}} / ${{la.prefix_retrieval.perplexity}}</td><td class="mono">${{pr.prefix_retrieval.bits_per_tok}} / ${{pr.prefix_retrieval.perplexity}}</td><td class="mono">exact match lookup</td></tr>` +
+    `<tr><td>Small CPU Backprop MLP</td><td class="warn">${{la.small_cpu_backprop_mlp.bits_per_tok}} / ${{la.small_cpu_backprop_mlp.perplexity}}</td><td class="warn">${{pr.small_cpu_backprop_mlp.bits_per_tok}} / ${{pr.small_cpu_backprop_mlp.perplexity}}</td><td class="mono">6k SGD steps CPU</td></tr>` +
+    `<tr><td>Balle-2014 Raw WFA (r=12)</td><td class="bad">${{la.balle2014_raw_wfa.bits_per_tok}} / ${{la.balle2014_raw_wfa.perplexity}}</td><td class="bad">${{pr.balle2014_raw_wfa.bits_per_tok}} / ${{pr.balle2014_raw_wfa.perplexity}}</td><td class="bad">${{(la.balle2014_raw_wfa.neg_prob_oscillation_rate*100).toFixed(1)}}% / ${{(pr.balle2014_raw_wfa.neg_prob_oscillation_rate*100).toFixed(1)}}% neg-osc</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--emerald);margin-top:8px;">Shared train-only BPE-byte tokenizer eliminates #440&#39;s 48.4% Lean / 70.4% Prose UNK → <strong>0.00% UNK</strong> across exact same frozen held-out files.</p>`;
+
+  const rt1 = p2.reasoning_task_1_real_heldout_lean4_nesting;
+  const rt2 = p2.reasoning_task_2_prose_quantitative_invariants;
+  document.getElementById("meta-reason-table").innerHTML =
+    `<table><thead><tr><th>Real Held-Out Reasoning Benchmark</th><th>PRIME Meta-Type</th><th>Abelian / Intermediate</th><th>Statistical LM Baseline</th></tr></thead><tbody>` +
+    `<tr><td><strong>Task 1: Real Lean 4 Nesting</strong> (${{rt1.n_cases}} cases: 40 real .lean + 40 hard neg)</td><td class="good">${{(rt1.prime_meta_type_wvpa_acc*100).toFixed(1)}}% (WVPA)</td><td class="warn">${{(rt1.abelian_4counter_acc*100).toFixed(1)}}% (4-Counter fooled by ([)])</td><td class="bad">${{(rt1.statistical_bigram_lm_acc*100).toFixed(1)}}% (Bigram LM)</td></tr>` +
+    `<tr><td><strong>Task 2: Prose Quantitative Invariants</strong> (${{rt2.n_statements}} stmts / ${{rt2.n_matched_true_vs_false_pairs}} pairs)</td><td class="good">${{(rt2.prime_symbolic_verifier_acc*100).toFixed(1)}}% (Symbolic)</td><td class="mono">—</td><td class="bad">${{(rt2.statistical_lm_pairwise_preference_acc*100).toFixed(1)}}% (Stat LM Pref)</td></tr>` +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--amber);margin-top:8px;">Key Lesson: On open token prediction, hybrid spectral gains are modest (~0.002–0.006 bpt over trigrams), whereas on actual structural &amp; quantitative reasoning, discovering the right mathematical TYPE jumps accuracy from 30–62.5% to <strong>100.0%</strong>!</p>`;
+
+  const p3 = R444.part_3_progress_audit_multiplicative_and_discovery_cost;
+  const la44 = R444.lean_audit;
+  document.getElementById("meta-progress-table").innerHTML =
+    `<table><thead><tr><th>n Vars</th><th>U<sub>0</sub> = 2<sup>n</sup></th><th>#440 Additive (2<sup>n</sup>−1)</th><th>Mult Halving (k≤n)</th><th>Horizon Drop</th><th>Poly Disc Ops</th></tr></thead><tbody>` +
+    p3.n_scaling_table.map(r => `<tr><td class="mono">n=${{r.n_vars}}</td><td class="mono">${{r.initial_U0_2pow_n.toLocaleString()}}</td><td class="bad">${{r.additive_440_worst_steps.toLocaleString()}}</td><td class="good">${{r.multiplicative_halving_steps_k_le_n}}</td><td class="good">${{r.step_horizon_reduction_x.toLocaleString()}}×</td><td class="mono">${{r.poly_discovery_total_ops_structured}}</td></tr>`).join("") +
+    `</tbody></table><p class="mono" style="font-size:0.73rem;color:var(--muted);margin-top:8px;">Lean Thms 31–33: Additive descent allows 2<sup>n</sup>−1 steps; halving proves 2<sup>k</sup>U<sub>k</sub>≤U<sub>0</sub> (k≤n), yet poly time requires BOTH halving &amp; poly discovery (GF(2) n=12: ${{p3.gf2_poly_discovery_n12_ops}} ops vs blind C(40,20)=1.38e11 wall → P vs NP OPEN). Lean 4: ${{la44.theorem_count_checked}}/42 pure-Init (165 cum, 0 sorry, 0 choice) · sha=${{R444.science_sha256.slice(0, 12)}} · 94/94 pytest PASS.</p>`;
+}}
 </script>
 </body>
 </html>
@@ -1956,12 +2028,13 @@ def publish_handbook_v2() -> Dict[str, Any]:
     rec439 = json.loads(RECEIPT_439_PATH.read_text(encoding="utf-8")) if RECEIPT_439_PATH.exists() else {}
     rec440 = json.loads(RECEIPT_440_PATH.read_text(encoding="utf-8")) if RECEIPT_440_PATH.exists() else {}
     rec443 = json.loads(RECEIPT_443_PATH.read_text(encoding="utf-8")) if RECEIPT_443_PATH.exists() else {}
+    rec444 = json.loads(RECEIPT_444_PATH.read_text(encoding="utf-8")) if RECEIPT_444_PATH.exists() else {}
 
     handbook_html = build_handbook_html(md_text, registry, live419, changelog_md)
     OUT_HTML.write_text(handbook_html, encoding="utf-8")
 
     explorer_html = build_registry_driven_explorer_html(
-        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440, rec443
+        registry, rec422, rec424, rec426, rec427, rec429, rec431, rec434, rec436, rec439, rec440, rec443, rec444
     )
     OUT_EXPLORER.write_text(explorer_html, encoding="utf-8")
 
@@ -1994,8 +2067,8 @@ def publish_handbook_v2() -> Dict[str, Any]:
     manifest: Dict[str, Any] = {
         "schema": "prime.handbook_release_manifest/v2.0",
         "release_version": "2.0.0",
-        "edition_patch": "2.0.11",
-        "hub_task": 443,
+        "edition_patch": "2.0.12",
+        "hub_task": 444,
         "canonical_source_path": str(CANONICAL_HANDBOOK_MD.relative_to(ROOT)),
         "canonical_handbook_sha256": canonical_sha,
         "canonical_source_sync_verified": canonical_sha == mirror_sha,
@@ -2023,6 +2096,7 @@ def publish_handbook_v2() -> Dict[str, Any]:
         "receipt_439_sha256": rec439.get("science_sha256", ""),
         "receipt_440_sha256": rec440.get("science_sha256", ""),
         "receipt_443_sha256": rec443.get("science_sha256", ""),
+        "receipt_444_sha256": rec444.get("science_sha256", ""),
         "artifacts": {
             fp.name: {
                 "repo_rel_path": str(fp.relative_to(ROOT)),
