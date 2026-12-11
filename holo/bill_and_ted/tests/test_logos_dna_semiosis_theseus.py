@@ -14,6 +14,7 @@ from holo.bill_and_ted.logos_dna_engine import (
     run_composed_dna_0,
     run_depth_law_0,
     run_hankel_atlas_0,
+    run_inferential_partial_crossing_0,
     run_invariant_dna_0,
     run_logos_dna_suite,
     run_meta_type_dna_0,
@@ -26,6 +27,7 @@ from holo.bill_and_ted.logos_dna_lab import (
     COMPOSED_RECEIPT_PATH,
     DEPTH_RECEIPT_PATH,
     HANKEL_RECEIPT_PATH,
+    INFERENTIAL_RECEIPT_PATH,
     INVARIANT_RECEIPT_PATH,
     LEAN_PATH,
     META_TYPE_RECEIPT_PATH,
@@ -42,7 +44,7 @@ def test_lean_dna_module_zero_sorry_zero_classical() -> None:
     audit = _check_lean_module()
     assert audit["verified"] is True
     assert audit["returncode"] == 0
-    assert audit["theorem_count_checked"] == 52
+    assert audit["theorem_count_checked"] == 57
     assert audit["zero_sorry"] is True
     assert audit["zero_classical_choice"] is True
     assert audit["zero_stderr_warnings"] is True
@@ -624,3 +626,58 @@ def test_zero_param_delta_dna_0_0p_orbital_and_observables() -> None:
     # Part 4: Verified newly completed sister receipts (EML #447, Project Logos #445, POT Section 6)
     p4 = live["part_4_sister_session_receipt_integrity_audit"]
     assert p4["all_3_new_sister_receipts_verified_on_disk"] is True
+
+
+def test_inferential_partial_crossing_0_memory_geometry_and_signed_boundary() -> None:
+    assert INFERENTIAL_RECEIPT_PATH.exists()
+    saved = json.loads(INFERENTIAL_RECEIPT_PATH.read_text(encoding="utf-8"))
+    live = run_inferential_partial_crossing_0()
+    assert live["science_sha256"] == saved["science_sha256"]
+    assert saved["dual_run_bit_identical"] is True
+    assert saved["lean_audit"]["theorem_count_checked"] == 57
+    assert saved["lean_audit"]["zero_sorry"] is True
+    assert saved["lean_audit"]["zero_classical_choice"] is True
+    assert saved["epistemic_contract"]["p_vs_np_claim"] == "NONE"
+    assert saved["epistemic_contract"]["coherence_equals_truth"] is False
+
+    # Part 1: Soulblocks Partial-Answers Geometry, Thm 2 Cubic Rigidity, Thm 3 Mult-Closure, Thm 6 Orthogonality
+    p1 = live["part_1_soulblocks_partial_answers_and_min_observable"]
+    assert p1["all_part1_checks_passed"] is True
+    assert p1["parity3_counterexample_soulblocks_thm2"]["pairwise_spin_gram_frobenius_diff"] == 0.0
+    assert p1["parity3_counterexample_soulblocks_thm2"]["orthogonal_reflection_maps_even_to_odd"] is True
+    assert p1["minimum_additional_observable_discovery"]["even_vs_odd_3parity"]["min_separating_degree"] == 3
+    assert p1["minimum_additional_observable_discovery"]["even_vs_odd_4parity_mobius4_generalization"]["min_separating_degree"] == 4
+    assert p1["minimum_additional_observable_discovery"]["compatible_permuted_control"]["separable"] is False
+    ch = p1["cover_channel_multiplication_closure_soulblocks_thm3"]
+    assert all(c["soulblocks_thm3_rank_eq_r_iff_mult_closed"] for c in ch)
+    assert ch[1]["intersection_closed_listed_supports"] is False
+    assert ch[1]["multiplication_closed_before"] is True
+    assert ch[2]["min_additional_observables_delta_k"] == 1
+    assert ch[3]["min_additional_observables_delta_k"] == 2
+    assert p1["whitened_nested_restriction_geometry_soulblocks_thm6"]["max_orthogonality_error"] < 1e-13
+
+    # Part 2: Inferons & Inferomorphisms (2605.05368) + BIRD Adaptive IB + Exact Logical Closure
+    p2 = live["part_2_inferons_bird_ib_and_living_rule_memory"]
+    assert p2["all_part2_checks_passed"] is True
+    assert p2["inferon_channel_and_inferomorphism_prop27"]["prop27_f_defects"] == 0
+    assert p2["inferon_channel_and_inferomorphism_prop27"]["prop27_composite_gf_defects"] == 0
+    assert p2["inferon_channel_and_inferomorphism_prop27"]["broken_map_rejected"] is True
+    rows = p2["bird_adaptive_ib_plus_logical_closure_scaling"]
+    assert all(r["bird_closure_rule_memory_acc"] == 1.0 for r in rows)
+    assert all(r["unconstrained_lossy_ib_acc"] < 1.0 for r in rows)
+    assert rows[-1]["rule_vs_state_compression_ratio"] > 30.0
+    assert p2["honest_negative_control_incompressible_truth_table"]["spurious_rules_invented"] == 0
+
+    # Part 3: Signed Tensor Crossing -> Certified Boolean Conversion & Nonmonotone Compression
+    p3 = live["part_3_signed_tensor_crossing_and_nonmonotone_compression"]
+    assert p3["all_part3_checks_passed"] is True
+    assert p3["regime_1_premature_clamping_barrier"]["post_cancellation_exact_accuracy"] == 1.0
+    assert p3["regime_1_premature_clamping_barrier"]["premature_clamp_unsat_false_sat_rate"] == 1.0
+    assert p3["regime_2_post_cancellation_and_dual_channel_pn_bridge"]["exact_delta_overlap_eq_2min_pn_matches"] == 50
+    assert p3["regime_2_post_cancellation_and_dual_channel_pn_bridge"]["depth_16_clamped_pn_wire_bits"] == 1
+    assert p3["regime_4_honest_irreducible_signed_crossing_wall"]["signed_crossing_bypasses_sharp_p_or_np"] is False
+
+    # Part 4: Verified newly completed sister receipts (#453/#455/#456/#457/#458/#459 + POT Sec 8-11)
+    p4 = live["part_4_sister_session_receipt_integrity_audit"]
+    assert p4["all_13_new_sister_receipts_verified_on_disk"] is True
+    assert p4["receipts_verified_count"] == 13
